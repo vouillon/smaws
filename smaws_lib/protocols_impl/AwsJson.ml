@@ -1,3 +1,6 @@
+module Log =
+  (val Logs.src_log (Logs.Src.create "Smaws_Lib.AwsJson" ~doc:"AWS JSON Protocol") : Logs.LOG)
+
 (* module type S = sig *)
 (*   type http *)
 (*   type json_type = Yojson.Basic.t *)
@@ -174,8 +177,7 @@ let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(
           let body_res =
             match body with
             | Some body when not (String.equal (String.trim body) "") ->
-                Fmt.pr "Response body: %s" body;
-
+                Log.debug (fun m -> m "Response body: %s" body);
                 body |> json_of_string ~fname:(Fmt.str "%s.%s" service.endpointPrefix shape_name)
             | _ -> `Assoc []
           in
