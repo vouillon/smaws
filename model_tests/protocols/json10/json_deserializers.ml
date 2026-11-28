@@ -120,26 +120,6 @@ let required_enum_of_yojson (tree : t) path =
      : required_enum)
     : required_enum)
 
-let no_custom_code_error_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
-         _list path;
-   }
-    : no_custom_code_error)
-
-let custom_code_error_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
-         _list path;
-   }
-    : custom_code_error)
-
 let put_with_content_encoding_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({

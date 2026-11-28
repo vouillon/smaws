@@ -56,9 +56,6 @@ let skipped_tests =
     ( ( `Response,
         "AwsJson10ClientErrorCorrectsWithDefaultValuesWhenServerFailsToSerializeRequiredValues" ),
       error_correction );
-    ( (`Request, "QueryCompatibleAwsJson10CborSendsQueryModeHeader"),
-      "awsQueryCompatible (x-amzn-query-mode header) is not implemented, and the operation belongs \
-       to a second service of the namespace while smaws generates one service per namespace" );
   ]
 
 let skip_reason kind id =

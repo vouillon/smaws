@@ -58,12 +58,6 @@ type required_int_enum = TWO [@ocaml.doc ""] | ONE [@ocaml.doc ""]
 type required_enum = BAZ [@ocaml.doc ""] | BAR [@ocaml.doc ""] | FOO [@ocaml.doc ""]
 [@@ocaml.doc ""] [@@deriving show, eq]
 
-type no_custom_code_error = { message : Smaws_Lib.Smithy_api.Types.string_ option [@ocaml.doc ""] }
-[@@ocaml.doc ""] [@@deriving show, eq]
-
-type custom_code_error = { message : Smaws_Lib.Smithy_api.Types.string_ option [@ocaml.doc ""] }
-[@@ocaml.doc ""] [@@deriving show, eq]
-
 type put_with_content_encoding_input = {
   data : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc ""]
   encoding : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc ""]

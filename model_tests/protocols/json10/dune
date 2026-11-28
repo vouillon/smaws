@@ -21,7 +21,12 @@
   (:ocf %{bin:ocamlformat}))
  (action
   (progn
-   (run %{gen} %{input} . aws.protocoltests.json10)
+   (run
+    %{gen}
+    %{input}
+    .
+    aws.protocoltests.json10
+    aws.protocoltests.json10#JsonRpc10)
    (run
     %{ocf}
     -i

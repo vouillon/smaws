@@ -73,18 +73,6 @@ let required_int_enum_to_yojson (x : required_int_enum) =
 let required_enum_to_yojson (x : required_enum) =
   match x with BAZ -> `String "BAZ" | BAR -> `String "BAR" | FOO -> `String "FOO"
 
-let no_custom_code_error_to_yojson (x : no_custom_code_error) =
-  assoc_to_yojson
-    [
-      ("message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-    ]
-
-let custom_code_error_to_yojson (x : custom_code_error) =
-  assoc_to_yojson
-    [
-      ("message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-    ]
-
 let put_with_content_encoding_input_to_yojson (x : put_with_content_encoding_input) =
   assoc_to_yojson
     [
