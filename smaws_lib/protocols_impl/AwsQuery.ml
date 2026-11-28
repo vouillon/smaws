@@ -310,57 +310,53 @@ end
 
 let error_deserializer handler (error : Error.t) ~body:_ = handler error
 
-let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(action : string)
-    ~(xmlNamespace : string) ~(service : Service.descriptor) ~(context : http_t Context.t)
+(** The operation as pure data (see {!Operation}); [request_with_metadata] runs it directly. *)
+let operation ~(endpoint_params : Endpoints.params) ~(action : string) ~(xmlNamespace : string)
+    ~(service : Service.descriptor) ~(output_deserializer : Xmlm.input -> 'out)
+    ~(error_deserializer : Error.t -> body:string -> 'err) =
+  let serialize fields : Operation.unsigned_request =
+    let body =
+      Uri.encoded_of_query (("Action", [ action ]) :: ("Version", [ service.version ]) :: fields)
+    in
+    Logs.debug (fun m -> m "Action %s, body %s" action body);
+    {
+      method_ = `POST;
+      path = "";
+      query = [];
+      headers = [ ("Content-Type", "application/x-www-form-urlencoded") ];
+      body = `String body;
+    }
+  in
+  let parse ({ status; body; _ } : Operation.response) =
+    if status >= 200 && status < 300 then
+      Response.parse_xml_ok_response ~action ~xmlNamespace ~body ~resultParser:output_deserializer
+      |> Result.map (fun (result, request_id) ->
+          { Response_record.response = result; metadata = Response_record.make_metadata request_id })
+      |> Result.map_error (fun (Xml.Parse.XmlParseError msg) ->
+          (`XmlParseError msg, Response_record.make_metadata None))
+    else (
+      match Response.parse_xml_error_response ~body with
+      | Ok (error, request_id) ->
+          let error_type =
+            match error.errorType with Error.Sender -> "Sender" | Error.Receiver -> "Receiver"
+          in
+          let metadata =
+            Response_record.make_metadata ~error_code:error.code ~error_type request_id
+          in
+          Error (error_deserializer error ~body, metadata)
+      | Error (Xml.Parse.XmlParseError msg) ->
+          Error (`XmlParseError msg, Response_record.make_metadata None))
+  in
+  Operation.{ service; endpoint_params = (fun _ -> endpoint_params); serialize; parse }
+
+let request_with_metadata ~(endpoint_params : Endpoints.params) ~(action : string)
+    ~(xmlNamespace : string) ~(service : Service.descriptor) ~(context : _ Context.t)
     ~(fields : (string * string list) list) ~(output_deserializer : Xmlm.input -> 'out)
     ~(error_deserializer : Error.t -> body:string -> 'err) =
-  let config = Context.config context in
-  match Service.request_endpoint ~params:endpoint_params ~config ~service () with
-  | Error message ->
-      Error
-        ( `HttpError (Http.HttpException (Endpoints.Endpoint_error message)),
-          Response_record.make_metadata None )
-  | Ok endpoint -> (
-      let uri = endpoint.uri in
-      let body_values = ("Action", [ action ]) :: ("Version", [ service.version ]) :: fields in
-      let body = Uri.encoded_of_query body_values in
-      let headers = endpoint.headers @ [ ("Content-Type", "application/x-www-form-urlencoded") ] in
-      let headers = Sign.sign_request ~endpoint ~config ~service ~method_:`POST ~headers ~body () in
-      let module Http = (val Context.http_type context : Http.Client with type t = http_t) in
-      let http = Context.http context in
-      Logs.debug (fun m -> m "Action %s on %s\n" action (Uri.to_string uri));
-      Logs.debug (fun m -> m "Sending body %s\n" body);
-      match Http.request ~method_:`POST ~headers ~body:(`String body) ~uri http with
-      | Ok (response, body) -> begin
-          let status = Http.Response.status response in
-          let body = match Http.Body.to_string body with Some body -> body | None -> "" in
-          match status with
-          | x when x >= 200 && x < 300 ->
-              Response.parse_xml_ok_response ~action ~xmlNamespace ~body
-                ~resultParser:output_deserializer
-              |> Result.map (fun (result, request_id) ->
-                  {
-                    Response_record.response = result;
-                    metadata = Response_record.make_metadata request_id;
-                  })
-              |> Result.map_error (fun (Xml.Parse.XmlParseError msg) ->
-                  (`XmlParseError msg, Response_record.make_metadata None))
-          | _ -> (
-              match Response.parse_xml_error_response ~body with
-              | Ok (error, request_id) ->
-                  let error_type =
-                    match error.errorType with
-                    | Error.Sender -> "Sender"
-                    | Error.Receiver -> "Receiver"
-                  in
-                  let metadata =
-                    Response_record.make_metadata ~error_code:error.code ~error_type request_id
-                  in
-                  Error (error_deserializer error ~body, metadata)
-              | Error (Xml.Parse.XmlParseError msg) ->
-                  Error (`XmlParseError msg, Response_record.make_metadata None))
-        end
-      | Error http_failure -> Error (`HttpError http_failure, Response_record.make_metadata None))
+  Direct.call context
+    (operation ~endpoint_params ~action ~xmlNamespace ~service ~output_deserializer
+       ~error_deserializer)
+    fields
 
 let request (type http_t) ~(endpoint_params : Endpoints.params) ~(action : string)
     ~(xmlNamespace : string) ~(service : Service.descriptor) ~(context : http_t Context.t)

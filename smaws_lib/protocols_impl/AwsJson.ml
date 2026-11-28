@@ -129,76 +129,66 @@ let error_to_string = function
 
 let pp_error fmt e = Fmt.pf fmt "%s" (error_to_string e)
 
-let endpoint_failure message =
-  (`HttpError (Http.HttpException (Endpoints.Endpoint_error message)), Response.make_metadata None)
+let request_id_of_headers headers =
+  let find ~f headers =
+    List.find_map (fun (k, v) -> if f (String.lowercase_ascii k) then Some v else None) headers
+  in
+  match find ~f:(String.equal "x-amzn-requestid") headers with
+  | Some _ as v -> v
+  | None -> find ~f:(String.equal "x-amz-request-id") headers
 
-let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(shape_name : string)
-    ~(service : Service.descriptor) ~(context : http_t Context.t) ~(input : json_type)
-    ~(output_deserializer : json_type -> string list -> 'res)
+(** The operation as pure data (see {!Operation}); [request_with_metadata] runs it directly. *)
+let operation ~(endpoint_params : Endpoints.params) ~(shape_name : string)
+    ~(service : Service.descriptor) ~(output_deserializer : json_type -> string list -> 'res)
     ~(error_deserializer : json_type -> string list -> 'error) =
   let open Json.DeserializeHelpers in
-  let ( let* ) = Result.bind in
-  let ( let+ ) res map = Result.map map res in
-  let config = Context.config context in
-  match Service.request_endpoint ~params:endpoint_params ~config ~service () with
-  | Error message -> Error (endpoint_failure message)
-  | Ok endpoint -> (
-      let uri = endpoint.uri in
-      let body = json_to_string input in
-      let service_version =
-        match service.protocol with
-        | Service.AwsJson_1_0 -> "application/x-amz-json-1.0"
-        | Service.AwsJson_1_1 -> "application/x-amz-json-1.1"
-        | _ -> failwith "Unsupported service protocol"
-      in
-      let headers =
-        endpoint.headers
-        @ [ ("Content-Type", service_version); ("X-Amz-Target", shape_name) ]
-        @ if service.query_compatible then [ ("x-amzn-query-mode", "true") ] else []
-      in
-      let headers = Sign.sign_request ~endpoint ~config ~service ~method_:`POST ~headers ~body () in
-      let module Http = (val Context.http_type context : Http.Client with type t = http_t) in
-      let http = Context.http context in
-      match Http.request ~method_:`POST ~headers ~body:(`String body) ~uri http with
-      | Ok (response, body) -> begin
-          let response_headers = Http.Response.headers response in
-          let request_id =
-            let find ~f headers =
-              List.find_map
-                (fun (k, v) -> if f (String.lowercase_ascii k) then Some v else None)
-                headers
-            in
-            match find ~f:(String.equal "x-amzn-requestid") response_headers with
-            | Some _ as v -> v
-            | None -> find ~f:(String.equal "x-amz-request-id") response_headers
-          in
-          let body = body |> Http.Body.to_string in
+  let serialize input : Operation.unsigned_request =
+    let content_type =
+      match service.protocol with
+      | Service.AwsJson_1_0 -> "application/x-amz-json-1.0"
+      | Service.AwsJson_1_1 -> "application/x-amz-json-1.1"
+      | _ -> failwith "Unsupported service protocol"
+    in
+    {
+      method_ = `POST;
+      path = "";
+      query = [];
+      headers =
+        ([ ("Content-Type", content_type); ("X-Amz-Target", shape_name) ]
+        @ if service.query_compatible then [ ("x-amzn-query-mode", "true") ] else []);
+      body = `String (json_to_string input);
+    }
+  in
+  let parse (response : Operation.response) =
+    let request_id = request_id_of_headers response.headers in
+    let body_res =
+      if String.equal (String.trim response.body) "" then `Assoc []
+      else (
+        Log.debug (fun m -> m "Response body: %s" response.body);
+        json_of_string ~fname:(Fmt.str "%s.%s" service.endpointPrefix shape_name) response.body)
+    in
+    if response.status >= 200 && response.status < 300 then
+      (deserialize_res output_deserializer) body_res
+      |> Result.map (fun result ->
+          { Response.response = result; metadata = Response.make_metadata request_id })
+      |> Result.map_error (fun e -> (`JsonParseError e, Response.make_metadata request_id))
+    else (
+      let error_name = error_name ~headers:response.headers body_res in
+      let error_body = with_error_type error_name body_res in
+      let metadata = error_metadata ~service ~headers:response.headers ~error_name request_id in
+      match (deserialize_res error_deserializer) error_body with
+      | Ok error -> Error (error, metadata)
+      | Error error -> Error (`JsonParseError error, metadata))
+  in
+  Operation.{ service; endpoint_params = (fun _ -> endpoint_params); serialize; parse }
 
-          let body_res =
-            match body with
-            | Some body when not (String.equal (String.trim body) "") ->
-                Log.debug (fun m -> m "Response body: %s" body);
-                body |> json_of_string ~fname:(Fmt.str "%s.%s" service.endpointPrefix shape_name)
-            | _ -> `Assoc []
-          in
-
-          match response |> Http.Response.status with
-          | x when x >= 200 && x < 300 ->
-              (deserialize_res output_deserializer) body_res
-              |> Result.map (fun result ->
-                  { Response.response = result; metadata = Response.make_metadata request_id })
-              |> Result.map_error (fun e -> (`JsonParseError e, Response.make_metadata request_id))
-          | _ -> (
-              let error_name = error_name ~headers:response_headers body_res in
-              let error_body = with_error_type error_name body_res in
-              let metadata =
-                error_metadata ~service ~headers:response_headers ~error_name request_id
-              in
-              match (deserialize_res error_deserializer) error_body with
-              | Ok error -> Error (error, metadata)
-              | Error error -> Error (`JsonParseError error, metadata))
-        end
-      | Error error -> Error (`HttpError error, Response.make_metadata None))
+let request_with_metadata ~(endpoint_params : Endpoints.params) ~(shape_name : string)
+    ~(service : Service.descriptor) ~(context : _ Context.t) ~(input : json_type)
+    ~(output_deserializer : json_type -> string list -> 'res)
+    ~(error_deserializer : json_type -> string list -> 'error) =
+  Direct.call context
+    (operation ~endpoint_params ~shape_name ~service ~output_deserializer ~error_deserializer)
+    input
 
 let request (type http_t) ~(endpoint_params : Endpoints.params) ~(shape_name : string)
     ~(service : Service.descriptor) ~(context : http_t Context.t) ~(input : json_type)

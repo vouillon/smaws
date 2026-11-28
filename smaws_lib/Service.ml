@@ -60,10 +60,11 @@ let endpoint_built_ins (config : Config.t) (credentials : Auth.t) : Endpoints.pa
 
 let default_auth_scheme = Endpoints.Sigv4 { signing_name = None; signing_region = None }
 
-(** Resolve the endpoint of a request. [params] are the operation's context parameters; they take
-    precedence over the built-ins derived from [config]. *)
-let request_endpoint ~(params : Endpoints.params) ~(config : Config.t) ~(service : descriptor) () =
-  let credentials = config.resolveAuth () in
+(** Resolve the endpoint of a request, given already resolved [credentials] (pure). [params] are the
+    operation's context parameters; they take precedence over the built-ins derived from [config].
+*)
+let resolve_with_credentials ~(credentials : Auth.t) ~(params : Endpoints.params)
+    ~(config : Config.t) ~(service : descriptor) () =
   match service.endpoint_resolver with
   | None ->
       Ok
@@ -89,3 +90,7 @@ let request_endpoint ~(params : Endpoints.params) ~(config : Config.t) ~(service
           auth_scheme = Option.value auth_scheme ~default:default_auth_scheme;
           credentials;
         }
+
+(** {!resolve_with_credentials} with the credentials of [config]. *)
+let request_endpoint ~(params : Endpoints.params) ~(config : Config.t) ~(service : descriptor) () =
+  resolve_with_credentials ~credentials:(config.resolveAuth ()) ~params ~config ~service ()

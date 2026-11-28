@@ -14,4 +14,7 @@ module Protocols = Protocols
 module Service = Service
 module Endpoints = Endpoints
 module Sign = Sign
+module Operation = Operation
+module Runner = Runner
+module Direct = Direct
 module Smithy_api = Smithy_api

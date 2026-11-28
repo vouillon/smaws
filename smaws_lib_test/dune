@@ -97,3 +97,8 @@
  (deps
   (source_tree sigv4a_vectors))
  (libraries Smaws_Lib mirage-crypto-ec digestif yojson str uri alcotest))
+
+(test
+ (name runner_test)
+ (modules runner_test)
+ (libraries Smaws_Lib alcotest uri))
