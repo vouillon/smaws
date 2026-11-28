@@ -55,8 +55,37 @@ What the generated SDKs already have:
 
 - **Retries and timeouts:** standard and adaptive retry modes, throttling and transient error
   classification. These live in the transport-agnostic runner.
-- **Credentials:** the full provider chain (environment, shared files, SSO, assume-role, web
-  identity, ECS/EC2 instance metadata, process) and shared `~/.aws/config` settings.
+- **Credentials: every standard source, with renewal.** Today smaws reads only static keys
+  (`AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` / `AWS_SESSION_TOKEN`, or a profile's
+  `aws_access_key_id` in `~/.aws/credentials`). It has no expiry and no refresh: temporary
+  credentials stop working when they expire. Target, as the other AWS SDKs do:
+  - **Default provider chain**, in the standard order:
+    1. environment;
+    2. web identity;
+    3. shared config and credentials files;
+    4. container endpoint;
+    5. EC2 instance metadata.
+  - **Shared files:** profiles in `~/.aws/config` as well as `~/.aws/credentials`; `role_arn` with
+    `source_profile` / `credential_source`; `credential_process`; SSO (`sso_session`, cached
+    tokens, token refresh); `AWS_CONFIG_FILE` / `AWS_SHARED_CREDENTIALS_FILE`.
+  - **STS-based:** assume-role (MFA, session name, duration, external id) and
+    `AssumeRoleWithWebIdentity` (`AWS_WEB_IDENTITY_TOKEN_FILE` + `AWS_ROLE_ARN`: EKS IRSA, other
+    OIDC).
+  - **Compute environments:**
+    - **AWS Lambda:** the runtime injects environment credentials, which already work (session
+      token included). Lambda SnapStart and other container-style setups use the container
+      endpoint.
+    - **ECS, Fargate and EKS Pod Identity:** the container endpoint
+      (`AWS_CONTAINER_CREDENTIALS_RELATIVE_URI`, or `…_FULL_URI` with
+      `AWS_CONTAINER_AUTHORIZATION_TOKEN[_FILE]`).
+    - **EC2:** IMDSv2 (session token, then the role's credentials, falling back to IMDSv1 only if
+      allowed).
+  - **Renewal:** credentials carry an expiry. The runner caches them and refreshes them shortly
+    before they expire, with jitter, with a single refresh in flight even under concurrency. If
+    the source is briefly unavailable, it keeps the current credentials until they expire.
+  - **Design constraint:** providers that need HTTP (container, IMDS, STS, SSO) are written once
+    over the transport-agnostic runner, so every backend gets them. That is why they come after
+    Phase 0.
 - **Streaming:** request and response bodies that aren't fully held in memory, and event streams.
 - **Paginators and waiters**, generated from the `paginated` and `waitable` traits.
 - **Payload features:** flexible checksums, request compression, presigned URLs.
