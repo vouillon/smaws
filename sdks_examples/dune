@@ -37,4 +37,4 @@
 (executable
  (name live_smoke_test)
  (modules live_smoke_test)
- (libraries smaws-lib eio_main logs fmt uri smaws-clients))
+ (libraries smaws-lib eio_main logs fmt str uri smaws-clients))

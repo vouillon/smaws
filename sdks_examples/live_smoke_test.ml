@@ -7,7 +7,8 @@
     - KMS ListKeys (awsJson 1.1)
 
     Nothing is created, modified or deleted. Each line shows the endpoint the rule set resolved to
-    and the outcome; account details and resource names are not printed, only counts.
+    and the outcome. Resource names are not printed, only counts, and 12-digit account ids (in
+    account-based endpoints or error messages) are masked.
 
     Run: [dune exec sdks_examples/live_smoke_test.exe -- [region] [profile]]
 
@@ -19,6 +20,13 @@ open Smaws_Lib
 
 let count = function None -> 0 | Some l -> List.length l
 
+(* Endpoints can embed the account id (DynamoDB's <account>.ddb hosts) and AWS error messages
+   often quote ARNs: hide every 12-digit account id. *)
+let mask_account_ids =
+  Str.global_replace
+    (Str.regexp (String.concat "" (List.init 12 (fun _ -> "[0-9]"))))
+    "<account-id>"
+
 let report ~config ~service name result =
   let endpoint =
     match Service.request_endpoint ~params:[] ~config ~service () with
@@ -28,7 +36,7 @@ let report ~config ~service name result =
   let outcome, ok =
     match result with Ok summary -> ("OK    " ^ summary, true) | Error e -> ("FAILED " ^ e, false)
   in
-  Fmt.pr "%-28s %-50s %s@." name endpoint outcome;
+  Fmt.pr "%s@." (mask_account_ids (Printf.sprintf "%-28s %-50s %s" name endpoint outcome));
   ok
 
 let with_request_id summary (r : _ Response.t) =
