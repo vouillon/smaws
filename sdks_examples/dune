@@ -33,3 +33,8 @@
  (name sts_GetCallerIdentityError)
  (modules sts_GetCallerIdentityError)
  (libraries smaws-lib eio_main logs fmt smaws-clients))
+
+(executable
+ (name live_smoke_test)
+ (modules live_smoke_test)
+ (libraries smaws-lib eio_main logs fmt uri smaws-clients))
