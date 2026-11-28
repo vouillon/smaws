@@ -1,4 +1,4 @@
-(** JSON RPC 10 client library built on EIO. *)
+[@@@ocaml.text "JSON RPC 10 client library built on EIO."]
 
 open Types
 
@@ -495,7 +495,7 @@ module QueryIncompatibleOperation : sig
 end
 [@@ocaml.doc ""]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module SimpleScalarProperties : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
