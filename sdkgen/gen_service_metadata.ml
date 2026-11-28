@@ -10,7 +10,7 @@ let generate_ml ~name ~(service : Shape.serviceShapeDetails) ~structure_shapes ~
     Service_metadata.stri_endpoint_resolver service
     @ [ Service_metadata.stri_service_metadata service ]
   in
-  Ppxlib.Pprintast.structure fmt (opens @ sm)
+  Codegen.Ppx_util.print_structure fmt (opens @ sm)
 
 let generate_mli ~name ~(service : Shape.serviceShapeDetails) ~structure_shapes ~alias_context
     ?(no_open = false) fmt =
@@ -20,4 +20,4 @@ let generate_mli ~name ~(service : Shape.serviceShapeDetails) ~structure_shapes 
     Service_metadata.sigi_endpoint_resolver service
     @ [ Service_metadata.sigi_service_metadata service ]
   in
-  Ppxlib.Pprintast.signature fmt (opens @ sm)
+  Codegen.Ppx_util.print_signature fmt (opens @ sm)

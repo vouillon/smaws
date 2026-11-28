@@ -2,5 +2,14 @@
  (package smaws-gen)
  (names parselib_tests trait_test endpoint_rules_test)
  (preprocess
-  (pps ppx_deriving.show ppx_deriving.eq))
- (libraries alcotest yojson str base ppxlib smaws_parse smithy_ast codegen))
+  (pps ppx_deriving.show ppx_deriving.eq ppxlib.metaquot))
+ (libraries
+  alcotest
+  fmt
+  yojson
+  str
+  base
+  ppxlib
+  smaws_parse
+  smithy_ast
+  codegen))
