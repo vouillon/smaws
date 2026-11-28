@@ -1231,7 +1231,7 @@ end
   "Updates an in-progress plan execution. This operation allows you to modify certain aspects of \
    the execution, such as adding a comment or changing the action."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdatePlanExecutionStep : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1261,6 +1261,10 @@ end
 [@@ocaml.doc
   "Updates a specific step in an in-progress plan execution. This operation allows you to modify \
    the step's comment or action."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

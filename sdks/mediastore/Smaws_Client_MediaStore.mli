@@ -848,7 +848,7 @@ end
    and usage conventions, see {{: https://docs.aws.amazon.com/mediastore/latest/ug/tagging.html \
    }Tagging Resources in MediaStore}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -880,6 +880,10 @@ module UntagResource : sig
 end
 [@@ocaml.doc
   "Removes tags from the specified container. You can specify one or more tags to remove."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

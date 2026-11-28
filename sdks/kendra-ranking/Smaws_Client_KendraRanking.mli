@@ -441,7 +441,7 @@ end
   "Removes a tag from a rescore execution plan. A rescore execution plan is an Amazon Kendra \
    Intelligent Ranking resource used for provisioning the {!module-Rescore} operation."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateRescoreExecutionPlan : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -488,6 +488,10 @@ end
    Ranking resource used for provisioning the {!module-Rescore} API. You can update the number of \
    capacity units you require for Amazon Kendra Intelligent Ranking to rescore or re-rank a search \
    service's results."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

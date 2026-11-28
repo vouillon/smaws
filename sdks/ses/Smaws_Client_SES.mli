@@ -3049,7 +3049,7 @@ end
 [@@ocaml.doc
   "Deprecated. Use the {!module-VerifyEmailIdentity} operation to verify a new email address."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module VerifyEmailIdentity : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
@@ -3070,6 +3070,10 @@ end
    Amazon Web Services Region and attempts to verify it. As a result of executing this operation, \
    a verification email is sent to the specified address.\n\n\
   \ You can execute this operation no more than once per second."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

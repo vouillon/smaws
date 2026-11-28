@@ -297,7 +297,7 @@ module GetProducts : sig
 end
 [@@ocaml.doc "Returns a list of all products that match the filter criteria."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ListPriceLists : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -358,6 +358,10 @@ end
    the {{: \
    https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_GetPriceListFileUrl.html \
    }GetPriceListFileUrl} API."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

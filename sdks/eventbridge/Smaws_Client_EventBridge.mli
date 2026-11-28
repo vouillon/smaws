@@ -3244,7 +3244,7 @@ end
    applications Regional-fault tolerant with global endpoints and event replication} in the {i  {i \
    Amazon EventBridge User Guide} }."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateEventBus : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3278,6 +3278,10 @@ module UpdateEventBus : sig
     result
 end
 [@@ocaml.doc "Updates the specified event bus."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

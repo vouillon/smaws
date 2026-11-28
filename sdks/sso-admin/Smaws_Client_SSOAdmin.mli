@@ -4323,7 +4323,7 @@ module UpdatePermissionSet : sig
 end
 [@@ocaml.doc "Updates an existing permission set."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTrustedTokenIssuer : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4367,6 +4367,10 @@ end
    attribute for a trusted token issuer configuration.\n\n\
   \  Updating this trusted token issuer configuration might cause users to lose access to any \
    applications that are configured to use the trusted token issuer."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

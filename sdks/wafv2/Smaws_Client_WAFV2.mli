@@ -4154,7 +4154,7 @@ end
    use in a blocking rule, the new address might be blocked in one area while still allowed in \
    another.}}"]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateWebACL : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4252,6 +4252,10 @@ end
    places and the new action in others.} {- After you add an IP address to an IP set that is in \
    use in a blocking rule, the new address might be blocked in one area while still allowed in \
    another.}}"]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

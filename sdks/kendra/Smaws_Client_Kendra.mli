@@ -4820,7 +4820,7 @@ end
   \  {!module-UpdateQuerySuggestionsConfig} is currently not supported in the Amazon Web Services \
    GovCloud (US-West) region."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateThesaurus : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4860,6 +4860,10 @@ module UpdateThesaurus : sig
     result
 end
 [@@ocaml.doc "Updates a thesaurus for an index."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -1539,7 +1539,7 @@ end
    https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListTags.html }ListTags} action \
    to see what tags are associated with your CA."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateCertificateAuthority : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1587,6 +1587,10 @@ end
    to write to the bucket, then an exception is thrown. For more information, see {{: \
    https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#s3-policies }Access \
    policies for CRLs in Amazon S3}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

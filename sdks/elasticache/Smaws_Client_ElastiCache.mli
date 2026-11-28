@@ -4725,7 +4725,7 @@ end
    https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html#auto-failover-test \
    }Testing Multi-AZ } in the {i ElastiCache User Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module TestMigration : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -4761,6 +4761,10 @@ module TestMigration : sig
     result
 end
 [@@ocaml.doc "Async API to test connection between source and target replication group."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

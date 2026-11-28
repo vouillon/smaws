@@ -1848,7 +1848,7 @@ end
   "Updates the specified parameters for a profile. A profile is the mechanism used to create the \
    concept of a private network."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTransformer : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1894,6 +1894,10 @@ end
   "Updates the specified parameters for a transformer. A transformer can take an EDI file as input \
    and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a \
    JSON-or XML-formatted document as input and transform it into an EDI file."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

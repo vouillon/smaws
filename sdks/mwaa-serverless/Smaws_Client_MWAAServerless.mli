@@ -931,7 +931,7 @@ end
   "Removes tags from an Amazon Managed Workflows for Apache Airflow Serverless resource. This \
    operation removes the specified tags from the resource."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateWorkflow : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -983,6 +983,10 @@ end
    updated configuration and disables scheduling on all previous versions to ensure only one \
    version is actively scheduled at a time. The update operation maintains workflow history while \
    providing a clean transition to the new configuration."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

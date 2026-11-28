@@ -4376,7 +4376,7 @@ end
   \ You can only call this operation from the management account or a member account that is a \
    delegated administrator."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateResponsibilityTransfer : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4425,6 +4425,10 @@ end
   "Updates a transfer. A {i transfer} is the arrangement between two management accounts where one \
    account designates the other with specified responsibilities for their organization.\n\n\
   \ You can update the name assigned to a transfer."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

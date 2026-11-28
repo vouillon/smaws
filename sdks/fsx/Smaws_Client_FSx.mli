@@ -3874,7 +3874,7 @@ module UpdateStorageVirtualMachine : sig
 end
 [@@ocaml.doc "Updates an FSx for ONTAP storage virtual machine (SVM)."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateVolume : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3912,6 +3912,10 @@ module UpdateVolume : sig
 end
 [@@ocaml.doc
   "Updates the configuration of an Amazon FSx for NetApp ONTAP or Amazon FSx for OpenZFS volume."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

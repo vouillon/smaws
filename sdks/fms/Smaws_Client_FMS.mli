@@ -2551,7 +2551,7 @@ module TagResource : sig
 end
 [@@ocaml.doc "Adds one or more tags to an Amazon Web Services resource."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2585,6 +2585,10 @@ module UntagResource : sig
     result
 end
 [@@ocaml.doc "Removes one or more tags from an Amazon Web Services resource."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -1175,7 +1175,7 @@ end
    https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.update-table.html \
    }code sample} for details."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module WriteRecords : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1252,6 +1252,10 @@ end
    measure value, but with [Version] set to [3]. In this case, Timestream would only update \
    [Version] to [3]. Any further updates would need to send a version number greater than [3], or \
    the update requests would receive a {!Types.type-rejected_records_exception}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

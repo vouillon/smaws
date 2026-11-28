@@ -838,7 +838,7 @@ end
    the Health API operations for organizational view, Health returns an error. Health continues to \
    aggregate health events for your Amazon Web Services account."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module EnableHealthServiceAccessForOrganization : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -882,6 +882,10 @@ end
    the organizational view feature. For more information, see {{: \
    https://docs.aws.amazon.com/health/latest/ug/aggregate-events.html }Aggregating Health events} \
    in the {i Health User Guide}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -5900,7 +5900,7 @@ module UpdateSenderId : sig
 end
 [@@ocaml.doc "Updates the configuration of an existing sender ID."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module VerifyDestinationNumber : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -5942,6 +5942,10 @@ end
 [@@ocaml.doc
   "Use the verification code that was received by the verified destination phone number to opt-in \
    the verified destination phone number to receive more messages."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

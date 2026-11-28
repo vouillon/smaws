@@ -6203,7 +6203,7 @@ end
    can't access the terminal error information from the Amazon Rekognition Custom Labels SDK. \n\n\
   \ This operation requires permissions to perform the [rekognition:UpdateDatasetEntries] action."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateStreamProcessor : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -6248,6 +6248,10 @@ end
 [@@ocaml.doc
   "Allows you to update a stream processor. You can change some settings and regions of interest \
    and delete certain parameters."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

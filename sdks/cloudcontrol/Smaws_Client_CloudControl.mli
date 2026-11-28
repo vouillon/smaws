@@ -554,7 +554,7 @@ end
   \ You can use this action to return information about existing resources in your account and \
    Amazon Web Services Region, whether those resources were provisioned using Cloud Control API."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -649,6 +649,10 @@ end
    for the resource in the {{: \
    https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html \
    }Resource and property types reference} in the {i CloudFormation Users Guide}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

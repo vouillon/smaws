@@ -2542,7 +2542,7 @@ end
    https://docs.aws.amazon.com/compute-optimizer/latest/ug/enhanced-infrastructure-metrics.html \
    }Activating enhanced infrastructure metrics} in the {i Compute Optimizer User Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateEnrollmentStatus : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2595,6 +2595,10 @@ end
    to access its data. For more information, see {{: \
    https://docs.aws.amazon.com/compute-optimizer/latest/ug/using-service-linked-roles.html }Using \
    Service-Linked Roles for Compute Optimizer} in the {i Compute Optimizer User Guide}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -7396,7 +7396,7 @@ module RotateEncryptionKey : sig
 end
 [@@ocaml.doc "Rotates the encryption keys for a cluster."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdatePartnerStatus : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -7430,6 +7430,10 @@ module UpdatePartnerStatus : sig
     result
 end
 [@@ocaml.doc "Updates the status of a partner integration."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

@@ -4441,7 +4441,7 @@ end
    {!Types.type-update_event_data_store_request.advanced_event_selectors} includes events of that \
    type in your event data store."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTrail : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4577,6 +4577,10 @@ end
    CloudTrail log files, an IAM policy exists for the bucket. {!module-UpdateTrail} must be called \
    from the Region in which the trail was created; otherwise, an \
    {!Types.type-invalid_home_region_exception} is thrown."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

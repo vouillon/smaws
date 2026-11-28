@@ -4194,7 +4194,7 @@ end
   "Updates the trust that has been set up between your Managed Microsoft AD directory and an \
    self-managed Active Directory."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module VerifyTrust : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4235,6 +4235,10 @@ end
    relationships.\n\n\
   \ This action verifies a trust relationship between your Managed Microsoft AD directory and an \
    external domain."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

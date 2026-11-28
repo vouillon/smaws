@@ -838,7 +838,7 @@ end
   "Updates an existing dashboard's properties, including its name, description, and widget \
    configurations."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateScheduledReport : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -881,6 +881,10 @@ end
   "Updates an existing scheduled report's properties, including its name, description, schedule \
    configuration, and widget settings. Only the parameters included in the request are updated; \
    all other properties remain unchanged."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -1223,7 +1223,7 @@ end
    }Configure the IAM permissions required to add an Amazon Web Services Region to a keyspace} in \
    the {i Amazon Keyspaces Developer Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTable : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1266,6 +1266,10 @@ end
   "Adds new columns to the table or updates one of the table's settings, for example capacity \
    mode, auto scaling, encryption, point-in-time recovery, or ttl settings. Note that you can only \
    update one specific table setting per update operation."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

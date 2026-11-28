@@ -1597,7 +1597,7 @@ module UpdateNotification : sig
 end
 [@@ocaml.doc "Updates a notification."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateSubscriber : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1637,6 +1637,10 @@ module UpdateSubscriber : sig
     result
 end
 [@@ocaml.doc "Updates a subscriber."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -2780,7 +2780,7 @@ end
    group for the load balancer when you created it.\n\n\
   \ You can't associate a security group with a Gateway Load Balancer."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module SetSubnets : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -2826,6 +2826,10 @@ end
   "Enables the Availability Zones for the specified public subnets for the specified Application \
    Load Balancer, Network Load Balancer or Gateway Load Balancer. The specified subnets replace \
    the previously enabled subnets."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

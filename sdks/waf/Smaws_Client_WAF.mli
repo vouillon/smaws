@@ -4998,7 +4998,7 @@ end
   \ For more information about how to use the AWS WAF API to allow or block HTTP requests, see the \
    {{: https://docs.aws.amazon.com/waf/latest/developerguide/ }AWS WAF Developer Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateXssMatchSet : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -5076,6 +5076,10 @@ end
    that you want AWS WAF to inspect for cross-site scripting attacks.}}\n\
   \ For more information about how to use the AWS WAF API to allow or block HTTP requests, see the \
    {{: https://docs.aws.amazon.com/waf/latest/developerguide/ }AWS WAF Developer Guide}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

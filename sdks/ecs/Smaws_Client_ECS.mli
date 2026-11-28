@@ -6318,7 +6318,7 @@ end
    https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-scale-in-protection-endpoint.html \
    }Task scale-in protection endpoint}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTaskSet : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -6374,6 +6374,10 @@ end
    type. For more information, see {{: \
    https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html }Amazon ECS \
    Deployment Types} in the {i Amazon Elastic Container Service Developer Guide}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

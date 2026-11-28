@@ -2190,7 +2190,7 @@ end
    https://docs.aws.amazon.com/sns/latest/dg/sns-tags.html }Amazon SNS Tags} in the {i Amazon SNS \
    Developer Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module VerifySMSSandboxPhoneNumber : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -2240,6 +2240,10 @@ end
    how to move out of the sandbox to send messages without restrictions, see {{: \
    https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html }SMS sandbox} in the {i Amazon \
    SNS Developer Guide}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

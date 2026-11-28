@@ -5196,7 +5196,7 @@ module UpdateServiceTemplateVersion : sig
 end
 [@@ocaml.doc "Update a major or minor version of a service template."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTemplateSyncConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -5241,6 +5241,10 @@ end
    {!Types.type-update_template_sync_config_input.template_type}. Repository details (branch, \
    name, and provider) should be of a linked repository. A linked repository is a repository that \
    has been registered with Proton. For more information, see {!module-CreateRepository}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

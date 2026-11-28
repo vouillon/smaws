@@ -1724,7 +1724,7 @@ end
    so they can be handled as a collective. This resource grouping improves the accuracy of \
    detection and reduces false positives."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateSubscription : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1766,6 +1766,10 @@ end
   \  For accounts that are members of an Organizations organization, Shield Advanced subscriptions \
    are billed against the organization's payer account, regardless of whether the payer account \
    itself is subscribed."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

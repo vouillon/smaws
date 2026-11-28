@@ -1735,7 +1735,7 @@ end
   \ All tag operations are eventually consistent; subsequent operations might not immediately \
    represent all issued operations."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ViewBilling : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] -> string
@@ -1758,6 +1758,10 @@ end
 [@@ocaml.doc
   "Returns all the domain-related billing records for the current Amazon Web Services account for \
    a specified period"]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

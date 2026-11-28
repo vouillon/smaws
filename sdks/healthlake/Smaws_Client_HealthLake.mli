@@ -712,7 +712,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc "Remove a user-specifed key and value tag from a data store."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateFHIRDatastore : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -752,6 +752,10 @@ module UpdateFHIRDatastore : sig
     result
 end
 [@@ocaml.doc "Update the properties of a FHIR-enabled data store."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

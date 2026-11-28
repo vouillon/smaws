@@ -3017,7 +3017,7 @@ end
    that the new value does not cause the LAG to fall below the threshold and become \
    non-operational."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateVirtualInterfaceAttributes : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3052,6 +3052,10 @@ end
    connection for up to 30 seconds. To check whether your connection supports jumbo frames, call \
    {!module-DescribeConnections}. To check whether your virtual interface supports jumbo frames, \
    call {!module-DescribeVirtualInterfaces}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -3428,7 +3428,7 @@ end
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
    Developer Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateVehicle : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3477,6 +3477,10 @@ end
    https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
    Developer Guide}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

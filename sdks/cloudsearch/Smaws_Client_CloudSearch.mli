@@ -1421,7 +1421,7 @@ end
    http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-scaling-options.html \
    }Configuring Scaling Options} in the {i Amazon CloudSearch Developer Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateServiceAccessPolicies : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -1465,6 +1465,10 @@ end
    For more information, see {{: \
    http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html } \
    Configuring Access for an Amazon CloudSearch Domain}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

@@ -4736,7 +4736,7 @@ end
    {!module-DescribeResource} call. The dataset in the request should be the one expected when \
    performing another {!module-DescribeResource} call."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateUser : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4788,6 +4788,10 @@ end
   "Updates data for the user. To have the latest information, it must be preceded by a \
    {!module-DescribeUser} call. The dataset in the request should be the one expected when \
    performing another {!module-DescribeUser} call."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

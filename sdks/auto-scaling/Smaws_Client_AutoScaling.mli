@@ -3734,7 +3734,7 @@ end
    https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scaling-manually.html \
    }Manual scaling} in the {i Amazon EC2 Auto Scaling User Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateAutoScalingGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -3807,6 +3807,10 @@ end
    }DescribePolicies} API. If the group has scaling policies, you can update them by calling the \
    {{: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_PutScalingPolicy.html \
    }PutScalingPolicy} API."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

@@ -987,7 +987,7 @@ end
   \  After you've transitioned your account to use TCUs for query pricing, you can't transition to \
    using bytes scanned for query pricing."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateScheduledQuery : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1027,6 +1027,10 @@ module UpdateScheduledQuery : sig
     result
 end
 [@@ocaml.doc "Update a scheduled query."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

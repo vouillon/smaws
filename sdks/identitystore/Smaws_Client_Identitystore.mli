@@ -1006,7 +1006,7 @@ module UpdateGroup : sig
 end
 [@@ocaml.doc "Updates the specified group metadata and attributes in the specified identity store."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateUser : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1040,6 +1040,10 @@ module UpdateUser : sig
     result
 end
 [@@ocaml.doc "Updates the specified user metadata and attributes in the specified identity store."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

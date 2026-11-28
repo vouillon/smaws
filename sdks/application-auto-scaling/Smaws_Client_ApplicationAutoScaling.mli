@@ -1035,7 +1035,7 @@ end
    https://docs.aws.amazon.com/autoscaling/application/userguide/resource-tagging-support.html \
    }Tagging support for Application Auto Scaling} in the {i Application Auto Scaling User Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1065,6 +1065,10 @@ end
 [@@ocaml.doc
   "Deletes tags from an Application Auto Scaling scalable target. To delete a tag, specify the tag \
    key and the Application Auto Scaling scalable target."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

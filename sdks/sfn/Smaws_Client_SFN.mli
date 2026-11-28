@@ -2692,7 +2692,7 @@ end
    {ul {- {!module-CreateStateMachineAlias}} {- {!module-DescribeStateMachineAlias}} {- \
    {!module-ListStateMachineAliases}} {- {!module-DeleteStateMachineAlias}}}"]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ValidateStateMachineDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] -> string
@@ -2737,6 +2737,10 @@ end
    diagnostic codes, or change the message wording. Your automated processes should only rely on \
    the value of the {b result} field value (OK, FAIL). Do {b not} rely on the exact order, count, \
    or wording of diagnostic messages."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

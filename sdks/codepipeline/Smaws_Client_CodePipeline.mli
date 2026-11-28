@@ -2741,7 +2741,7 @@ end
    type is to be used by customers of the action type provider. Use a JSON file with the action \
    definition and {!module-UpdateActionType} to provide the full structure."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdatePipeline : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2784,6 +2784,10 @@ end
   "Updates a specified pipeline with edits or changes to its structure. Use a JSON file with the \
    pipeline structure and {!module-UpdatePipeline} to provide the full structure of the pipeline. \
    Updating the pipeline increases the version number of the pipeline by 1."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

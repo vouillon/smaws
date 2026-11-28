@@ -3270,7 +3270,7 @@ end
 [@@ocaml.doc
   "Updates the context information for an existing engagement with new or modified data."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateOpportunity : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3318,6 +3318,10 @@ end
    omitted, the API assumes that the field is set to [null]. The best practice is to always \
    perform a {!module-GetOpportunity} to retrieve the latest values, then send the complete \
    payload with the updated values to be changed."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

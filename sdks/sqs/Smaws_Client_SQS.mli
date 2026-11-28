@@ -1527,7 +1527,7 @@ end
    }Grant cross-account permissions to a role and a username} in the {i Amazon SQS Developer \
    Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagQueue : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1571,6 +1571,10 @@ end
    https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-customer-managed-policy-examples.html#grant-cross-account-permissions-to-role-and-user-name \
    }Grant cross-account permissions to a role and a username} in the {i Amazon SQS Developer \
    Guide}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

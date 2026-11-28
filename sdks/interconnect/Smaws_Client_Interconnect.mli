@@ -420,7 +420,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc "Removes tags from the specified resource."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateConnection : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
@@ -439,6 +439,10 @@ end
 [@@ocaml.doc
   "Modifies an existing connection. Currently we support modifications to the connection's \
    description and/or bandwidth."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

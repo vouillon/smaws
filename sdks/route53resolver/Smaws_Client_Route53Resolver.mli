@@ -4135,7 +4135,7 @@ end
   "Updates the name, or endpoint type for an inbound or an outbound Resolver endpoint. You can \
    only update between IPV4 and DUALSTACK, IPV6 endpoint type can't be updated to other type."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateResolverRule : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4184,6 +4184,10 @@ end
   "Updates settings for a specified Resolver rule. \
    {!Types.type-update_resolver_rule_request.resolver_rule_id} is required, and all other \
    parameters are optional. If you don't specify a parameter, it retains its current value."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

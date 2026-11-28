@@ -967,7 +967,7 @@ end
    https://docs.aws.amazon.com/awssupport/latest/user/about-support-api.html#endpoint }About the \
    Amazon Web Services Support API} in the {i Amazon Web Services Support User Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ResolveCase : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1003,6 +1003,10 @@ end
    account that doesn't have a Business, Enterprise On-Ramp, or Enterprise Support plan, the \
    [SubscriptionRequiredException] error message appears. For information about changing your \
    support plan, see {{: http://aws.amazon.com/premiumsupport/ }Amazon Web Services Support}.}}"]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

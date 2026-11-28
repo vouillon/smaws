@@ -225,7 +225,7 @@ end
    request to read the stream records from the shard.\n\n\
   \  A shard iterator expires 15 minutes after it is returned to the requester."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ListStreams : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -257,6 +257,10 @@ end
    {!Types.type-list_streams_input.table_name} parameter is present, then {!module-ListStreams} \
    will return only the streams ARNs for that table.\n\n\
   \  You can call {!module-ListStreams} at a maximum rate of 5 times per second."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

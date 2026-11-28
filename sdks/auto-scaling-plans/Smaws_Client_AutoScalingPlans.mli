@@ -365,7 +365,7 @@ end
    using historical data points from a specified CloudWatch load metric. Data points are available \
    for up to 56 days."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateScalingPlan : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -401,6 +401,10 @@ end
 [@@ocaml.doc
   "Updates the specified scaling plan.\n\n\
   \ You cannot update a scaling plan if it is in the process of being created, updated, or deleted."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

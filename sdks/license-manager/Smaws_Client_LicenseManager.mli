@@ -3698,7 +3698,7 @@ end
    license specifications for launch templates and CloudFormation templates, as they send license \
    configurations to the operation that creates the resource."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateServiceSettings : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3741,6 +3741,10 @@ module UpdateServiceSettings : sig
     result
 end
 [@@ocaml.doc "Updates License Manager settings for the current Region."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

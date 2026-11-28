@@ -3510,7 +3510,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc "Deletes the specified tags from a resource."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateDatasetGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3546,6 +3546,10 @@ end
    group to create a predictor. Use the {{: \
    https://docs.aws.amazon.com/forecast/latest/dg/API_DescribeDatasetGroup.html \
    }DescribeDatasetGroup} operation to get the status."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

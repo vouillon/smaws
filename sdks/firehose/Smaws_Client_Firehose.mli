@@ -1665,7 +1665,7 @@ end
   \ If you specify a tag that doesn't exist, the operation ignores it.\n\n\
   \ This operation has a limit of five transactions per second per account."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateDestination : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1723,6 +1723,10 @@ end
    update is applied successfully, the version ID is updated, and can be retrieved using \
    {!module-DescribeDeliveryStream}. Use the new version ID to set \
    {!Types.type-update_destination_input.current_delivery_stream_version_id} in the next call."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

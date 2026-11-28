@@ -7294,7 +7294,7 @@ end
    completes, queries that use this table will use the new data.\n\n\
   \ This is a full replacement operation. All existing content is replaced with the new CSV data."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateScheduledQuery : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -7336,6 +7336,10 @@ end
 [@@ocaml.doc
   "Updates an existing scheduled query with new configuration. This operation uses PUT semantics, \
    allowing modification of query parameters, schedule, and destinations."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

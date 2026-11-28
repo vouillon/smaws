@@ -45,7 +45,7 @@ val make_get_entitlements_request :
   get_entitlements_request
 (** {1:operations Operations} *)
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module GetEntitlements : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -78,6 +78,10 @@ end
 [@@ocaml.doc
   "GetEntitlements retrieves entitlement values for a given product. The results can be filtered \
    based on customer identifier, AWS account ID, license ARN, or product dimensions."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

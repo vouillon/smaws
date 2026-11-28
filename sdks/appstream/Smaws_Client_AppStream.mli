@@ -4136,7 +4136,7 @@ module UpdateStack : sig
 end
 [@@ocaml.doc "Updates the specified fields for the specified stack."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateThemeForStack : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4178,6 +4178,10 @@ end
 [@@ocaml.doc
   "Updates custom branding that customizes the appearance of the streaming application catalog \
    page."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

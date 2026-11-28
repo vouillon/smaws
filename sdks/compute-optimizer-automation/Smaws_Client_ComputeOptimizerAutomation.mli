@@ -1632,7 +1632,7 @@ module UpdateAutomationRule : sig
 end
 [@@ocaml.doc "Updates an existing automation rule."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateEnrollmentConfiguration : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1688,6 +1688,10 @@ module UpdateEnrollmentConfiguration : sig
 end
 [@@ocaml.doc
   "Updates your account\226\128\153s Compute Optimizer Automation enrollment configuration."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

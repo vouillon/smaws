@@ -1834,7 +1834,7 @@ end
    type must already have a notification specification, or one must be provided in the same call \
    to {!module-UpdateNotificationSettings}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateQualificationType : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1884,6 +1884,10 @@ end
   \  If you provide an updated Test but no AnswerKey, the new test will not have an answer key. \
    Requests for such Qualifications must be granted manually. \n\n\
   \  You can also update the AutoGranted and AutoGrantedValue attributes of the Qualification type."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

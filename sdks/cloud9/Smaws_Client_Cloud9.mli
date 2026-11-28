@@ -697,7 +697,7 @@ end
    http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
    }Learn more\"}"]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateEnvironmentMembership : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -745,6 +745,10 @@ end
    use the service as normal. {{: \
    http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/ \
    }Learn more\"}"]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -4232,7 +4232,7 @@ module UpdateTableReplicaAutoScaling : sig
 end
 [@@ocaml.doc "Updates auto scaling settings on your global tables at once."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTimeToLive : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4289,6 +4289,10 @@ end
   \ For more information, see {{: \
    https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html }Time To Live} in the \
    Amazon DynamoDB Developer Guide."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

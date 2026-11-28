@@ -4504,7 +4504,7 @@ module UpdateOdbNetwork : sig
 end
 [@@ocaml.doc "Updates properties of a specified ODB network."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateOdbPeeringConnection : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4546,6 +4546,10 @@ end
 [@@ocaml.doc
   "Modifies the settings of an Oracle Database\\@Amazon Web Services peering connection. You can \
    update the display name and add or remove CIDR blocks from the peering connection."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

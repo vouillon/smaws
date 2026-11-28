@@ -2156,7 +2156,7 @@ end
    https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html#AWSHowTo.iam.policies \
    }Creating a Custom User Policy}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ValidateConfigurationSettings : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -2188,6 +2188,10 @@ end
    determines whether those values are valid.\n\n\
   \ This action returns a list of messages indicating any errors or warnings associated with the \
    selection of option values."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

@@ -1908,7 +1908,7 @@ end
    {!Types.type-update_service_response.operation_id} and the {!module-ListOperations} call to \
    track the operation's progress."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateVpcIngressConnection : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1946,6 +1946,10 @@ end
    be in one of the following states to be updated:\n\n\
   \ \n\
    {ul {- AVAILABLE} {- FAILED_CREATION} {- FAILED_UPDATE}}"]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

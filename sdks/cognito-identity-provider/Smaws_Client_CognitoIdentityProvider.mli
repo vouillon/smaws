@@ -9999,7 +9999,7 @@ end
    https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html }Using \
    the Amazon Cognito user pools API and user pool endpoints}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module VerifyUserAttribute : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -10076,6 +10076,10 @@ end
    models in Amazon Cognito, see {{: \
    https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html }Using \
    the Amazon Cognito user pools API and user pool endpoints}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -2640,7 +2640,7 @@ end
    [MinimumThroughputBillingCommitment] enabled, you can specify the warm throughput in MiB per \
    second that your stream can support in writes."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateStreamWarmThroughput : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2708,6 +2708,10 @@ end
    limit, the shard limit for this API, or your overall shard limit, use the {{: \
    https://console.aws.amazon.com/support/v1#/case/create?issueType=service-limit-increase&limitType=service-code-kinesis \
    }limits form}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

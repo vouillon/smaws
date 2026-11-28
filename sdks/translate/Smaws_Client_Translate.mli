@@ -1021,7 +1021,7 @@ end
   "Removes a specific tag associated with an Amazon Translate resource. For more information, see \
    {{: https://docs.aws.amazon.com/translate/latest/dg/tagging.html } Tagging your resources}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateParallelData : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1069,6 +1069,10 @@ end
 [@@ocaml.doc
   "Updates a previously created parallel data resource by importing a new input file from Amazon \
    S3."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

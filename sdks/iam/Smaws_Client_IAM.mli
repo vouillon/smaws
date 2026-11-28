@@ -9366,7 +9366,7 @@ end
    https://docs.aws.amazon.com/IAM/latest/UserGuide/programming.html }Calling the API by making \
    HTTP query requests} in the {i IAM User Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UploadSigningCertificate : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -9431,6 +9431,10 @@ end
    information about using the Query API with IAM, see {{: \
    https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html }Making query requests} \
    in the {i IAM User Guide}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

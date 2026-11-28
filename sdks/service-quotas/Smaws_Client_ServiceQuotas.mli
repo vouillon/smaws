@@ -1451,7 +1451,7 @@ end
 [@@ocaml.doc
   "Removes tags from the specified applied quota. You can specify one or more tags to remove."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateAutoManagement : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1493,6 +1493,10 @@ end
    Quotas Automatic Management} configuration, including notification preferences and excluded \
    quotas. Automatic Management monitors your Service Quotas utilization and notifies you before \
    you run out of your allocated quotas."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

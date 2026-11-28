@@ -4979,7 +4979,7 @@ end
   "Updates information about the specified endpoint. For information about endpoints, see {{: \
    https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html }Managing endpoints}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateFlywheel : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -5016,6 +5016,10 @@ module UpdateFlywheel : sig
     result
 end
 [@@ocaml.doc "Update the configuration information for an existing flywheel."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

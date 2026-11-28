@@ -4037,7 +4037,7 @@ end
    https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
    Transfer Family web app in a VPC}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateWebAppCustomization : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4079,6 +4079,10 @@ end
 [@@ocaml.doc
   "Assigns new customization properties to a web app. You can modify the icon file, logo file, and \
    title."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

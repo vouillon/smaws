@@ -172,7 +172,7 @@ end
    {!Types.type-describe_home_region_controls_request.control_id} and \
    {!Types.type-describe_home_region_controls_request.home_region} fields."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module GetHomeRegion : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -214,6 +214,10 @@ end
    and Migration Hub. You must call {!module-GetHomeRegion} at least once before you call any \
    other AWS Application Discovery Service and AWS Migration Hub APIs, to obtain the account's \
    Migration Hub home region."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

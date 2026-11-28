@@ -524,7 +524,7 @@ end
    [s3:GetBucketTagging] permission. If the expected minimum permissions don't work, check the \
    documentation for that service's tagging APIs for more information."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagResources : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -575,6 +575,10 @@ end
    resources. For example, to untag Amazon Web Services Glue Connection, you must also have the \
    [glue:GetConnection] permission. If the expected minimum permissions don't work, check the \
    documentation for that service's tagging APIs for more information."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -267,7 +267,7 @@ end
    status, retention period, shard composition, and associated table details. This operation helps \
    you monitor and manage the configuration of your Amazon Keyspaces data streams."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ListStreams : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -308,6 +308,10 @@ end
    a specific keyspace or table. The response includes information such as stream ARNs, table \
    associations, creation timestamps, and current status. This operation helps you discover and \
    manage all active data streams in your Amazon Keyspaces environment."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

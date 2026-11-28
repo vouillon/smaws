@@ -4503,7 +4503,7 @@ end
    supported at this time in Amazon Web Services GovCloud (US). To share BYOL images across \
    accounts in Amazon Web Services GovCloud (US), contact Amazon Web Services Support.}}"]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateWorkspacesPool : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4546,6 +4546,10 @@ module UpdateWorkspacesPool : sig
     result
 end
 [@@ocaml.doc "Updates the specified pool."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

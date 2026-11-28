@@ -87,7 +87,7 @@ end
    https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html \
    }Connect to your Linux instance using EC2 Instance Connect} in the {i Amazon EC2 User Guide}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module SendSerialConsoleSSHPublicKey : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -152,6 +152,10 @@ end
    more information, see {{: \
    https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console.html }EC2 Serial \
    Console} in the {i Amazon EC2 User Guide}."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -3758,7 +3758,7 @@ end
    cluster's metadata, including its endpoints and DB parameter groups.\n\n\
   \ Neptune also retains the transaction logs so you can do a point-in-time restore if necessary."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module SwitchoverGlobalCluster : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -3802,6 +3802,10 @@ end
    secondary clusters are assuming their new roles.\n\n\
   \  This operation is intended for controlled environments, for operations such as \"regional \
    rotation\" or to fall back to the original primary after a global database failover."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

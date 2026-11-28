@@ -6806,7 +6806,7 @@ end
   "Updates the Key Management Service encryption key used to encrypt and decrypt a CodeCommit \
    repository."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateRepositoryName : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -6846,6 +6846,10 @@ end
    the limits on repository names, see {{: \
    https://docs.aws.amazon.com/codecommit/latest/userguide/limits.html }Quotas} in the CodeCommit \
    User Guide."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

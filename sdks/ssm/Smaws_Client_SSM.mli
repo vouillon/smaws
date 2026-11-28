@@ -8366,7 +8366,7 @@ end
   \  This API operation only supports a resource data sync that was created with a SyncFromSource \
    {!Types.type-update_resource_data_sync_request.sync_type}."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateServiceSetting : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -8412,6 +8412,10 @@ end
    {!module-ResetServiceSetting} to change the value back to the original value defined by the \
    Amazon Web Services service team.\n\n\
   \ Update the service setting for the account."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

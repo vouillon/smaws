@@ -4748,7 +4748,7 @@ end
    }nested stacks}, termination protection is set on the root stack and can't be changed directly \
    on the nested stack."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ValidateTemplate : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
@@ -4768,6 +4768,10 @@ end
   "Validates a specified template. CloudFormation first checks if the template is valid JSON. If \
    it isn't, CloudFormation checks if the template is valid YAML. If both these checks fail, \
    CloudFormation returns a template validation error."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

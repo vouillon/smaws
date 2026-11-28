@@ -8783,7 +8783,7 @@ end
    https://docs.aws.amazon.com/gamelift/latest/developerguide/reference-awssdk.html#reference-awssdk-resources-fleets \
    }All APIs by task}"]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ValidateMatchmakingRuleSet : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -8822,6 +8822,10 @@ end
   \ \n\
    {ul {- {{: https://docs.aws.amazon.com/gamelift/latest/flexmatchguide/match-rulesets.html \
    }Build a rule set}}}"]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

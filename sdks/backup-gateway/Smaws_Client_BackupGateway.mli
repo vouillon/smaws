@@ -924,7 +924,7 @@ end
   \  When you make this request, you get a [200 OK] success response immediately. However, it \
    might take some time for the update to complete."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateHypervisor : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -957,6 +957,10 @@ end
 [@@ocaml.doc
   "Updates a hypervisor metadata, including its host, username, and password. Specify which \
    hypervisor to update using the Amazon Resource Name (ARN) of the hypervisor in your request."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -2420,7 +2420,7 @@ end
   \ Managed Service for Apache Flink updates the {!Types.type-application_version_id} each time \
    you update your application."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateApplicationMaintenanceConfiguration : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2473,6 +2473,10 @@ end
    https://docs.aws.amazon.com/kinesisanalytics/latest/java/maintenance.html }Managed Service for \
    Apache Flink for Apache Flink Maintenance}.\n\n\
   \  This operation is supported only for Managed Service for Apache Flink."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -967,7 +967,7 @@ end
   \  {b Cross-account use:} No. You cannot perform this operation on an CloudHSM resource in a \
    different Amazon Web Services account."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1010,6 +1010,10 @@ end
   "Removes the specified tag or tags from the specified CloudHSM cluster.\n\n\
   \  {b Cross-account use:} No. You cannot perform this operation on an CloudHSM resource in a \
    different Amazon Web Services account."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

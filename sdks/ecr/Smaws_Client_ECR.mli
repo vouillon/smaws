@@ -3309,7 +3309,7 @@ end
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
    push images."]
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ValidatePullThroughCacheRule : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3347,6 +3347,10 @@ end
    authentication. This will retrieve the contents of the Amazon Web Services Secrets Manager \
    secret, verify the syntax, and then validate that authentication to the upstream registry is \
    successful."]
+
+module Service_metadata = Service_metadata
+
+(** {1:serialization Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers
