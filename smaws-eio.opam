@@ -14,6 +14,12 @@ depends: [
   "smaws-lib"
   "eio"
   "eio-ssl" {>= "0.3.0"}
+  "ssl"
+  "bigstringaf"
+  "mtime"
+  "logs" {>= "0.7.0"}
+  "fmt" {>= "0.9.0"}
+  "uri" {>= "4.2.0"}
   "httpun" {>= "0.2.0"}
   "httpun-eio" {>= "0.2.0"}
   "alcotest" {with-test}
