@@ -131,10 +131,7 @@ let operation =
       | _ -> `Unknown)
 
 let config ?(mode = Retry.Standard) ?(max_attempts = 3) () =
-  Config.make ~retry_mode:mode ~max_attempts
-    ~resolveRegion:(fun () -> "eu-west-1")
-    ~resolveAuth:(fun () -> assert false)
-    ()
+  Config.make ~retry_mode:mode ~max_attempts ~resolveRegion:(fun () -> "eu-west-1") ()
 
 let credentials () = Ok (Auth.make ~access_key_id:"AKID" ~secret_access_key:"s" ())
 

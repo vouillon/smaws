@@ -121,18 +121,15 @@ let authorization ~algorithm ~(credentials : Auth.t) ~scope ~signed_headers ~sig
     headers.
 
     [signing_name] and [signing_region] override the service's signing name and the configured
-    region, as endpoint resolution can require; [credentials] the ones [config] resolves. [now]
-    (seconds since the epoch) defaults to the current time. *)
-let sign_request_v4 ?signing_name ?signing_region ?now ?credentials ~(config : Config.t)
+    region, as endpoint resolution can require. [now] (seconds since the epoch) defaults to the
+    current time. *)
+let sign_request_v4 ?signing_name ?signing_region ?now ~(credentials : Auth.t) ~(config : Config.t)
     ~(service : Service.descriptor) ~(uri : Uri.t) ~(method_ : Http.method_)
     ~(headers : (string * string) list) ~(body : string) () =
   let region =
     match signing_region with Some region -> region | None -> Config.(config.resolveRegion ())
   in
   let signing_name = Option.value signing_name ~default:service.namespace in
-  let credentials =
-    match credentials with Some credentials -> credentials | None -> config.resolveAuth ()
-  in
   let now = match now with Some now -> now | None -> Unix.time () in
   let amz_date = DateTime.amzDateTime now in
   let headers = signing_headers ~amz_date ~uri ~credentials ~extra:[] headers in

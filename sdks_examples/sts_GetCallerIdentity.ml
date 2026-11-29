@@ -5,7 +5,7 @@ Logs.set_level (Some Logs.Debug);;
 
     Run: `dune exec -- ./sts_GetCallerIdentity.exe [region]`
 
-    Uses credentials from the default AWS profile (~/.aws/credentials); the region defaults to
+    Uses the default credential chain (environment, profile, ...); the region defaults to
     AWS_DEFAULT_REGION (or us-east-1) and can be overridden by argv. *)
 
 let _ =
@@ -16,12 +16,7 @@ let _ =
   Eio_main.run (fun env ->
       Eio.Switch.run (fun sw ->
           let open Smaws_Lib in
-          let config =
-            Config.make
-              ~resolveRegion:(fun () -> region)
-              ~resolveAuth:(fun () -> Smaws_eio.Profile.resolve env ())
-              ()
-          in
+          let config = Config.make ~resolveRegion:(fun () -> region) () in
           let context = Smaws_eio.context ~sw ~config env in
           let ( let+ ) res map = Result.map map res in
 

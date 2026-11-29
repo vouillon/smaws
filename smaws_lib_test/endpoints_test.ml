@@ -170,14 +170,6 @@ let config ?endpoint ?(use_fips = false) region =
   Config.make ?endpoint ~use_fips ~use_dual_stack:false ~account_id_endpoint_mode:Preferred
     ~sts_use_global_endpoint:false
     ~resolveRegion:(fun () -> region)
-    ~resolveAuth:(fun () ->
-      {
-        access_key_id = "a";
-        secret_access_key = "s";
-        session_token = None;
-        account_id = None;
-        expiration = None;
-      })
     ()
 
 let request_endpoint ?(params = []) config service =

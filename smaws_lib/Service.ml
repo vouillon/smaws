@@ -91,6 +91,8 @@ let resolve_with_credentials ~(credentials : Auth.t) ~(params : Endpoints.params
           credentials;
         }
 
-(** {!resolve_with_credentials} with the credentials of [config]. *)
-let request_endpoint ~(params : Endpoints.params) ~(config : Config.t) ~(service : descriptor) () =
-  resolve_with_credentials ~credentials:(config.resolveAuth ()) ~params ~config ~service ()
+(** {!resolve_with_credentials}, with credentials that are only used for their account id (by
+    account-based endpoints) and default to none. *)
+let request_endpoint ?(credentials = Auth.make ~access_key_id:"" ~secret_access_key:"" ())
+    ~(params : Endpoints.params) ~(config : Config.t) ~(service : descriptor) () =
+  resolve_with_credentials ~credentials ~params ~config ~service ()

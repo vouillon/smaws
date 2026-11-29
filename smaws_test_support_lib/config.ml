@@ -1,14 +1,5 @@
 let dummy : Smaws_Lib.Config.t =
   {
-    resolveAuth =
-      (fun () ->
-        {
-          access_key_id = "hello";
-          secret_access_key = "world";
-          session_token = None;
-          account_id = None;
-          expiration = None;
-        });
     resolveRegion = (fun () -> "us-east-1");
     endpoint = None;
     use_fips = false;
@@ -17,4 +8,15 @@ let dummy : Smaws_Lib.Config.t =
     sts_use_global_endpoint = false;
     retry_mode = Standard;
     max_attempts = 1;
+  }
+
+(** Fixed credentials, so that tests never fall back to the default chain (and the developer's own
+    credentials). *)
+let credentials () : Smaws_Lib.Auth.t =
+  {
+    access_key_id = "hello";
+    secret_access_key = "world";
+    session_token = None;
+    account_id = None;
+    expiration = None;
   }

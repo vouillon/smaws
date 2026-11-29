@@ -66,6 +66,8 @@ What the generated SDKs already have:
     token refresh; credential_process; static keys), container endpoint, EC2 IMDSv2. Credentials
     are cached and renewed before expiry, and concurrent refreshes are shared (promise-based
     backends). The region resolves from `AWS_REGION`, then `AWS_DEFAULT_REGION`, then the profile.
+    Credentials belong to the context, not the configuration: both backends use the default chain
+    unless given a provider, with 1 s timeouts for the metadata endpoints.
   - *Remaining:* IMDSv1 fallback, the other `~/.aws/config` settings, and live verification
     against AWS.
 

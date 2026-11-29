@@ -1,14 +1,5 @@
 let config : Smaws_Lib.Config.t =
   {
-    resolveAuth =
-      (fun () ->
-        {
-          access_key_id = "hello";
-          secret_access_key = "world";
-          session_token = None;
-          account_id = None;
-          expiration = None;
-        });
     resolveRegion = (fun () -> "us-east-1");
     endpoint = None;
     use_fips = false;
@@ -28,7 +19,9 @@ let run env =
   Eio.Switch.run ~name:"smaws-test" @@ fun sw ->
   let module Mock = (val Smaws_Test_Support_Lib.Http_mock.create_http_mock ()) in
   let http_type = (module Mock : Http.Client with type t = Mock.t) in
-  let ctx = Context.make ~config ~http_type () in
+  let ctx =
+    Context.make ~config ~credentials:Smaws_Test_Support_Lib.Config.credentials ~http_type ()
+  in
   let input : Types.content_type_parameters_input = { value = Some 5 } in
   Mock.mock_response ~body:"{}" ~status:200 ~headers:[ ("Content-Type", "application/json") ] ();
   let response = ContentTypeParameters.request ctx input in

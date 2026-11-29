@@ -3,15 +3,6 @@
 
 let config : Smaws_Lib.Config.t =
   {
-    resolveAuth =
-      (fun () ->
-        {
-          access_key_id = "hello";
-          secret_access_key = "world";
-          session_token = None;
-          account_id = None;
-          expiration = None;
-        });
     resolveRegion = (fun () -> "us-east-1");
     endpoint = None;
     use_fips = false;
@@ -28,7 +19,9 @@ let run env =
   Eio.Switch.run ~name:"smaws-json-error-metadata-test" @@ fun sw ->
   let module Mock = (val Smaws_Test_Support_Lib.Http_mock.create_http_mock ()) in
   let http_type = (module Mock : Http.Client with type t = Mock.t) in
-  let ctx = Context.make ~config ~http_type () in
+  let ctx =
+    Context.make ~config ~credentials:Smaws_Test_Support_Lib.Config.credentials ~http_type ()
+  in
   Mock.mock_response ~status:400
     ~headers:[ ("x-amzn-requestid", "req-json-1") ]
     ~body:({|{"__type": "com.amazonaws.jsonprotocol#InvalidGreeting", "message": "boom"}|} : string)

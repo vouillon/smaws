@@ -6,7 +6,6 @@ type account_id_endpoint_mode =
   | Required  (** Fail when the account id is unknown *)
 
 type t = {
-  resolveAuth : unit -> Auth.t;
   resolveRegion : unit -> string;
   endpoint : custom_endpoint option;
   use_fips : bool;  (** Bound to the [AWS::UseFIPS] endpoint built-in *)
@@ -89,18 +88,13 @@ let default_max_attempts () =
   | Some (name, value) -> (
       match int_of_string_opt value with Some n when n >= 1 -> n | _ -> invalid_setting name value)
 
-(** Create a default configuration which derives the region and authorization from the environment
-*)
+(** The default configuration: settings from the environment and the [AWS_PROFILE] profile.
+    Credentials are not part of the configuration: contexts resolve them (see {!Context.make}). *)
 let defaultConfig () =
   (* AWS_REGION, AWS_DEFAULT_REGION, then the profile's region setting; us-east-1 otherwise. *)
   let resolveRegion () = Credentials.region () |> Option.value ~default:"us-east-1" in
-  let resolveAuth () =
-    let auth = Auth.Environment.resolve () in
-    auth
-  in
   {
     resolveRegion;
-    resolveAuth;
     endpoint = None;
     use_fips = default_use_fips ();
     use_dual_stack = default_use_dual_stack ();
@@ -114,9 +108,8 @@ let make ?endpoint ?(use_fips = default_use_fips ()) ?(use_dual_stack = default_
     ?(account_id_endpoint_mode = default_account_id_endpoint_mode ())
     ?(sts_use_global_endpoint = default_sts_use_global_endpoint ())
     ?(retry_mode = default_retry_mode ()) ?(max_attempts = default_max_attempts ()) ~resolveRegion
-    ~resolveAuth () =
+    () =
   {
-    resolveAuth;
     resolveRegion;
     endpoint;
     use_fips;

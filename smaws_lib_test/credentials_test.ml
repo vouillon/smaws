@@ -220,6 +220,43 @@ let renewal () =
   expect_error ~contains:"source down" (cached ());
   Alcotest.(check int) "fetches" 4 !fetches
 
+(* The default chain sends the container and instance metadata requests over the [metadata]
+   transport (short timeouts), and everything else over the main one. *)
+let used : string list ref = ref []
+
+module Named = struct
+  type t = string
+
+  let sleep _ _ = ()
+
+  let send name request =
+    used := name :: !used;
+    Scripted.send () request
+end
+
+module Run_named = Runner.Make (Direct.Identity) (Named)
+
+let metadata_transport () =
+  reset ();
+  used := [];
+  (respond := fun _ -> ok (document ()));
+  (* No shared files, so that the developer's own are never read. *)
+  let getenv =
+    env
+      [
+        ("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", "/creds");
+        ("AWS_CONFIG_FILE", "/nonexistent/config");
+        ("AWS_SHARED_CREDENTIALS_FILE", "/nonexistent/credentials");
+        ("HOME", "/nonexistent");
+      ]
+  in
+  let config = Config.make ~resolveRegion:(fun () -> "eu-west-1") () in
+  ignore
+    (expect_ok
+       (Run_named.default ~getenv ~config ~now:(fun () -> 0.) ~metadata:"metadata" "main" ()));
+  Alcotest.(check (list string))
+    "container endpoint over the metadata transport" [ "metadata" ] !used
+
 let () =
   Alcotest.run "Credentials"
     [
@@ -237,6 +274,8 @@ let () =
         ] );
       ( "composition",
         [
-          Alcotest.test_case "chain" `Quick chain_order; Alcotest.test_case "renewal" `Quick renewal;
+          Alcotest.test_case "chain" `Quick chain_order;
+          Alcotest.test_case "renewal" `Quick renewal;
+          Alcotest.test_case "metadata transport" `Quick metadata_transport;
         ] );
     ]

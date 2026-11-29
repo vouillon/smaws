@@ -8,13 +8,13 @@ let mask_account_ids =
     (Str.regexp (String.concat "" (List.init 12 (fun _ -> "[0-9]"))))
     "<account-id>"
 
-let config_for ~resolveAuth ~default_region (case : _ Smoke.case) =
+let config_for ~default_region (case : _ Smoke.case) =
   Config.make
     ?endpoint:
       (Option.map (fun uri -> { Config.uri = Some (Uri.of_string uri); headers = None }) case.uri)
     ~use_fips:case.use_fips ~use_dual_stack:case.use_dualstack
     ~resolveRegion:(fun () -> Option.value case.region ~default:default_region)
-    ~resolveAuth ()
+    ()
 
 let describe (case : _ Smoke.case) =
   Printf.sprintf "%s %s (%s, expects %s)" case.service case.id case.operation
@@ -48,7 +48,6 @@ let run_eio ~select ~skipped ~default_region =
   Eio_main.run @@ fun env ->
   Eio.Switch.run @@ fun sw ->
   let context = Smaws_eio.context ~sw env in
-  let resolveAuth = Direct.default_credentials context in
   let module Backend = struct
     type 'a io = 'a
 
@@ -60,12 +59,11 @@ let run_eio ~select ~skipped ~default_region =
   let module Cases = Smoke_cases.Make (Backend) in
   select Cases.cases
   |> List.map (fun (case : _ Smoke.case) ->
-      (case, guard (fun () -> case.run (config_for ~resolveAuth ~default_region case))))
+      (case, guard (fun () -> case.run (config_for ~default_region case))))
   |> report ~skipped
 
 let run_lwt ~select ~skipped ~default_region =
   let credentials = Smaws_lwt.Run.default () in
-  let resolveAuth () = raise (Auth.AuthError "smaws-lwt uses its own credential provider") in
   let module Backend = struct
     type 'a io = 'a Lwt.t
 
@@ -81,7 +79,7 @@ let run_lwt ~select ~skipped ~default_region =
          Lwt.map
            (fun outcome -> (case, outcome))
            (Lwt.catch
-              (fun () -> case.run (config_for ~resolveAuth ~default_region case))
+              (fun () -> case.run (config_for ~default_region case))
               (fun exn -> Lwt.return (Smoke.Fail ("exception: " ^ Printexc.to_string exn)))))
        (select Cases.cases))
   |> report ~skipped

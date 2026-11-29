@@ -33,7 +33,6 @@ let report ~config ~service name result =
     match Service.request_endpoint ~params:[] ~config ~service () with
     | Ok endpoint -> Uri.to_string endpoint.uri
     | Error message -> "<no endpoint: " ^ message ^ ">"
-    | exception Auth.AuthError message -> "<no credentials: " ^ message ^ ">"
   in
   let outcome, ok =
     match result with Ok summary -> ("OK    " ^ summary, true) | Error e -> ("FAILED " ^ e, false)
@@ -56,12 +55,7 @@ let () =
   let profile_name = match Sys.argv with [| _; _; profile |] -> Some profile | _ -> None in
   Eio_main.run @@ fun env ->
   Eio.Switch.run @@ fun sw ->
-  let config =
-    Config.make
-      ~resolveRegion:(fun () -> region)
-      ~resolveAuth:(fun () -> raise (Auth.AuthError "replaced by the default chain"))
-      ()
-  in
+  let config = Config.make ~resolveRegion:(fun () -> region) () in
   let getenv name =
     match (profile_name, name) with
     | Some profile, "AWS_PROFILE" -> Some profile

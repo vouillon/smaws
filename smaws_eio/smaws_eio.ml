@@ -1,17 +1,27 @@
 module Client = Http_eio_client.Make (Http_eio_connection.M)
 
-let context ?config ?timeout ~sw env =
+(* Off AWS compute, the container and instance metadata endpoints are only probed. *)
+let metadata_timeout = 1.
+
+let context ?config ?credentials ?timeout ~sw env =
   let module Http = struct
     include Client
 
     let make () = Client.make_eio_client ?timeout ~sw env
   end in
   let clock = Eio.Stdenv.mono_clock env in
-  Smaws_Lib.Context.make
-    ~http_type:(module Http : Smaws_Lib.Http.Client with type t = Client.t)
-    ?config
-    ~sleep:(fun seconds -> Eio.Time.Mono.sleep clock seconds)
-    ()
+  let sleep seconds = Eio.Time.Mono.sleep clock seconds in
+  let http_type = (module Http : Smaws_Lib.Http.Client with type t = Client.t) in
+  let context = Smaws_Lib.Context.make ~http_type ?config ~sleep ?credentials () in
+  match credentials with
+  | Some _ -> context
+  | None ->
+      let metadata =
+        Smaws_Lib.Direct_run.Client
+          (http_type, Client.make_eio_client ~timeout:metadata_timeout ~sw env, sleep)
+      in
+      Smaws_Lib.Context.with_credentials context
+        (Smaws_Lib.Direct.default_credentials ~metadata context)
 
 module Profile = Profile
 

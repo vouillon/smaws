@@ -15,8 +15,7 @@ end
 
 module Cases = Smoke_cases.Make (Failing_backend)
 
-let config =
-  Config.make ~resolveRegion:(fun () -> "us-east-1") ~resolveAuth:(fun () -> assert false) ()
+let config = Config.make ~resolveRegion:(fun () -> "us-east-1") ()
 
 let () =
   let mismatches =

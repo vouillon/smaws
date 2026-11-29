@@ -19,5 +19,6 @@ module Sts = Sts
 module Retry = Retry
 module Operation = Operation
 module Runner = Runner
+module Direct_run = Direct_run
 module Direct = Direct
 module Smithy_api = Smithy_api

@@ -34,9 +34,12 @@ let config (built_ins : built_ins) =
     ~use_dual_stack:(bool "AWS::UseDualStack") ~account_id_endpoint_mode
     ~sts_use_global_endpoint:(bool "AWS::STS::UseGlobalEndpoint")
     ~resolveRegion:(fun () -> region)
-    ~resolveAuth:(fun () ->
-      Smaws_Lib.Auth.make ~access_key_id:"AKID" ~secret_access_key:"secret"
-        ?account_id:(string "AWS::Auth::AccountId") ())
+    ()
+
+let credentials (built_ins : built_ins) () =
+  Smaws_Lib.Auth.make ~access_key_id:"AKID" ~secret_access_key:"secret"
+    ?account_id:
+      (Option.map Yojson.Basic.Util.to_string (List.assoc_opt "AWS::Auth::AccountId" built_ins))
     ()
 
 let endpoint_error = function
@@ -197,7 +200,10 @@ let run_case operations case =
         | Some operation -> operation
         | None -> Alcotest.failf "no driver for operation %s" case.operation
       in
-      let context = Smaws_Lib.Context.make ~config:(config case.built_ins) ~http_type () in
+      let context =
+        Smaws_Lib.Context.make ~config:(config case.built_ins)
+          ~credentials:(credentials case.built_ins) ~http_type ()
+      in
       Mock.mock_response ~status:400 ~body:"{}" ();
       match (case.expect, operation context case.input) with
       | Error expected, Some message -> Alcotest.(check string) "error" expected message
@@ -269,11 +275,7 @@ let configuration_tests =
     List.iter (fun (name, value) -> set (name, Some value)) bindings;
     Fun.protect ~finally:(fun () -> List.iter set saved) f
   in
-  let make () =
-    Smaws_Lib.Config.make
-      ~resolveRegion:(fun () -> "us-east-1")
-      ~resolveAuth:Smaws_Lib.Auth.Dummy.resolve ()
-  in
+  let make () = Smaws_Lib.Config.make ~resolveRegion:(fun () -> "us-east-1") () in
   [
     Alcotest.test_case "defaults" `Quick (fun () ->
         with_env

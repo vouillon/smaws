@@ -39,11 +39,8 @@ let service : Service.descriptor =
     query_compatible = false;
   }
 
-let config =
-  Config.make
-    ~resolveRegion:(fun () -> "eu-west-1")
-    ~resolveAuth:(fun () -> Auth.make ~access_key_id:"AKID" ~secret_access_key:"secret" ())
-    ()
+let config = Config.make ~resolveRegion:(fun () -> "eu-west-1") ()
+let resolve_credentials () = Auth.make ~access_key_id:"AKID" ~secret_access_key:"secret" ()
 
 let operation =
   Protocols.AwsJson.operation
@@ -62,7 +59,7 @@ let call input =
   Deferred.call () ~config
     ~credentials:(fun () () ->
       incr credentials_resolved;
-      Ok (config.resolveAuth ()))
+      Ok (resolve_credentials ()))
     ~now:(fun () -> 1440938160.)
     operation input
 
@@ -128,7 +125,7 @@ let generated_operation () =
   let input = DynamoDB.make_get_item_input ~table_name:"Things" ~key:[ ("id", S "42") ] () in
   let computation =
     Deferred.call () ~config
-      ~credentials:(fun () () -> Ok (config.resolveAuth ()))
+      ~credentials:(fun () () -> Ok (resolve_credentials ()))
       ~now:(fun () -> 1440938160.)
       DynamoDB.GetItem.operation input
   in

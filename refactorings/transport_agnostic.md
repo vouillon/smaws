@@ -189,16 +189,15 @@ once, with a non-identity test monad, to show it doesn't secretly rely on direct
 
 ## Known remaining coupling
 
-- **`Config.t.resolveAuth : unit -> Auth.t` is synchronous.** The runner itself takes a
-  provider in its I/O monad, and only `Direct` adapts `resolveAuth` to it. A Lwt or Async backend
-  must ignore that field and pass its own provider (e.g. `Run.default`). Before the backends
-  ship, credentials should move out of `Config.t` into the runner call or the backend's context,
-  with `resolveAuth` kept only as a direct-style convenience.
+- **Credentials** (resolved): they are no longer part of `Config.t`. The runner takes a provider
+  in its I/O monad; Eio contexts hold a direct-style `unit -> Auth.t` (`Context.make
+  ~credentials`, the default chain otherwise) and `Smaws_lwt.make ~credentials` a promise-based
+  one. Both backends send the container and instance metadata requests over a separate transport
+  with a 1 s timeout.
 - **Concurrent refreshes:** `Runner.cached` may refresh twice if two calls race on an expiring
   credential. Deduplication needs a backend primitive (a shared promise or a mutex).
-- **Connection lifetime:** with the Eio client, a program whose switch still holds pooled
-  keep-alive connections doesn't return from `Eio.Switch.run` (observed in a one-off HTTPS check;
-  likely predates this work).
+- **Connection lifetime** (resolved): the Eio client keeps its connections on a switch held by a
+  daemon fiber, so pooled keep-alive connections no longer keep `Eio.Switch.run` from returning.
 
 ## Open questions (for the maintainer)
 

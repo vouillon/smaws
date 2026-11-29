@@ -495,7 +495,7 @@ let make_test_str ~namespace_resolver ~shape_resolver ~input_shape ~output_shape
 
           let config = [%e config_expr] in
 
-          let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+          let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
           let [%p input_pat] = [%e input_expr] in
           Mock.mock_response ?body:[%e response_body_expr] ~status:200
             ~headers:[ ("Content-Type", "application/json") ]
@@ -587,7 +587,7 @@ let make_response_test_str ~namespace_resolver ~shape_resolver ~input_shape ~out
           let module Mock = (val Http_mock.create_http_mock ()) in
           let http_type = (module Mock : Smaws_Lib.Http.Client with type t = Mock.t) in
           let config = Config.dummy in
-          let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+          let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
           Mock.mock_response ?body:[%e response_body_expr] ~status:[%e status_code]
             ~headers:[%e response_headers_expr] ();
           let response = [%e operation_call_expr] ctx [%e input_expr] in
@@ -655,7 +655,7 @@ let make_error_response_test_str ~namespace_resolver ~shape_resolver ~input_shap
           let module Mock = (val Http_mock.create_http_mock ()) in
           let http_type = (module Mock : Smaws_Lib.Http.Client with type t = Mock.t) in
           let config = Config.dummy in
-          let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+          let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
           Mock.mock_response ?body:[%e response_body_expr] ~status:[%e status_code]
             ~headers:[%e response_headers_expr] ();
           let response = [%e operation_call_expr] ctx [%e input_expr] in
@@ -699,7 +699,7 @@ let make_query_test_str ~namespace_resolver ~shape_resolver ~input_shape ~output
 
           let config = [%e config_expr] in
 
-          let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+          let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
           let [%p input_pat] = [%e input_expr] in
           Mock.mock_response ~status:200 ~headers:[] ();
           let _response = [%e operation_call_expr] in

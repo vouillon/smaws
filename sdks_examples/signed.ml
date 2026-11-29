@@ -9,12 +9,7 @@ let _ =
           Fmt.pr "has_access_key_id has_secret_access_key has_session_token=%b\n"
             (credentials.session_token |> Option.is_some);
 
-          let config : Config.t =
-            Config.make
-              ~resolveRegion:(fun () -> "ap-southeast-2")
-              ~resolveAuth:(fun () -> Smaws_eio.Profile.resolve env ())
-              ()
-          in
+          let config : Config.t = Config.make ~resolveRegion:(fun () -> "ap-southeast-2") () in
           let body = {|{}|} in
           Fmt.pr "before context@.";
           let context = Smaws_eio.context ~sw ~config env in
@@ -39,7 +34,7 @@ let _ =
           in
           Fmt.pr "before signing@.";
           let headers =
-            Sign.sign_request_v4 ~config ~service ~uri ~method_:`POST ~headers ~body ()
+            Sign.sign_request_v4 ~config ~credentials ~service ~uri ~method_:`POST ~headers ~body ()
           in
           let body = `String body in
 

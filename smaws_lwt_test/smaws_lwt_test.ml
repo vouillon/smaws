@@ -56,7 +56,6 @@ let config port =
     ~endpoint:
       { uri = Some (Uri.of_string (Printf.sprintf "http://127.0.0.1:%d" port)); headers = None }
     ~resolveRegion:(fun () -> "eu-west-1")
-    ~resolveAuth:(fun () -> failwith "the Lwt backend must not use config.resolveAuth")
     ~max_attempts:1 ()
 
 let credentials () =
@@ -225,7 +224,6 @@ let retried_over_the_wire () =
       ~endpoint:
         { uri = Some (Uri.of_string (Printf.sprintf "http://127.0.0.1:%d" port)); headers = None }
       ~resolveRegion:(fun () -> "eu-west-1")
-      ~resolveAuth:(fun () -> failwith "unused")
       ~max_attempts:3 ()
   in
   let ctx = Smaws_lwt.make ~config ~credentials ~timeout:5. () in

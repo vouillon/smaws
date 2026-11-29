@@ -9,13 +9,10 @@ open Smaws_Lib
 let now = 1440938160.
 let access_key_id = "AKIDEXAMPLE"
 let secret_access_key = "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"
+let config () = Config.make ~resolveRegion:(fun () -> "us-east-1") ()
 
-let config ?session_token () =
-  Config.make
-    ~resolveRegion:(fun () -> "us-east-1")
-    ~resolveAuth:(fun () : Auth.t ->
-      { access_key_id; secret_access_key; session_token; account_id = None; expiration = None })
-    ()
+let credentials ?session_token () : Auth.t =
+  { access_key_id; secret_access_key; session_token; account_id = None; expiration = None }
 
 let service =
   Service.
@@ -41,8 +38,8 @@ let vector ?session_token ?(method_ = `GET) ?(headers = []) ?(body = "") ~path ~
   Alcotest.test_case name `Quick (fun () ->
       let uri = Uri.make ~scheme:"https" ~host:"example.amazonaws.com" ~path ~query () in
       let signed =
-        Sign.sign_request_v4 ~now ~config:(config ?session_token ()) ~service ~uri ~method_ ~headers
-          ~body ()
+        Sign.sign_request_v4 ~now ~config:(config ()) ~credentials:(credentials ?session_token ())
+          ~service ~uri ~method_ ~headers ~body ()
       in
       Alcotest.(check string) "signature" expected (signature signed))
 

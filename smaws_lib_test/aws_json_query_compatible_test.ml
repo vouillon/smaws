@@ -13,7 +13,10 @@ let call ?(headers = []) ~status ~body operation =
   Eio_main.run @@ fun _env ->
   let module Mock = (val Smaws_Test_Support_Lib.Http_mock.create_http_mock ()) in
   let http_type = (module Mock : Http.Client with type t = Mock.t) in
-  let ctx = Context.make ~config:Smaws_Test_Support_Lib.Config.dummy ~http_type () in
+  let ctx =
+    Context.make ~config:Smaws_Test_Support_Lib.Config.dummy
+      ~credentials:Smaws_Test_Support_Lib.Config.credentials ~http_type ()
+  in
   Mock.mock_response ~status ~headers ~body ();
   let result = operation.call ctx in
   (result, (Mock.last_request ()).headers)

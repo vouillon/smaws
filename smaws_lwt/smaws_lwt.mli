@@ -21,19 +21,21 @@ module Run : sig
     ?getenv:(string -> string option) ->
     ?mfa_token:(string -> (string, string) result Lwt.t) ->
     ?config:Config.t ->
+    ?timeout:float ->
     unit ->
     provider
   (** The default credential chain (environment, web identity, the [AWS_PROFILE] profile with
       assume-role, SSO or credential_process, container endpoint, EC2 instance metadata), cached and
-      renewed before expiry; concurrent refreshes are shared. Metadata endpoints get a 1 s timeout.
-      [config] supplies the region for STS calls; [mfa_token] the code for [mfa_serial]. *)
+      renewed before expiry; concurrent refreshes are shared. Metadata endpoints get a 1 s timeout,
+      STS and SSO requests [timeout] (default 30 s). [config] supplies the region for STS calls;
+      [mfa_token] the code for [mfa_serial]. *)
 end
 
 val make : ?config:Config.t -> ?credentials:Run.provider -> ?timeout:float -> unit -> t
 (** [credentials] defaults to {!Run.default}; [timeout] (seconds, default 30) bounds each HTTP
-    request, connection included. [config]'s [resolveAuth] is not used. Calls are retried per
-    [config]'s [retry_mode] and [max_attempts]; the retry quota and the adaptive rate limiter are
-    shared by all calls on the returned context. *)
+    request, connection included. Calls are retried per [config]'s [retry_mode] and [max_attempts];
+    the retry quota and the adaptive rate limiter are shared by all calls on the returned context.
+*)
 
 val call :
   t ->

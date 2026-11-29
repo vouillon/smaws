@@ -43,46 +43,44 @@ Calling a service operation consists of:
 {2 Limitations}
 
 - {b Service Documentation}: the AWS documentation of services, operations and types is included, with cross-references between them
-- {b Authentication}: environment variables (including on AWS Lambda), static keys in the shared files, the container credentials endpoint (ECS, Fargate, EKS Pod Identity) and EC2 instance metadata, with renewal. Assume-role, web identity, [credential_process] and SSO are not supported yet.
+- {b Authentication}: the standard credential chain, with renewal (see {!section-credentials}); IMDSv1 is not supported.
 - {b Middleware}: no middleware support (e.g. to link in tracers, loggers)
 - {b Helpers}: additional SDK helpers, such as DynamoDB DocumentClient, are not available
 
 {2:configuration Configuration Objects}
 
-A {i configuration} object is used by the context to determine authorization and other environment settings (such as the region to use).
+A {i configuration} object holds the settings a context uses (the region, endpoint options,
+retries). Credentials are not part of it: they belong to the context (see {!section-credentials}).
 
 {@ocaml[
 open Smaws_Lib
 
-(* Initialise with defaults from environment *)
+(* Defaults from the environment and the AWS_PROFILE profile *)
 let config = Config.defaultConfig ()
 
-(* Customise the config object *)
-let config = Config.make
-  ~resolveRegion: (fun () -> "us-west-1")
-  ~resolveAuth: (Auth.fromProfile env)
-  ()
+(* Or choose some settings *)
+let config = Config.make ~resolveRegion:(fun () -> "us-west-1") ()
 ]}
 
-In the above example:
+{3:credentials Credentials}
 
-- [~resolveRegion:] the region is hardcoded ([us-west-1])
-- [~resolveAuth:] the authorization details are retrieved from the current AWS profile set in the environment (more details on authorization below).
-
-{3 Authorization}
-
-In the configuration object, an {i authorization resolver} (the [~resolveAuth] parameter) supplies
-the AWS credentials used to sign requests. It is called for every request, so it should cache.
-
-{4 The default credential chain (recommended)}
+Contexts use the standard credential chain unless given credentials:
 
 {[
-let context =
-  Smaws_eio.context ~sw ~config env |> Direct.use_default_credentials
+let context = Smaws_eio.context ~sw ~config env   (* the default chain *)
+let context = Smaws_eio.context ~sw ~config ~credentials:my_resolver env
 ]}
 
-{!Smaws_Lib.Direct.use_default_credentials} replaces the context's resolver with the standard
-chain the AWS SDKs use, trying in order:
+With Eio, [~credentials] is a [unit -> Auth.t] function that raises [Auth.AuthError] when it
+can't supply credentials; it is called for every request, so it should cache.
+{!Smaws_Lib.Context.with_credentials} replaces it, and {!Smaws_Lib.Direct.use_default_credentials}
+reinstalls the default chain with an [~mfa_token] callback or another [~getenv]. With Lwt,
+[Smaws_lwt.make ~credentials] takes a promise-returning provider, by default
+[Smaws_lwt.Run.default ()].
+
+{4 The default credential chain}
+
+The chain is the one the AWS SDKs use, trying in order:
 
 + {b environment variables}: [AWS_ACCESS_KEY_ID], [AWS_SECRET_ACCESS_KEY], optional
   [AWS_SESSION_TOKEN] and [AWS_ACCOUNT_ID]. This is how {b AWS Lambda} provides the function's
@@ -115,16 +113,19 @@ used until they actually expire.
 The default region comes from [AWS_REGION], then [AWS_DEFAULT_REGION], then the profile's
 [region] setting.
 
+The container and instance metadata endpoints are given 1 s to answer: away from AWS compute,
+they are only probed.
+
 {4 Individual sources}
 
 [Auth.Environment.resolve] and [Smaws_eio.Profile.resolve env ()] read a single source, and
 [Credentials.environment] / [Credentials.shared_files] do the same without raising. Any
-[unit -> Auth.t] function can be used as the resolver.
+[unit -> Auth.t] function can be passed as [~credentials].
 
 {4 Not supported yet}
 
 IMDSv1 (only IMDSv2 is used), [sso_session] settings other than the region and start URL,
-and the remaining [~/.aws/config] settings (retry mode, endpoint URLs, ...). See [ROADMAP.md].
+and most other [~/.aws/config] settings (endpoint URLs, ...). See [ROADMAP.md].
 
 {2 Context Initialisation}
 
@@ -142,7 +143,7 @@ generated [request] functions run on it in direct style:
 let () =
   Eio_main.run @@ fun env ->
   Eio.Switch.run @@ fun sw ->
-  let ctx = Smaws_eio.context ~sw env |> Smaws_Lib.Direct.use_default_credentials in
+  let ctx = Smaws_eio.context ~sw env in
   match Smaws_Clients.STS.GetCallerIdentity.request ctx () with
   | Ok identity -> ...
   | Error e -> ...

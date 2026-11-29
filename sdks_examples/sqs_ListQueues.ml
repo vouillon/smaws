@@ -5,12 +5,7 @@ let _ =
   Eio_main.run (fun env ->
       Eio.Switch.run (fun sw ->
           let open Smaws_Lib in
-          let config =
-            Config.make
-              ~resolveRegion:(fun () -> "ap-southeast-2")
-              ~resolveAuth:(fun () -> Smaws_eio.Profile.resolve env ())
-              ()
-          in
+          let config = Config.make ~resolveRegion:(fun () -> "ap-southeast-2") () in
           let context = Smaws_eio.context ~sw ~config env in
           let ( let+ ) res map = Result.map map res in
 

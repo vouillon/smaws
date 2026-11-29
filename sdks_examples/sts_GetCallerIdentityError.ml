@@ -17,13 +17,8 @@ let () =
   Eio_main.run (fun env ->
       Eio.Switch.run (fun sw ->
           let open Smaws_Lib in
-          let config =
-            Config.make
-              ~resolveRegion:(fun () -> region)
-              ~resolveAuth:(fun () -> Auth.Dummy.resolve ())
-              ()
-          in
-          let context = Smaws_eio.context ~sw ~config env in
+          let config = Config.make ~resolveRegion:(fun () -> region) () in
+          let context = Smaws_eio.context ~sw ~config ~credentials:Auth.Dummy.resolve env in
 
           match
             Smaws_Clients.STS.GetCallerIdentity.request_with_metadata context

@@ -56,8 +56,9 @@ module Runner_lwt = Runner.Make (IO) (Transport)
 module Run = struct
   type provider = Runner_lwt.provider
 
-  let default ?getenv ?mfa_token ?(config = Config.defaultConfig ()) () =
-    Runner_lwt.default ?getenv ?mfa_token ~config ~now:Unix.gettimeofday { Transport.timeout = 1.0 }
+  let default ?getenv ?mfa_token ?(config = Config.defaultConfig ()) ?(timeout = 30.) () =
+    Runner_lwt.default ?getenv ?mfa_token ~config ~now:Unix.gettimeofday
+      ~metadata:{ Transport.timeout = 1.0 } { Transport.timeout }
 end
 
 type t = {
@@ -68,7 +69,9 @@ type t = {
 }
 
 let make ?(config = Config.defaultConfig ()) ?credentials ?(timeout = 30.) () =
-  let credentials = match credentials with Some c -> c | None -> Run.default ~config () in
+  let credentials =
+    match credentials with Some c -> c | None -> Run.default ~config ~timeout ()
+  in
   {
     config;
     transport = { timeout };

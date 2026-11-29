@@ -7,7 +7,7 @@ let query_compatible_aws_json10_cbor_sends_query_mode_header_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Smaws_Lib.Smithy_api.Types.unit_ = () in
   Mock.mock_response ?body:(Some "{}") ~status:200
     ~headers:[ ("Content-Type", "application/json") ]
@@ -50,7 +50,7 @@ let query_compatible_aws_json10_custom_code_error_error_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -79,7 +79,7 @@ let query_compatible_aws_json10_no_custom_code_error_error_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some

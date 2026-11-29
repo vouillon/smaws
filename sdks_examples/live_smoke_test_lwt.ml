@@ -60,12 +60,7 @@ let () =
     | [| _; _; profile |], "AWS_PROFILE" -> Some profile
     | _ -> Sys.getenv_opt name
   in
-  let config =
-    Config.make
-      ~resolveRegion:(fun () -> region)
-      ~resolveAuth:(fun () -> raise (Auth.AuthError "not used by smaws-lwt"))
-      ()
-  in
+  let config = Config.make ~resolveRegion:(fun () -> region) () in
   let credentials = Smaws_lwt.Run.default ~getenv ~config () in
   let ctx = Smaws_lwt.make ~config ~credentials () in
   Fmt.pr "Region %s, FIPS %b, dual-stack %b (Lwt)@.@." region config.use_fips config.use_dual_stack;

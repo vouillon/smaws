@@ -8,15 +8,9 @@ let config ?endpoint ?(use_fips = false) ?(use_dual_stack = false) region =
   Smaws_Lib.Config.make ?endpoint ~use_fips ~use_dual_stack ~account_id_endpoint_mode:Preferred
     ~sts_use_global_endpoint:false
     ~resolveRegion:(fun () -> region)
-    ~resolveAuth:(fun () ->
-      {
-        access_key_id = "AKID";
-        secret_access_key = "secret";
-        session_token = None;
-        account_id = None;
-        expiration = None;
-      })
     ()
+
+let credentials () = Smaws_Lib.Auth.make ~access_key_id:"AKID" ~secret_access_key:"secret" ()
 
 module Mock = (val Http_mock.create_http_mock ())
 
@@ -24,7 +18,7 @@ let http_type = (module Mock : Smaws_Lib.Http.Client with type t = Mock.t)
 
 (* Run [call] against a mock HTTP client and return the request it sent. *)
 let last_request ~config call =
-  let context = Smaws_Lib.Context.make ~config ~http_type () in
+  let context = Smaws_Lib.Context.make ~config ~credentials ~http_type () in
   Mock.mock_response ~status:400 ~body:"{}" ();
   let _ : (_, _) result = call context in
   Mock.last_request ()
@@ -92,7 +86,7 @@ let tests =
           { Smaws_Lib.Config.uri = Some (Uri.of_string "https://example.com"); headers = None }
         in
         let config = config ~endpoint ~use_fips:true "us-east-1" in
-        let context = Smaws_Lib.Context.make ~config ~http_type () in
+        let context = Smaws_Lib.Context.make ~config ~credentials ~http_type () in
         match list_tables context with
         | Error (`HttpError (HttpException (Smaws_Lib.Endpoints.Endpoint_error message))) ->
             Alcotest.(check string)

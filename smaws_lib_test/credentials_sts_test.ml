@@ -20,12 +20,7 @@ module Run = Runner.Make (Direct.Identity) (Scripted)
 
 let ok body : Operation.response = { status = 200; headers = []; body }
 let now () = 1_700_000_000.
-
-let config =
-  Config.make
-    ~resolveRegion:(fun () -> "eu-west-1")
-    ~resolveAuth:(fun () -> failwith "credential providers must not use config.resolveAuth")
-    ()
+let config = Config.make ~resolveRegion:(fun () -> "eu-west-1") ()
 
 let sts_reply ?(key = "ASIASTS") action =
   ok

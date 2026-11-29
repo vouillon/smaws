@@ -7,7 +7,7 @@ let aws_query_date_time_with_negative_offset_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -37,7 +37,7 @@ let aws_query_date_time_with_positive_offset_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -78,7 +78,7 @@ let query_empty_input_and_empty_output_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.empty_input_and_empty_output_input = () in
   Mock.mock_response ~status:200 ~headers:[] ();
   let _response = EmptyInputAndEmptyOutput.request ctx input in
@@ -109,7 +109,7 @@ let query_empty_input_and_empty_output_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response ?body:None ~status:200 ~headers:[] ();
   let response = EmptyInputAndEmptyOutput.request ctx () in
   match response with
@@ -138,7 +138,7 @@ let aws_query_endpoint_trait_request () =
       endpoint = Some { uri = Some ("//example.com" |> Uri.of_string); headers = None };
     }
   in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Smaws_Lib.Smithy_api.Types.unit_ = () in
   Mock.mock_response ~status:200 ~headers:[] ();
   let _response = EndpointOperation.request ctx input in
@@ -178,7 +178,7 @@ let aws_query_endpoint_trait_with_host_label_request () =
       endpoint = Some { uri = Some ("//example.com" |> Uri.of_string); headers = None };
     }
   in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.host_label_input = { label = "bar" } in
   Mock.mock_response ~status:200 ~headers:[] ();
   let _response = EndpointWithHostLabelOperation.request ctx input in
@@ -217,7 +217,7 @@ let query_query_flattened_xml_map_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -257,7 +257,7 @@ let query_query_flattened_xml_map_with_xml_name_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -302,7 +302,7 @@ let query_query_flattened_xml_map_with_xml_namespace_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -347,7 +347,7 @@ let aws_query_date_time_with_fractional_seconds_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -390,7 +390,7 @@ let query_greeting_with_errors_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -417,7 +417,7 @@ let query_complex_error_error_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -452,7 +452,7 @@ let query_customized_error_error_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -482,7 +482,7 @@ let query_invalid_greeting_error_error_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -526,7 +526,7 @@ let query_host_with_path_request () =
       endpoint = Some { uri = Some ("//example.com/custom" |> Uri.of_string); headers = None };
     }
   in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Smaws_Lib.Smithy_api.Types.unit_ = () in
   Mock.mock_response ~status:200 ~headers:[] ();
   let _response = HostWithPathOperation.request ctx input in
@@ -557,7 +557,7 @@ let query_ignores_wrapping_xml_name_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -588,7 +588,7 @@ let nested_structures_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.nested_structures_input =
     {
       nested =
@@ -634,7 +634,7 @@ let query_no_input_and_no_output_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Smaws_Lib.Smithy_api.Types.unit_ = () in
   Mock.mock_response ~status:200 ~headers:[] ();
   let _response = NoInputAndNoOutput.request ctx input in
@@ -665,7 +665,7 @@ let query_no_input_and_no_output_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response ?body:None ~status:200 ~headers:[] ();
   let response = NoInputAndNoOutput.request ctx () in
   match response with
@@ -679,7 +679,7 @@ let query_no_input_and_no_output_with_response_metadata_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -711,7 +711,7 @@ let query_no_input_and_output_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.no_input_and_output_input = () in
   Mock.mock_response ~status:200 ~headers:[] ();
   let _response = NoInputAndOutput.request ctx input in
@@ -742,7 +742,7 @@ let query_no_input_and_output_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response ?body:None ~status:200 ~headers:[] ();
   let response = NoInputAndOutput.request ctx () in
   match response with
@@ -769,7 +769,7 @@ let query_protocol_idempotency_token_auto_fill_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_idempotency_token_auto_fill_input = { token = None } in
   Mock.mock_response ~status:200 ~headers:[] ();
   let _response =
@@ -805,7 +805,7 @@ let query_protocol_idempotency_token_auto_fill_is_set_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_idempotency_token_auto_fill_input =
     { token = Some "00000000-0000-4000-8000-000000000123" }
   in
@@ -850,7 +850,7 @@ let query_lists_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_lists_input =
     {
       nested_with_list = None;
@@ -891,7 +891,7 @@ let empty_query_lists_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_lists_input =
     {
       nested_with_list = None;
@@ -931,7 +931,7 @@ let flattened_query_lists_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_lists_input =
     {
       nested_with_list = None;
@@ -971,7 +971,7 @@ let query_list_arg_with_xml_name_member_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_lists_input =
     {
       nested_with_list = None;
@@ -1012,7 +1012,7 @@ let query_flattened_list_arg_with_xml_name_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_lists_input =
     {
       nested_with_list = None;
@@ -1052,7 +1052,7 @@ let query_nested_struct_with_list_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_lists_input =
     {
       nested_with_list = Some { list_arg = Some [ "A"; "B" ] };
@@ -1104,7 +1104,7 @@ let query_simple_query_maps_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_maps_input =
     {
       nested_struct_with_map = None;
@@ -1147,7 +1147,7 @@ let query_simple_query_maps_with_xml_name_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_maps_input =
     {
       nested_struct_with_map = None;
@@ -1189,7 +1189,7 @@ let query_complex_query_maps_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_maps_input =
     {
       nested_struct_with_map = None;
@@ -1232,7 +1232,7 @@ let query_empty_query_maps_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_maps_input =
     {
       nested_struct_with_map = None;
@@ -1274,7 +1274,7 @@ let query_query_map_with_member_xml_name_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_maps_input =
     {
       nested_struct_with_map = None;
@@ -1317,7 +1317,7 @@ let query_flattened_query_maps_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_maps_input =
     {
       nested_struct_with_map = None;
@@ -1360,7 +1360,7 @@ let query_flattened_query_maps_with_xml_name_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_maps_input =
     {
       nested_struct_with_map = None;
@@ -1402,7 +1402,7 @@ let query_query_map_of_lists_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_maps_input =
     {
       nested_struct_with_map = None;
@@ -1445,7 +1445,7 @@ let query_nested_struct_with_map_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_maps_input =
     {
       nested_struct_with_map = Some { map_arg = Some [ ("bar", "Bar"); ("foo", "Foo") ] };
@@ -1504,7 +1504,7 @@ let query_timestamps_input_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.query_timestamps_input =
     {
       epoch_target = Some (Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 1422172800.));
@@ -1546,7 +1546,7 @@ let query_recursive_shapes_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -1608,7 +1608,7 @@ let query_simple_input_params_strings_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.simple_input_params_input =
     {
       integer_enum = None;
@@ -1651,7 +1651,7 @@ let query_simple_input_params_string_and_boolean_true_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.simple_input_params_input =
     {
       integer_enum = None;
@@ -1694,7 +1694,7 @@ let query_simple_input_params_strings_and_boolean_false_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.simple_input_params_input =
     {
       integer_enum = None;
@@ -1737,7 +1737,7 @@ let query_simple_input_params_integer_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.simple_input_params_input =
     {
       integer_enum = None;
@@ -1780,7 +1780,7 @@ let query_simple_input_params_float_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.simple_input_params_input =
     {
       integer_enum = None;
@@ -1823,7 +1823,7 @@ let query_simple_input_params_blob_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.simple_input_params_input =
     {
       integer_enum = None;
@@ -1866,7 +1866,7 @@ let query_enums_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.simple_input_params_input =
     {
       integer_enum = None;
@@ -1909,7 +1909,7 @@ let query_int_enums_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.simple_input_params_input =
     {
       integer_enum = Some A;
@@ -1952,7 +1952,7 @@ let aws_query_supports_na_n_float_inputs_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.simple_input_params_input =
     {
       integer_enum = None;
@@ -1995,7 +1995,7 @@ let aws_query_supports_infinity_float_inputs_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.simple_input_params_input =
     {
       integer_enum = None;
@@ -2038,7 +2038,7 @@ let aws_query_supports_negative_infinity_float_inputs_request () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   let input : Types.simple_input_params_input =
     {
       integer_enum = None;
@@ -2105,7 +2105,7 @@ let query_simple_scalar_properties_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2155,7 +2155,7 @@ let aws_query_supports_na_n_float_outputs_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2197,7 +2197,7 @@ let aws_query_supports_infinity_float_outputs_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2239,7 +2239,7 @@ let aws_query_supports_negative_infinity_float_outputs_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2294,7 +2294,7 @@ let query_xml_blobs_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2325,7 +2325,7 @@ let query_xml_empty_blobs_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2353,7 +2353,7 @@ let query_xml_empty_self_closed_blobs_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2388,7 +2388,7 @@ let query_xml_empty_lists_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2437,7 +2437,7 @@ let query_xml_empty_maps_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2464,7 +2464,7 @@ let query_xml_empty_self_closed_maps_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2497,7 +2497,7 @@ let query_xml_enums_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2556,7 +2556,7 @@ let query_xml_int_enums_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2617,7 +2617,7 @@ let query_xml_lists_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2730,7 +2730,7 @@ let query_xml_maps_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2775,7 +2775,7 @@ let query_query_xml_maps_xml_name_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2822,7 +2822,7 @@ let query_xml_namespaces_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2862,7 +2862,7 @@ let query_xml_timestamps_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2900,7 +2900,7 @@ let query_xml_timestamps_with_date_time_format_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2938,7 +2938,7 @@ let query_xml_timestamps_with_date_time_on_target_format_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -2977,7 +2977,7 @@ let query_xml_timestamps_with_epoch_seconds_format_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -3015,7 +3015,7 @@ let query_xml_timestamps_with_epoch_seconds_on_target_format_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -3054,7 +3054,7 @@ let query_xml_timestamps_with_http_date_format_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some
@@ -3092,7 +3092,7 @@ let query_xml_timestamps_with_http_date_on_target_format_response () =
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
-  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  let ctx = Smaws_Lib.Context.make ~config ~credentials:Config.credentials ~http_type () in
   Mock.mock_response
     ?body:
       (Some

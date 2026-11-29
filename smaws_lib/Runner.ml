@@ -435,10 +435,12 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
   (** A named profile of the shared files, resolved as the AWS SDKs do: [role_arn] (with
       [web_identity_token_file], [source_profile] (chains allowed, cycles reported) or
       [credential_source]), then SSO ([sso_session] or legacy [sso_start_url]), then
-      [credential_process], then static keys. [mfa_token] supplies the code for [mfa_serial]. *)
-  let rec profile ?(getenv = Sys.getenv_opt) ?mfa_token ?(visited = []) ~(config : Config.t) ~now
-      ~name transport : provider =
+      [credential_process], then static keys. [mfa_token] supplies the code for [mfa_serial].
+      [metadata] (by default [transport]) reaches the container and instance metadata endpoints. *)
+  let rec profile ?(getenv = Sys.getenv_opt) ?mfa_token ?(visited = []) ?metadata
+      ~(config : Config.t) ~now ~name transport : provider =
    fun () ->
+    let metadata = Option.value metadata ~default:transport in
     if List.mem name visited then
       IO.return
         (Error ("source_profile cycle: " ^ String.concat " -> " (List.rev (name :: visited))))
@@ -459,12 +461,12 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
                     Ok (of_result (fun () -> Credentials.static_keys ~profile:name values))
                 | Some source, _ ->
                     Ok
-                      (profile ~getenv ?mfa_token ~visited:(name :: visited) ~config ~now
+                      (profile ~getenv ?mfa_token ~visited:(name :: visited) ~metadata ~config ~now
                          ~name:source transport)
                 | None, Some "Environment" ->
                     Ok (of_result (fun () -> Credentials.environment ~getenv ()))
-                | None, Some "Ec2InstanceMetadata" -> Ok (instance_metadata ~getenv transport)
-                | None, Some "EcsContainer" -> Ok (container ~getenv transport)
+                | None, Some "Ec2InstanceMetadata" -> Ok (instance_metadata ~getenv metadata)
+                | None, Some "EcsContainer" -> Ok (container ~getenv metadata)
                 | None, Some other -> Error ("unknown credential_source " ^ other)
                 | None, None ->
                     Error
@@ -511,18 +513,21 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
 
   (** The default chain, in the AWS SDKs' order, cached and renewed before expiry: environment, web
       identity, the [AWS_PROFILE] profile (any of the kinds {!profile} resolves), the container
-      endpoint, EC2 instance metadata. *)
-  let default ?(getenv = Sys.getenv_opt) ?mfa_token ~(config : Config.t) ~now transport : provider =
+      endpoint, EC2 instance metadata. [metadata] (by default [transport]) reaches the last two,
+      which want a short timeout: off AWS compute, they are only probed. *)
+  let default ?(getenv = Sys.getenv_opt) ?mfa_token ?metadata ~(config : Config.t) ~now transport :
+      provider =
+    let metadata = Option.value metadata ~default:transport in
     cached ~now
       (chain
          [
            ("environment", of_result (fun () -> Credentials.environment ~getenv ()));
            ("web identity", web_identity ~getenv ~config ~now transport);
            ( "profile",
-             profile ~getenv ?mfa_token ~config ~now
+             profile ~getenv ?mfa_token ~metadata ~config ~now
                ~name:(Credentials.profile_name ~getenv ())
                transport );
-           ("container endpoint", container ~getenv transport);
-           ("instance metadata", instance_metadata ~getenv transport);
+           ("container endpoint", container ~getenv metadata);
+           ("instance metadata", instance_metadata ~getenv metadata);
          ])
 end
