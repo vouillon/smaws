@@ -124,6 +124,52 @@ let timeout () =
   Alcotest.(check bool) "bounded by the timeout" true (Unix.gettimeofday () -. started < 2.);
   Eio.Switch.fail sw Exit
 
+(* A switch that used the client must finish once the program's own fibers are done, even with
+   pooled keep-alive connections or a request abandoned after a timeout. [answer] is false for a
+   server that never answers. *)
+let switch_finishes ~answer () =
+  Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun outer ->
+  let listening =
+    Eio.Net.listen ~sw:outer ~backlog:4 ~reuse_addr:true (Eio.Stdenv.net env)
+      (`Tcp (Eio.Net.Ipaddr.V4.loopback, 0))
+  in
+  let port =
+    match Eio.Net.listening_addr listening with `Tcp (_, port) -> port | _ -> assert false
+  in
+  (* Keep-alive: answers every request on the connection and never closes it. A daemon, with its
+     connections on its own switch, so the server doesn't keep [outer] alive. *)
+  Eio.Fiber.fork_daemon ~sw:outer (fun () ->
+      Eio.Switch.run @@ fun server ->
+      let rec serve () =
+        Eio.Net.accept_fork ~sw:server listening ~on_error:ignore (fun flow _ ->
+            let rec loop () =
+              ignore (read_request flow);
+              if answer then (
+                Eio.Flow.copy_string "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok" flow;
+                loop ())
+              else Eio.Fiber.await_cancel ()
+            in
+            loop ());
+        serve ()
+      in
+      serve ());
+  let finished =
+    Eio.Time.with_timeout (Eio.Stdenv.clock env) 5. (fun () ->
+        Eio.Switch.run (fun sw ->
+            let http = Smaws_Lib.Context.http (Smaws_eio.context ~timeout:0.5 ~sw env) in
+            let uri = Uri.of_string (Printf.sprintf "http://127.0.0.1:%d/" port) in
+            match Smaws_eio.Client.request ~method_:`GET ~uri http with
+            | Ok (_, body) ->
+                Alcotest.(check (option string))
+                  "body" (Some "ok")
+                  (Smaws_eio.Client.Body.to_string body);
+                Ok ()
+            | Error Smaws_Lib.Http.Timeout when not answer -> Ok ()
+            | Error e -> Alcotest.failf "request failed: %a" Smaws_Lib.Http.pp_http_failure e))
+  in
+  Alcotest.(check bool) "the client's switch finishes" true (Result.is_ok finished)
+
 let () =
   Alcotest.run "Eio HTTP client"
     [
@@ -132,5 +178,8 @@ let () =
           Alcotest.test_case "local endpoint" `Quick plain_http;
           Alcotest.test_case "failure is contained" `Quick failure_is_contained;
           Alcotest.test_case "timeout" `Quick (fun () -> try timeout () with Exit -> ());
+          Alcotest.test_case "exit with keep-alive connections" `Quick
+            (switch_finishes ~answer:true);
+          Alcotest.test_case "exit after a timed-out request" `Quick (switch_finishes ~answer:false);
         ] );
     ]

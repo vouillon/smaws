@@ -32,7 +32,8 @@ val context :
   ; .. > ->
   Client.t Context.t
 (** A context whose HTTP client lives on [sw] (formerly [Context.make_with_eio_http]). [timeout]
-    (seconds, default 30) bounds each HTTP exchange; retries wait on Eio's monotonic clock. *)
+    (seconds, default 30) bounds each HTTP exchange; retries wait on Eio's monotonic clock. Pooled
+    connections don't keep [sw] open: it finishes once its other fibers are done, closing them. *)
 
 module Profile = Profile
 (** Static credentials of a profile in the shared files, read through Eio (formerly [Auth.Profile]);

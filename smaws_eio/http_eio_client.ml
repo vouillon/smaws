@@ -48,8 +48,19 @@ module Make (Connection : Http_eio_connection.S) : S = struct
 
   type t = { sw : Eio.Switch.t; pool : Connection_pool.t; env : env_type; timeout : float }
 
+  (* Connections, their reader fibers and the request fibers live on a switch of their own, held
+     open by a daemon fiber of [sw]. Eio cancels daemon fibers once [sw]'s other fibers are done,
+     so idle keep-alive connections and requests abandoned after a timeout don't keep the
+     program's switch (and the program) from finishing, while requests in progress hold it open
+     through their callers. *)
   let make_eio_client ?(timeout = 30.) ~sw env =
     let env = (env :> env_type) in
+    let connections, set_connections = Eio.Promise.create () in
+    Eio.Fiber.fork_daemon ~sw (fun () ->
+        Eio.Switch.run ~name:"smaws connections" (fun connections ->
+            Eio.Promise.resolve set_connections connections;
+            Eio.Fiber.await_cancel ()));
+    let sw = Eio.Promise.await connections in
     { pool = Connection_pool.make ~sw; sw; env; timeout }
 
   let request ~method_ ~uri ?(headers : headers option) ?(body : input_body option) http =
@@ -103,7 +114,8 @@ module Make (Connection : Http_eio_connection.S) : S = struct
               | failure -> HttpException failure
             in
             ignore (Eio.Promise.try_resolve response_resolver (Error error)));
-    (* Bounds the whole exchange; the request fiber is left to fail on its own. *)
+    (* Bounds the whole exchange; the request fiber, on the client's own switch, is left to fail on
+       its own. *)
     match
       Eio.Time.Timeout.run_exn (Eio.Time.Timeout.seconds mono_clock timeout) (fun () ->
           Eio.Promise.await response_promise)
