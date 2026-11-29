@@ -249,9 +249,10 @@ Matches over these types need a case for [Unknown_value]:
 let describe (status : Smaws_Clients.DynamoDB.Types.table_status) =
   match status with
   | ACTIVE -> "ready"
-  | CREATING | UPDATING -> "busy"
+  | CREATING | UPDATING | ARCHIVING -> "busy"
+  | DELETING | ARCHIVED | INACCESSIBLE_ENCRYPTION_CREDENTIALS | REPLICATION_NOT_AUTHORIZED ->
+      "unavailable"
   | Unknown_value other -> "unknown status " ^ other
-  | _ -> "unavailable"
 ]}
 
 You can also send a value the SDK doesn't know: [Unknown_value "NEW_VALUE"] is sent as
@@ -262,6 +263,17 @@ As every enum and union of a service shares the constructor name, OCaml picks th
 from context (a builder argument, a record field, a type annotation); without one, annotate:
 [(Unknown_value "NEW_VALUE" : Types.table_status)]. Once an SDK generated from a newer model
 knows a value, it is deserialised as its own constructor rather than as [Unknown_value].
+
+{b Let the compiler tell you what an SDK upgrade changes.} A value that arrives as
+[Unknown_value "HIBERNATING"] today becomes the constructor [HIBERNATING] once the SDK knows
+it, so code that singles out [Unknown_value "HIBERNATING"] silently stops applying. To be warned
+when that happens:
+{ul
+{- list every constructor and match [Unknown_value] explicitly, as above, rather than with a
+   wildcard ([| _ ->]): after the upgrade the new constructor is reported as missing from the
+   match (warning 8, non-exhaustive), at the very place that needs updating;}
+{- don't test for unknown values with [=] or other comparisons
+   ([status = Unknown_value "HIBERNATING"]): the compiler can't check those; use a match.}}
 
 {2 Retries and timeouts}
 
