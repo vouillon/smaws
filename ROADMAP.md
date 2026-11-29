@@ -56,11 +56,13 @@ What the generated SDKs already have:
 - **Retries and timeouts:** standard and adaptive retry modes, throttling and transient error
   classification. These live in the transport-agnostic runner.
 - **Credentials: every standard source, with renewal.**
-  - *Done:* a default chain (environment, shared-file static keys, container endpoint, EC2
-    IMDSv2) over the transport-agnostic runner, with expiry-based caching and renewal
-    (`Runner.Make`, `Credentials`, `Direct.use_default_credentials`).
-  - *Remaining:* `~/.aws/config` profiles that delegate (assume-role, `credential_process`, SSO),
-    web identity, deduplicating concurrent refreshes per backend, and IMDSv1 fallback.
+  - *Done (prototype branch):* the full default chain: environment, web identity, profiles
+    (assume-role with source_profile chains, credential_source, external_id and MFA; SSO with
+    token refresh; credential_process; static keys), container endpoint, EC2 IMDSv2. Credentials
+    are cached and renewed before expiry, and concurrent refreshes are shared (promise-based
+    backends). The region resolves from `AWS_REGION`, then `AWS_DEFAULT_REGION`, then the profile.
+  - *Remaining:* IMDSv1 fallback, the other `~/.aws/config` settings, and live verification
+    against AWS.
 
   Target, as the other AWS SDKs do:
   - **Default provider chain**, in the standard order:

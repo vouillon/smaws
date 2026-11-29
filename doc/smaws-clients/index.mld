@@ -88,17 +88,33 @@ chain the AWS SDKs use, trying in order:
 + {b environment variables}: [AWS_ACCESS_KEY_ID], [AWS_SECRET_ACCESS_KEY], optional
   [AWS_SESSION_TOKEN] and [AWS_ACCOUNT_ID]. This is how {b AWS Lambda} provides the function's
   credentials;
-+ {b shared files}: the [AWS_PROFILE] profile (default [default]) in [~/.aws/credentials] or
-  [~/.aws/config] ([AWS_SHARED_CREDENTIALS_FILE] / [AWS_CONFIG_FILE] override the paths), with
-  static [aws_access_key_id] / [aws_secret_access_key];
++ {b web identity}: [AWS_WEB_IDENTITY_TOKEN_FILE] and [AWS_ROLE_ARN] (optional
+  [AWS_ROLE_SESSION_NAME]), exchanged through STS [AssumeRoleWithWebIdentity]. This is how
+  {b EKS} IAM roles for service accounts (IRSA) and other OIDC providers work;
++ {b the [AWS_PROFILE] profile} (default [default]) of [~/.aws/credentials] and [~/.aws/config]
+  ([AWS_SHARED_CREDENTIALS_FILE] / [AWS_CONFIG_FILE] override the paths), whichever kind it is:
+  {ul
+  {- {b assume-role}: [role_arn] with [source_profile] (chains of roles are followed) or
+     [credential_source] ([Environment], [Ec2InstanceMetadata], [EcsContainer]), plus
+     [external_id], [role_session_name], [duration_seconds] and [mfa_serial] (the code comes
+     from the [~mfa_token] argument); or [role_arn] with [web_identity_token_file];}
+  {- {b IAM Identity Center (SSO)}: [sso_session] (the token cached by [aws sso login] is
+     refreshed automatically) or the legacy [sso_start_url], with [sso_account_id] and
+     [sso_role_name];}
+  {- {b [credential_process]}: an external command printing credentials as JSON;}
+  {- {b static keys}: [aws_access_key_id] / [aws_secret_access_key].}}
 + {b the container credentials endpoint}: ECS and Fargate task roles, EKS Pod Identity, Lambda
   SnapStart ([AWS_CONTAINER_CREDENTIALS_RELATIVE_URI], or [..._FULL_URI] with
   [AWS_CONTAINER_AUTHORIZATION_TOKEN] / [..._TOKEN_FILE]);
 + {b EC2 instance metadata} (IMDSv2) for the instance's role; [AWS_EC2_METADATA_DISABLED=true]
   turns it off.
 
-Temporary credentials are cached and renewed five minutes before they expire. If a source is
-briefly unavailable, the current credentials keep being used until they actually expire.
+Temporary credentials are cached and renewed five minutes before they expire; concurrent requests
+share a single refresh. If a source is briefly unavailable, the current credentials keep being
+used until they actually expire.
+
+The default region comes from [AWS_REGION], then [AWS_DEFAULT_REGION], then the profile's
+[region] setting.
 
 {4 Individual sources}
 
@@ -108,10 +124,8 @@ briefly unavailable, the current credentials keep being used until they actually
 
 {4 Not supported yet}
 
-Profiles that delegate to another mechanism ([role_arn] assume-role, [credential_process], SSO),
-web identity ([AWS_WEB_IDENTITY_TOKEN_FILE], used by EKS IRSA), and settings in [~/.aws/config]
-other than credentials. Such profiles are reported as not supported rather than silently
-ignored. See [ROADMAP.md].
+IMDSv1 (only IMDSv2 is used), [sso_session] settings other than the region and start URL,
+and the remaining [~/.aws/config] settings (retry mode, endpoint URLs, ...). See [ROADMAP.md].
 
 {2 Context Initialisation}
 

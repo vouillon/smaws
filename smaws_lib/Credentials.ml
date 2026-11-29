@@ -71,56 +71,121 @@ let config_profiles sections =
       else None)
     sections
 
-(** Static keys of a profile in the shared credentials and config files ([AWS_PROFILE], default
-    "default"; [AWS_SHARED_CREDENTIALS_FILE] / [AWS_CONFIG_FILE] override the paths). Profiles that
-    delegate (role_arn, credential_process, SSO) are reported as not supported yet. *)
-let shared_files ?(getenv = Sys.getenv_opt) ?profile () =
+let profile_name ?(getenv = Sys.getenv_opt) ?profile () =
+  match profile with
+  | Some profile -> profile
+  | None -> Option.value (getenv_nonempty getenv "AWS_PROFILE") ~default:"default"
+
+(* The sections of the shared credentials file and of the shared config file. *)
+let load_shared_files getenv =
   let ( let* ) = Result.bind in
-  let profile =
-    match profile with
-    | Some profile -> profile
-    | None -> Option.value (getenv_nonempty getenv "AWS_PROFILE") ~default:"default"
-  in
   let load variable name =
     match shared_file getenv ~variable ~name with Some path -> sections path | None -> Ok []
   in
   let* credentials = load "AWS_SHARED_CREDENTIALS_FILE" "credentials" in
   let* config = load "AWS_CONFIG_FILE" "config" in
-  let values =
-    List.concat_map
-      (fun sections -> Option.to_list (List.assoc_opt profile sections))
-      [ credentials; config_profiles config ]
-    |> List.concat
-  in
-  let value name =
-    Option.bind (List.assoc_opt name values) (fun v ->
-        match String.trim v with "" -> None | v -> Some v)
-  in
-  match (value "aws_access_key_id", value "aws_secret_access_key") with
+  Ok (credentials, config)
+
+let trimmed values name =
+  Option.bind (List.assoc_opt name values) (fun v ->
+      match String.trim v with "" -> None | v -> Some v)
+
+(** The settings of [profile] from the shared credentials file and the shared config file (where
+    profiles are "[profile name]"), credentials file first; [[]] when the profile is in neither. *)
+let profile_values ?(getenv = Sys.getenv_opt) ~profile () =
+  load_shared_files getenv
+  |> Result.map (fun (credentials, config) ->
+      List.concat_map
+        (fun sections -> Option.to_list (List.assoc_opt profile sections))
+        [ credentials; config_profiles config ]
+      |> List.concat)
+
+(** The [[sso-session name]] section of the shared config file. *)
+let sso_session ?(getenv = Sys.getenv_opt) name =
+  load_shared_files getenv
+  |> Result.map (fun (_, config) -> List.assoc_opt ("sso-session " ^ name) config)
+
+let static_keys ~profile values =
+  match (trimmed values "aws_access_key_id", trimmed values "aws_secret_access_key") with
   | Some access_key_id, Some secret_access_key ->
       Ok
-        (Auth.make ?session_token:(value "aws_session_token") ?account_id:(value "aws_account_id")
-           ~access_key_id ~secret_access_key ())
+        (Auth.make
+           ?session_token:(trimmed values "aws_session_token")
+           ?account_id:(trimmed values "aws_account_id") ~access_key_id ~secret_access_key ())
   | _ ->
-      let delegated =
-        List.filter
-          (fun key -> List.mem_assoc key values)
-          [
-            "role_arn";
-            "credential_process";
-            "sso_session";
-            "sso_start_url";
-            "web_identity_token_file";
-          ]
-      in
-      Error
-        (match (values, delegated) with
-        | [], _ -> Printf.sprintf "profile %S not found in the shared files" profile
-        | _, [] ->
-            Printf.sprintf "profile %S has no aws_access_key_id / aws_secret_access_key" profile
-        | _, keys ->
-            Printf.sprintf "profile %S uses %s, which is not supported yet" profile
-              (String.concat ", " keys))
+      Error (Printf.sprintf "profile %S has no aws_access_key_id / aws_secret_access_key" profile)
+
+(** Static keys of a profile in the shared credentials and config files ([AWS_PROFILE], default
+    "default"; [AWS_SHARED_CREDENTIALS_FILE] / [AWS_CONFIG_FILE] override the paths). Profiles that
+    delegate (role_arn, credential_process, SSO) are resolved by [Runner.Make.profile] instead. *)
+let shared_files ?(getenv = Sys.getenv_opt) ?profile () =
+  let profile = profile_name ~getenv ?profile () in
+  Result.bind (profile_values ~getenv ~profile ()) (fun values ->
+      if values = [] then Error (Printf.sprintf "profile %S not found in the shared files" profile)
+      else (
+        match static_keys ~profile values with
+        | Ok credentials -> Ok credentials
+        | Error _ as error -> (
+            let delegated =
+              List.filter
+                (fun key -> List.mem_assoc key values)
+                [
+                  "role_arn";
+                  "credential_process";
+                  "sso_session";
+                  "sso_start_url";
+                  "web_identity_token_file";
+                ]
+            in
+            match delegated with
+            | [] -> error
+            | keys ->
+                Error
+                  (Printf.sprintf "profile %S uses %s, which needs Runner.Make.profile" profile
+                     (String.concat ", " keys)))))
+
+(** The region from [AWS_REGION], then [AWS_DEFAULT_REGION], then the profile's [region] setting, as
+    the AWS SDKs resolve it. *)
+let region ?(getenv = Sys.getenv_opt) ?profile () =
+  match (getenv_nonempty getenv "AWS_REGION", getenv_nonempty getenv "AWS_DEFAULT_REGION") with
+  | Some region, _ | None, Some region -> Some region
+  | None, None ->
+      let profile = profile_name ~getenv ?profile () in
+      Option.bind
+        (Result.to_option (profile_values ~getenv ~profile ()))
+        (fun values -> trimmed values "region")
+
+(** The account of an IAM ARN ([arn:aws:iam::123456789012:role/name]). *)
+let account_of_arn arn =
+  match String.split_on_char ':' arn with
+  | "arn" :: _ :: _ :: _ :: account :: _ when account <> "" -> Some account
+  | _ -> None
+
+(** Run a [credential_process] command (through [/bin/sh], as the AWS SDKs do) and parse its output:
+    [{"Version": 1, "AccessKeyId", "SecretAccessKey", "SessionToken", "Expiration"}]. The call
+    blocks; such commands are expected to be short-lived. *)
+let process command =
+  match Unix.open_process_in command with
+  | exception Unix.Unix_error (error, _, _) -> Error (Unix.error_message error)
+  | channel -> (
+      let output = In_channel.input_all channel in
+      match Unix.close_process_in channel with
+      | Unix.WEXITED 0 -> (
+          match Yojson.Safe.from_string output with
+          | exception Yojson.Json_error message -> Error ("credential_process output: " ^ message)
+          | `Assoc fields when List.assoc_opt "Version" fields <> Some (`Int 1) ->
+              Error "credential_process output must have \"Version\": 1"
+          | _ -> of_json output)
+      | Unix.WEXITED code -> Error (Printf.sprintf "credential_process exited with code %d" code)
+      | Unix.WSIGNALED _ | Unix.WSTOPPED _ -> Error "credential_process was killed")
+
+(** The SSO token cache file for an [sso_session] name or a legacy start URL. *)
+let sso_cache_file ?(getenv = Sys.getenv_opt) key =
+  Option.map
+    (fun home ->
+      List.fold_left Filename.concat home
+        [ ".aws"; "sso"; "cache"; Digestif.SHA1.(to_hex (digest_string key)) ^ ".json" ])
+    (home getenv)
 
 (* An IPv4 literal in 127.0.0.0/8: four decimal octets, the first being 127. A prefix test would
    also accept host names such as "127.attacker.example". *)

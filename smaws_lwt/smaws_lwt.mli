@@ -17,9 +17,16 @@ type t
 module Run : sig
   type provider = unit -> (Auth.t, string) result Lwt.t
 
-  val default : ?getenv:(string -> string option) -> unit -> provider
-  (** The default credential chain (environment, shared files, container endpoint, EC2 instance
-      metadata), cached and renewed before expiry. Metadata endpoints get a 1 s timeout. *)
+  val default :
+    ?getenv:(string -> string option) ->
+    ?mfa_token:(string -> (string, string) result Lwt.t) ->
+    ?config:Config.t ->
+    unit ->
+    provider
+  (** The default credential chain (environment, web identity, the [AWS_PROFILE] profile with
+      assume-role, SSO or credential_process, container endpoint, EC2 instance metadata), cached and
+      renewed before expiry; concurrent refreshes are shared. Metadata endpoints get a 1 s timeout.
+      [config] supplies the region for STS calls; [mfa_token] the code for [mfa_serial]. *)
 end
 
 val make : ?config:Config.t -> ?credentials:Run.provider -> ?timeout:float -> unit -> t

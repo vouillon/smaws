@@ -112,3 +112,8 @@
  (name eio_plain_http_test)
  (modules eio_plain_http_test)
  (libraries Smaws_Lib smaws-eio alcotest eio_main cstruct unix uri))
+
+(test
+ (name credentials_sts_test)
+ (modules credentials_sts_test)
+ (libraries Smaws_Lib alcotest digestif yojson uri))

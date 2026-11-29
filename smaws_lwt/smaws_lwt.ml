@@ -52,14 +52,14 @@ module Runner_lwt = Runner.Make (IO) (Transport)
 module Run = struct
   type provider = Runner_lwt.provider
 
-  let default ?getenv () =
-    Runner_lwt.default ?getenv ~now:Unix.gettimeofday { Transport.timeout = 1.0 }
+  let default ?getenv ?mfa_token ?(config = Config.defaultConfig ()) () =
+    Runner_lwt.default ?getenv ?mfa_token ~config ~now:Unix.gettimeofday { Transport.timeout = 1.0 }
 end
 
 type t = { config : Config.t; transport : Transport.t; credentials : Run.provider }
 
 let make ?(config = Config.defaultConfig ()) ?credentials ?(timeout = 30.) () =
-  let credentials = match credentials with Some c -> c | None -> Run.default () in
+  let credentials = match credentials with Some c -> c | None -> Run.default ~config () in
   { config; transport = { timeout }; credentials }
 
 let call t operation input =

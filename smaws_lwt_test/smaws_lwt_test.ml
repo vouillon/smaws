@@ -148,6 +148,49 @@ let refused () =
   | _ -> Alcotest.fail "expected an HttpError");
   Lwt.return_unit
 
+module Lwt_io_instance = struct
+  type 'a t = 'a Lwt.t
+
+  let return = Lwt.return
+  let bind = Lwt.bind
+end
+
+module Unused_transport = struct
+  type t = unit
+
+  let send () _ = Lwt.return (Error (Http.ProtocolError "unused"))
+end
+
+module R = Runner.Make (Lwt_io_instance) (Unused_transport)
+
+(* Two callers racing on an expiring credential share one refresh. *)
+let shared_refresh () =
+  let fetches = ref 0 and release, wake = Lwt.wait () in
+  let clock = ref 0. in
+  let provider () =
+    incr fetches;
+    let* () = release in
+    Lwt.return
+      (Ok
+         (Auth.make ~expiration:(!clock +. 1000.) ~access_key_id:(string_of_int !fetches)
+            ~secret_access_key:"s" ()))
+  in
+  let cached = R.cached ~now:(fun () -> !clock) provider in
+  let first = cached () and second = cached () in
+  Lwt.wakeup wake ();
+  let* first = first and* second = second in
+  Alcotest.(check int) "one fetch for two callers" 1 !fetches;
+  (match (first, second) with
+  | Ok a, Ok b -> Alcotest.(check string) "same credentials" a.access_key_id b.access_key_id
+  | _ -> Alcotest.fail "expected credentials");
+  clock := 900.;
+  let* third = cached () in
+  Alcotest.(check int) "refreshed again once expiring" 2 !fetches;
+  (match third with
+  | Ok c -> Alcotest.(check string) "new credentials" "2" c.access_key_id
+  | Error m -> Alcotest.fail m);
+  Lwt.return_unit
+
 let () =
   let lwt f () = Lwt_main.run (f ()) in
   Alcotest.run "smaws-lwt"
@@ -158,5 +201,6 @@ let () =
             (lwt generated_operation_wire_form);
           Alcotest.test_case "timeout" `Quick (lwt timeout);
           Alcotest.test_case "connection refused" `Quick (lwt refused);
+          Alcotest.test_case "concurrent refreshes are shared" `Quick (lwt shared_refresh);
         ] );
     ]

@@ -29,7 +29,11 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
   let call (transport : T.t) ~(config : Config.t) ~(credentials : provider) ~(now : unit -> float)
       (operation : ('input, 'output, 'error) Operation.t) (input : 'input) =
     let unsigned = operation.serialize input in
-    let* credentials = credentials () in
+    let* credentials =
+      if operation.signed then
+        IO.bind (credentials ()) (fun c -> IO.return (Result.map Option.some c))
+      else IO.return (Ok None)
+    in
     match credentials with
     | Error message -> IO.return (Error (failure message))
     | Ok credentials -> (
@@ -65,26 +69,37 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
       If a refresh fails, the current credentials are kept until they actually expire. Concurrent
       callers may refresh at the same time; deduplicating that is up to the backend. *)
   let cached ?(refresh_before = 300.) ~(now : unit -> float) (provider : provider) : provider =
-    let current = ref None in
+    let current = ref None and pending = ref None in
     let expires_within margin (credentials : Auth.t) =
       Option.fold credentials.expiration ~none:false ~some:(fun t -> now () >= t -. margin)
     in
     fun () ->
-      match !current with
-      | Some credentials when not (expires_within refresh_before credentials) ->
+      match (!current, !pending) with
+      | Some credentials, _ when not (expires_within refresh_before credentials) ->
           IO.return (Ok credentials)
-      | stale -> (
-          let* result = provider () in
-          match (result, stale) with
-          | Ok credentials, _ ->
-              current := Some credentials;
-              IO.return (Ok credentials)
-          | Error _, Some credentials when not (expires_within 0. credentials) ->
-              IO.return (Ok credentials)
-          | (Error _ as error), _ -> IO.return error)
+      | _, Some refresh -> refresh
+      | stale, None ->
+          (* With a promise-based IO the refresh is still running when created: concurrent callers
+             then share it. With an eager IO it has already finished, and must not be kept. *)
+          let finished = ref false in
+          let refresh =
+            let* result = provider () in
+            finished := true;
+            pending := None;
+            match (result, stale) with
+            | Ok credentials, _ ->
+                current := Some credentials;
+                IO.return (Ok credentials)
+            | Error _, Some credentials when not (expires_within 0. credentials) ->
+                IO.return (Ok credentials)
+            | (Error _ as error), _ -> IO.return error
+          in
+          if not !finished then pending := Some refresh;
+          refresh
 
-  let get transport ?(headers = []) ?(method_ = `GET) uri : (string, string) result IO.t =
-    let request : Operation.request = { method_; uri; headers; body = `None } in
+  let get transport ?(headers = []) ?(method_ = `GET) ?(body = `None) uri :
+      (string, string) result IO.t =
+    let request : Operation.request = { method_; uri; headers; body } in
     let* response = T.send transport request in
     IO.return
       (match response with
@@ -166,14 +181,298 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
               let* body = get transport ~headers (uri (roles ^ role)) in
               IO.return (Result.bind body Credentials.of_json)))
 
-  (** The default chain, in the AWS SDKs' order (web identity, assume-role, SSO and
-      credential_process are not supported yet), cached and renewed before expiry. *)
-  let default ?(getenv = Sys.getenv_opt) ~now transport : provider =
+  let no_credentials : provider = fun () -> IO.return (Error "unsigned operation")
+  let default_session_name now = Printf.sprintf "smaws-%.0f" (now () *. 1000.)
+
+  let with_account_of arn (credentials : Auth.t) =
+    match credentials.account_id with
+    | Some _ -> credentials
+    | None -> { credentials with Auth_common.account_id = Credentials.account_of_arn arn }
+
+  let sts_credentials arn = function
+    | Ok ({ response = Ok credentials; _ } : _ Response.t) -> Ok (with_account_of arn credentials)
+    | Ok { response = Error message; _ } -> Error message
+    | Error (error, _) -> Error ("STS: " ^ Sts.error_to_string error)
+
+  (** STS [AssumeRoleWithWebIdentity] (EKS IRSA and other OIDC providers): [role_arn] and
+      [token_file] default to [AWS_ROLE_ARN] and [AWS_WEB_IDENTITY_TOKEN_FILE], the session name to
+      [AWS_ROLE_SESSION_NAME]. The token file is read on every refresh, as it is rotated. *)
+  let web_identity ?(getenv = Sys.getenv_opt) ?role_arn ?token_file ?session_name
+      ~(config : Config.t) ~now transport : provider =
+   fun () ->
+    let var = Credentials.getenv_nonempty getenv in
+    let either given name = match given with Some _ -> given | None -> var name in
+    match (either role_arn "AWS_ROLE_ARN", either token_file "AWS_WEB_IDENTITY_TOKEN_FILE") with
+    | Some role_arn, Some token_file -> (
+        match read_file token_file with
+        | Error message -> IO.return (Error message)
+        | Ok web_identity_token ->
+            let role_session_name =
+              match either session_name "AWS_ROLE_SESSION_NAME" with
+              | Some name -> name
+              | None -> default_session_name now
+            in
+            let* result =
+              call transport ~config ~credentials:no_credentials ~now
+                Sts.assume_role_with_web_identity
+                { role_arn; role_session_name; web_identity_token; duration_seconds = None }
+            in
+            IO.return (sts_credentials role_arn result))
+    | _ -> IO.return (Error "AWS_ROLE_ARN / AWS_WEB_IDENTITY_TOKEN_FILE not set")
+
+  (** STS [AssumeRole], signed with the [source] credentials. *)
+  let assume_role ~(config : Config.t) ~now ~(source : provider) ~(role : Sts.assume_role) transport
+      : provider =
+   fun () ->
+    let* result = call transport ~config ~credentials:source ~now Sts.assume_role role in
+    IO.return (sts_credentials role.role_arn result)
+
+  let json_string fields name =
+    match List.assoc_opt name fields with Some (`String s) -> Some s | _ -> None
+
+  let rfc3339 seconds =
+    Option.fold (Ptime.of_float_s seconds) ~none:"" ~some:(fun t ->
+        Ptime.to_rfc3339 ~tz_offset_s:0 t)
+
+  (* The partition's DNS suffix for an SSO region (amazonaws.com, amazonaws.com.cn, ...). *)
+  let sso_host prefix region =
+    Option.map
+      (fun (p : Endpoints.Partition.t) ->
+        Printf.sprintf "https://%s.%s.%s" prefix region p.dns_suffix)
+      (Endpoints.Partition.of_region region)
+
+  (* Refresh an expired token of an [sso_session] through SSO-OIDC, and update the cache file. *)
+  let refresh_sso_token transport ~now ~region ~cache_file fields =
+    match
+      ( json_string fields "refreshToken",
+        json_string fields "clientId",
+        json_string fields "clientSecret",
+        sso_host "oidc" region )
+    with
+    | Some refresh_token, Some client_id, Some client_secret, Some oidc -> (
+        let body =
+          Yojson.Safe.to_string
+            (`Assoc
+               [
+                 ("clientId", `String client_id);
+                 ("clientSecret", `String client_secret);
+                 ("grantType", `String "refresh_token");
+                 ("refreshToken", `String refresh_token);
+               ])
+        in
+        let* response =
+          get transport ~method_:`POST ~body:(`String body)
+            ~headers:[ ("Content-Type", "application/json") ]
+            (Uri.of_string (oidc ^ "/token"))
+        in
+        match Result.map Yojson.Safe.from_string response with
+        | Ok (`Assoc reply) -> (
+            match (json_string reply "accessToken", List.assoc_opt "expiresIn" reply) with
+            | Some token, Some (`Int seconds) ->
+                let updated =
+                  List.filter
+                    (fun (k, _) -> not (List.mem k [ "accessToken"; "expiresAt"; "refreshToken" ]))
+                    fields
+                  @ [
+                      ("accessToken", `String token);
+                      ("expiresAt", `String (rfc3339 (now () +. float_of_int seconds)));
+                    ]
+                  @ Option.fold
+                      (json_string reply "refreshToken")
+                      ~none:
+                        (Option.fold (json_string fields "refreshToken") ~none:[] ~some:(fun t ->
+                             [ ("refreshToken", `String t) ]))
+                      ~some:(fun t -> [ ("refreshToken", `String t) ])
+                in
+                (try Yojson.Safe.to_file cache_file (`Assoc updated) with Sys_error _ -> ());
+                IO.return (Ok token)
+            | _ -> IO.return (Error "SSO-OIDC token refresh: unexpected response"))
+        | Ok _ -> IO.return (Error "SSO-OIDC token refresh: unexpected response")
+        | Error message -> IO.return (Error ("SSO-OIDC token refresh: " ^ message))
+        | exception Yojson.Json_error message ->
+            IO.return (Error ("SSO-OIDC token refresh: " ^ message)))
+    | _ -> IO.return (Error "SSO token expired; run `aws sso login`")
+
+  (** IAM Identity Center (SSO): the access token cached by [aws sso login] (refreshed through
+      SSO-OIDC for [sso_session] profiles), exchanged for the role's credentials. *)
+  let sso ?(getenv = Sys.getenv_opt) ~now ~profile values transport : provider =
+   fun () ->
+    let v = Credentials.trimmed values in
+    let settings =
+      match v "sso_session" with
+      | Some session -> (
+          match Credentials.sso_session ~getenv session with
+          | Ok (Some section) ->
+              Ok
+                ( Credentials.trimmed section "sso_region",
+                  Credentials.trimmed section "sso_start_url",
+                  session,
+                  true )
+          | Ok None -> Error (Printf.sprintf "sso-session %S not found" session)
+          | Error message -> Error message)
+      | None ->
+          Option.fold (v "sso_start_url")
+            ~none:(Error (Printf.sprintf "profile %S has no sso_start_url" profile))
+            ~some:(fun url -> Ok (v "sso_region", Some url, url, false))
+    in
+    match (settings, v "sso_account_id", v "sso_role_name") with
+    | Error message, _, _ -> IO.return (Error message)
+    | Ok (None, _, _, _), _, _ | Ok (_, None, _, _), _, _ ->
+        IO.return (Error (Printf.sprintf "profile %S: incomplete SSO settings" profile))
+    | _, None, _ | _, _, None ->
+        IO.return
+          (Error (Printf.sprintf "profile %S needs sso_account_id and sso_role_name" profile))
+    | Ok (Some region, Some _, cache_key, refreshable), Some account_id, Some role_name -> (
+        let cache =
+          match Credentials.sso_cache_file ~getenv cache_key with
+          | None -> Error "HOME is not set"
+          | Some file -> (
+              match Yojson.Safe.from_file file with
+              | `Assoc fields -> Ok (file, fields)
+              | _ -> Error (file ^ ": unexpected content")
+              | exception (Sys_error _ | Yojson.Json_error _) ->
+                  Error "no cached SSO token; run `aws sso login`")
+        in
+        match cache with
+        | Error message -> IO.return (Error message)
+        | Ok (cache_file, fields) -> (
+            let expires_at =
+              Option.bind (json_string fields "expiresAt") (fun s ->
+                  match Ptime.of_rfc3339 s with
+                  | Ok (t, _, _) -> Some (Ptime.to_float_s t)
+                  | Error _ -> None)
+            in
+            let* token =
+              match (json_string fields "accessToken", expires_at) with
+              | Some token, Some expiry when now () < expiry -. 60. -> IO.return (Ok token)
+              | _ when refreshable -> refresh_sso_token transport ~now ~region ~cache_file fields
+              | _ -> IO.return (Error "SSO token expired; run `aws sso login`")
+            in
+            match (token, sso_host "portal.sso" region) with
+            | Error message, _ -> IO.return (Error message)
+            | Ok _, None -> IO.return (Error ("unknown SSO region " ^ region))
+            | Ok token, Some portal -> (
+                let uri =
+                  Uri.add_query_params'
+                    (Uri.of_string (portal ^ "/federation/credentials"))
+                    [ ("account_id", account_id); ("role_name", role_name) ]
+                in
+                let* body = get transport ~headers:[ ("x-amz-sso_bearer_token", token) ] uri in
+                match Result.map Yojson.Safe.from_string body with
+                | Error message -> IO.return (Error message)
+                | exception Yojson.Json_error message -> IO.return (Error message)
+                | Ok (`Assoc reply) -> (
+                    match List.assoc_opt "roleCredentials" reply with
+                    | Some (`Assoc role) -> (
+                        match
+                          (json_string role "accessKeyId", json_string role "secretAccessKey")
+                        with
+                        | Some access_key_id, Some secret_access_key ->
+                            let expiration =
+                              match List.assoc_opt "expiration" role with
+                              | Some (`Int ms) -> Some (float_of_int ms /. 1000.)
+                              | Some (`Intlit ms) ->
+                                  Option.map (fun ms -> ms /. 1000.) (float_of_string_opt ms)
+                              | _ -> None
+                            in
+                            IO.return
+                              (Ok
+                                 (Auth.make ?session_token:(json_string role "sessionToken")
+                                    ?expiration ~account_id ~access_key_id ~secret_access_key ()))
+                        | _ -> IO.return (Error "SSO GetRoleCredentials: no credentials"))
+                    | _ -> IO.return (Error "SSO GetRoleCredentials: unexpected response"))
+                | Ok _ -> IO.return (Error "SSO GetRoleCredentials: unexpected response"))))
+
+  (** A named profile of the shared files, resolved as the AWS SDKs do: [role_arn] (with
+      [web_identity_token_file], [source_profile] (chains allowed, cycles reported) or
+      [credential_source]), then SSO ([sso_session] or legacy [sso_start_url]), then
+      [credential_process], then static keys. [mfa_token] supplies the code for [mfa_serial]. *)
+  let rec profile ?(getenv = Sys.getenv_opt) ?mfa_token ?(visited = []) ~(config : Config.t) ~now
+      ~name transport : provider =
+   fun () ->
+    if List.mem name visited then
+      IO.return
+        (Error ("source_profile cycle: " ^ String.concat " -> " (List.rev (name :: visited))))
+    else (
+      match Credentials.profile_values ~getenv ~profile:name () with
+      | Error message -> IO.return (Error message)
+      | Ok [] -> IO.return (Error (Printf.sprintf "profile %S not found in the shared files" name))
+      | Ok values -> (
+          let v = Credentials.trimmed values in
+          match (v "role_arn", v "web_identity_token_file") with
+          | Some role_arn, Some token_file ->
+              web_identity ~getenv ~role_arn ~token_file ?session_name:(v "role_session_name")
+                ~config ~now transport ()
+          | Some role_arn, None -> (
+              let source =
+                match (v "source_profile", v "credential_source") with
+                | Some source, _ when String.equal source name ->
+                    Ok (of_result (fun () -> Credentials.static_keys ~profile:name values))
+                | Some source, _ ->
+                    Ok
+                      (profile ~getenv ?mfa_token ~visited:(name :: visited) ~config ~now
+                         ~name:source transport)
+                | None, Some "Environment" ->
+                    Ok (of_result (fun () -> Credentials.environment ~getenv ()))
+                | None, Some "Ec2InstanceMetadata" -> Ok (instance_metadata ~getenv transport)
+                | None, Some "EcsContainer" -> Ok (container ~getenv transport)
+                | None, Some other -> Error ("unknown credential_source " ^ other)
+                | None, None ->
+                    Error
+                      (Printf.sprintf
+                         "profile %S: role_arn without source_profile or credential_source" name)
+              in
+              let role mfa : Sts.assume_role =
+                {
+                  role_arn;
+                  role_session_name =
+                    (match v "role_session_name" with
+                    | Some s -> s
+                    | None -> default_session_name now);
+                  external_id = v "external_id";
+                  duration_seconds = Option.bind (v "duration_seconds") int_of_string_opt;
+                  mfa;
+                }
+              in
+              match (source, v "mfa_serial", mfa_token) with
+              | Error message, _, _ -> IO.return (Error message)
+              | Ok source, None, _ ->
+                  assume_role ~config ~now ~source ~role:(role None) transport ()
+              | Ok source, Some serial, Some token -> (
+                  let* code = token serial in
+                  match code with
+                  | Error message -> IO.return (Error message)
+                  | Ok code ->
+                      assume_role ~config ~now ~source
+                        ~role:(role (Some (serial, code)))
+                        transport ())
+              | Ok _, Some serial, None ->
+                  IO.return
+                    (Error
+                       (Printf.sprintf "profile %S needs an MFA code for %s (no mfa_token given)"
+                          name serial)))
+          | None, _ ->
+              if Option.is_some (v "sso_session") || Option.is_some (v "sso_start_url") then
+                sso ~getenv ~now ~profile:name values transport ()
+              else
+                IO.return
+                  (match v "credential_process" with
+                  | Some command -> Credentials.process command
+                  | None -> Credentials.static_keys ~profile:name values)))
+
+  (** The default chain, in the AWS SDKs' order, cached and renewed before expiry: environment, web
+      identity, the [AWS_PROFILE] profile (any of the kinds {!profile} resolves), the container
+      endpoint, EC2 instance metadata. *)
+  let default ?(getenv = Sys.getenv_opt) ?mfa_token ~(config : Config.t) ~now transport : provider =
     cached ~now
       (chain
          [
            ("environment", of_result (fun () -> Credentials.environment ~getenv ()));
-           ("shared files", of_result (fun () -> Credentials.shared_files ~getenv ()));
+           ("web identity", web_identity ~getenv ~config ~now transport);
+           ( "profile",
+             profile ~getenv ?mfa_token ~config ~now
+               ~name:(Credentials.profile_name ~getenv ())
+               transport );
            ("container endpoint", container ~getenv transport);
            ("instance metadata", instance_metadata ~getenv transport);
          ])

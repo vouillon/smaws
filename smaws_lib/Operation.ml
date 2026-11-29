@@ -22,6 +22,7 @@ type response = { status : int; headers : Http.headers; body : string }
 
 type ('input, 'output, 'error) t = {
   service : Service.descriptor;
+  signed : bool;  (** [false] for operations that take no credentials (e.g. STS web identity) *)
   endpoint_params : 'input -> Endpoints.params;
   serialize : 'input -> unsigned_request;
   parse : response -> ('output Response.t, 'error * Response.metadata) result;
@@ -47,17 +48,26 @@ let with_path_and_query uri (request : unsigned_request) =
   in
   match request.query with [] -> uri | query -> Uri.add_query_params uri query
 
-(** Resolve the endpoint and sign: the per-attempt stage, pure given [credentials] and [now]. *)
-let prepare ~(config : Config.t) ~(credentials : Auth.t) ~now (operation : ('input, _, _) t)
+(** [operation] sent without credentials (e.g. STS [AssumeRoleWithWebIdentity]) *)
+let unsigned operation = { operation with signed = false }
+
+(* Unsigned operations still resolve their endpoint, which never needs keys. *)
+let anonymous = Auth.make ~access_key_id:"" ~secret_access_key:"" ()
+
+(** Resolve the endpoint and sign: the per-attempt stage, pure given [credentials] and [now].
+    [credentials] is ignored for unsigned operations. *)
+let prepare ~(config : Config.t) ~(credentials : Auth.t option) ~now (operation : ('input, _, _) t)
     (input : 'input) (request : unsigned_request) =
+  let credentials = Option.value credentials ~default:anonymous in
   Service.resolve_with_credentials ~credentials ~params:(operation.endpoint_params input) ~config
     ~service:operation.service ()
   |> Result.map (fun (endpoint : Service.endpoint) ->
       let uri = with_path_and_query endpoint.uri request in
+      let headers = endpoint.headers @ request.headers in
       let headers =
-        Sign.sign_request ~now ~endpoint:{ endpoint with uri } ~config ~service:operation.service
-          ~method_:request.method_
-          ~headers:(endpoint.headers @ request.headers)
-          ~body:(payload request.body) ()
+        if operation.signed then
+          Sign.sign_request ~now ~endpoint:{ endpoint with uri } ~config ~service:operation.service
+            ~method_:request.method_ ~headers ~body:(payload request.body) ()
+        else headers
       in
       { method_ = request.method_; uri; headers; body = request.body })

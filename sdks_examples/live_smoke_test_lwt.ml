@@ -66,7 +66,7 @@ let () =
       ~resolveAuth:(fun () -> raise (Auth.AuthError "not used by smaws-lwt"))
       ()
   in
-  let credentials = Smaws_lwt.Run.default ~getenv () in
+  let credentials = Smaws_lwt.Run.default ~getenv ~config () in
   let ctx = Smaws_lwt.make ~config ~credentials () in
   Fmt.pr "Region %s, FIPS %b, dual-stack %b (Lwt)@.@." region config.use_fips config.use_dual_stack;
   let report = report ~credentials ~config in

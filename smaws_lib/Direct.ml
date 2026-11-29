@@ -43,17 +43,22 @@ let request context operation input =
   |> Result.map (fun (response : _ Response.t) -> response.response)
   |> Result.map_error fst
 
-(** The default credential chain (environment, shared files, container endpoint, EC2 instance
-    metadata), cached and renewed before expiry, in the shape of {!Config.t.resolveAuth}: it raises
-    {!Auth.AuthError} when no source yields credentials. *)
-let default_credentials ?getenv context : unit -> Auth.t =
-  let provider = Run.default ?getenv ~now:Unix.time (transport context) in
+(** The default credential chain (environment, web identity, the [AWS_PROFILE] profile with
+    assume-role, SSO or credential_process, container endpoint, EC2 instance metadata), cached and
+    renewed before expiry, in the shape of {!Config.t.resolveAuth}: it raises {!Auth.AuthError} when
+    no source yields credentials. [mfa_token] supplies MFA codes for assume-role profiles. *)
+let default_credentials ?getenv ?mfa_token context : unit -> Auth.t =
+  let provider =
+    Run.default ?getenv ?mfa_token ~config:(Context.config context) ~now:Unix.time
+      (transport context)
+  in
   fun () ->
     match provider () with
     | Ok credentials -> credentials
     | Error message -> raise (Auth.AuthError message)
 
 (** [context] with its configuration's credentials taken from {!default_credentials}. *)
-let use_default_credentials ?getenv context =
+let use_default_credentials ?getenv ?mfa_token context =
   let config = Context.config context in
-  Context.with_config context { config with resolveAuth = default_credentials ?getenv context }
+  Context.with_config context
+    { config with resolveAuth = default_credentials ?getenv ?mfa_token context }

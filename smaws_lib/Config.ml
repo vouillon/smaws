@@ -60,10 +60,8 @@ let default_sts_use_global_endpoint () =
 (** Create a default configuration which derives the region and authorization from the environment
 *)
 let defaultConfig () =
-  let resolveRegion () =
-    let region = Sys.getenv_opt "AWS_DEFAULT_REGION" |> Option.value ~default:"us-east-1" in
-    region
-  in
+  (* AWS_REGION, AWS_DEFAULT_REGION, then the profile's region setting; us-east-1 otherwise. *)
+  let resolveRegion () = Credentials.region () |> Option.value ~default:"us-east-1" in
   let resolveAuth () =
     let auth = Auth.Environment.resolve () in
     auth

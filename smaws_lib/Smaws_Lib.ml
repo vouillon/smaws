@@ -15,6 +15,7 @@ module Service = Service
 module Endpoints = Endpoints
 module Sign = Sign
 module Credentials = Credentials
+module Sts = Sts
 module Operation = Operation
 module Runner = Runner
 module Direct = Direct

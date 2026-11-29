@@ -350,24 +350,4 @@ let operation ~(endpoint_params : 'input -> Endpoints.params)
       | Error (Xml.Parse.XmlParseError msg) ->
           Error (`XmlParseError msg, Response_record.make_metadata None))
   in
-  Operation.{ service; endpoint_params; serialize; parse }
-
-let request_with_metadata ~(endpoint_params : Endpoints.params) ~(action : string)
-    ~(xmlNamespace : string) ~(service : Service.descriptor) ~(context : _ Context.t)
-    ~(fields : (string * string list) list) ~(output_deserializer : Xmlm.input -> 'out)
-    ~(error_deserializer : Error.t -> body:string -> 'err) =
-  Direct.call context
-    (operation
-       ~endpoint_params:(fun _ -> endpoint_params)
-       ~input_serializer:Fun.id ~action ~xmlNamespace ~service ~output_deserializer
-       ~error_deserializer)
-    fields
-
-let request (type http_t) ~(endpoint_params : Endpoints.params) ~(action : string)
-    ~(xmlNamespace : string) ~(service : Service.descriptor) ~(context : http_t Context.t)
-    ~(fields : (string * string list) list) ~(output_deserializer : Xmlm.input -> 'out)
-    ~(error_deserializer : Error.t -> body:string -> 'err) =
-  request_with_metadata ~endpoint_params ~action ~xmlNamespace ~service ~context ~fields
-    ~output_deserializer ~error_deserializer
-  |> Result.map (fun { Response_record.response; _ } -> response)
-  |> Result.map_error (fun (error, _) -> error)
+  Operation.{ service; signed = true; endpoint_params; serialize; parse }
