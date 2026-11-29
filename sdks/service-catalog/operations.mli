@@ -1300,6 +1300,29 @@ module DescribePortfolioShares : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_portfolio_shares_input,
+      describe_portfolio_shares_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_portfolio_shares_input ->
+    ( describe_portfolio_shares_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a summary of each of the portfolio shares that were created for the specified \
@@ -2206,6 +2229,29 @@ module GetProvisionedProductOutputs : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_provisioned_product_outputs_input,
+      get_provisioned_product_outputs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_provisioned_product_outputs_input ->
+    ( get_provisioned_product_outputs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "This API takes either a [ProvisonedProductId] or a \
@@ -2309,6 +2355,29 @@ module ListAcceptedPortfolioShares : sig
       | `OperationNotSupportedException of operation_not_supported_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_accepted_portfolio_shares_input,
+      list_accepted_portfolio_shares_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `OperationNotSupportedException of operation_not_supported_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_accepted_portfolio_shares_input ->
+    ( list_accepted_portfolio_shares_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `OperationNotSupportedException of operation_not_supported_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all imported portfolios for which account-to-account shares were accepted by this \
@@ -2350,6 +2419,29 @@ module ListBudgetsForResource : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_budgets_for_resource_input,
+      list_budgets_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_budgets_for_resource_input ->
+    ( list_budgets_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists all the budgets associated to the specified resource."]
 
@@ -2387,6 +2479,29 @@ module ListConstraintsForPortfolio : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_constraints_for_portfolio_input,
+      list_constraints_for_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_constraints_for_portfolio_input ->
+    ( list_constraints_for_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists the constraints for the specified portfolio and product."]
 
@@ -2424,6 +2539,29 @@ module ListLaunchPaths : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_launch_paths_input,
+      list_launch_paths_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_launch_paths_input ->
+    ( list_launch_paths_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the paths to the specified product. A path describes how the user gets access to a \
@@ -2473,6 +2611,31 @@ module ListOrganizationPortfolioAccess : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_organization_portfolio_access_input,
+      list_organization_portfolio_access_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_organization_portfolio_access_input ->
+    ( list_organization_portfolio_access_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the organization nodes that have access to the specified portfolio. This API can only be \
@@ -2513,6 +2676,29 @@ module ListPortfolioAccess : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_portfolio_access_input,
+      list_portfolio_access_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_portfolio_access_input ->
+    ( list_portfolio_access_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the account IDs that have access to the specified portfolio.\n\n\
@@ -2549,6 +2735,27 @@ module ListPortfolios : sig
       | `InvalidParametersException of invalid_parameters_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_portfolios_input,
+      list_portfolios_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_portfolios_input ->
+    ( list_portfolios_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists all portfolios in the catalog."]
 
@@ -2586,6 +2793,29 @@ module ListPortfoliosForProduct : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_portfolios_for_product_input,
+      list_portfolios_for_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_portfolios_for_product_input ->
+    ( list_portfolios_for_product_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists all portfolios that the specified product is associated with."]
 
@@ -2623,6 +2853,29 @@ module ListPrincipalsForPortfolio : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_principals_for_portfolio_input,
+      list_principals_for_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_principals_for_portfolio_input ->
+    ( list_principals_for_portfolio_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all {!Types.type-principal_ar_n}s and corresponding {!Types.type-principal_type}s \
@@ -2737,6 +2990,29 @@ module ListProvisioningArtifactsForServiceAction : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_provisioning_artifacts_for_service_action_input,
+      list_provisioning_artifacts_for_service_action_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_provisioning_artifacts_for_service_action_input ->
+    ( list_provisioning_artifacts_for_service_action_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all provisioning artifacts (also known as versions) for the specified self-service action."]
@@ -2812,6 +3088,31 @@ module ListResourcesForTagOption : sig
       | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resources_for_tag_option_input,
+      list_resources_for_tag_option_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resources_for_tag_option_input ->
+    ( list_resources_for_tag_option_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists the resources associated with the specified TagOption."]
 
@@ -2845,6 +3146,27 @@ module ListServiceActions : sig
       | `InvalidParametersException of invalid_parameters_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_service_actions_input,
+      list_service_actions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_service_actions_input ->
+    ( list_service_actions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists all self-service actions."]
 
@@ -2882,6 +3204,29 @@ module ListServiceActionsForProvisioningArtifact : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_service_actions_for_provisioning_artifact_input,
+      list_service_actions_for_provisioning_artifact_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_service_actions_for_provisioning_artifact_input ->
+    ( list_service_actions_for_provisioning_artifact_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a paginated list of self-service actions associated with the specified Product ID and \
@@ -2961,6 +3306,29 @@ module ListTagOptions : sig
       | `TagOptionNotMigratedException of tag_option_not_migrated_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tag_options_input,
+      list_tag_options_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tag_options_input ->
+    ( list_tag_options_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `TagOptionNotMigratedException of tag_option_not_migrated_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists the specified TagOptions or all TagOptions."]
 
@@ -3226,6 +3594,27 @@ module SearchProducts : sig
       | `InvalidParametersException of invalid_parameters_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_products_input,
+      search_products_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_products_input ->
+    ( search_products_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets information about the products to which the caller has access."]
 
@@ -3263,6 +3652,29 @@ module SearchProductsAsAdmin : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_products_as_admin_input,
+      search_products_as_admin_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_products_as_admin_input ->
+    ( search_products_as_admin_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets information about the products for the specified portfolio or all products."]
 
@@ -3296,6 +3708,27 @@ module SearchProvisionedProducts : sig
       | `InvalidParametersException of invalid_parameters_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_provisioned_products_input,
+      search_provisioned_products_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_provisioned_products_input ->
+    ( search_provisioned_products_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParametersException of invalid_parameters_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets information about the provisioned products that meet the specified criteria."]
 

@@ -2337,6 +2337,40 @@ module DescribeClientAuthenticationSettings : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_client_authentication_settings_request,
+      describe_client_authentication_settings_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_client_authentication_settings_request ->
+    ( describe_client_authentication_settings_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_client_authentication_settings_result -> client_authentication_settings_info
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves information about the type of client authentication for the specified directory, if \
@@ -2446,6 +2480,38 @@ module DescribeDirectories : sig
       | `ServiceException of service_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_directories_request,
+      describe_directories_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_directories_request ->
+    ( describe_directories_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_directories_result -> directory_descriptions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Obtains information about the directories that belong to this account.\n\n\
@@ -2560,6 +2626,37 @@ module DescribeDomainControllers : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_domain_controllers_request,
+      describe_domain_controllers_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_domain_controllers_request ->
+    ( describe_domain_controllers_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Provides information about any domain controllers in your directory."]
 
@@ -2718,6 +2815,40 @@ module DescribeLDAPSSettings : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ldaps_settings_request,
+      describe_ldaps_settings_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ldaps_settings_request ->
+    ( describe_ldaps_settings_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_ldaps_settings_result -> ldaps_settings_info
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the status of LDAP security for the specified directory."]
 
@@ -2775,6 +2906,42 @@ module DescribeRegions : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_regions_request,
+      describe_regions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_regions_request ->
+    ( describe_regions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_regions_result -> regions_description
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides information about the Regions that are configured for multi-Region replication."]
@@ -2882,6 +3049,40 @@ module DescribeSharedDirectories : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_shared_directories_request,
+      describe_shared_directories_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_shared_directories_request ->
+    ( describe_shared_directories_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_shared_directories_result -> shared_directories
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns the shared directories in your account."]
 
@@ -2931,6 +3132,38 @@ module DescribeSnapshots : sig
       | `ServiceException of service_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_snapshots_request,
+      describe_snapshots_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_snapshots_request ->
+    ( describe_snapshots_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_snapshots_result -> snapshots
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Obtains information about the directory snapshots that belong to this account.\n\n\
@@ -2990,6 +3223,40 @@ module DescribeTrusts : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_trusts_request,
+      describe_trusts_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_trusts_request ->
+    ( describe_trusts_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_trusts_result -> trusts
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Obtains information about the trust relationships for this account.\n\n\
@@ -3046,6 +3313,40 @@ module DescribeUpdateDirectory : sig
       | `ServiceException of service_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_update_directory_request,
+      describe_update_directory_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_update_directory_request ->
+    ( describe_update_directory_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_update_directory_result -> update_activities
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the updates of a directory for a particular update type."]
 
@@ -3859,6 +4160,38 @@ module ListADAssessments : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_ad_assessments_request,
+      list_ad_assessments_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_ad_assessments_request ->
+    ( list_ad_assessments_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_ad_assessments_result -> assessments
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves a list of directory assessments for the specified directory or all assessments in \
@@ -3914,6 +4247,40 @@ module ListCertificates : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_certificates_request,
+      list_certificates_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_certificates_request ->
+    ( list_certificates_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_certificates_result -> certificates_info
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "For the specified directory, lists all the certificates registered for a secure LDAP or client \
@@ -3965,6 +4332,38 @@ module ListIpRoutes : sig
       | `ServiceException of service_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_ip_routes_request,
+      list_ip_routes_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_ip_routes_request ->
+    ( list_ip_routes_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_ip_routes_result -> ip_routes_info
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the address blocks that you have added to a directory."]
 
@@ -4010,6 +4409,36 @@ module ListLogSubscriptions : sig
       | `ServiceException of service_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_log_subscriptions_request,
+      list_log_subscriptions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ServiceException of service_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_log_subscriptions_request ->
+    ( list_log_subscriptions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ServiceException of service_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_log_subscriptions_result -> log_subscriptions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the active log subscriptions for the Amazon Web Services account."]
 
@@ -4055,6 +4484,36 @@ module ListSchemaExtensions : sig
       | `ServiceException of service_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_schema_extensions_request,
+      list_schema_extensions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ServiceException of service_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_schema_extensions_request ->
+    ( list_schema_extensions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ServiceException of service_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_schema_extensions_result -> schema_extensions_info
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all schema extensions applied to a Microsoft AD Directory."]
 
@@ -4104,6 +4563,38 @@ module ListTagsForResource : sig
       | `ServiceException of service_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_request ->
+    ( list_tags_for_resource_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `EntityDoesNotExistException of entity_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_for_resource_result -> tags
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all tags on a directory."]
 
@@ -5195,7 +5686,6 @@ end
   "Updates the trust that has been set up between your Managed Microsoft AD directory and an \
    self-managed Active Directory."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module VerifyTrust : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -5248,6 +5738,46 @@ end
    relationships.\n\n\
   \ This action verifies a trust relationship between your Managed Microsoft AD directory and an \
    external domain."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val hybrid_ad_updated :
+    ( describe_hybrid_ad_update_request,
+      describe_hybrid_ad_update_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClientException of client_exception
+      | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServiceException of service_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_hybrid_ad_updated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_hybrid_ad_update_request ->
+    ( ( describe_hybrid_ad_update_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `ClientException of client_exception
+         | `DirectoryDoesNotExistException of directory_does_not_exist_exception
+         | `InvalidNextTokenException of invalid_next_token_exception
+         | `InvalidParameterException of invalid_parameter_exception
+         | `ServiceException of service_exception
+         | `UnsupportedOperationException of unsupported_operation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_hybrid_ad_update_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [HybridADUpdated] waiter: polls {!module-DescribeHybridADUpdate}, waiting between 120 s \
+     and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

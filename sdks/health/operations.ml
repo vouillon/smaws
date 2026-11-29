@@ -31,6 +31,26 @@ module DescribeAffectedAccountsForOrganization = struct
   let request_with_metadata context (request : describe_affected_accounts_for_organization_request)
       =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_affected_accounts_for_organization_request)
+          (output : describe_affected_accounts_for_organization_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_affected_accounts_for_organization_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_affected_accounts_for_organization_response) =
+    match output.affected_accounts with Some items -> items | None -> []
 end
 
 module DescribeAffectedEntities = struct
@@ -64,6 +84,26 @@ module DescribeAffectedEntities = struct
 
   let request_with_metadata context (request : describe_affected_entities_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_affected_entities_request)
+          (output : describe_affected_entities_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_affected_entities_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_affected_entities_response) =
+    match output.entities with Some items -> items | None -> []
 end
 
 module DescribeAffectedEntitiesForOrganization = struct
@@ -99,6 +139,26 @@ module DescribeAffectedEntitiesForOrganization = struct
   let request_with_metadata context (request : describe_affected_entities_for_organization_request)
       =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_affected_entities_for_organization_request)
+          (output : describe_affected_entities_for_organization_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_affected_entities_for_organization_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_affected_entities_for_organization_response) =
+    match output.entities with Some items -> items | None -> []
 end
 
 module DescribeEntityAggregates = struct
@@ -179,6 +239,26 @@ module DescribeEventAggregates = struct
 
   let request_with_metadata context (request : describe_event_aggregates_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_event_aggregates_request)
+          (output : describe_event_aggregates_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_event_aggregates_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_event_aggregates_response) =
+    match output.event_aggregates with Some items -> items | None -> []
 end
 
 module DescribeEventDetails = struct
@@ -273,6 +353,24 @@ module DescribeEventTypes = struct
 
   let request_with_metadata context (request : describe_event_types_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_event_types_request) (output : describe_event_types_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_event_types_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_event_types_response) =
+    match output.event_types with Some items -> items | None -> []
 end
 
 module DescribeEvents = struct
@@ -305,6 +403,24 @@ module DescribeEvents = struct
 
   let request_with_metadata context (request : describe_events_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_events_request) (output : describe_events_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_events_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_events_response) =
+    match output.events with Some items -> items | None -> []
 end
 
 module DescribeEventsForOrganization = struct
@@ -338,6 +454,26 @@ module DescribeEventsForOrganization = struct
 
   let request_with_metadata context (request : describe_events_for_organization_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_events_for_organization_request)
+          (output : describe_events_for_organization_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_events_for_organization_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_events_for_organization_response) =
+    match output.events with Some items -> items | None -> []
 end
 
 module DescribeHealthServiceStatusForOrganization = struct

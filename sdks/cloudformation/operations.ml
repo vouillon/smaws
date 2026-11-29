@@ -830,6 +830,24 @@ module DescribeAccountLimits = struct
 
   let request_with_metadata context (request : describe_account_limits_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_account_limits_input) (output : describe_account_limits_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { next_token = Some token });
+    }
+
+  let pages context (input : describe_account_limits_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_account_limits_output) =
+    match output.account_limits with Some items -> items | None -> []
 end
 
 module DescribeChangeSet = struct
@@ -862,6 +880,24 @@ module DescribeChangeSet = struct
 
   let request_with_metadata context (request : describe_change_set_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_change_set_input) (output : describe_change_set_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_change_set_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_change_set_output) =
+    match output.changes with Some items -> items | None -> []
 end
 
 module DescribeChangeSetHooks = struct
@@ -915,6 +951,23 @@ module DescribeEvents = struct
 
   let request_with_metadata context (request : describe_events_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_events_input) (output : describe_events_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_events_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_events_output) =
+    match output.operation_events with Some items -> items | None -> []
 end
 
 module DescribeGeneratedTemplate = struct
@@ -1097,6 +1150,24 @@ module DescribeStackEvents = struct
 
   let request_with_metadata context (request : describe_stack_events_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_stack_events_input) (output : describe_stack_events_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_stack_events_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_stack_events_output) =
+    match output.stack_events with Some items -> items | None -> []
 end
 
 module DescribeStackInstance = struct
@@ -1215,6 +1286,23 @@ module DescribeStackResourceDrifts = struct
 
   let request_with_metadata context (request : describe_stack_resource_drifts_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_stack_resource_drifts_input)
+          (output : describe_stack_resource_drifts_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_stack_resource_drifts_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeStackResources = struct
@@ -1329,6 +1417,23 @@ module DescribeStacks = struct
 
   let request_with_metadata context (request : describe_stacks_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_stacks_input) (output : describe_stacks_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_stacks_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_stacks_output) =
+    match output.stacks with Some items -> items | None -> []
 end
 
 module DescribeType = struct
@@ -1842,6 +1947,24 @@ module ListChangeSets = struct
 
   let request_with_metadata context (request : list_change_sets_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_change_sets_input) (output : list_change_sets_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_change_sets_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_change_sets_output) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module ListExports = struct
@@ -1863,6 +1986,23 @@ module ListExports = struct
 
   let request_with_metadata context (request : list_exports_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_exports_input) (output : list_exports_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { next_token = Some token });
+    }
+
+  let pages context (input : list_exports_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_exports_output) =
+    match output.exports with Some items -> items | None -> []
 end
 
 module ListGeneratedTemplates = struct
@@ -1885,6 +2025,24 @@ module ListGeneratedTemplates = struct
 
   let request_with_metadata context (request : list_generated_templates_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_generated_templates_input) (output : list_generated_templates_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_generated_templates_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_generated_templates_output) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module ListHookResults = struct
@@ -1937,6 +2095,23 @@ module ListImports = struct
 
   let request_with_metadata context (request : list_imports_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_imports_input) (output : list_imports_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_imports_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_imports_output) =
+    match output.imports with Some items -> items | None -> []
 end
 
 module ListResourceScanRelatedResources = struct
@@ -1979,6 +2154,26 @@ module ListResourceScanRelatedResources = struct
 
   let request_with_metadata context (request : list_resource_scan_related_resources_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_resource_scan_related_resources_input)
+          (output : list_resource_scan_related_resources_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_resource_scan_related_resources_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_resource_scan_related_resources_output) =
+    match output.related_resources with Some items -> items | None -> []
 end
 
 module ListResourceScanResources = struct
@@ -2021,6 +2216,26 @@ module ListResourceScanResources = struct
 
   let request_with_metadata context (request : list_resource_scan_resources_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_resource_scan_resources_input)
+          (output : list_resource_scan_resources_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_resource_scan_resources_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_resource_scan_resources_output) =
+    match output.resources with Some items -> items | None -> []
 end
 
 module ListResourceScans = struct
@@ -2043,6 +2258,24 @@ module ListResourceScans = struct
 
   let request_with_metadata context (request : list_resource_scans_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_resource_scans_input) (output : list_resource_scans_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_resource_scans_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_resource_scans_output) =
+    match output.resource_scan_summaries with Some items -> items | None -> []
 end
 
 module ListStackInstanceResourceDrifts = struct
@@ -2124,6 +2357,24 @@ module ListStackInstances = struct
 
   let request_with_metadata context (request : list_stack_instances_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_stack_instances_input) (output : list_stack_instances_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_stack_instances_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_stack_instances_output) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module ListStackRefactorActions = struct
@@ -2146,6 +2397,26 @@ module ListStackRefactorActions = struct
 
   let request_with_metadata context (request : list_stack_refactor_actions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_stack_refactor_actions_input)
+          (output : list_stack_refactor_actions_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_stack_refactor_actions_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_stack_refactor_actions_output) =
+    match Some output.stack_refactor_actions with Some items -> items | None -> []
 end
 
 module ListStackRefactors = struct
@@ -2168,6 +2439,24 @@ module ListStackRefactors = struct
 
   let request_with_metadata context (request : list_stack_refactors_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_stack_refactors_input) (output : list_stack_refactors_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_stack_refactors_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_stack_refactors_output) =
+    match Some output.stack_refactor_summaries with Some items -> items | None -> []
 end
 
 module ListStackResources = struct
@@ -2190,6 +2479,24 @@ module ListStackResources = struct
 
   let request_with_metadata context (request : list_stack_resources_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_stack_resources_input) (output : list_stack_resources_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_stack_resources_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_stack_resources_output) =
+    match output.stack_resource_summaries with Some items -> items | None -> []
 end
 
 module ListStackSetAutoDeploymentTargets = struct
@@ -2262,6 +2569,26 @@ module ListStackSetOperationResults = struct
 
   let request_with_metadata context (request : list_stack_set_operation_results_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_stack_set_operation_results_input)
+          (output : list_stack_set_operation_results_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_stack_set_operation_results_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_stack_set_operation_results_output) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module ListStackSetOperations = struct
@@ -2294,6 +2621,26 @@ module ListStackSetOperations = struct
 
   let request_with_metadata context (request : list_stack_set_operations_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_stack_set_operations_input)
+          (output : list_stack_set_operations_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_stack_set_operations_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_stack_set_operations_output) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module ListStackSets = struct
@@ -2315,6 +2662,23 @@ module ListStackSets = struct
 
   let request_with_metadata context (request : list_stack_sets_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_stack_sets_input) (output : list_stack_sets_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_stack_sets_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_stack_sets_output) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module ListStacks = struct
@@ -2335,6 +2699,23 @@ module ListStacks = struct
 
   let request_with_metadata context (request : list_stacks_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_stacks_input) (output : list_stacks_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_stacks_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_stacks_output) =
+    match output.stack_summaries with Some items -> items | None -> []
 end
 
 module ListTypeRegistrations = struct
@@ -2367,6 +2748,21 @@ module ListTypeRegistrations = struct
 
   let request_with_metadata context (request : list_type_registrations_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_type_registrations_input) (output : list_type_registrations_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_type_registrations_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListTypeVersions = struct
@@ -2398,6 +2794,21 @@ module ListTypeVersions = struct
 
   let request_with_metadata context (request : list_type_versions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_type_versions_input) (output : list_type_versions_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_type_versions_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListTypes = struct
@@ -2428,6 +2839,23 @@ module ListTypes = struct
 
   let request_with_metadata context (request : list_types_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_types_input) (output : list_types_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_types_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_types_output) =
+    match output.type_summaries with Some items -> items | None -> []
 end
 
 module PublishType = struct
@@ -3134,4 +3562,1384 @@ module ValidateTemplate = struct
 
   let request_with_metadata context (request : validate_template_input) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_describe_change_set_output (x : describe_change_set_output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "DeploymentConfig",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployment_config v)
+            x.deployment_config );
+        ( "DeploymentMode",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployment_mode v)
+            x.deployment_mode );
+        ( "ImportExistingResources",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Bool v)
+            x.import_existing_resources );
+        ( "OnStackFailure",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_on_stack_failure v)
+            x.on_stack_failure );
+        ( "RootChangeSetId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.root_change_set_id );
+        ( "ParentChangeSetId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.parent_change_set_id );
+        ( "IncludeNestedStacks",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Bool v)
+            x.include_nested_stacks );
+        ( "NextToken",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
+        ("Changes", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_changes v) x.changes);
+        ("Tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tags v) x.tags);
+        ( "Capabilities",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_capabilities v) x.capabilities );
+        ( "RollbackConfiguration",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_rollback_configuration v)
+            x.rollback_configuration );
+        ( "NotificationARNs",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_notification_ar_ns v)
+            x.notification_ar_ns );
+        ( "StackDriftStatus",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_stack_drift_status v)
+            x.stack_drift_status );
+        ( "StatusReason",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_reason
+        );
+        ( "Status",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_change_set_status v) x.status );
+        ( "ExecutionStatus",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_execution_status v)
+            x.execution_status );
+        ( "CreationTime",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.creation_time );
+        ( "Parameters",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_parameters v) x.parameters );
+        ( "Description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ( "StackName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.stack_name );
+        ( "StackId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.stack_id );
+        ( "ChangeSetId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.change_set_id
+        );
+        ( "ChangeSetName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.change_set_name );
+      ]
+
+  and jmespath_of_deployment_config (x : deployment_config) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "DisableRollback",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.disable_rollback
+        );
+        ( "Mode",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_deployment_config_mode v) x.mode
+        );
+      ]
+
+  and jmespath_of_deployment_config_mode (x : deployment_config_mode) =
+    Smaws_Lib.Jmespath.String
+      (match x with EXPRESS -> "EXPRESS" | STANDARD -> "STANDARD" | Unknown_value v -> v)
+
+  and jmespath_of_deployment_mode (x : deployment_mode) =
+    Smaws_Lib.Jmespath.String (match x with REVERT_DRIFT -> "REVERT_DRIFT" | Unknown_value v -> v)
+
+  and jmespath_of_on_stack_failure (x : on_stack_failure) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | DELETE -> "DELETE"
+      | ROLLBACK -> "ROLLBACK"
+      | DO_NOTHING -> "DO_NOTHING"
+      | Unknown_value v -> v)
+
+  and jmespath_of_changes (x : changes) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_change v) x)
+
+  and jmespath_of_change (x : change) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "ResourceChange",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_resource_change v)
+            x.resource_change );
+        ( "HookInvocationCount",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.hook_invocation_count );
+        ("Type", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_change_type v) x.type_);
+      ]
+
+  and jmespath_of_resource_change (x : resource_change) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "PreviousDeploymentContext",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.previous_deployment_context );
+        ( "AfterContext",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.after_context
+        );
+        ( "BeforeContext",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.before_context
+        );
+        ( "ModuleInfo",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_module_info v) x.module_info );
+        ( "ChangeSetId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.change_set_id
+        );
+        ( "Details",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_resource_change_details v)
+            x.details );
+        ( "ResourceDriftIgnoredAttributes",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_resource_drift_ignored_attributes v)
+            x.resource_drift_ignored_attributes );
+        ( "ResourceDriftStatus",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_stack_resource_drift_status v)
+            x.resource_drift_status );
+        ("Scope", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_scope v) x.scope);
+        ( "Replacement",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_replacement v) x.replacement );
+        ( "ResourceType",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.resource_type
+        );
+        ( "PhysicalResourceId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.physical_resource_id );
+        ( "LogicalResourceId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.logical_resource_id );
+        ( "Action",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_change_action v) x.action );
+        ( "PolicyAction",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_policy_action v) x.policy_action
+        );
+      ]
+
+  and jmespath_of_module_info (x : module_info) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "LogicalIdHierarchy",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.logical_id_hierarchy );
+        ( "TypeHierarchy",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.type_hierarchy
+        );
+      ]
+
+  and jmespath_of_resource_change_details (x : resource_change_details) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_resource_change_detail v) x)
+
+  and jmespath_of_resource_change_detail (x : resource_change_detail) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "CausingEntity",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.causing_entity
+        );
+        ( "ChangeSource",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_change_source v) x.change_source
+        );
+        ( "Evaluation",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_evaluation_type v) x.evaluation
+        );
+        ( "Target",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_resource_target_definition v)
+            x.target );
+      ]
+
+  and jmespath_of_change_source (x : change_source) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | NoModification -> "NoModification"
+      | Automatic -> "Automatic"
+      | DirectModification -> "DirectModification"
+      | ResourceAttribute -> "ResourceAttribute"
+      | ParameterReference -> "ParameterReference"
+      | ResourceReference -> "ResourceReference"
+      | Unknown_value v -> v)
+
+  and jmespath_of_evaluation_type (x : evaluation_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with Dynamic -> "Dynamic" | Static -> "Static" | Unknown_value v -> v)
+
+  and jmespath_of_resource_target_definition (x : resource_target_definition) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "AttributeChangeType",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_attribute_change_type v)
+            x.attribute_change_type );
+        ( "Drift",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_live_resource_drift v) x.drift );
+        ( "AfterValueFrom",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_after_value_from v)
+            x.after_value_from );
+        ( "BeforeValueFrom",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_before_value_from v)
+            x.before_value_from );
+        ( "AfterValue",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.after_value );
+        ( "BeforeValue",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.before_value
+        );
+        ("Path", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.path);
+        ( "RequiresRecreation",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_requires_recreation v)
+            x.requires_recreation );
+        ("Name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name);
+        ( "Attribute",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_resource_attribute v) x.attribute
+        );
+      ]
+
+  and jmespath_of_attribute_change_type (x : attribute_change_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | SyncWithActual -> "SyncWithActual"
+      | Modify -> "Modify"
+      | Remove -> "Remove"
+      | Add -> "Add"
+      | Unknown_value v -> v)
+
+  and jmespath_of_live_resource_drift (x : live_resource_drift) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "DriftDetectionTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.drift_detection_timestamp );
+        ( "ActualValue",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.actual_value
+        );
+        ( "PreviousValue",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.previous_value
+        );
+      ]
+
+  and jmespath_of_after_value_from (x : after_value_from) =
+    Smaws_Lib.Jmespath.String (match x with TEMPLATE -> "TEMPLATE" | Unknown_value v -> v)
+
+  and jmespath_of_before_value_from (x : before_value_from) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | ACTUAL_STATE -> "ACTUAL_STATE"
+      | PREVIOUS_DEPLOYMENT_STATE -> "PREVIOUS_DEPLOYMENT_STATE"
+      | Unknown_value v -> v)
+
+  and jmespath_of_requires_recreation (x : requires_recreation) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | Always -> "Always"
+      | Conditionally -> "Conditionally"
+      | Never -> "Never"
+      | Unknown_value v -> v)
+
+  and jmespath_of_resource_attribute (x : resource_attribute) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | Tags -> "Tags"
+      | UpdateReplacePolicy -> "UpdateReplacePolicy"
+      | DeletionPolicy -> "DeletionPolicy"
+      | UpdatePolicy -> "UpdatePolicy"
+      | CreationPolicy -> "CreationPolicy"
+      | Metadata -> "Metadata"
+      | Properties -> "Properties"
+      | Unknown_value v -> v)
+
+  and jmespath_of_resource_drift_ignored_attributes (x : resource_drift_ignored_attributes) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_resource_drift_ignored_attribute v) x)
+
+  and jmespath_of_resource_drift_ignored_attribute (x : resource_drift_ignored_attribute) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Reason",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_drift_ignored_reason v) x.reason
+        );
+        ("Path", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.path);
+      ]
+
+  and jmespath_of_drift_ignored_reason (x : drift_ignored_reason) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | WRITE_ONLY_PROPERTY -> "WRITE_ONLY_PROPERTY"
+      | MANAGED_BY_AWS -> "MANAGED_BY_AWS"
+      | Unknown_value v -> v)
+
+  and jmespath_of_stack_resource_drift_status (x : stack_resource_drift_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | UNSUPPORTED -> "UNSUPPORTED"
+      | UNKNOWN -> "UNKNOWN"
+      | NOT_CHECKED -> "NOT_CHECKED"
+      | DELETED -> "DELETED"
+      | MODIFIED -> "MODIFIED"
+      | IN_SYNC -> "IN_SYNC"
+      | Unknown_value v -> v)
+
+  and jmespath_of_scope (x : scope) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_resource_attribute v) x)
+
+  and jmespath_of_replacement (x : replacement) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | Conditional -> "Conditional"
+      | False -> "False"
+      | True -> "True"
+      | Unknown_value v -> v)
+
+  and jmespath_of_change_action (x : change_action) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | SyncWithActual -> "SyncWithActual"
+      | Dynamic -> "Dynamic"
+      | Import -> "Import"
+      | Remove -> "Remove"
+      | Modify -> "Modify"
+      | Add -> "Add"
+      | Unknown_value v -> v)
+
+  and jmespath_of_policy_action (x : policy_action) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | ReplaceAndSnapshot -> "ReplaceAndSnapshot"
+      | ReplaceAndRetain -> "ReplaceAndRetain"
+      | ReplaceAndDelete -> "ReplaceAndDelete"
+      | Snapshot -> "Snapshot"
+      | Retain -> "Retain"
+      | Delete -> "Delete"
+      | Unknown_value v -> v)
+
+  and jmespath_of_change_type (x : change_type) =
+    Smaws_Lib.Jmespath.String (match x with Resource -> "Resource" | Unknown_value v -> v)
+
+  and jmespath_of_tags (x : tags) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_tag v) x)
+
+  and jmespath_of_tag (x : tag) =
+    Smaws_Lib.Jmespath.Object
+      [ ("Value", Smaws_Lib.Jmespath.String x.value); ("Key", Smaws_Lib.Jmespath.String x.key) ]
+
+  and jmespath_of_capabilities (x : capabilities) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_capability v) x)
+
+  and jmespath_of_capability (x : capability) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | CAPABILITY_AUTO_EXPAND -> "CAPABILITY_AUTO_EXPAND"
+      | CAPABILITY_NAMED_IAM -> "CAPABILITY_NAMED_IAM"
+      | CAPABILITY_IAM -> "CAPABILITY_IAM"
+      | Unknown_value v -> v)
+
+  and jmespath_of_rollback_configuration (x : rollback_configuration) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "MonitoringTimeInMinutes",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.monitoring_time_in_minutes );
+        ( "RollbackTriggers",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_rollback_triggers v)
+            x.rollback_triggers );
+      ]
+
+  and jmespath_of_rollback_triggers (x : rollback_triggers) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_rollback_trigger v) x)
+
+  and jmespath_of_rollback_trigger (x : rollback_trigger) =
+    Smaws_Lib.Jmespath.Object
+      [ ("Type", Smaws_Lib.Jmespath.String x.type_); ("Arn", Smaws_Lib.Jmespath.String x.arn) ]
+
+  and jmespath_of_notification_ar_ns (x : notification_ar_ns) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_stack_drift_status (x : stack_drift_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | NOT_CHECKED -> "NOT_CHECKED"
+      | UNKNOWN -> "UNKNOWN"
+      | IN_SYNC -> "IN_SYNC"
+      | DRIFTED -> "DRIFTED"
+      | Unknown_value v -> v)
+
+  and jmespath_of_change_set_status (x : change_set_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | FAILED -> "FAILED"
+      | DELETE_FAILED -> "DELETE_FAILED"
+      | DELETE_COMPLETE -> "DELETE_COMPLETE"
+      | DELETE_IN_PROGRESS -> "DELETE_IN_PROGRESS"
+      | DELETE_PENDING -> "DELETE_PENDING"
+      | CREATE_COMPLETE -> "CREATE_COMPLETE"
+      | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS"
+      | CREATE_PENDING -> "CREATE_PENDING"
+      | Unknown_value v -> v)
+
+  and jmespath_of_execution_status (x : execution_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | OBSOLETE -> "OBSOLETE"
+      | EXECUTE_FAILED -> "EXECUTE_FAILED"
+      | EXECUTE_COMPLETE -> "EXECUTE_COMPLETE"
+      | EXECUTE_IN_PROGRESS -> "EXECUTE_IN_PROGRESS"
+      | AVAILABLE -> "AVAILABLE"
+      | UNAVAILABLE -> "UNAVAILABLE"
+      | Unknown_value v -> v)
+
+  and jmespath_of_parameters (x : parameters) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_parameter v) x)
+
+  and jmespath_of_parameter (x : parameter) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "ResolvedValue",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.resolved_value
+        );
+        ( "UsePreviousValue",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Bool v)
+            x.use_previous_value );
+        ( "ParameterValue",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.parameter_value );
+        ( "ParameterKey",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.parameter_key
+        );
+      ]
+
+  and jmespath_of_describe_stack_refactor_output (x : describe_stack_refactor_output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "StatusReason",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_reason
+        );
+        ( "Status",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_stack_refactor_status v) x.status
+        );
+        ( "ExecutionStatusReason",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.execution_status_reason );
+        ( "ExecutionStatus",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_stack_refactor_execution_status v)
+            x.execution_status );
+        ( "StackIds",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_stack_ids v) x.stack_ids );
+        ( "StackRefactorId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.stack_refactor_id );
+        ( "Description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+      ]
+
+  and jmespath_of_stack_refactor_status (x : stack_refactor_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | DELETE_FAILED -> "DELETE_FAILED"
+      | DELETE_COMPLETE -> "DELETE_COMPLETE"
+      | DELETE_IN_PROGRESS -> "DELETE_IN_PROGRESS"
+      | CREATE_FAILED -> "CREATE_FAILED"
+      | CREATE_COMPLETE -> "CREATE_COMPLETE"
+      | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS"
+      | Unknown_value v -> v)
+
+  and jmespath_of_stack_refactor_execution_status (x : stack_refactor_execution_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | ROLLBACK_FAILED -> "ROLLBACK_FAILED"
+      | ROLLBACK_COMPLETE -> "ROLLBACK_COMPLETE"
+      | ROLLBACK_IN_PROGRESS -> "ROLLBACK_IN_PROGRESS"
+      | EXECUTE_FAILED -> "EXECUTE_FAILED"
+      | EXECUTE_COMPLETE -> "EXECUTE_COMPLETE"
+      | EXECUTE_IN_PROGRESS -> "EXECUTE_IN_PROGRESS"
+      | OBSOLETE -> "OBSOLETE"
+      | AVAILABLE -> "AVAILABLE"
+      | UNAVAILABLE -> "UNAVAILABLE"
+      | Unknown_value v -> v)
+
+  and jmespath_of_stack_ids (x : stack_ids) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_describe_stacks_output (x : describe_stacks_output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "NextToken",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
+        ("Stacks", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_stacks v) x.stacks);
+      ]
+
+  and jmespath_of_stacks (x : stacks) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_stack v) x)
+
+  and jmespath_of_stack (x : stack) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "LastOperations",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_last_operations v)
+            x.last_operations );
+        ( "DetailedStatus",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_detailed_status v)
+            x.detailed_status );
+        ( "DeletionMode",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_deletion_mode v) x.deletion_mode
+        );
+        ( "RetainExceptOnCreate",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Bool v)
+            x.retain_except_on_create );
+        ( "DriftInformation",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_stack_drift_information v)
+            x.drift_information );
+        ( "RootId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.root_id );
+        ( "ParentId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.parent_id );
+        ( "EnableTerminationProtection",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Bool v)
+            x.enable_termination_protection );
+        ("Tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tags v) x.tags);
+        ( "RoleARN",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.role_ar_n );
+        ("Outputs", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_outputs v) x.outputs);
+        ( "Capabilities",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_capabilities v) x.capabilities );
+        ( "TimeoutInMinutes",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.timeout_in_minutes );
+        ( "NotificationARNs",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_notification_ar_ns v)
+            x.notification_ar_ns );
+        ( "DeploymentConfig",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployment_config v)
+            x.deployment_config );
+        ( "DisableRollback",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.disable_rollback
+        );
+        ( "StackStatusReason",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.stack_status_reason );
+        ("StackStatus", jmespath_of_stack_status x.stack_status);
+        ( "RollbackConfiguration",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_rollback_configuration v)
+            x.rollback_configuration );
+        ( "LastUpdatedTime",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.last_updated_time );
+        ( "DeletionTime",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.deletion_time );
+        ("CreationTime", Smaws_Lib.Waiter.Convert.of_timestamp x.creation_time);
+        ( "Parameters",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_parameters v) x.parameters );
+        ( "Description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ( "ChangeSetId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.change_set_id
+        );
+        ("StackName", Smaws_Lib.Jmespath.String x.stack_name);
+        ( "StackId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.stack_id );
+      ]
+
+  and jmespath_of_last_operations (x : last_operations) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_operation_entry v) x)
+
+  and jmespath_of_operation_entry (x : operation_entry) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "OperationId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.operation_id
+        );
+        ( "OperationType",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_operation_type v)
+            x.operation_type );
+      ]
+
+  and jmespath_of_operation_type (x : operation_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | CREATE_CHANGESET -> "CREATE_CHANGESET"
+      | ROLLBACK -> "ROLLBACK"
+      | CONTINUE_ROLLBACK -> "CONTINUE_ROLLBACK"
+      | DELETE_STACK -> "DELETE_STACK"
+      | UPDATE_STACK -> "UPDATE_STACK"
+      | CREATE_STACK -> "CREATE_STACK"
+      | Unknown_value v -> v)
+
+  and jmespath_of_detailed_status (x : detailed_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | VALIDATION_FAILED -> "VALIDATION_FAILED"
+      | CONFIGURATION_COMPLETE -> "CONFIGURATION_COMPLETE"
+      | Unknown_value v -> v)
+
+  and jmespath_of_deletion_mode (x : deletion_mode) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | FORCE_DELETE_STACK -> "FORCE_DELETE_STACK"
+      | STANDARD -> "STANDARD"
+      | Unknown_value v -> v)
+
+  and jmespath_of_stack_drift_information (x : stack_drift_information) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "LastCheckTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.last_check_timestamp );
+        ("StackDriftStatus", jmespath_of_stack_drift_status x.stack_drift_status);
+      ]
+
+  and jmespath_of_outputs (x : outputs) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_output v) x)
+
+  and jmespath_of_output (x : output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "ExportName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.export_name );
+        ( "Description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ( "OutputValue",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.output_value
+        );
+        ( "OutputKey",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.output_key );
+      ]
+
+  and jmespath_of_stack_status (x : stack_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | IMPORT_ROLLBACK_COMPLETE -> "IMPORT_ROLLBACK_COMPLETE"
+      | IMPORT_ROLLBACK_FAILED -> "IMPORT_ROLLBACK_FAILED"
+      | IMPORT_ROLLBACK_IN_PROGRESS -> "IMPORT_ROLLBACK_IN_PROGRESS"
+      | IMPORT_COMPLETE -> "IMPORT_COMPLETE"
+      | IMPORT_IN_PROGRESS -> "IMPORT_IN_PROGRESS"
+      | REVIEW_IN_PROGRESS -> "REVIEW_IN_PROGRESS"
+      | UPDATE_ROLLBACK_COMPLETE -> "UPDATE_ROLLBACK_COMPLETE"
+      | UPDATE_ROLLBACK_COMPLETE_CLEANUP_IN_PROGRESS ->
+          "UPDATE_ROLLBACK_COMPLETE_CLEANUP_IN_PROGRESS"
+      | UPDATE_ROLLBACK_FAILED -> "UPDATE_ROLLBACK_FAILED"
+      | UPDATE_ROLLBACK_IN_PROGRESS -> "UPDATE_ROLLBACK_IN_PROGRESS"
+      | UPDATE_FAILED -> "UPDATE_FAILED"
+      | UPDATE_COMPLETE -> "UPDATE_COMPLETE"
+      | UPDATE_COMPLETE_CLEANUP_IN_PROGRESS -> "UPDATE_COMPLETE_CLEANUP_IN_PROGRESS"
+      | UPDATE_IN_PROGRESS -> "UPDATE_IN_PROGRESS"
+      | DELETE_COMPLETE -> "DELETE_COMPLETE"
+      | DELETE_FAILED -> "DELETE_FAILED"
+      | DELETE_IN_PROGRESS -> "DELETE_IN_PROGRESS"
+      | ROLLBACK_COMPLETE -> "ROLLBACK_COMPLETE"
+      | ROLLBACK_FAILED -> "ROLLBACK_FAILED"
+      | ROLLBACK_IN_PROGRESS -> "ROLLBACK_IN_PROGRESS"
+      | CREATE_COMPLETE -> "CREATE_COMPLETE"
+      | CREATE_FAILED -> "CREATE_FAILED"
+      | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS"
+      | Unknown_value v -> v)
+
+  and jmespath_of_describe_type_registration_output (x : describe_type_registration_output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "TypeVersionArn",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.type_version_arn );
+        ( "TypeArn",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.type_arn );
+        ( "Description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ( "ProgressStatus",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_registration_status v)
+            x.progress_status );
+      ]
+
+  and jmespath_of_registration_status (x : registration_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | FAILED -> "FAILED"
+      | IN_PROGRESS -> "IN_PROGRESS"
+      | COMPLETE -> "COMPLETE"
+      | Unknown_value v -> v)
+
+  let change_set_create_complete =
+    {
+      Smaws_Lib.Waiter.name = "ChangeSetCreateComplete";
+      operation = DescribeChangeSet.operation;
+      to_jmespath = jmespath_of_describe_change_set_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Status";
+                  expected = "CREATE_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Status";
+                  expected = "FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher = Smaws_Lib.Waiter.Error_type "ValidationError";
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_change_set_create_complete context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait change_set_create_complete input
+
+  let stack_refactor_create_complete =
+    {
+      Smaws_Lib.Waiter.name = "StackRefactorCreateComplete";
+      operation = DescribeStackRefactor.operation;
+      to_jmespath = jmespath_of_describe_stack_refactor_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Status";
+                  expected = "CREATE_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Status";
+                  expected = "CREATE_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher = Smaws_Lib.Waiter.Error_type "ValidationError";
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 120.;
+    }
+
+  let wait_until_stack_refactor_create_complete context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait stack_refactor_create_complete input
+
+  let stack_refactor_execute_complete =
+    {
+      Smaws_Lib.Waiter.name = "StackRefactorExecuteComplete";
+      operation = DescribeStackRefactor.operation;
+      to_jmespath = jmespath_of_describe_stack_refactor_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ExecutionStatus";
+                  expected = "EXECUTE_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ExecutionStatus";
+                  expected = "EXECUTE_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ExecutionStatus";
+                  expected = "ROLLBACK_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher = Smaws_Lib.Waiter.Error_type "ValidationError";
+          };
+        ];
+      min_delay = 15.;
+      max_delay = 120.;
+    }
+
+  let wait_until_stack_refactor_execute_complete context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait stack_refactor_execute_complete input
+
+  let stack_create_complete =
+    {
+      Smaws_Lib.Waiter.name = "StackCreateComplete";
+      operation = DescribeStacks.operation;
+      to_jmespath = jmespath_of_describe_stacks_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "CREATE_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_IN_PROGRESS";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_COMPLETE_CLEANUP_IN_PROGRESS";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_FAILED";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_ROLLBACK_IN_PROGRESS";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_ROLLBACK_FAILED";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_ROLLBACK_COMPLETE_CLEANUP_IN_PROGRESS";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_ROLLBACK_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "CREATE_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "DELETE_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "DELETE_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "ROLLBACK_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "ROLLBACK_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher = Smaws_Lib.Waiter.Error_type "ValidationError";
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_stack_create_complete context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait stack_create_complete input
+
+  let stack_delete_complete =
+    {
+      Smaws_Lib.Waiter.name = "StackDeleteComplete";
+      operation = DescribeStacks.operation;
+      to_jmespath = jmespath_of_describe_stacks_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "DELETE_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher = Smaws_Lib.Waiter.Error_type "ValidationError";
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "DELETE_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "CREATE_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "ROLLBACK_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_ROLLBACK_IN_PROGRESS";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_ROLLBACK_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_ROLLBACK_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_stack_delete_complete context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait stack_delete_complete input
+
+  let stack_exists =
+    {
+      Smaws_Lib.Waiter.name = "StackExists";
+      operation = DescribeStacks.operation;
+      to_jmespath = (fun _ -> Smaws_Lib.Jmespath.Null);
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher = Smaws_Lib.Waiter.Succeeded true;
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Retry;
+            matcher = Smaws_Lib.Waiter.Error_type "ValidationError";
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 120.;
+    }
+
+  let wait_until_stack_exists context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait stack_exists input
+
+  let stack_import_complete =
+    {
+      Smaws_Lib.Waiter.name = "StackImportComplete";
+      operation = DescribeStacks.operation;
+      to_jmespath = jmespath_of_describe_stacks_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "IMPORT_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "ROLLBACK_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "ROLLBACK_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "IMPORT_ROLLBACK_IN_PROGRESS";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "IMPORT_ROLLBACK_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "IMPORT_ROLLBACK_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher = Smaws_Lib.Waiter.Error_type "ValidationError";
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_stack_import_complete context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait stack_import_complete input
+
+  let stack_rollback_complete =
+    {
+      Smaws_Lib.Waiter.name = "StackRollbackComplete";
+      operation = DescribeStacks.operation;
+      to_jmespath = jmespath_of_describe_stacks_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_ROLLBACK_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_ROLLBACK_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "DELETE_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher = Smaws_Lib.Waiter.Error_type "ValidationError";
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_stack_rollback_complete context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait stack_rollback_complete input
+
+  let stack_update_complete =
+    {
+      Smaws_Lib.Waiter.name = "StackUpdateComplete";
+      operation = DescribeStacks.operation;
+      to_jmespath = jmespath_of_describe_stacks_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_ROLLBACK_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Stacks[].StackStatus";
+                  expected = "UPDATE_ROLLBACK_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher = Smaws_Lib.Waiter.Error_type "ValidationError";
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_stack_update_complete context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait stack_update_complete input
+
+  let type_registration_complete =
+    {
+      Smaws_Lib.Waiter.name = "TypeRegistrationComplete";
+      operation = DescribeTypeRegistration.operation;
+      to_jmespath = jmespath_of_describe_type_registration_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ProgressStatus";
+                  expected = "COMPLETE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ProgressStatus";
+                  expected = "FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_type_registration_complete context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait type_registration_complete input
 end

@@ -348,6 +348,24 @@ module ListTaskInstances = struct
 
   let request_with_metadata context (request : list_task_instances_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_task_instances_request) (output : list_task_instances_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_task_instances_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_task_instances_response) =
+    match output.task_instances with Some items -> items | None -> []
 end
 
 module ListWorkflowRuns = struct
@@ -394,6 +412,24 @@ module ListWorkflowRuns = struct
 
   let request_with_metadata context (request : list_workflow_runs_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workflow_runs_request) (output : list_workflow_runs_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_workflow_runs_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_workflow_runs_response) =
+    match output.workflow_runs with Some items -> items | None -> []
 end
 
 module ListWorkflowVersions = struct
@@ -440,6 +476,24 @@ module ListWorkflowVersions = struct
 
   let request_with_metadata context (request : list_workflow_versions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workflow_versions_request) (output : list_workflow_versions_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_workflow_versions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_workflow_versions_response) =
+    match output.workflow_versions with Some items -> items | None -> []
 end
 
 module ListWorkflows = struct
@@ -486,6 +540,24 @@ module ListWorkflows = struct
 
   let request_with_metadata context (request : list_workflows_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workflows_request) (output : list_workflows_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_workflows_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_workflows_response) =
+    match Some output.workflows with Some items -> items | None -> []
 end
 
 module StartWorkflowRun = struct

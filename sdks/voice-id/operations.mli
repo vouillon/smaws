@@ -680,6 +680,38 @@ module ListFraudsterRegistrationJobs : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_fraudster_registration_jobs_request,
+      list_fraudster_registration_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_fraudster_registration_jobs_request ->
+    ( list_fraudster_registration_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_fraudster_registration_jobs_response -> fraudster_registration_job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all the fraudster registration jobs in the domain with the given \
@@ -733,6 +765,38 @@ module ListFraudsters : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_fraudsters_request,
+      list_fraudsters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_fraudsters_request ->
+    ( list_fraudsters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_fraudsters_response -> fraudster_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all fraudsters in a specified watchlist or domain."]
 
@@ -782,6 +846,38 @@ module ListSpeakerEnrollmentJobs : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_speaker_enrollment_jobs_request,
+      list_speaker_enrollment_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_speaker_enrollment_jobs_request ->
+    ( list_speaker_enrollment_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_speaker_enrollment_jobs_response -> speaker_enrollment_job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all the speaker enrollment jobs in the domain with the specified \
@@ -835,6 +931,38 @@ module ListSpeakers : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_speakers_request,
+      list_speakers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_speakers_request ->
+    ( list_speakers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_speakers_response -> speaker_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all speakers in a specified domain."]
 
@@ -933,6 +1061,38 @@ module ListWatchlists : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_watchlists_request,
+      list_watchlists_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_watchlists_request ->
+    ( list_watchlists_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_watchlists_response -> watchlist_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all watchlists in a specified domain."]
 
@@ -1478,6 +1638,36 @@ module ListDomains : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_domains_request,
+      list_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_domains_request ->
+    ( list_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_domains_response -> domain_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all the domains in the Amazon Web Services account."]
 

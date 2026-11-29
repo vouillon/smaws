@@ -3437,6 +3437,34 @@ module DescribeCacheClusters : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cache_clusters_message,
+      cache_cluster_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cache_clusters_message ->
+    ( cache_cluster_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cache_cluster_message -> cache_cluster_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about all provisioned clusters if no cluster identifier is specified, or \
@@ -3474,6 +3502,25 @@ module DescribeCacheEngineVersions : sig
     ( cache_engine_version_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cache_engine_versions_message,
+      cache_engine_version_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cache_engine_versions_message ->
+    (cache_engine_version_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cache_engine_version_message -> cache_engine_version_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of the available cache engines and their versions."]
 
@@ -3515,6 +3562,34 @@ module DescribeCacheParameterGroups : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cache_parameter_groups_message,
+      cache_parameter_groups_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cache_parameter_groups_message ->
+    ( cache_parameter_groups_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cache_parameter_groups_message -> cache_parameter_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of cache parameter group descriptions. If a cache parameter group name is \
@@ -3558,6 +3633,34 @@ module DescribeCacheParameters : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cache_parameters_message,
+      cache_parameter_group_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cache_parameters_message ->
+    ( cache_parameter_group_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheParameterGroupNotFoundFault of cache_parameter_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cache_parameter_group_details -> parameters_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns the detailed parameter list for a particular cache parameter group."]
 
@@ -3599,6 +3702,34 @@ module DescribeCacheSecurityGroups : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cache_security_groups_message,
+      cache_security_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cache_security_groups_message ->
+    ( cache_security_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheSecurityGroupNotFoundFault of cache_security_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cache_security_group_message -> cache_security_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of cache security group descriptions. If a cache security group name is \
@@ -3635,6 +3766,30 @@ module DescribeCacheSubnetGroups : sig
       | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cache_subnet_groups_message,
+      cache_subnet_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cache_subnet_groups_message ->
+    ( cache_subnet_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheSubnetGroupNotFoundFault of cache_subnet_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cache_subnet_group_message -> cache_subnet_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of cache subnet group descriptions. If a subnet group name is specified, the \
@@ -3675,6 +3830,32 @@ module DescribeEngineDefaultParameters : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_engine_default_parameters_message,
+      describe_engine_default_parameters_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_engine_default_parameters_message ->
+    ( describe_engine_default_parameters_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_engine_default_parameters_result -> parameters_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the default engine and system parameter information for the specified cache engine."]
@@ -3713,6 +3894,32 @@ module DescribeEvents : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_events_message,
+      events_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_events_message ->
+    ( events_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : events_message -> event_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns events related to clusters, cache security groups, and cache parameter groups. You can \
@@ -3759,6 +3966,34 @@ module DescribeGlobalReplicationGroups : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_global_replication_groups_message,
+      describe_global_replication_groups_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalReplicationGroupNotFoundFault of global_replication_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_global_replication_groups_message ->
+    ( describe_global_replication_groups_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalReplicationGroupNotFoundFault of global_replication_group_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_global_replication_groups_result -> global_replication_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about a particular global replication group. If no identifier is specified, \
@@ -3802,6 +4037,34 @@ module DescribeReplicationGroups : sig
       | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replication_groups_message,
+      replication_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replication_groups_message ->
+    ( replication_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : replication_group_message -> replication_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about a particular replication group. If no identifier is specified, \
@@ -3846,6 +4109,34 @@ module DescribeReservedCacheNodes : sig
       | `ReservedCacheNodeNotFoundFault of reserved_cache_node_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_reserved_cache_nodes_message,
+      reserved_cache_node_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReservedCacheNodeNotFoundFault of reserved_cache_node_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_reserved_cache_nodes_message ->
+    ( reserved_cache_node_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReservedCacheNodeNotFoundFault of reserved_cache_node_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : reserved_cache_node_message -> reserved_cache_node_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about reserved cache nodes for this account, or about a specified reserved \
@@ -3892,6 +4183,36 @@ module DescribeReservedCacheNodesOfferings : sig
       ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_reserved_cache_nodes_offerings_message,
+      reserved_cache_nodes_offering_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReservedCacheNodesOfferingNotFoundFault of reserved_cache_nodes_offering_not_found_fault
+      ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_reserved_cache_nodes_offerings_message ->
+    ( reserved_cache_nodes_offering_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReservedCacheNodesOfferingNotFoundFault of reserved_cache_nodes_offering_not_found_fault
+      ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : reserved_cache_nodes_offering_message -> reserved_cache_nodes_offering_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists available reserved cache node offerings."]
 
@@ -3937,6 +4258,36 @@ module DescribeServerlessCacheSnapshots : sig
       | `ServerlessCacheSnapshotNotFoundFault of serverless_cache_snapshot_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_serverless_cache_snapshots_request,
+      describe_serverless_cache_snapshots_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault
+      | `ServerlessCacheSnapshotNotFoundFault of serverless_cache_snapshot_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_serverless_cache_snapshots_request ->
+    ( describe_serverless_cache_snapshots_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault
+      | `ServerlessCacheSnapshotNotFoundFault of serverless_cache_snapshot_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_serverless_cache_snapshots_response -> serverless_cache_snapshot_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about serverless cache snapshots. By default, this API lists all of the \
@@ -3982,6 +4333,34 @@ module DescribeServerlessCaches : sig
       | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_serverless_caches_request,
+      describe_serverless_caches_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_serverless_caches_request ->
+    ( describe_serverless_caches_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerlessCacheNotFoundFault of serverless_cache_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_serverless_caches_response -> serverless_cache_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about a specific serverless cache. If no identifier is specified, then the \
@@ -4026,6 +4405,34 @@ module DescribeServiceUpdates : sig
       | `ServiceUpdateNotFoundFault of service_update_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_service_updates_message,
+      service_updates_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceUpdateNotFoundFault of service_update_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_service_updates_message ->
+    ( service_updates_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceUpdateNotFoundFault of service_update_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : service_updates_message -> service_update_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns details of the service updates"]
 
@@ -4071,6 +4478,36 @@ module DescribeSnapshots : sig
       | `SnapshotNotFoundFault of snapshot_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_snapshots_message,
+      describe_snapshots_list_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `SnapshotNotFoundFault of snapshot_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_snapshots_message ->
+    ( describe_snapshots_list_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `SnapshotNotFoundFault of snapshot_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_snapshots_list_message -> snapshot_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about cluster or replication group snapshots. By default, \
@@ -4112,6 +4549,32 @@ module DescribeUpdateActions : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_update_actions_message,
+      update_actions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_update_actions_message ->
+    ( update_actions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : update_actions_message -> update_action_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns details of the update actions"]
 
@@ -4153,6 +4616,34 @@ module DescribeUserGroups : sig
       | `UserGroupNotFoundFault of user_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_user_groups_message,
+      describe_user_groups_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `UserGroupNotFoundFault of user_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_user_groups_message ->
+    ( describe_user_groups_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `UserGroupNotFoundFault of user_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_user_groups_result -> user_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of user groups."]
 
@@ -4194,6 +4685,34 @@ module DescribeUsers : sig
       | `UserNotFoundFault of user_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_users_message,
+      describe_users_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `UserNotFoundFault of user_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_users_message ->
+    ( describe_users_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `UserNotFoundFault of user_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_users_result -> user_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of users."]
 
@@ -5677,7 +6196,6 @@ end
    https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html#auto-failover-test \
    }Testing Multi-AZ } in the {i ElastiCache User Guide}."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module TestMigration : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -5725,6 +6243,128 @@ module TestMigration : sig
     result
 end
 [@@ocaml.doc "Async API to test connection between source and target replication group."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val cache_cluster_available :
+    ( describe_cache_clusters_message,
+      cache_cluster_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_cache_cluster_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_cache_clusters_message ->
+    ( ( cache_cluster_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+         | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+         | `InvalidParameterValueException of invalid_parameter_value_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (cache_cluster_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until ElastiCache cluster is available.\n\n\
+     The [CacheClusterAvailable] waiter: polls {!module-DescribeCacheClusters}, waiting between 15 \
+     s and 120 s in between."]
+
+  val cache_cluster_deleted :
+    ( describe_cache_clusters_message,
+      cache_cluster_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_cache_cluster_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_cache_clusters_message ->
+    ( ( cache_cluster_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `CacheClusterNotFoundFault of cache_cluster_not_found_fault
+         | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+         | `InvalidParameterValueException of invalid_parameter_value_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (cache_cluster_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until ElastiCache cluster is deleted.\n\n\
+     The [CacheClusterDeleted] waiter: polls {!module-DescribeCacheClusters}, waiting between 15 s \
+     and 120 s in between."]
+
+  val replication_group_available :
+    ( describe_replication_groups_message,
+      replication_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_replication_group_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_replication_groups_message ->
+    ( ( replication_group_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+         | `InvalidParameterValueException of invalid_parameter_value_exception
+         | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (replication_group_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until ElastiCache replication group is available.\n\n\
+     The [ReplicationGroupAvailable] waiter: polls {!module-DescribeReplicationGroups}, waiting \
+     between 15 s and 120 s in between."]
+
+  val replication_group_deleted :
+    ( describe_replication_groups_message,
+      replication_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_replication_group_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_replication_groups_message ->
+    ( ( replication_group_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+         | `InvalidParameterValueException of invalid_parameter_value_exception
+         | `ReplicationGroupNotFoundFault of replication_group_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (replication_group_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until ElastiCache replication group is deleted.\n\n\
+     The [ReplicationGroupDeleted] waiter: polls {!module-DescribeReplicationGroups}, waiting \
+     between 15 s and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

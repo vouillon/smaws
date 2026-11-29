@@ -1647,6 +1647,26 @@ module ListApplicationRevisions = struct
 
   let request_with_metadata context (request : list_application_revisions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_application_revisions_input)
+          (output : list_application_revisions_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_application_revisions_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_application_revisions_output) =
+    match output.revisions with Some items -> items | None -> []
 end
 
 module ListApplications = struct
@@ -1677,6 +1697,24 @@ module ListApplications = struct
 
   let request_with_metadata context (request : list_applications_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_applications_input) (output : list_applications_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { next_token = Some token });
+    }
+
+  let pages context (input : list_applications_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_applications_output) =
+    match output.applications with Some items -> items | None -> []
 end
 
 module ListDeploymentConfigs = struct
@@ -1708,6 +1746,24 @@ module ListDeploymentConfigs = struct
 
   let request_with_metadata context (request : list_deployment_configs_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_deployment_configs_input) (output : list_deployment_configs_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { next_token = Some token });
+    }
+
+  let pages context (input : list_deployment_configs_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_deployment_configs_output) =
+    match output.deployment_configs_list with Some items -> items | None -> []
 end
 
 module ListDeploymentGroups = struct
@@ -1754,6 +1810,24 @@ module ListDeploymentGroups = struct
 
   let request_with_metadata context (request : list_deployment_groups_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_deployment_groups_input) (output : list_deployment_groups_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_deployment_groups_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_deployment_groups_output) =
+    match output.deployment_groups with Some items -> items | None -> []
 end
 
 module ListDeploymentInstances = struct
@@ -1825,6 +1899,26 @@ module ListDeploymentInstances = struct
 
   let request_with_metadata context (request : list_deployment_instances_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_deployment_instances_input)
+          (output : list_deployment_instances_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_deployment_instances_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_deployment_instances_output) =
+    match output.instances_list with Some items -> items | None -> []
 end
 
 module ListDeploymentTargets = struct
@@ -1967,6 +2061,24 @@ module ListDeployments = struct
 
   let request_with_metadata context (request : list_deployments_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_deployments_input) (output : list_deployments_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_deployments_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_deployments_output) =
+    match output.deployments with Some items -> items | None -> []
 end
 
 module ListGitHubAccountTokenNames = struct
@@ -2767,4 +2879,647 @@ module UpdateDeploymentGroup = struct
 
   let request_with_metadata context (request : update_deployment_group_input) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_get_deployment_output (x : get_deployment_output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "deploymentInfo",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployment_info v)
+            x.deployment_info );
+      ]
+
+  and jmespath_of_deployment_info (x : deployment_info) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "overrideAlarmConfiguration",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_alarm_configuration v)
+            x.override_alarm_configuration );
+        ( "relatedDeployments",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_related_deployments v)
+            x.related_deployments );
+        ( "externalId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.external_id );
+        ( "computePlatform",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_compute_platform v)
+            x.compute_platform );
+        ( "deploymentStatusMessages",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployment_status_message_list v)
+            x.deployment_status_messages );
+        ( "fileExistsBehavior",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_file_exists_behavior v)
+            x.file_exists_behavior );
+        ( "additionalDeploymentStatusInfo",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.additional_deployment_status_info );
+        ( "loadBalancerInfo",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_load_balancer_info v)
+            x.load_balancer_info );
+        ( "blueGreenDeploymentConfiguration",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_blue_green_deployment_configuration v)
+            x.blue_green_deployment_configuration );
+        ( "instanceTerminationWaitTimeStarted",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Bool v)
+            x.instance_termination_wait_time_started );
+        ( "targetInstances",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_target_instances v)
+            x.target_instances );
+        ( "deploymentStyle",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployment_style v)
+            x.deployment_style );
+        ( "rollbackInfo",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_rollback_info v) x.rollback_info
+        );
+        ( "updateOutdatedInstancesOnly",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Bool v)
+            x.update_outdated_instances_only );
+        ( "autoRollbackConfiguration",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_auto_rollback_configuration v)
+            x.auto_rollback_configuration );
+        ( "ignoreApplicationStopFailures",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Bool v)
+            x.ignore_application_stop_failures );
+        ( "creator",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_deployment_creator v) x.creator
+        );
+        ( "description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ( "deploymentOverview",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployment_overview v)
+            x.deployment_overview );
+        ( "completeTime",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.complete_time );
+        ( "startTime",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.start_time );
+        ( "createTime",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.create_time );
+        ( "errorInformation",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_error_information v)
+            x.error_information );
+        ( "status",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_deployment_status v) x.status );
+        ( "revision",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_revision_location v) x.revision
+        );
+        ( "previousRevision",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_revision_location v)
+            x.previous_revision );
+        ( "deploymentId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.deployment_id
+        );
+        ( "deploymentConfigName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.deployment_config_name );
+        ( "deploymentGroupName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.deployment_group_name );
+        ( "applicationName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.application_name );
+      ]
+
+  and jmespath_of_alarm_configuration (x : alarm_configuration) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("alarms", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_alarm_list v) x.alarms);
+        ( "ignorePollAlarmFailure",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Bool v)
+            x.ignore_poll_alarm_failure );
+        ( "enabled",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.enabled );
+      ]
+
+  and jmespath_of_alarm_list (x : alarm_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_alarm v) x)
+
+  and jmespath_of_alarm (x : alarm) =
+    Smaws_Lib.Jmespath.Object
+      [ ("name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name) ]
+
+  and jmespath_of_related_deployments (x : related_deployments) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "autoUpdateOutdatedInstancesDeploymentIds",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployments_list v)
+            x.auto_update_outdated_instances_deployment_ids );
+        ( "autoUpdateOutdatedInstancesRootDeploymentId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.auto_update_outdated_instances_root_deployment_id );
+      ]
+
+  and jmespath_of_deployments_list (x : deployments_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_compute_platform (x : compute_platform) =
+    Smaws_Lib.Jmespath.String
+      (match x with ECS -> "ECS" | LAMBDA -> "Lambda" | SERVER -> "Server" | Unknown_value v -> v)
+
+  and jmespath_of_deployment_status_message_list (x : deployment_status_message_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_file_exists_behavior (x : file_exists_behavior) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | RETAIN -> "RETAIN"
+      | OVERWRITE -> "OVERWRITE"
+      | DISALLOW -> "DISALLOW"
+      | Unknown_value v -> v)
+
+  and jmespath_of_load_balancer_info (x : load_balancer_info) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "targetGroupPairInfoList",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_target_group_pair_info_list v)
+            x.target_group_pair_info_list );
+        ( "targetGroupInfoList",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_target_group_info_list v)
+            x.target_group_info_list );
+        ( "elbInfoList",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_elb_info_list v) x.elb_info_list
+        );
+      ]
+
+  and jmespath_of_target_group_pair_info_list (x : target_group_pair_info_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_target_group_pair_info v) x)
+
+  and jmespath_of_target_group_pair_info (x : target_group_pair_info) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "testTrafficRoute",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_traffic_route v)
+            x.test_traffic_route );
+        ( "prodTrafficRoute",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_traffic_route v)
+            x.prod_traffic_route );
+        ( "targetGroups",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_target_group_info_list v)
+            x.target_groups );
+      ]
+
+  and jmespath_of_traffic_route (x : traffic_route) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "listenerArns",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_listener_arn_list v)
+            x.listener_arns );
+      ]
+
+  and jmespath_of_listener_arn_list (x : listener_arn_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_target_group_info_list (x : target_group_info_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_target_group_info v) x)
+
+  and jmespath_of_target_group_info (x : target_group_info) =
+    Smaws_Lib.Jmespath.Object
+      [ ("name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name) ]
+
+  and jmespath_of_elb_info_list (x : elb_info_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_elb_info v) x)
+
+  and jmespath_of_elb_info (x : elb_info) =
+    Smaws_Lib.Jmespath.Object
+      [ ("name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name) ]
+
+  and jmespath_of_blue_green_deployment_configuration (x : blue_green_deployment_configuration) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "greenFleetProvisioningOption",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_green_fleet_provisioning_option v)
+            x.green_fleet_provisioning_option );
+        ( "deploymentReadyOption",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployment_ready_option v)
+            x.deployment_ready_option );
+        ( "terminateBlueInstancesOnDeploymentSuccess",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_blue_instance_termination_option v)
+            x.terminate_blue_instances_on_deployment_success );
+      ]
+
+  and jmespath_of_green_fleet_provisioning_option (x : green_fleet_provisioning_option) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "action",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_green_fleet_provisioning_action v)
+            x.action );
+      ]
+
+  and jmespath_of_green_fleet_provisioning_action (x : green_fleet_provisioning_action) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | COPY_AUTO_SCALING_GROUP -> "COPY_AUTO_SCALING_GROUP"
+      | DISCOVER_EXISTING -> "DISCOVER_EXISTING"
+      | Unknown_value v -> v)
+
+  and jmespath_of_deployment_ready_option (x : deployment_ready_option) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "waitTimeInMinutes",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.wait_time_in_minutes );
+        ( "actionOnTimeout",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployment_ready_action v)
+            x.action_on_timeout );
+      ]
+
+  and jmespath_of_deployment_ready_action (x : deployment_ready_action) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | STOP_DEPLOYMENT -> "STOP_DEPLOYMENT"
+      | CONTINUE_DEPLOYMENT -> "CONTINUE_DEPLOYMENT"
+      | Unknown_value v -> v)
+
+  and jmespath_of_blue_instance_termination_option (x : blue_instance_termination_option) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "terminationWaitTimeInMinutes",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.termination_wait_time_in_minutes );
+        ( "action",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_instance_action v) x.action );
+      ]
+
+  and jmespath_of_instance_action (x : instance_action) =
+    Smaws_Lib.Jmespath.String
+      (match x with KEEP_ALIVE -> "KEEP_ALIVE" | TERMINATE -> "TERMINATE" | Unknown_value v -> v)
+
+  and jmespath_of_target_instances (x : target_instances) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "ec2TagSet",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_ec2_tag_set v) x.ec2_tag_set );
+        ( "autoScalingGroups",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_auto_scaling_group_name_list v)
+            x.auto_scaling_groups );
+        ( "tagFilters",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_ec2_tag_filter_list v)
+            x.tag_filters );
+      ]
+
+  and jmespath_of_ec2_tag_set (x : ec2_tag_set) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "ec2TagSetList",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_ec2_tag_set_list v)
+            x.ec2_tag_set_list );
+      ]
+
+  and jmespath_of_ec2_tag_set_list (x : ec2_tag_set_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_ec2_tag_filter_list v) x)
+
+  and jmespath_of_ec2_tag_filter_list (x : ec2_tag_filter_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_ec2_tag_filter v) x)
+
+  and jmespath_of_ec2_tag_filter (x : ec2_tag_filter) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Type",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_ec2_tag_filter_type v) x.type_ );
+        ("Value", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.value);
+        ("Key", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.key);
+      ]
+
+  and jmespath_of_ec2_tag_filter_type (x : ec2_tag_filter_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | KEY_AND_VALUE -> "KEY_AND_VALUE"
+      | VALUE_ONLY -> "VALUE_ONLY"
+      | KEY_ONLY -> "KEY_ONLY"
+      | Unknown_value v -> v)
+
+  and jmespath_of_auto_scaling_group_name_list (x : auto_scaling_group_name_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_deployment_style (x : deployment_style) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "deploymentOption",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployment_option v)
+            x.deployment_option );
+        ( "deploymentType",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_deployment_type v)
+            x.deployment_type );
+      ]
+
+  and jmespath_of_deployment_option (x : deployment_option) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | WITHOUT_TRAFFIC_CONTROL -> "WITHOUT_TRAFFIC_CONTROL"
+      | WITH_TRAFFIC_CONTROL -> "WITH_TRAFFIC_CONTROL"
+      | Unknown_value v -> v)
+
+  and jmespath_of_deployment_type (x : deployment_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with BLUE_GREEN -> "BLUE_GREEN" | IN_PLACE -> "IN_PLACE" | Unknown_value v -> v)
+
+  and jmespath_of_rollback_info (x : rollback_info) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "rollbackMessage",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.rollback_message );
+        ( "rollbackTriggeringDeploymentId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.rollback_triggering_deployment_id );
+        ( "rollbackDeploymentId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.rollback_deployment_id );
+      ]
+
+  and jmespath_of_auto_rollback_configuration (x : auto_rollback_configuration) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "events",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_auto_rollback_events_list v)
+            x.events );
+        ( "enabled",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.enabled );
+      ]
+
+  and jmespath_of_auto_rollback_events_list (x : auto_rollback_events_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_auto_rollback_event v) x)
+
+  and jmespath_of_auto_rollback_event (x : auto_rollback_event) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | DEPLOYMENT_STOP_ON_REQUEST -> "DEPLOYMENT_STOP_ON_REQUEST"
+      | DEPLOYMENT_STOP_ON_ALARM -> "DEPLOYMENT_STOP_ON_ALARM"
+      | DEPLOYMENT_FAILURE -> "DEPLOYMENT_FAILURE"
+      | Unknown_value v -> v)
+
+  and jmespath_of_deployment_creator (x : deployment_creator) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | AutoscalingTermination -> "autoscalingTermination"
+      | CloudFormationRollback -> "CloudFormationRollback"
+      | CloudFormation -> "CloudFormation"
+      | CodeDeployAutoUpdate -> "CodeDeployAutoUpdate"
+      | CodeDeploy -> "CodeDeploy"
+      | CodeDeployRollback -> "codeDeployRollback"
+      | Autoscaling -> "autoscaling"
+      | User -> "user"
+      | Unknown_value v -> v)
+
+  and jmespath_of_deployment_overview (x : deployment_overview) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Ready",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v) x.ready
+        );
+        ( "Skipped",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+            x.skipped );
+        ( "Failed",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v) x.failed
+        );
+        ( "Succeeded",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+            x.succeeded );
+        ( "InProgress",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+            x.in_progress );
+        ( "Pending",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+            x.pending );
+      ]
+
+  and jmespath_of_error_information (x : error_information) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "message",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.message );
+        ("code", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_error_code v) x.code);
+      ]
+
+  and jmespath_of_error_code (x : error_code) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | CLOUDFORMATION_STACK_FAILURE -> "CLOUDFORMATION_STACK_FAILURE"
+      | TIMEOUT -> "TIMEOUT"
+      | THROTTLED -> "THROTTLED"
+      | REVISION_MISSING -> "REVISION_MISSING"
+      | RESOURCE_LIMIT_EXCEEDED -> "RESOURCE_LIMIT_EXCEEDED"
+      | OVER_MAX_INSTANCES -> "OVER_MAX_INSTANCES"
+      | NO_INSTANCES -> "NO_INSTANCES"
+      | NO_EC2_SUBSCRIPTION -> "NO_EC2_SUBSCRIPTION"
+      | MISSING_GITHUB_TOKEN -> "MISSING_GITHUB_TOKEN"
+      | MISSING_ELB_INFORMATION -> "MISSING_ELB_INFORMATION"
+      | MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION -> "MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION"
+      | MANUAL_STOP -> "MANUAL_STOP"
+      | INVALID_REVISION -> "INVALID_REVISION"
+      | INVALID_LAMBDA_FUNCTION -> "INVALID_LAMBDA_FUNCTION"
+      | INVALID_LAMBDA_CONFIGURATION -> "INVALID_LAMBDA_CONFIGURATION"
+      | INVALID_ECS_SERVICE -> "INVALID_ECS_SERVICE"
+      | INTERNAL_ERROR -> "INTERNAL_ERROR"
+      | IAM_ROLE_PERMISSIONS -> "IAM_ROLE_PERMISSIONS"
+      | IAM_ROLE_MISSING -> "IAM_ROLE_MISSING"
+      | HOOK_EXECUTION_FAILURE -> "HOOK_EXECUTION_FAILURE"
+      | HEALTH_CONSTRAINTS_INVALID -> "HEALTH_CONSTRAINTS_INVALID"
+      | HEALTH_CONSTRAINTS -> "HEALTH_CONSTRAINTS"
+      | ELB_INVALID_INSTANCE -> "ELB_INVALID_INSTANCE"
+      | ELASTIC_LOAD_BALANCING_INVALID -> "ELASTIC_LOAD_BALANCING_INVALID"
+      | ECS_UPDATE_ERROR -> "ECS_UPDATE_ERROR"
+      | DEPLOYMENT_GROUP_MISSING -> "DEPLOYMENT_GROUP_MISSING"
+      | CUSTOMER_APPLICATION_UNHEALTHY -> "CUSTOMER_APPLICATION_UNHEALTHY"
+      | CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND -> "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND"
+      | AUTO_SCALING_IAM_ROLE_PERMISSIONS -> "AUTO_SCALING_IAM_ROLE_PERMISSIONS"
+      | AUTO_SCALING_CONFIGURATION -> "AUTO_SCALING_CONFIGURATION"
+      | AUTOSCALING_VALIDATION_ERROR -> "AUTOSCALING_VALIDATION_ERROR"
+      | APPLICATION_MISSING -> "APPLICATION_MISSING"
+      | ALARM_ACTIVE -> "ALARM_ACTIVE"
+      | AGENT_ISSUE -> "AGENT_ISSUE"
+      | Unknown_value v -> v)
+
+  and jmespath_of_deployment_status (x : deployment_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | READY -> "Ready"
+      | STOPPED -> "Stopped"
+      | FAILED -> "Failed"
+      | SUCCEEDED -> "Succeeded"
+      | BAKING -> "Baking"
+      | IN_PROGRESS -> "InProgress"
+      | QUEUED -> "Queued"
+      | CREATED -> "Created"
+      | Unknown_value v -> v)
+
+  and jmespath_of_revision_location (x : revision_location) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "appSpecContent",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_app_spec_content v)
+            x.app_spec_content );
+        ("string", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_raw_string v) x.string_);
+        ( "gitHubLocation",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_git_hub_location v)
+            x.git_hub_location );
+        ( "s3Location",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_s3_location v) x.s3_location );
+        ( "revisionType",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_revision_location_type v)
+            x.revision_type );
+      ]
+
+  and jmespath_of_app_spec_content (x : app_spec_content) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "sha256",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.sha256 );
+        ( "content",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.content );
+      ]
+
+  and jmespath_of_raw_string (x : raw_string) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "sha256",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.sha256 );
+        ( "content",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.content );
+      ]
+
+  and jmespath_of_git_hub_location (x : git_hub_location) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "commitId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.commit_id );
+        ( "repository",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.repository );
+      ]
+
+  and jmespath_of_s3_location (x : s3_location) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("eTag", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.e_tag);
+        ( "version",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.version );
+        ( "bundleType",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_bundle_type v) x.bundle_type );
+        ("key", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.key);
+        ( "bucket",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.bucket );
+      ]
+
+  and jmespath_of_bundle_type (x : bundle_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | JSON -> "JSON"
+      | YAML -> "YAML"
+      | Zip -> "zip"
+      | TarGZip -> "tgz"
+      | Tar -> "tar"
+      | Unknown_value v -> v)
+
+  and jmespath_of_revision_location_type (x : revision_location_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | AppSpecContent -> "AppSpecContent"
+      | String -> "String"
+      | GitHub -> "GitHub"
+      | S3 -> "S3"
+      | Unknown_value v -> v)
+
+  let deployment_successful =
+    {
+      Smaws_Lib.Waiter.name = "DeploymentSuccessful";
+      operation = GetDeployment.operation;
+      to_jmespath = jmespath_of_get_deployment_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "deploymentInfo.status";
+                  expected = "Succeeded";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "deploymentInfo.status";
+                  expected = "Failed";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "deploymentInfo.status";
+                  expected = "Stopped";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 15.;
+      max_delay = 120.;
+    }
+
+  let wait_until_deployment_successful context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait deployment_successful input
 end

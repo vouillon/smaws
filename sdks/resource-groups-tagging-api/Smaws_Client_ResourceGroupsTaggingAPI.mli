@@ -230,6 +230,36 @@ module GetComplianceSummary : sig
       | `ThrottledException of throttled_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_compliance_summary_input,
+      get_compliance_summary_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_compliance_summary_input ->
+    ( get_compliance_summary_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_compliance_summary_output -> summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a table that shows counts of resources that are noncompliant with their tag policies.\n\n\
@@ -288,6 +318,36 @@ module GetResources : sig
       | `ThrottledException of throttled_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_resources_input,
+      get_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_resources_input ->
+    ( get_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_resources_output -> resource_tag_mapping_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns all the tagged or previously tagged resources that are located in the specified Amazon \
@@ -355,6 +415,36 @@ module GetTagKeys : sig
       | `ThrottledException of throttled_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_tag_keys_input,
+      get_tag_keys_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_tag_keys_input ->
+    ( get_tag_keys_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_tag_keys_output -> tag_key_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns all tag keys currently in use in the specified Amazon Web Services Region for the \
@@ -409,6 +499,36 @@ module GetTagValues : sig
       | `ThrottledException of throttled_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_tag_values_input,
+      get_tag_values_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_tag_values_input ->
+    ( get_tag_values_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_tag_values_output -> tag_values_output_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns all tag values for the specified key that are used in the specified Amazon Web Services \
@@ -463,6 +583,36 @@ module ListRequiredTags : sig
       | `ThrottledException of throttled_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_required_tags_input,
+      list_required_tags_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_required_tags_input ->
+    ( list_required_tags_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PaginationTokenExpiredException of pagination_token_expired_exception
+      | `ThrottledException of throttled_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_required_tags_output -> required_tags_for_list_required_tags
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the required tags for supported resource types in an Amazon Web Services account."]

@@ -755,6 +755,36 @@ module ListActionExecutions : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_action_executions_input,
+      list_action_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_action_executions_input ->
+    ( list_action_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_action_executions_output -> action_execution_detail_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the action executions that have occurred in a pipeline."]
 
@@ -792,6 +822,32 @@ module ListActionTypes : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_action_types_input,
+      list_action_types_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_action_types_input ->
+    ( list_action_types_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_action_types_output -> action_type_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a summary of all CodePipeline action types associated with your account."]
 
@@ -837,6 +893,36 @@ module ListDeployActionExecutionTargets : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_deploy_action_execution_targets_input,
+      list_deploy_action_execution_targets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ActionExecutionNotFoundException of action_execution_not_found_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_deploy_action_execution_targets_input ->
+    ( list_deploy_action_execution_targets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ActionExecutionNotFoundException of action_execution_not_found_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_deploy_action_execution_targets_output -> deploy_action_execution_target_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the targets for the deploy action."]
 
@@ -878,6 +964,34 @@ module ListPipelineExecutions : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_pipeline_executions_input,
+      list_pipeline_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_pipeline_executions_input ->
+    ( list_pipeline_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_pipeline_executions_output -> pipeline_execution_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a summary of the most recent executions for a pipeline.\n\n\
@@ -918,6 +1032,32 @@ module ListPipelines : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_pipelines_input,
+      list_pipelines_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_pipelines_input ->
+    ( list_pipelines_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_pipelines_output -> pipeline_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a summary of all of the pipelines associated with your account."]
 
@@ -963,6 +1103,36 @@ module ListRuleExecutions : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_rule_executions_input,
+      list_rule_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_rule_executions_input ->
+    ( list_rule_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `PipelineExecutionNotFoundException of pipeline_execution_not_found_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_rule_executions_output -> rule_execution_detail_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the rule executions that have occurred in a pipeline configured for conditions with rules."]
@@ -1053,6 +1223,36 @@ module ListTagsForResource : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_for_resource_input,
+      list_tags_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_input ->
+    ( list_tags_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_for_resource_output -> tag_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets the set of key-value pairs (metadata) that are used to manage the resource."]
 
@@ -1090,6 +1290,32 @@ module ListWebhooks : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_webhooks_input,
+      list_webhooks_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_webhooks_input ->
+    ( list_webhooks_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_webhooks_output -> webhook_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a listing of all the webhooks in this Amazon Web Services Region for this account. The \

@@ -888,6 +888,25 @@ module DescribeAccountLimits : sig
     ( describe_account_limits_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_account_limits_input,
+      describe_account_limits_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_account_limits_input ->
+    (describe_account_limits_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_account_limits_output -> account_limit_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves your account's CloudFormation limits, such as the maximum number of stacks that you \
@@ -925,6 +944,30 @@ module DescribeChangeSet : sig
       | `ChangeSetNotFoundException of change_set_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_change_set_input,
+      describe_change_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ChangeSetNotFoundException of change_set_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_change_set_input ->
+    ( describe_change_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ChangeSetNotFoundException of change_set_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_change_set_output -> changes
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the inputs for the change set and a list of changes that CloudFormation will make if \
@@ -988,6 +1031,25 @@ module DescribeEvents : sig
     ( describe_events_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_events_input,
+      describe_events_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_events_input ->
+    (describe_events_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_events_output -> operation_events
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns CloudFormation events based on flexible query criteria. Groups events by operation ID, \
@@ -1216,6 +1278,25 @@ module DescribeStackEvents : sig
     ( describe_stack_events_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_stack_events_input,
+      describe_stack_events_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_stack_events_input ->
+    (describe_stack_events_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_stack_events_output -> stack_events
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns all stack related events for a specified stack in reverse chronological order. For more \
@@ -1347,6 +1428,22 @@ module DescribeStackResourceDrifts : sig
     ( describe_stack_resource_drifts_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_stack_resource_drifts_input,
+      describe_stack_resource_drifts_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_stack_resource_drifts_input ->
+    (describe_stack_resource_drifts_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns drift information for the resources that have been checked for drift in the specified \
@@ -1501,6 +1598,25 @@ module DescribeStacks : sig
     ( describe_stacks_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_stacks_input,
+      describe_stacks_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_stacks_input ->
+    (describe_stacks_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_stacks_output -> stacks
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the description for the specified stack; if no stack name was specified, then it \
@@ -2105,6 +2221,25 @@ module ListChangeSets : sig
     ( list_change_sets_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_change_sets_input,
+      list_change_sets_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_change_sets_input ->
+    (list_change_sets_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_change_sets_output -> change_set_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the ID and status of each active change set for a stack. For example, CloudFormation \
@@ -2131,6 +2266,25 @@ module ListExports : sig
     ( list_exports_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_exports_input,
+      list_exports_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_exports_input ->
+    (list_exports_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_exports_output -> exports
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all exported output values in the account and Region in which you call this action. Use \
@@ -2163,6 +2317,25 @@ module ListGeneratedTemplates : sig
     ( list_generated_templates_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_generated_templates_input,
+      list_generated_templates_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_generated_templates_input ->
+    (list_generated_templates_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_generated_templates_output -> template_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists your generated templates in this Region."]
 
@@ -2233,6 +2406,25 @@ module ListImports : sig
     ( list_imports_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_imports_input,
+      list_imports_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_imports_input ->
+    (list_imports_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_imports_output -> imports
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all stacks that are importing an exported output value. To modify or remove an exported \
@@ -2276,6 +2468,32 @@ module ListResourceScanRelatedResources : sig
       | `ResourceScanNotFoundException of resource_scan_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resource_scan_related_resources_input,
+      list_resource_scan_related_resources_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceScanInProgressException of resource_scan_in_progress_exception
+      | `ResourceScanNotFoundException of resource_scan_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resource_scan_related_resources_input ->
+    ( list_resource_scan_related_resources_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceScanInProgressException of resource_scan_in_progress_exception
+      | `ResourceScanNotFoundException of resource_scan_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_resource_scan_related_resources_output -> related_resources
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the related resources for a list of resources from a resource scan. The response \
@@ -2315,6 +2533,32 @@ module ListResourceScanResources : sig
       | `ResourceScanNotFoundException of resource_scan_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resource_scan_resources_input,
+      list_resource_scan_resources_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceScanInProgressException of resource_scan_in_progress_exception
+      | `ResourceScanNotFoundException of resource_scan_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resource_scan_resources_input ->
+    ( list_resource_scan_resources_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceScanInProgressException of resource_scan_in_progress_exception
+      | `ResourceScanNotFoundException of resource_scan_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_resource_scan_resources_output -> scanned_resources
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the resources from a resource scan. The results can be filtered by resource identifier, \
@@ -2343,6 +2587,25 @@ module ListResourceScans : sig
     ( list_resource_scans_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resource_scans_input,
+      list_resource_scans_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resource_scans_input ->
+    (list_resource_scans_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_resource_scans_output -> resource_scan_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List the resource scans from newest to oldest. By default it will return up to 10 resource \
@@ -2422,6 +2685,30 @@ module ListStackInstances : sig
       | `StackSetNotFoundException of stack_set_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_stack_instances_input,
+      list_stack_instances_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_stack_instances_input ->
+    ( list_stack_instances_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_stack_instances_output -> stack_instance_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns summary information about stack instances that are associated with the specified \
@@ -2449,6 +2736,25 @@ module ListStackRefactorActions : sig
     ( list_stack_refactor_actions_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_stack_refactor_actions_input,
+      list_stack_refactor_actions_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_stack_refactor_actions_input ->
+    (list_stack_refactor_actions_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_stack_refactor_actions_output -> stack_refactor_actions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the stack refactor actions that will be taken after calling the \
@@ -2475,6 +2781,25 @@ module ListStackRefactors : sig
     ( list_stack_refactors_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_stack_refactors_input,
+      list_stack_refactors_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_stack_refactors_input ->
+    (list_stack_refactors_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_stack_refactors_output -> stack_refactor_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all account stack refactor operations and their statuses."]
 
@@ -2499,6 +2824,25 @@ module ListStackResources : sig
     ( list_stack_resources_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_stack_resources_input,
+      list_stack_resources_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_stack_resources_input ->
+    (list_stack_resources_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_stack_resources_output -> stack_resource_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns descriptions of all resources of the specified stack.\n\n\
@@ -2572,6 +2916,32 @@ module ListStackSetOperationResults : sig
       | `StackSetNotFoundException of stack_set_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_stack_set_operation_results_input,
+      list_stack_set_operation_results_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `OperationNotFoundException of operation_not_found_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_stack_set_operation_results_input ->
+    ( list_stack_set_operation_results_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `OperationNotFoundException of operation_not_found_exception
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_stack_set_operation_results_output -> stack_set_operation_result_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns summary information about the results of a StackSet operation.\n\n\
@@ -2608,6 +2978,30 @@ module ListStackSetOperations : sig
       | `StackSetNotFoundException of stack_set_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_stack_set_operations_input,
+      list_stack_set_operations_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_stack_set_operations_input ->
+    ( list_stack_set_operations_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackSetNotFoundException of stack_set_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_stack_set_operations_output -> stack_set_operation_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns summary information about operations performed on a StackSet.\n\n\
@@ -2635,6 +3029,25 @@ module ListStackSets : sig
     ( list_stack_sets_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_stack_sets_input,
+      list_stack_sets_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_stack_sets_input ->
+    (list_stack_sets_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_stack_sets_output -> stack_set_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns summary information about StackSets that are associated with the user.\n\n\
@@ -2673,6 +3086,25 @@ module ListStacks : sig
     ( list_stacks_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_stacks_input,
+      list_stacks_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_stacks_input ->
+    (list_stacks_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_stacks_output -> stack_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the summary information for stacks whose status matches the specified \
@@ -2707,6 +3139,25 @@ module ListTypeRegistrations : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_type_registrations_input,
+      list_type_registrations_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_type_registrations_input ->
+    ( list_type_registrations_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns a list of registration tokens for the specified extension(s)."]
 
@@ -2736,6 +3187,25 @@ module ListTypeVersions : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_type_versions_input,
+      list_type_versions_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_type_versions_input ->
+    ( list_type_versions_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns summary information about the versions of an extension."]
 
@@ -2765,6 +3235,28 @@ module ListTypes : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_types_input,
+      list_types_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_types_input ->
+    ( list_types_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_types_output -> type_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns summary information about all extensions, including your private resource types, \
@@ -3580,3 +4072,225 @@ end
   "Validates a specified template. CloudFormation first checks if the template is valid JSON. If \
    it isn't, CloudFormation checks if the template is valid YAML. If both these checks fail, \
    CloudFormation returns a template validation error."]
+
+module Waiters : sig
+  val change_set_create_complete :
+    ( describe_change_set_input,
+      describe_change_set_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ChangeSetNotFoundException of change_set_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_change_set_create_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_change_set_input ->
+    ( ( describe_change_set_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `ChangeSetNotFoundException of change_set_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_change_set_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until change set status is CREATE_COMPLETE.\n\n\
+     The [ChangeSetCreateComplete] waiter: polls {!module-DescribeChangeSet}, waiting between 30 s \
+     and 120 s in between."]
+
+  val stack_refactor_create_complete :
+    ( describe_stack_refactor_input,
+      describe_stack_refactor_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackRefactorNotFoundException of stack_refactor_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_stack_refactor_create_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_stack_refactor_input ->
+    ( ( describe_stack_refactor_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `StackRefactorNotFoundException of stack_refactor_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_stack_refactor_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until the stack refactor status is CREATE_COMPLETE.\n\n\
+     The [StackRefactorCreateComplete] waiter: polls {!module-DescribeStackRefactor}, waiting \
+     between 5 s and 120 s in between."]
+
+  val stack_refactor_execute_complete :
+    ( describe_stack_refactor_input,
+      describe_stack_refactor_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `StackRefactorNotFoundException of stack_refactor_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_stack_refactor_execute_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_stack_refactor_input ->
+    ( ( describe_stack_refactor_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `StackRefactorNotFoundException of stack_refactor_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_stack_refactor_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until the stack refactor status is EXECUTE_COMPLETE.\n\n\
+     The [StackRefactorExecuteComplete] waiter: polls {!module-DescribeStackRefactor}, waiting \
+     between 15 s and 120 s in between."]
+
+  val stack_create_complete :
+    ( describe_stacks_input,
+      describe_stacks_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_stack_create_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_stacks_input ->
+    ( ( describe_stacks_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_stacks_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until stack status is CREATE_COMPLETE.\n\n\
+     The [StackCreateComplete] waiter: polls {!module-DescribeStacks}, waiting between 30 s and \
+     120 s in between."]
+
+  val stack_delete_complete :
+    ( describe_stacks_input,
+      describe_stacks_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_stack_delete_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_stacks_input ->
+    ( ( describe_stacks_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_stacks_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until stack status is DELETE_COMPLETE.\n\n\
+     The [StackDeleteComplete] waiter: polls {!module-DescribeStacks}, waiting between 30 s and \
+     120 s in between."]
+
+  val stack_exists :
+    ( describe_stacks_input,
+      describe_stacks_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_stack_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_stacks_input ->
+    ( ( describe_stacks_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_stacks_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [StackExists] waiter: polls {!module-DescribeStacks}, waiting between 5 s and 120 s in \
+     between."]
+
+  val stack_import_complete :
+    ( describe_stacks_input,
+      describe_stacks_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_stack_import_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_stacks_input ->
+    ( ( describe_stacks_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_stacks_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until stack status is IMPORT_COMPLETE.\n\n\
+     The [StackImportComplete] waiter: polls {!module-DescribeStacks}, waiting between 30 s and \
+     120 s in between."]
+
+  val stack_rollback_complete :
+    ( describe_stacks_input,
+      describe_stacks_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_stack_rollback_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_stacks_input ->
+    ( ( describe_stacks_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_stacks_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until stack status is UPDATE_ROLLBACK_COMPLETE.\n\n\
+     The [StackRollbackComplete] waiter: polls {!module-DescribeStacks}, waiting between 30 s and \
+     120 s in between."]
+
+  val stack_update_complete :
+    ( describe_stacks_input,
+      describe_stacks_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_stack_update_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_stacks_input ->
+    ( ( describe_stacks_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_stacks_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until stack status is UPDATE_COMPLETE.\n\n\
+     The [StackUpdateComplete] waiter: polls {!module-DescribeStacks}, waiting between 30 s and \
+     120 s in between."]
+
+  val type_registration_complete :
+    ( describe_type_registration_input,
+      describe_type_registration_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_type_registration_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_type_registration_input ->
+    ( ( describe_type_registration_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error | `CFNRegistryException of cfn_registry_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_type_registration_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until type registration is COMPLETE.\n\n\
+     The [TypeRegistrationComplete] waiter: polls {!module-DescribeTypeRegistration}, waiting \
+     between 30 s and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]

@@ -723,6 +723,28 @@ module DescribeCodeCoverages : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_code_coverages_input,
+      describe_code_coverages_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_code_coverages_input ->
+    ( describe_code_coverages_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_code_coverages_output -> code_coverages
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves one or more code coverage reports."]
 
@@ -760,6 +782,32 @@ module DescribeTestCases : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_test_cases_input,
+      describe_test_cases_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_test_cases_input ->
+    ( describe_test_cases_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_test_cases_output -> test_cases
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of details about test cases for a report."]
 
@@ -943,6 +991,28 @@ module ListBuildBatches : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_build_batches_input,
+      list_build_batches_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_build_batches_input ->
+    ( list_build_batches_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_build_batches_output -> build_batch_ids
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves the identifiers of your build batches in the current region."]
 
@@ -980,6 +1050,32 @@ module ListBuildBatchesForProject : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_build_batches_for_project_input,
+      list_build_batches_for_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_build_batches_for_project_input ->
+    ( list_build_batches_for_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_build_batches_for_project_output -> build_batch_ids
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves the identifiers of the build batches for a specific project."]
 
@@ -1009,6 +1105,28 @@ module ListBuilds : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_builds_input,
+      list_builds_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_builds_input ->
+    ( list_builds_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_builds_output -> build_ids
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of build IDs, with each build ID representing a single build."]
 
@@ -1046,6 +1164,32 @@ module ListBuildsForProject : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_builds_for_project_input,
+      list_builds_for_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_builds_for_project_input ->
+    ( list_builds_for_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_builds_for_project_output -> build_ids
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of build identifiers for the specified build project, with each build identifier \
@@ -1085,6 +1229,32 @@ module ListCommandExecutionsForSandbox : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_command_executions_for_sandbox_input,
+      list_command_executions_for_sandbox_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_command_executions_for_sandbox_input ->
+    ( list_command_executions_for_sandbox_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_command_executions_for_sandbox_output -> command_executions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of command executions for a sandbox."]
 
@@ -1138,6 +1308,25 @@ module ListFleets : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_fleets_input,
+      list_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_fleets_input ->
+    ( list_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets a list of compute fleet names with each compute fleet name representing a single compute \
@@ -1169,6 +1358,28 @@ module ListProjects : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_projects_input,
+      list_projects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_projects_input ->
+    ( list_projects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_projects_output -> project_names
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of build project names, with each build project name representing a single build \
@@ -1200,6 +1411,28 @@ module ListReportGroups : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_report_groups_input,
+      list_report_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_report_groups_input ->
+    ( list_report_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_report_groups_output -> report_group_arns
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list ARNs for the report groups in the current Amazon Web Services account."]
 
@@ -1229,6 +1462,28 @@ module ListReports : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_reports_input,
+      list_reports_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_reports_input ->
+    ( list_reports_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_reports_output -> report_arns
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of ARNs for the reports in the current Amazon Web Services account."]
 
@@ -1266,6 +1521,32 @@ module ListReportsForReportGroup : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_reports_for_report_group_input,
+      list_reports_for_report_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_reports_for_report_group_input ->
+    ( list_reports_for_report_group_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_reports_for_report_group_output -> report_arns
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of ARNs for the reports that belong to a {!Types.type-report_group}."]
 
@@ -1295,6 +1576,28 @@ module ListSandboxes : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_sandboxes_input,
+      list_sandboxes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_sandboxes_input ->
+    ( list_sandboxes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_sandboxes_output -> sandbox_ids
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of sandboxes."]
 
@@ -1332,6 +1635,32 @@ module ListSandboxesForProject : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_sandboxes_for_project_input,
+      list_sandboxes_for_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_sandboxes_for_project_input ->
+    ( list_sandboxes_for_project_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_sandboxes_for_project_output -> sandbox_ids
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of sandboxes for a given project."]
 
@@ -1361,6 +1690,28 @@ module ListSharedProjects : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_shared_projects_input,
+      list_shared_projects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_shared_projects_input ->
+    ( list_shared_projects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_shared_projects_output -> project_arns
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of projects that are shared with other Amazon Web Services accounts or users."]
@@ -1391,6 +1742,28 @@ module ListSharedReportGroups : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_shared_report_groups_input,
+      list_shared_report_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_shared_report_groups_input ->
+    ( list_shared_report_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_shared_report_groups_output -> report_group_arns
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of report groups that are shared with other Amazon Web Services accounts or users."]

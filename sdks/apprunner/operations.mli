@@ -698,6 +698,31 @@ module DescribeCustomDomains : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_custom_domains_request,
+      describe_custom_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_custom_domains_request ->
+    ( describe_custom_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Return a description of custom domain names that are associated with an App Runner service."]
@@ -950,6 +975,29 @@ module ListAutoScalingConfigurations : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_auto_scaling_configurations_request,
+      list_auto_scaling_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_auto_scaling_configurations_request ->
+    ( list_auto_scaling_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of active App Runner automatic scaling configurations in your Amazon Web \
@@ -993,6 +1041,29 @@ module ListConnections : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_connections_request,
+      list_connections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_connections_request ->
+    ( list_connections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of App Runner connections that are associated with your Amazon Web Services \
@@ -1032,6 +1103,29 @@ module ListObservabilityConfigurations : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_observability_configurations_request,
+      list_observability_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_observability_configurations_request ->
+    ( list_observability_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of active App Runner observability configurations in your Amazon Web Services \
@@ -1079,6 +1173,31 @@ module ListOperations : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_operations_request,
+      list_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_operations_request ->
+    ( list_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Return a list of operations that occurred on an App Runner service.\n\n\
@@ -1119,6 +1238,29 @@ module ListServices : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_services_request,
+      list_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_services_request ->
+    ( list_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns a list of running App Runner services in your Amazon Web Services account."]
 
@@ -1160,6 +1302,31 @@ module ListServicesForAutoScalingConfiguration : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_services_for_auto_scaling_configuration_request,
+      list_services_for_auto_scaling_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_services_for_auto_scaling_configuration_request ->
+    ( list_services_for_auto_scaling_configuration_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of the associated App Runner services using an auto scaling configuration."]
@@ -1245,6 +1412,29 @@ module ListVpcConnectors : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_vpc_connectors_request,
+      list_vpc_connectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_vpc_connectors_request ->
+    ( list_vpc_connectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns a list of App Runner VPC connectors in your Amazon Web Services account."]
 
@@ -1282,6 +1472,29 @@ module ListVpcIngressConnections : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_vpc_ingress_connections_request,
+      list_vpc_ingress_connections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_vpc_ingress_connections_request ->
+    ( list_vpc_ingress_connections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Return a list of App Runner VPC Ingress Connections in your Amazon Web Services account."]

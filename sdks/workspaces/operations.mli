@@ -1540,6 +1540,33 @@ module DescribeApplicationAssociations : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_application_associations_request,
+      describe_application_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidParameterValuesException of invalid_parameter_values_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_application_associations_request ->
+    ( describe_application_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidParameterValuesException of invalid_parameter_values_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Describes the associations between the application and the specified associated resources."]
@@ -1586,6 +1613,33 @@ module DescribeApplications : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_applications_request,
+      describe_applications_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidParameterValuesException of invalid_parameter_values_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_applications_request ->
+    ( describe_applications_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidParameterValuesException of invalid_parameter_values_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Describes the specified applications by filtering based on their compute types, license \
@@ -2087,6 +2141,30 @@ module DescribeWorkspaceBundles : sig
       | `InvalidParameterValuesException of invalid_parameter_values_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_workspace_bundles_request,
+      describe_workspace_bundles_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValuesException of invalid_parameter_values_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_workspace_bundles_request ->
+    ( describe_workspace_bundles_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValuesException of invalid_parameter_values_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_workspace_bundles_result -> bundle_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves a list that describes the available WorkSpace bundles.\n\n\
@@ -2122,6 +2200,30 @@ module DescribeWorkspaceDirectories : sig
       | `InvalidParameterValuesException of invalid_parameter_values_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_workspace_directories_request,
+      describe_workspace_directories_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValuesException of invalid_parameter_values_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_workspace_directories_request ->
+    ( describe_workspace_directories_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValuesException of invalid_parameter_values_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_workspace_directories_result -> directory_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the available directories that are registered with Amazon WorkSpaces."]
 
@@ -2233,6 +2335,32 @@ module DescribeWorkspaces : sig
       | `ResourceUnavailableException of resource_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_workspaces_request,
+      describe_workspaces_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValuesException of invalid_parameter_values_exception
+      | `ResourceUnavailableException of resource_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_workspaces_request ->
+    ( describe_workspaces_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValuesException of invalid_parameter_values_exception
+      | `ResourceUnavailableException of resource_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_workspaces_result -> workspace_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified WorkSpaces.\n\n\
@@ -2807,6 +2935,34 @@ module ListAccountLinks : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_account_links_request,
+      list_account_links_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_account_links_request ->
+    ( list_account_links_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_account_links_result -> account_link_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all account links."]
 

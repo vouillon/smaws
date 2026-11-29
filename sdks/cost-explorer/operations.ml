@@ -266,6 +266,23 @@ module GetAnomalies = struct
 
   let request_with_metadata context (request : get_anomalies_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_anomalies_request) (output : get_anomalies_response) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : get_anomalies_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_anomalies_response) =
+    match Some output.anomalies with Some items -> items | None -> []
 end
 
 module GetAnomalyMonitors = struct
@@ -304,6 +321,24 @@ module GetAnomalyMonitors = struct
 
   let request_with_metadata context (request : get_anomaly_monitors_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_anomaly_monitors_request) (output : get_anomaly_monitors_response) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : get_anomaly_monitors_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_anomaly_monitors_response) =
+    match Some output.anomaly_monitors with Some items -> items | None -> []
 end
 
 module GetAnomalySubscriptions = struct
@@ -342,6 +377,26 @@ module GetAnomalySubscriptions = struct
 
   let request_with_metadata context (request : get_anomaly_subscriptions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_anomaly_subscriptions_request)
+          (output : get_anomaly_subscriptions_response)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : get_anomaly_subscriptions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_anomaly_subscriptions_response) =
+    match Some output.anomaly_subscriptions with Some items -> items | None -> []
 end
 
 module GetApproximateUsageRecords = struct
@@ -516,6 +571,26 @@ module GetCostAndUsageComparisons = struct
 
   let request_with_metadata context (request : get_cost_and_usage_comparisons_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_cost_and_usage_comparisons_request)
+          (output : get_cost_and_usage_comparisons_response)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : get_cost_and_usage_comparisons_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_cost_and_usage_comparisons_response) =
+    match output.cost_and_usage_comparisons with Some items -> items | None -> []
 end
 
 module GetCostAndUsageWithResources = struct
@@ -673,6 +748,26 @@ module GetCostComparisonDrivers = struct
 
   let request_with_metadata context (request : get_cost_comparison_drivers_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_cost_comparison_drivers_request)
+          (output : get_cost_comparison_drivers_response)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : get_cost_comparison_drivers_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_cost_comparison_drivers_response) =
+    match output.cost_comparison_drivers with Some items -> items | None -> []
 end
 
 module GetCostForecast = struct
@@ -848,6 +943,26 @@ module GetReservationPurchaseRecommendation = struct
 
   let request_with_metadata context (request : get_reservation_purchase_recommendation_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_reservation_purchase_recommendation_request)
+          (output : get_reservation_purchase_recommendation_response)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : get_reservation_purchase_recommendation_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_reservation_purchase_recommendation_response) =
+    match output.recommendations with Some items -> items | None -> []
 end
 
 module GetReservationUtilization = struct
@@ -920,6 +1035,26 @@ module GetRightsizingRecommendation = struct
 
   let request_with_metadata context (request : get_rightsizing_recommendation_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_rightsizing_recommendation_request)
+          (output : get_rightsizing_recommendation_response)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : get_rightsizing_recommendation_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_rightsizing_recommendation_response) =
+    match output.rightsizing_recommendations with Some items -> items | None -> []
 end
 
 module GetSavingsPlanPurchaseRecommendationDetails = struct
@@ -994,6 +1129,23 @@ module GetSavingsPlansCoverage = struct
 
   let request_with_metadata context (request : get_savings_plans_coverage_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_savings_plans_coverage_request)
+          (output : get_savings_plans_coverage_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_savings_plans_coverage_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetSavingsPlansPurchaseRecommendation = struct
@@ -1102,6 +1254,23 @@ module GetSavingsPlansUtilizationDetails = struct
 
   let request_with_metadata context (request : get_savings_plans_utilization_details_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_savings_plans_utilization_details_request)
+          (output : get_savings_plans_utilization_details_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_savings_plans_utilization_details_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetTags = struct
@@ -1242,6 +1411,26 @@ module ListCommitmentPurchaseAnalyses = struct
 
   let request_with_metadata context (request : list_commitment_purchase_analyses_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_commitment_purchase_analyses_request)
+          (output : list_commitment_purchase_analyses_response)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : list_commitment_purchase_analyses_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_commitment_purchase_analyses_response) =
+    match output.analysis_summary_list with Some items -> items | None -> []
 end
 
 module ListCostAllocationTagBackfillHistory = struct
@@ -1277,6 +1466,26 @@ module ListCostAllocationTagBackfillHistory = struct
 
   let request_with_metadata context (request : list_cost_allocation_tag_backfill_history_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_cost_allocation_tag_backfill_history_request)
+          (output : list_cost_allocation_tag_backfill_history_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_cost_allocation_tag_backfill_history_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_cost_allocation_tag_backfill_history_response) =
+    match output.backfill_requests with Some items -> items | None -> []
 end
 
 module ListCostAllocationTags = struct
@@ -1311,6 +1520,26 @@ module ListCostAllocationTags = struct
 
   let request_with_metadata context (request : list_cost_allocation_tags_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_cost_allocation_tags_request)
+          (output : list_cost_allocation_tags_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_cost_allocation_tags_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_cost_allocation_tags_response) =
+    match output.cost_allocation_tags with Some items -> items | None -> []
 end
 
 module ListCostCategoryDefinitions = struct
@@ -1341,6 +1570,26 @@ module ListCostCategoryDefinitions = struct
 
   let request_with_metadata context (request : list_cost_category_definitions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_cost_category_definitions_request)
+          (output : list_cost_category_definitions_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_cost_category_definitions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_cost_category_definitions_response) =
+    match output.cost_category_references with Some items -> items | None -> []
 end
 
 module ListCostCategoryResourceAssociations = struct
@@ -1376,6 +1625,26 @@ module ListCostCategoryResourceAssociations = struct
 
   let request_with_metadata context (request : list_cost_category_resource_associations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_cost_category_resource_associations_request)
+          (output : list_cost_category_resource_associations_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_cost_category_resource_associations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_cost_category_resource_associations_response) =
+    match output.cost_category_resource_associations with Some items -> items | None -> []
 end
 
 module ListSavingsPlansPurchaseRecommendationGeneration = struct
@@ -1420,6 +1689,26 @@ module ListSavingsPlansPurchaseRecommendationGeneration = struct
   let request_with_metadata context
       (request : list_savings_plans_purchase_recommendation_generation_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_savings_plans_purchase_recommendation_generation_request)
+          (output : list_savings_plans_purchase_recommendation_generation_response)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : list_savings_plans_purchase_recommendation_generation_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_savings_plans_purchase_recommendation_generation_response) =
+    match output.generation_summary_list with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct

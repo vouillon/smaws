@@ -1228,6 +1228,35 @@ module GetOfferingStatus : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_offering_status_request,
+      get_offering_status_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_offering_status_request ->
+    ( get_offering_status_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets the current status and future status of all offerings purchased by an AWS account. The \
@@ -1726,6 +1755,36 @@ module ListArtifacts : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_artifacts_request,
+      list_artifacts_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_artifacts_request ->
+    ( list_artifacts_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_artifacts_result -> artifacts
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about artifacts."]
 
@@ -1817,6 +1876,36 @@ module ListDevicePools : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_device_pools_request,
+      list_device_pools_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_device_pools_request ->
+    ( list_device_pools_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_device_pools_result -> device_pools
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about device pools."]
 
@@ -1862,6 +1951,36 @@ module ListDevices : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_devices_request,
+      list_devices_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_devices_request ->
+    ( list_devices_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_devices_result -> devices
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about unique device types."]
 
@@ -1952,6 +2071,35 @@ module ListJobs : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_jobs_request,
+      list_jobs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_jobs_request ->
+    ( list_jobs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_jobs_result -> jobs [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about jobs for a given test run."]
 
@@ -2099,6 +2247,38 @@ module ListOfferingTransactions : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_offering_transactions_request,
+      list_offering_transactions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_offering_transactions_request ->
+    ( list_offering_transactions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_offering_transactions_result -> offering_transactions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of all historical purchases, renewals, and system renewal transactions for an \
@@ -2153,6 +2333,38 @@ module ListOfferings : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_offerings_request,
+      list_offerings_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_offerings_request ->
+    ( list_offerings_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotEligibleException of not_eligible_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_offerings_result -> offerings
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of products or offerings that the user can manage through the API. Each offering \
@@ -2203,6 +2415,36 @@ module ListProjects : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_projects_request,
+      list_projects_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_projects_request ->
+    ( list_projects_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_projects_result -> projects
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about projects."]
 
@@ -2293,6 +2535,35 @@ module ListRuns : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_runs_request,
+      list_runs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_runs_request ->
+    ( list_runs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_runs_result -> runs [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about runs, given an AWS Device Farm project ARN."]
 
@@ -2338,6 +2609,36 @@ module ListSamples : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_samples_request,
+      list_samples_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_samples_request ->
+    ( list_samples_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_samples_result -> samples
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about samples, given an AWS Device Farm job ARN."]
 
@@ -2383,6 +2684,36 @@ module ListSuites : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_suites_request,
+      list_suites_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_suites_request ->
+    ( list_suites_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_suites_result -> suites
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about test suites for a given job."]
 
@@ -2461,6 +2792,29 @@ module ListTestGridProjects : sig
       | `InternalServiceException of internal_service_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_test_grid_projects_request,
+      list_test_grid_projects_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_test_grid_projects_request ->
+    ( list_test_grid_projects_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of all Selenium testing projects in your account."]
 
@@ -2502,6 +2856,31 @@ module ListTestGridSessionActions : sig
       | `NotFoundException of not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_test_grid_session_actions_request,
+      list_test_grid_session_actions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_test_grid_session_actions_request ->
+    ( list_test_grid_session_actions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns a list of the actions taken in a {!Types.type-test_grid_session}."]
 
@@ -2543,6 +2922,31 @@ module ListTestGridSessionArtifacts : sig
       | `NotFoundException of not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_test_grid_session_artifacts_request,
+      list_test_grid_session_artifacts_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_test_grid_session_artifacts_request ->
+    ( list_test_grid_session_artifacts_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves a list of artifacts created during the session."]
 
@@ -2584,6 +2988,31 @@ module ListTestGridSessions : sig
       | `NotFoundException of not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_test_grid_sessions_request,
+      list_test_grid_sessions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_test_grid_sessions_request ->
+    ( list_test_grid_sessions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `InternalServiceException of internal_service_exception
+      | `NotFoundException of not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves a list of sessions for a {!Types.type-test_grid_project}."]
 
@@ -2629,6 +3058,36 @@ module ListTests : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tests_request,
+      list_tests_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tests_request ->
+    ( list_tests_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tests_result -> tests
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about tests in a given test suite."]
 
@@ -2674,6 +3133,36 @@ module ListUniqueProblems : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_unique_problems_request,
+      list_unique_problems_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_unique_problems_request ->
+    ( list_unique_problems_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_unique_problems_result -> unique_problems_by_execution_result_map
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about unique problems, such as exceptions or crashes.\n\n\
@@ -2724,6 +3213,36 @@ module ListUploads : sig
       | `ServiceAccountException of service_account_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_uploads_request,
+      list_uploads_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_uploads_request ->
+    ( list_uploads_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ArgumentException of argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception
+      | `ServiceAccountException of service_account_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_uploads_result -> uploads
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about uploads, given an AWS Device Farm project ARN."]
 

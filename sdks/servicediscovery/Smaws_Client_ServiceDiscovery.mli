@@ -1053,6 +1053,31 @@ module GetInstancesHealthStatus : sig
       | `ServiceNotFound of service_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_instances_health_status_request,
+      get_instances_health_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InstanceNotFound of instance_not_found
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_instances_health_status_request ->
+    ( get_instances_health_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InstanceNotFound of instance_not_found
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets the current health status ([Healthy], [Unhealthy], or [Unknown]) of one or more instances \
@@ -1246,6 +1271,29 @@ module ListInstances : sig
       | `ServiceNotFound of service_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_instances_request,
+      list_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_instances_request ->
+    ( list_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `ServiceNotFound of service_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists summary information about the instances that you registered by using a specified service."]
@@ -1275,6 +1323,25 @@ module ListNamespaces : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_namespaces_request,
+      list_namespaces_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_namespaces_request ->
+    ( list_namespaces_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists summary information about the namespaces that were created by the current Amazon Web \
@@ -1305,6 +1372,25 @@ module ListOperations : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_operations_request,
+      list_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_operations_request ->
+    ( list_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists operations that match the criteria that you specify."]
 
@@ -1333,6 +1419,25 @@ module ListServices : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_services_request,
+      list_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_services_request ->
+    ( list_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists summary information for all the services that are associated with one or more namespaces."]

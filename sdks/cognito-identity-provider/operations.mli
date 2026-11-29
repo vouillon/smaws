@@ -1338,6 +1338,42 @@ module AdminListGroupsForUser : sig
       | `UserNotFoundException of user_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( admin_list_groups_for_user_request,
+      admin_list_groups_for_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    admin_list_groups_for_user_request ->
+    ( admin_list_groups_for_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : admin_list_groups_for_user_response -> group_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the groups that a user belongs to. User pool groups are identifiers that you can \
@@ -1413,6 +1449,44 @@ module AdminListUserAuthEvents : sig
       | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( admin_list_user_auth_events_request,
+      admin_list_user_auth_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception
+      | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    admin_list_user_auth_events_request ->
+    ( admin_list_user_auth_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UserNotFoundException of user_not_found_exception
+      | `UserPoolAddOnNotEnabledException of user_pool_add_on_not_enabled_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : admin_list_user_auth_events_response -> auth_events_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Requests a history of user activity and any risks detected as part of Amazon Cognito threat \
@@ -6712,6 +6786,40 @@ module ListGroups : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_groups_request,
+      list_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_groups_request ->
+    ( list_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_groups_response -> group_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Given a user pool ID, returns user pool groups and their details.\n\n\
@@ -6771,6 +6879,38 @@ module ListIdentityProviders : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_identity_providers_request,
+      list_identity_providers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_identity_providers_request ->
+    ( list_identity_providers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_identity_providers_response -> providers_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Given a user pool ID, returns information about configured identity providers (IdPs). For more \
@@ -6837,6 +6977,40 @@ module ListResourceServers : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resource_servers_request,
+      list_resource_servers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resource_servers_request ->
+    ( list_resource_servers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_resource_servers_response -> resource_servers_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Given a user pool ID, returns all resource servers and their details. For more information \
@@ -7141,6 +7315,40 @@ module ListUserPoolClients : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_user_pool_clients_request,
+      list_user_pool_clients_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_user_pool_clients_request ->
+    ( list_user_pool_clients_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_user_pool_clients_response -> user_pool_client_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Given a user pool ID, lists app clients. App clients are sets of rules for the access that you \
@@ -7263,6 +7471,36 @@ module ListUserPools : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_user_pools_request,
+      list_user_pools_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_user_pools_request ->
+    ( list_user_pools_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_user_pools_response -> user_pool_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists user pools and their details in the current Amazon Web Services account.\n\n\
@@ -7326,6 +7564,40 @@ module ListUsers : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_users_request,
+      list_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_users_request ->
+    ( list_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_users_response -> users_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Given a user pool ID, returns a list of users and their basic details in a user pool.\n\n\
@@ -7392,6 +7664,40 @@ module ListUsersInGroup : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_users_in_group_request,
+      list_users_in_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_users_in_group_request ->
+    ( list_users_in_group_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotAuthorizedException of not_authorized_exception
+      | `OperationNotEnabledException of operation_not_enabled_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_users_in_group_response -> users_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Given a user pool ID and a group name, returns a list of users in the group. For more \

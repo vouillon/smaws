@@ -671,6 +671,26 @@ module GetFlowTemplateRevisions = struct
 
   let request_with_metadata context (request : get_flow_template_revisions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_flow_template_revisions_request)
+          (output : get_flow_template_revisions_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_flow_template_revisions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_flow_template_revisions_response) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module GetNamespaceDeletionStatus = struct
@@ -835,6 +855,26 @@ module GetSystemTemplateRevisions = struct
 
   let request_with_metadata context (request : get_system_template_revisions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_system_template_revisions_request)
+          (output : get_system_template_revisions_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_system_template_revisions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_system_template_revisions_response) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module GetUploadStatus = struct
@@ -919,6 +959,26 @@ module ListFlowExecutionMessages = struct
 
   let request_with_metadata context (request : list_flow_execution_messages_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_flow_execution_messages_request)
+          (output : list_flow_execution_messages_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_flow_execution_messages_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_flow_execution_messages_response) =
+    match output.messages with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -962,6 +1022,24 @@ module ListTagsForResource = struct
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tags_for_resource_request) (output : list_tags_for_resource_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tags_for_resource_response) =
+    match output.tags with Some items -> items | None -> []
 end
 
 module SearchEntities = struct
@@ -999,6 +1077,24 @@ module SearchEntities = struct
 
   let request_with_metadata context (request : search_entities_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : search_entities_request) (output : search_entities_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : search_entities_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : search_entities_response) =
+    match output.descriptions with Some items -> items | None -> []
 end
 
 module SearchFlowExecutions = struct
@@ -1041,6 +1137,24 @@ module SearchFlowExecutions = struct
 
   let request_with_metadata context (request : search_flow_executions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : search_flow_executions_request) (output : search_flow_executions_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : search_flow_executions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : search_flow_executions_response) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module SearchFlowTemplates = struct
@@ -1079,6 +1193,24 @@ module SearchFlowTemplates = struct
 
   let request_with_metadata context (request : search_flow_templates_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : search_flow_templates_request) (output : search_flow_templates_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : search_flow_templates_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : search_flow_templates_response) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module SearchSystemInstances = struct
@@ -1117,6 +1249,26 @@ module SearchSystemInstances = struct
 
   let request_with_metadata context (request : search_system_instances_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : search_system_instances_request)
+          (output : search_system_instances_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : search_system_instances_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : search_system_instances_response) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module SearchSystemTemplates = struct
@@ -1155,6 +1307,26 @@ module SearchSystemTemplates = struct
 
   let request_with_metadata context (request : search_system_templates_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : search_system_templates_request)
+          (output : search_system_templates_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : search_system_templates_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : search_system_templates_response) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module SearchThings = struct
@@ -1196,6 +1368,23 @@ module SearchThings = struct
 
   let request_with_metadata context (request : search_things_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : search_things_request) (output : search_things_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : search_things_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : search_things_response) =
+    match output.things with Some items -> items | None -> []
 end
 
 module TagResource = struct

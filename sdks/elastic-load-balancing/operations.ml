@@ -931,6 +931,24 @@ module DescribeLoadBalancers = struct
 
   let request_with_metadata context (request : describe_access_points_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_access_points_input) (output : describe_access_points_output) ->
+          match output.next_marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : describe_access_points_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_access_points_output) =
+    match output.load_balancer_descriptions with Some items -> items | None -> []
 end
 
 module DescribeTags = struct
@@ -1383,4 +1401,113 @@ module SetLoadBalancerPoliciesOfListener = struct
 
   let request_with_metadata context (request : set_load_balancer_policies_of_listener_input) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_describe_end_point_state_output (x : describe_end_point_state_output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "InstanceStates",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_instance_states v)
+            x.instance_states );
+      ]
+
+  and jmespath_of_instance_states (x : instance_states) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_instance_state v) x)
+
+  and jmespath_of_instance_state (x : instance_state) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ( "ReasonCode",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.reason_code );
+        ("State", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.state);
+        ( "InstanceId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.instance_id );
+      ]
+
+  let any_instance_in_service =
+    {
+      Smaws_Lib.Waiter.name = "AnyInstanceInService";
+      operation = DescribeInstanceHealth.operation;
+      to_jmespath = jmespath_of_describe_end_point_state_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "InstanceStates[].State";
+                  expected = "InService";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+        ];
+      min_delay = 15.;
+      max_delay = 120.;
+    }
+
+  let wait_until_any_instance_in_service context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait any_instance_in_service input
+
+  let instance_deregistered =
+    {
+      Smaws_Lib.Waiter.name = "InstanceDeregistered";
+      operation = DescribeInstanceHealth.operation;
+      to_jmespath = jmespath_of_describe_end_point_state_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "InstanceStates[].State";
+                  expected = "OutOfService";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher = Smaws_Lib.Waiter.Error_type "InvalidInstance";
+          };
+        ];
+      min_delay = 15.;
+      max_delay = 120.;
+    }
+
+  let wait_until_instance_deregistered context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait instance_deregistered input
+
+  let instance_in_service =
+    {
+      Smaws_Lib.Waiter.name = "InstanceInService";
+      operation = DescribeInstanceHealth.operation;
+      to_jmespath = jmespath_of_describe_end_point_state_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "InstanceStates[].State";
+                  expected = "InService";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Retry;
+            matcher = Smaws_Lib.Waiter.Error_type "InvalidInstance";
+          };
+        ];
+      min_delay = 15.;
+      max_delay = 120.;
+    }
+
+  let wait_until_instance_in_service context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait instance_in_service input
 end

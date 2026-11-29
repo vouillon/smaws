@@ -6643,6 +6643,30 @@ module DescribeBlueGreenDeployments : sig
       | `BlueGreenDeploymentNotFoundFault of blue_green_deployment_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_blue_green_deployments_request,
+      describe_blue_green_deployments_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BlueGreenDeploymentNotFoundFault of blue_green_deployment_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_blue_green_deployments_request ->
+    ( describe_blue_green_deployments_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `BlueGreenDeploymentNotFoundFault of blue_green_deployment_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_blue_green_deployments_response -> blue_green_deployment_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more blue/green deployments.\n\n\
@@ -6682,6 +6706,30 @@ module DescribeCertificates : sig
       | `CertificateNotFoundFault of certificate_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_certificates_message,
+      certificate_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CertificateNotFoundFault of certificate_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_certificates_message ->
+    ( certificate_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CertificateNotFoundFault of certificate_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : certificate_message -> certificate_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the set of certificate authority (CA) certificates provided by Amazon RDS for this Amazon \
@@ -6722,6 +6770,30 @@ module DescribeDBClusterAutomatedBackups : sig
       | `DBClusterAutomatedBackupNotFoundFault of db_cluster_automated_backup_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_cluster_automated_backups_message,
+      db_cluster_automated_backup_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterAutomatedBackupNotFoundFault of db_cluster_automated_backup_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_cluster_automated_backups_message ->
+    ( db_cluster_automated_backup_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterAutomatedBackupNotFoundFault of db_cluster_automated_backup_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_cluster_automated_backup_message -> db_cluster_automated_backup_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Displays backups for both current and deleted DB clusters. For example, use this operation to \
@@ -6764,6 +6836,32 @@ module DescribeDBClusterBacktracks : sig
       | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_cluster_backtracks_message,
+      db_cluster_backtrack_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterBacktrackNotFoundFault of db_cluster_backtrack_not_found_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_cluster_backtracks_message ->
+    ( db_cluster_backtrack_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterBacktrackNotFoundFault of db_cluster_backtrack_not_found_fault
+      | `DBClusterNotFoundFault of db_cluster_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_cluster_backtrack_message -> db_cluster_backtrack_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about backtracks for a DB cluster.\n\n\
@@ -6800,6 +6898,30 @@ module DescribeDBClusterEndpoints : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_cluster_endpoints_message,
+      db_cluster_endpoint_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_cluster_endpoints_message ->
+    ( db_cluster_endpoint_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_cluster_endpoint_message -> db_cluster_endpoint_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about endpoints for an Amazon Aurora DB cluster.\n\n\
@@ -6835,6 +6957,30 @@ module DescribeDBClusterParameterGroups : sig
       | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_cluster_parameter_groups_message,
+      db_cluster_parameter_groups_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_cluster_parameter_groups_message ->
+    ( db_cluster_parameter_groups_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_cluster_parameter_groups_message -> db_cluster_parameter_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of {!Types.type-db_cluster_parameter_group} descriptions. If a \
@@ -6878,6 +7024,30 @@ module DescribeDBClusterParameters : sig
       | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_cluster_parameters_message,
+      db_cluster_parameter_group_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_cluster_parameters_message ->
+    ( db_cluster_parameter_group_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_cluster_parameter_group_details -> parameters_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the detailed parameter list for a particular DB cluster parameter group.\n\n\
@@ -6962,6 +7132,30 @@ module DescribeDBClusterSnapshots : sig
       | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_cluster_snapshots_message,
+      db_cluster_snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_cluster_snapshots_message ->
+    ( db_cluster_snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_cluster_snapshot_message -> db_cluster_snapshot_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about DB cluster snapshots. This API action supports pagination.\n\n\
@@ -7000,6 +7194,30 @@ module DescribeDBClusters : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_clusters_message,
+      db_cluster_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_clusters_message ->
+    ( db_cluster_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_cluster_message -> db_cluster_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes existing Amazon Aurora DB clusters and Multi-AZ DB clusters. This API supports \
@@ -7034,6 +7252,25 @@ module DescribeDBEngineVersions : sig
     ( db_engine_version_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_engine_versions_message,
+      db_engine_version_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_engine_versions_message ->
+    (db_engine_version_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_engine_version_message -> db_engine_version_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the properties of specific versions of DB engines."]
 
@@ -7069,6 +7306,32 @@ module DescribeDBInstanceAutomatedBackups : sig
       | `DBInstanceAutomatedBackupNotFoundFault of db_instance_automated_backup_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_instance_automated_backups_message,
+      db_instance_automated_backup_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceAutomatedBackupNotFoundFault of db_instance_automated_backup_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_instance_automated_backups_message ->
+    ( db_instance_automated_backup_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceAutomatedBackupNotFoundFault of db_instance_automated_backup_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_instance_automated_backup_message -> db_instance_automated_backup_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Displays backups for both current and deleted instances. For example, use this operation to \
@@ -7106,6 +7369,30 @@ module DescribeDBInstances : sig
       | `DBInstanceNotFoundFault of db_instance_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_instances_message,
+      db_instance_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_instances_message ->
+    ( db_instance_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_instance_message -> db_instance_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes provisioned RDS instances. This API supports pagination.\n\n\
@@ -7146,6 +7433,32 @@ module DescribeDBLogFiles : sig
       | `DBInstanceNotReadyFault of db_instance_not_ready_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_log_files_message,
+      describe_db_log_files_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBInstanceNotReadyFault of db_instance_not_ready_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_log_files_message ->
+    ( describe_db_log_files_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBInstanceNotReadyFault of db_instance_not_ready_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_db_log_files_response -> describe_db_log_files_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of DB log files for the DB instance.\n\n\
@@ -7172,6 +7485,26 @@ module DescribeDBMajorEngineVersions : sig
     ( describe_db_major_engine_versions_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_major_engine_versions_request,
+      describe_db_major_engine_versions_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_major_engine_versions_request ->
+    (describe_db_major_engine_versions_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_db_major_engine_versions_response -> db_major_engine_versions_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the properties of specific major versions of DB engines."]
 
@@ -7205,6 +7538,30 @@ module DescribeDBParameterGroups : sig
       | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_parameter_groups_message,
+      db_parameter_groups_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_parameter_groups_message ->
+    ( db_parameter_groups_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_parameter_groups_message -> db_parameter_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of {!Types.type-db_parameter_group} descriptions. If a \
@@ -7241,6 +7598,30 @@ module DescribeDBParameters : sig
       | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_parameters_message,
+      db_parameter_group_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_parameters_message ->
+    ( db_parameter_group_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBParameterGroupNotFoundFault of db_parameter_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_parameter_group_details -> parameters_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns the detailed parameter list for a particular DB parameter group."]
 
@@ -7272,6 +7653,30 @@ module DescribeDBProxies : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `DBProxyNotFoundFault of db_proxy_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_proxies_request,
+      describe_db_proxies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `DBProxyNotFoundFault of db_proxy_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_proxies_request ->
+    ( describe_db_proxies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `DBProxyNotFoundFault of db_proxy_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_db_proxies_response -> db_proxy_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns information about DB proxies."]
 
@@ -7309,6 +7714,32 @@ module DescribeDBProxyEndpoints : sig
       | `DBProxyNotFoundFault of db_proxy_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_proxy_endpoints_request,
+      describe_db_proxy_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyEndpointNotFoundFault of db_proxy_endpoint_not_found_fault
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_proxy_endpoints_request ->
+    ( describe_db_proxy_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyEndpointNotFoundFault of db_proxy_endpoint_not_found_fault
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_db_proxy_endpoints_response -> db_proxy_endpoint_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns information about DB proxy endpoints."]
 
@@ -7350,6 +7781,34 @@ module DescribeDBProxyTargetGroups : sig
       | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_proxy_target_groups_request,
+      describe_db_proxy_target_groups_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_proxy_target_groups_request ->
+    ( describe_db_proxy_target_groups_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_db_proxy_target_groups_response -> target_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about DB proxy target groups, represented by \
@@ -7397,6 +7856,36 @@ module DescribeDBProxyTargets : sig
       | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_proxy_targets_request,
+      describe_db_proxy_targets_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `DBProxyTargetNotFoundFault of db_proxy_target_not_found_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_proxy_targets_request ->
+    ( describe_db_proxy_targets_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBProxyNotFoundFault of db_proxy_not_found_fault
+      | `DBProxyTargetGroupNotFoundFault of db_proxy_target_group_not_found_fault
+      | `DBProxyTargetNotFoundFault of db_proxy_target_not_found_fault
+      | `InvalidDBProxyStateFault of invalid_db_proxy_state_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_db_proxy_targets_response -> target_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about {!Types.type-db_proxy_target} objects. This API supports pagination."]
@@ -7422,6 +7911,25 @@ module DescribeDBRecommendations : sig
     ( db_recommendations_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_recommendations_message,
+      db_recommendations_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_recommendations_message ->
+    (db_recommendations_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_recommendations_message -> db_recommendation_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the recommendations to resolve the issues for your DB instances, DB clusters, and DB \
@@ -7457,6 +7965,30 @@ module DescribeDBSecurityGroups : sig
       | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_security_groups_message,
+      db_security_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_security_groups_message ->
+    ( db_security_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSecurityGroupNotFoundFault of db_security_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_security_group_message -> db_security_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of {!Types.type-db_security_group} descriptions. If a \
@@ -7578,6 +8110,30 @@ module DescribeDBSnapshotTenantDatabases : sig
       | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_snapshot_tenant_databases_message,
+      db_snapshot_tenant_databases_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_snapshot_tenant_databases_message ->
+    ( db_snapshot_tenant_databases_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_snapshot_tenant_databases_message -> db_snapshot_tenant_databases_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the tenant databases that exist in a DB snapshot. This command only applies to RDS \
@@ -7616,6 +8172,30 @@ module DescribeDBSnapshots : sig
       | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_snapshots_message,
+      db_snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_snapshots_message ->
+    ( db_snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_snapshot_message -> db_snapshot_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns information about DB snapshots. This API action supports pagination."]
 
@@ -7649,6 +8229,30 @@ module DescribeDBSubnetGroups : sig
       | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_db_subnet_groups_message,
+      db_subnet_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_db_subnet_groups_message ->
+    ( db_subnet_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSubnetGroupNotFoundFault of db_subnet_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : db_subnet_group_message -> db_subnet_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of DBSubnetGroup descriptions. If a DBSubnetGroupName is specified, the list \
@@ -7679,6 +8283,28 @@ module DescribeEngineDefaultClusterParameters : sig
     ( describe_engine_default_cluster_parameters_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_engine_default_cluster_parameters_message,
+      describe_engine_default_cluster_parameters_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_engine_default_cluster_parameters_message ->
+    ( describe_engine_default_cluster_parameters_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_engine_default_cluster_parameters_result -> parameters_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the default engine and system parameter information for the cluster database engine.\n\n\
@@ -7707,6 +8333,26 @@ module DescribeEngineDefaultParameters : sig
     ( describe_engine_default_parameters_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_engine_default_parameters_message,
+      describe_engine_default_parameters_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_engine_default_parameters_message ->
+    (describe_engine_default_parameters_result, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_engine_default_parameters_result -> parameters_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the default engine and system parameter information for the specified database engine."]
@@ -7772,6 +8418,30 @@ module DescribeEventSubscriptions : sig
       | `SubscriptionNotFoundFault of subscription_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_event_subscriptions_message,
+      event_subscriptions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `SubscriptionNotFoundFault of subscription_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_event_subscriptions_message ->
+    ( event_subscriptions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `SubscriptionNotFoundFault of subscription_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : event_subscriptions_message -> event_subscriptions_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all the subscription descriptions for a customer account. The description for a \
@@ -7802,6 +8472,25 @@ module DescribeEvents : sig
     ( events_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_events_message,
+      events_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_events_message ->
+    (events_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : events_message -> event_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns events related to DB instances, DB clusters, DB parameter groups, DB security groups, \
@@ -7844,6 +8533,30 @@ module DescribeExportTasks : sig
       | `ExportTaskNotFoundFault of export_task_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_export_tasks_message,
+      export_tasks_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ExportTaskNotFoundFault of export_task_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_export_tasks_message ->
+    ( export_tasks_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ExportTaskNotFoundFault of export_task_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : export_tasks_message -> export_tasks_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about a snapshot or cluster export to Amazon S3. This API operation \
@@ -7879,6 +8592,30 @@ module DescribeGlobalClusters : sig
       | `GlobalClusterNotFoundFault of global_cluster_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_global_clusters_message,
+      global_clusters_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalClusterNotFoundFault of global_cluster_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_global_clusters_message ->
+    ( global_clusters_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `GlobalClusterNotFoundFault of global_cluster_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : global_clusters_message -> global_cluster_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about Aurora global database clusters. This API supports pagination.\n\n\
@@ -7916,6 +8653,30 @@ module DescribeIntegrations : sig
       | `IntegrationNotFoundFault of integration_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_integrations_message,
+      describe_integrations_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `IntegrationNotFoundFault of integration_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_integrations_message ->
+    ( describe_integrations_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `IntegrationNotFoundFault of integration_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_integrations_response -> integration_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describe one or more zero-ETL integrations with Amazon Redshift."]
 
@@ -7940,6 +8701,25 @@ module DescribeOptionGroupOptions : sig
     ( option_group_options_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_option_group_options_message,
+      option_group_options_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_option_group_options_message ->
+    (option_group_options_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : option_group_options_message -> option_group_options_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes all available options for the specified engine."]
 
@@ -7973,6 +8753,30 @@ module DescribeOptionGroups : sig
       | `OptionGroupNotFoundFault of option_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_option_groups_message,
+      option_groups,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `OptionGroupNotFoundFault of option_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_option_groups_message ->
+    ( option_groups,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `OptionGroupNotFoundFault of option_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : option_groups -> option_groups_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the available option groups."]
 
@@ -7997,6 +8801,25 @@ module DescribeOrderableDBInstanceOptions : sig
     ( orderable_db_instance_options_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_orderable_db_instance_options_message,
+      orderable_db_instance_options_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_orderable_db_instance_options_message ->
+    (orderable_db_instance_options_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : orderable_db_instance_options_message -> orderable_db_instance_options_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the orderable DB instance options for a specified DB engine."]
 
@@ -8028,6 +8851,30 @@ module DescribePendingMaintenanceActions : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_pending_maintenance_actions_message,
+      pending_maintenance_actions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_pending_maintenance_actions_message ->
+    ( pending_maintenance_actions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : pending_maintenance_actions_message -> pending_maintenance_actions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of resources (for example, DB instances) that have at least one pending \
@@ -8068,6 +8915,30 @@ module DescribeReservedDBInstances : sig
       | `ReservedDBInstanceNotFoundFault of reserved_db_instance_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_reserved_db_instances_message,
+      reserved_db_instance_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ReservedDBInstanceNotFoundFault of reserved_db_instance_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_reserved_db_instances_message ->
+    ( reserved_db_instance_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ReservedDBInstanceNotFoundFault of reserved_db_instance_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : reserved_db_instance_message -> reserved_db_instance_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about reserved DB instances for this account, or about a specified reserved \
@@ -8107,6 +8978,32 @@ module DescribeReservedDBInstancesOfferings : sig
       ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_reserved_db_instances_offerings_message,
+      reserved_db_instances_offering_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ReservedDBInstancesOfferingNotFoundFault of reserved_db_instances_offering_not_found_fault
+      ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_reserved_db_instances_offerings_message ->
+    ( reserved_db_instances_offering_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ReservedDBInstancesOfferingNotFoundFault of reserved_db_instances_offering_not_found_fault
+      ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : reserved_db_instances_offering_message -> reserved_db_instances_offering_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists available reserved DB instance offerings."]
 
@@ -8131,6 +9028,25 @@ module DescribeServerlessV2PlatformVersions : sig
     ( serverless_v2_platform_versions_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_serverless_v2_platform_versions_message,
+      serverless_v2_platform_versions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_serverless_v2_platform_versions_message ->
+    (serverless_v2_platform_versions_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : serverless_v2_platform_versions_message -> serverless_v2_platform_version_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the properties of specific platform versions for Aurora Serverless v2."]
 
@@ -8155,6 +9071,25 @@ module DescribeSourceRegions : sig
     ( source_region_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_source_regions_message,
+      source_region_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_source_regions_message ->
+    (source_region_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : source_region_message -> source_region_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the source Amazon Web Services Regions where the current Amazon Web Services \
@@ -8196,6 +9131,30 @@ module DescribeTenantDatabases : sig
       | `DBInstanceNotFoundFault of db_instance_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_tenant_databases_message,
+      tenant_databases_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_tenant_databases_message ->
+    ( tenant_databases_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : tenant_databases_message -> tenant_databases_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the tenant databases in a DB instance that uses the multi-tenant configuration. Only \
@@ -8325,6 +9284,31 @@ module DownloadDBLogFilePortion : sig
       | `DBLogFileNotFoundFault of db_log_file_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( download_db_log_file_portion_message,
+      download_db_log_file_portion_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBInstanceNotReadyFault of db_instance_not_ready_fault
+      | `DBLogFileNotFoundFault of db_log_file_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    download_db_log_file_portion_message ->
+    ( download_db_log_file_portion_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault
+      | `DBInstanceNotReadyFault of db_instance_not_ready_fault
+      | `DBLogFileNotFoundFault of db_log_file_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Downloads all or a portion of the specified log file, up to 1 MB in size.\n\n\
@@ -12111,7 +13095,6 @@ end
   \  This operation is intended for controlled environments, for operations such as \"regional \
    rotation\" or to fall back to the original primary after a global database failover."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module SwitchoverReadReplica : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -12150,6 +13133,252 @@ end
 [@@ocaml.doc
   "Switches over an Oracle standby database in an Oracle Data Guard environment, making it the new \
    primary database. Issue this command in the Region that hosts the current standby database."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val db_cluster_snapshot_available :
+    ( describe_db_cluster_snapshots_message,
+      db_cluster_snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_db_cluster_snapshot_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_db_cluster_snapshots_message ->
+    ( ( db_cluster_snapshot_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (db_cluster_snapshot_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DBClusterSnapshotAvailable] waiter: polls {!module-DescribeDBClusterSnapshots}, waiting \
+     between 30 s and 1800 s in between."]
+
+  val db_cluster_snapshot_deleted :
+    ( describe_db_cluster_snapshots_message,
+      db_cluster_snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_db_cluster_snapshot_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_db_cluster_snapshots_message ->
+    ( ( db_cluster_snapshot_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `DBClusterSnapshotNotFoundFault of db_cluster_snapshot_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (db_cluster_snapshot_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DBClusterSnapshotDeleted] waiter: polls {!module-DescribeDBClusterSnapshots}, waiting \
+     between 30 s and 1800 s in between."]
+
+  val db_cluster_available :
+    ( describe_db_clusters_message,
+      db_cluster_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_db_cluster_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_db_clusters_message ->
+    ( ( db_cluster_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (db_cluster_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DBClusterAvailable] waiter: polls {!module-DescribeDBClusters}, waiting between 30 s and \
+     1800 s in between."]
+
+  val db_cluster_deleted :
+    ( describe_db_clusters_message,
+      db_cluster_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_db_cluster_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_db_clusters_message ->
+    ( ( db_cluster_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `DBClusterNotFoundFault of db_cluster_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (db_cluster_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DBClusterDeleted] waiter: polls {!module-DescribeDBClusters}, waiting between 30 s and \
+     1800 s in between."]
+
+  val db_instance_available :
+    ( describe_db_instances_message,
+      db_instance_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_db_instance_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_db_instances_message ->
+    ( ( db_instance_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `DBInstanceNotFoundFault of db_instance_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (db_instance_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DBInstanceAvailable] waiter: polls {!module-DescribeDBInstances}, waiting between 30 s \
+     and 1800 s in between."]
+
+  val db_instance_deleted :
+    ( describe_db_instances_message,
+      db_instance_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_db_instance_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_db_instances_message ->
+    ( ( db_instance_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `DBInstanceNotFoundFault of db_instance_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (db_instance_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DBInstanceDeleted] waiter: polls {!module-DescribeDBInstances}, waiting between 30 s and \
+     1800 s in between."]
+
+  val db_snapshot_available :
+    ( describe_db_snapshots_message,
+      db_snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_db_snapshot_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_db_snapshots_message ->
+    ( ( db_snapshot_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (db_snapshot_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DBSnapshotAvailable] waiter: polls {!module-DescribeDBSnapshots}, waiting between 30 s \
+     and 1800 s in between."]
+
+  val db_snapshot_deleted :
+    ( describe_db_snapshots_message,
+      db_snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_db_snapshot_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_db_snapshots_message ->
+    ( ( db_snapshot_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `DBSnapshotNotFoundFault of db_snapshot_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (db_snapshot_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DBSnapshotDeleted] waiter: polls {!module-DescribeDBSnapshots}, waiting between 30 s and \
+     1800 s in between."]
+
+  val tenant_database_available :
+    ( describe_tenant_databases_message,
+      tenant_databases_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_tenant_database_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_tenant_databases_message ->
+    ( ( tenant_databases_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `DBInstanceNotFoundFault of db_instance_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (tenant_databases_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [TenantDatabaseAvailable] waiter: polls {!module-DescribeTenantDatabases}, waiting \
+     between 30 s and 1800 s in between."]
+
+  val tenant_database_deleted :
+    ( describe_tenant_databases_message,
+      tenant_databases_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DBInstanceNotFoundFault of db_instance_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_tenant_database_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_tenant_databases_message ->
+    ( ( tenant_databases_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `DBInstanceNotFoundFault of db_instance_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (tenant_databases_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [TenantDatabaseDeleted] waiter: polls {!module-DescribeTenantDatabases}, waiting between \
+     30 s and 1800 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

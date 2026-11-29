@@ -165,6 +165,24 @@ module ListAttachPoints = struct
 
   let request_with_metadata context (request : list_attach_points_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_attach_points_request) (output : list_attach_points_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_attach_points_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_attach_points_response) =
+    match Some output.attach_points with Some items -> items | None -> []
 end
 
 module ListConnections = struct
@@ -189,6 +207,24 @@ module ListConnections = struct
 
   let request_with_metadata context (request : list_connections_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_connections_request) (output : list_connections_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_connections_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_connections_response) =
+    match output.connections with Some items -> items | None -> []
 end
 
 module ListEnvironments = struct
@@ -213,6 +249,24 @@ module ListEnvironments = struct
 
   let request_with_metadata context (request : list_environments_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environments_request) (output : list_environments_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environments_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_environments_response) =
+    match Some output.environments with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -307,4 +361,141 @@ module UpdateConnection = struct
 
   let request_with_metadata context (request : update_connection_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_get_connection_response (x : get_connection_response) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "connection",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_connection v) x.connection );
+      ]
+
+  and jmespath_of_connection (x : connection) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_map v) x.tags);
+        ("activationKey", Smaws_Lib.Jmespath.String x.activation_key);
+        ("ownerAccount", Smaws_Lib.Jmespath.String x.owner_account);
+        ( "billingTier",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.billing_tier );
+        ("sharedId", Smaws_Lib.Jmespath.String x.shared_id);
+        ("state", jmespath_of_connection_state x.state);
+        ("type", Smaws_Lib.Jmespath.String x.type_);
+        ("location", Smaws_Lib.Jmespath.String x.location);
+        ("provider", jmespath_of_provider x.provider);
+        ("environmentId", Smaws_Lib.Jmespath.String x.environment_id);
+        ("attachPoint", jmespath_of_attach_point x.attach_point);
+        ("bandwidth", Smaws_Lib.Jmespath.String x.bandwidth);
+        ("description", Smaws_Lib.Jmespath.String x.description);
+        ("arn", Smaws_Lib.Jmespath.String x.arn);
+        ("id", Smaws_Lib.Jmespath.String x.id);
+      ]
+
+  and jmespath_of_tag_map (x : tag_map) =
+    Smaws_Lib.Jmespath.Object
+      (List.map
+         (fun (k, v) ->
+           (Smaws_Lib.Waiter.Convert.key (Smaws_Lib.Jmespath.String k), Smaws_Lib.Jmespath.String v))
+         x)
+
+  and jmespath_of_connection_state (x : connection_state) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | UPDATING -> "updating"
+      | FAILED -> "failed"
+      | DELETED -> "deleted"
+      | DELETING -> "deleting"
+      | DOWN -> "down"
+      | PENDING -> "pending"
+      | REQUESTED -> "requested"
+      | AVAILABLE -> "available"
+      | Unknown_value v -> v)
+
+  and jmespath_of_provider (x : provider) =
+    match x with
+    | LastMileProvider v ->
+        Smaws_Lib.Jmespath.Object [ ("lastMileProvider", Smaws_Lib.Jmespath.String v) ]
+    | CloudServiceProvider v ->
+        Smaws_Lib.Jmespath.Object [ ("cloudServiceProvider", Smaws_Lib.Jmespath.String v) ]
+    | Unknown_value _ -> Smaws_Lib.Jmespath.Object []
+
+  and jmespath_of_attach_point (x : attach_point) =
+    match x with
+    | Arn v -> Smaws_Lib.Jmespath.Object [ ("arn", Smaws_Lib.Jmespath.String v) ]
+    | DirectConnectGateway v ->
+        Smaws_Lib.Jmespath.Object [ ("directConnectGateway", Smaws_Lib.Jmespath.String v) ]
+    | Unknown_value _ -> Smaws_Lib.Jmespath.Object []
+
+  let connection_available =
+    {
+      Smaws_Lib.Waiter.name = "ConnectionAvailable";
+      operation = GetConnection.operation;
+      to_jmespath = jmespath_of_get_connection_response;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "connection.state";
+                  expected = "available";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "connection.state";
+                  expected = "deleted";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "connection.state";
+                  expected = "down";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_connection_available context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait connection_available input
+
+  let connection_deleted =
+    {
+      Smaws_Lib.Waiter.name = "ConnectionDeleted";
+      operation = GetConnection.operation;
+      to_jmespath = jmespath_of_get_connection_response;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "connection.state";
+                  expected = "deleted";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_connection_deleted context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait connection_deleted input
 end

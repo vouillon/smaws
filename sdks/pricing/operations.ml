@@ -52,6 +52,24 @@ module DescribeServices = struct
 
   let request_with_metadata context (request : describe_services_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_services_request) (output : describe_services_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_services_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_services_response) =
+    match output.services with Some items -> items | None -> []
 end
 
 module GetAttributeValues = struct
@@ -105,6 +123,24 @@ module GetAttributeValues = struct
 
   let request_with_metadata context (request : get_attribute_values_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_attribute_values_request) (output : get_attribute_values_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_attribute_values_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_attribute_values_response) =
+    match output.attribute_values with Some items -> items | None -> []
 end
 
 module GetPriceListFileUrl = struct
@@ -206,6 +242,23 @@ module GetProducts = struct
 
   let request_with_metadata context (request : get_products_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_products_request) (output : get_products_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_products_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_products_response) =
+    match output.price_list with Some items -> items | None -> []
 end
 
 module ListPriceLists = struct
@@ -263,4 +316,22 @@ module ListPriceLists = struct
 
   let request_with_metadata context (request : list_price_lists_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_price_lists_request) (output : list_price_lists_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_price_lists_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_price_lists_response) =
+    match output.price_lists with Some items -> items | None -> []
 end

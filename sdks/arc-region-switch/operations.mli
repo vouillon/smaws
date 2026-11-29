@@ -117,6 +117,32 @@ module GetPlanEvaluationStatus : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_plan_evaluation_status_request,
+      get_plan_evaluation_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_plan_evaluation_status_request ->
+    ( get_plan_evaluation_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_plan_evaluation_status_response -> plan_warnings
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the evaluation status of a Region switch plan. The evaluation status provides \
@@ -156,6 +182,32 @@ module GetPlanExecution : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_plan_execution_request,
+      get_plan_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_plan_execution_request ->
+    ( get_plan_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_plan_execution_response -> step_states
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves detailed information about a specific plan execution. You must specify the plan ARN \
@@ -234,6 +286,32 @@ module ListPlanExecutionEvents : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_plan_execution_events_request,
+      list_plan_execution_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_plan_execution_events_request ->
+    ( list_plan_execution_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_plan_execution_events_response -> execution_event_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the events that occurred during a plan execution. These events provide a detailed \
@@ -273,6 +351,32 @@ module ListPlanExecutions : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_plan_executions_request,
+      list_plan_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_plan_executions_request ->
+    ( list_plan_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_plan_executions_response -> abbreviated_executions_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the executions of a Region switch plan. This operation returns information about both \
@@ -304,6 +408,28 @@ module ListPlansInRegion : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `AccessDeniedException of access_denied_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_plans_in_region_request,
+      list_plans_in_region_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `AccessDeniedException of access_denied_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_plans_in_region_request ->
+    ( list_plans_in_region_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `AccessDeniedException of access_denied_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_plans_in_region_response -> plan_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all Region switch plans in your Amazon Web Services account that are available in the \
@@ -351,6 +477,36 @@ module ListRoute53HealthChecks : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_route53_health_checks_request,
+      list_route53_health_checks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_route53_health_checks_request ->
+    ( list_route53_health_checks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_route53_health_checks_response -> route53_health_check_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the Amazon Route 53 health checks."]
 
@@ -396,6 +552,36 @@ module ListRoute53HealthChecksInRegion : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_route53_health_checks_in_region_request,
+      list_route53_health_checks_in_region_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_route53_health_checks_in_region_request ->
+    ( list_route53_health_checks_in_region_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_route53_health_checks_in_region_response -> route53_health_check_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the Amazon Route 53 health checks in a specific Amazon Web Services Region."]
 
@@ -655,6 +841,25 @@ module ListPlans : sig
     ( list_plans_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_plans_request,
+      list_plans_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_plans_request ->
+    (list_plans_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_plans_response -> plan_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all Region switch plans in your Amazon Web Services account."]
 
@@ -805,3 +1010,60 @@ end
 [@@ocaml.doc
   "Updates an existing Region switch plan. You can modify the plan's description, workflows, \
    execution role, recovery time objective, associated alarms, and triggers."]
+
+module Waiters : sig
+  val plan_evaluation_status_passed :
+    ( get_plan_evaluation_status_request,
+      get_plan_evaluation_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_plan_evaluation_status_passed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_plan_evaluation_status_request ->
+    ( ( get_plan_evaluation_status_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_plan_evaluation_status_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [PlanEvaluationStatusPassed] waiter: polls {!module-GetPlanEvaluationStatus}, waiting \
+     between 30 s and 120 s in between."]
+
+  val plan_execution_completed :
+    ( get_plan_execution_request,
+      get_plan_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_plan_execution_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_plan_execution_request ->
+    ( ( get_plan_execution_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_plan_execution_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [PlanExecutionCompleted] waiter: polls {!module-GetPlanExecution}, waiting between 30 s \
+     and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]

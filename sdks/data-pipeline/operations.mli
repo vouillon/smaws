@@ -292,6 +292,36 @@ module DescribeObjects : sig
       | `PipelineNotFoundException of pipeline_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_objects_input,
+      describe_objects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_objects_input ->
+    ( describe_objects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_objects_output -> pipeline_object_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets the object definitions for a set of objects associated with the pipeline. Object \
@@ -534,6 +564,32 @@ module ListPipelines : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_pipelines_input,
+      list_pipelines_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_pipelines_input ->
+    ( list_pipelines_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_pipelines_output -> pipeline_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the pipeline identifiers for all active pipelines that you have permission to access.\n\n\
@@ -759,6 +815,36 @@ module QueryObjects : sig
       | `PipelineNotFoundException of pipeline_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( query_objects_input,
+      query_objects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    query_objects_input ->
+    ( query_objects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `PipelineDeletedException of pipeline_deleted_exception
+      | `PipelineNotFoundException of pipeline_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : query_objects_output -> id_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Queries the specified pipeline for the names of objects that match the specified set of \

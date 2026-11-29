@@ -1232,6 +1232,30 @@ module ListBillEstimates : sig
       | `DataUnavailableException of data_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_bill_estimates_request,
+      list_bill_estimates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_bill_estimates_request ->
+    ( list_bill_estimates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_bill_estimates_response -> bill_estimate_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all bill estimates for the account."]
 
@@ -1312,6 +1336,32 @@ module ListBillEstimateCommitments : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_bill_estimate_commitments_request,
+      list_bill_estimate_commitments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_bill_estimate_commitments_request ->
+    ( list_bill_estimate_commitments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_bill_estimate_commitments_response -> bill_estimate_commitment_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the commitments associated with a bill estimate."]
 
@@ -1352,6 +1402,34 @@ module ListBillEstimateInputCommitmentModifications : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_bill_estimate_input_commitment_modifications_request,
+      list_bill_estimate_input_commitment_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_bill_estimate_input_commitment_modifications_request ->
+    ( list_bill_estimate_input_commitment_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_bill_estimate_input_commitment_modifications_response ->
+    bill_estimate_input_commitment_modification_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the input commitment modifications associated with a bill estimate."]
 
@@ -1391,6 +1469,34 @@ module ListBillEstimateInputUsageModifications : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_bill_estimate_input_usage_modifications_request,
+      list_bill_estimate_input_usage_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_bill_estimate_input_usage_modifications_request ->
+    ( list_bill_estimate_input_usage_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_bill_estimate_input_usage_modifications_response ->
+    bill_estimate_input_usage_modification_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the input usage modifications associated with a bill estimate."]
 
@@ -1430,6 +1536,32 @@ module ListBillEstimateLineItems : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_bill_estimate_line_items_request,
+      list_bill_estimate_line_items_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_bill_estimate_line_items_request ->
+    ( list_bill_estimate_line_items_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_bill_estimate_line_items_response -> bill_estimate_line_item_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the line items associated with a bill estimate."]
 
@@ -1580,6 +1712,30 @@ module ListBillScenarios : sig
       | `DataUnavailableException of data_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_bill_scenarios_request,
+      list_bill_scenarios_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_bill_scenarios_request ->
+    ( list_bill_scenarios_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_bill_scenarios_response -> bill_scenario_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all bill scenarios for the account."]
 
@@ -1803,6 +1959,34 @@ module ListBillScenarioCommitmentModifications : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_bill_scenario_commitment_modifications_request,
+      list_bill_scenario_commitment_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_bill_scenario_commitment_modifications_request ->
+    ( list_bill_scenario_commitment_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_bill_scenario_commitment_modifications_response ->
+    bill_scenario_commitment_modification_items
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the commitment modifications associated with a bill scenario."]
 
@@ -1994,6 +2178,33 @@ module ListBillScenarioUsageModifications : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_bill_scenario_usage_modifications_request,
+      list_bill_scenario_usage_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_bill_scenario_usage_modifications_request ->
+    ( list_bill_scenario_usage_modifications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_bill_scenario_usage_modifications_response -> bill_scenario_usage_modification_items
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the usage modifications associated with a bill scenario."]
 
@@ -2138,6 +2349,30 @@ module ListWorkloadEstimates : sig
       | `DataUnavailableException of data_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_workload_estimates_request,
+      list_workload_estimates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_workload_estimates_request ->
+    ( list_workload_estimates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_workload_estimates_response -> workload_estimate_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all workload estimates for the account."]
 
@@ -2363,6 +2598,32 @@ module ListWorkloadEstimateUsage : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_workload_estimate_usage_request,
+      list_workload_estimate_usage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_workload_estimate_usage_request ->
+    ( list_workload_estimate_usage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_workload_estimate_usage_response -> workload_estimate_usage_items
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the usage associated with a workload estimate."]
 

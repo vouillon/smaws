@@ -2679,6 +2679,32 @@ module ListBootstrapActions : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_bootstrap_actions_input,
+      list_bootstrap_actions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_bootstrap_actions_input ->
+    ( list_bootstrap_actions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_bootstrap_actions_output -> command_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Provides information about the bootstrap actions associated with a cluster."]
 
@@ -2716,6 +2742,32 @@ module ListClusters : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_clusters_input,
+      list_clusters_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_clusters_input ->
+    ( list_clusters_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_clusters_output -> cluster_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides the status of all clusters visible to this Amazon Web Services account. Allows you to \
@@ -2758,6 +2810,32 @@ module ListInstanceFleets : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_instance_fleets_input,
+      list_instance_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_instance_fleets_input ->
+    ( list_instance_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_instance_fleets_output -> instance_fleet_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all available details about the instance fleets in a cluster.\n\n\
@@ -2798,6 +2876,32 @@ module ListInstanceGroups : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_instance_groups_input,
+      list_instance_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_instance_groups_input ->
+    ( list_instance_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_instance_groups_output -> instance_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Provides all available details about the instance groups in a cluster."]
 
@@ -2835,6 +2939,32 @@ module ListInstances : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_instances_input,
+      list_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_instances_input ->
+    ( list_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_instances_output -> instance_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides information for all active Amazon EC2 instances and Amazon EC2 instances terminated in \
@@ -2875,6 +3005,32 @@ module ListNotebookExecutions : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_notebook_executions_input,
+      list_notebook_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_notebook_executions_input ->
+    ( list_notebook_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_notebook_executions_output -> notebook_execution_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides summaries of all notebook executions. You can filter the list based on multiple \
@@ -2916,6 +3072,29 @@ module ListReleaseLabels : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_release_labels_input,
+      list_release_labels_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_release_labels_input ->
+    ( list_release_labels_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves release labels of Amazon EMR services in the Region where the API is called."]
@@ -2954,6 +3133,32 @@ module ListSecurityConfigurations : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_security_configurations_input,
+      list_security_configurations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_security_configurations_input ->
+    ( list_security_configurations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_security_configurations_output -> security_configuration_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all the security configurations visible to this account, providing their creation dates \
@@ -2995,6 +3200,32 @@ module ListSessions : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_sessions_input,
+      list_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_sessions_input ->
+    ( list_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_sessions_output -> session_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the sessions on a cluster. You can filter the results by session state. Newer sessions \
@@ -3034,6 +3265,32 @@ module ListSteps : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_steps_input,
+      list_steps_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_steps_input ->
+    ( list_steps_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_steps_output -> step_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides a list of steps for the cluster in reverse order unless you specify [stepIds] with the \
@@ -3076,6 +3333,32 @@ module ListStudioSessionMappings : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_studio_session_mappings_input,
+      list_studio_session_mappings_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_studio_session_mappings_input ->
+    ( list_studio_session_mappings_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_studio_session_mappings_output -> session_mapping_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of all user or group session mappings for the Amazon EMR Studio specified by \
@@ -3115,6 +3398,32 @@ module ListStudios : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_studios_input,
+      list_studios_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_studios_input ->
+    ( list_studios_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_studios_output -> studio_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of all Amazon EMR Studios associated with the Amazon Web Services account. The \
@@ -3154,6 +3463,29 @@ module ListSupportedInstanceTypes : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_supported_instance_types_input,
+      list_supported_instance_types_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_supported_instance_types_input ->
+    ( list_supported_instance_types_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "A list of the instance types that Amazon EMR supports. You can filter the list by Amazon Web \
@@ -3953,7 +4285,6 @@ end
   "Updates an Amazon EMR Studio configuration, including attributes such as name, description, and \
    subnets."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateStudioSessionMapping : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3991,6 +4322,90 @@ module UpdateStudioSessionMapping : sig
 end
 [@@ocaml.doc
   "Updates the session policy attached to the user or group for the specified Amazon EMR Studio."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val cluster_running :
+    ( describe_cluster_input,
+      describe_cluster_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_cluster_running :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_cluster_input ->
+    ( ( describe_cluster_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerException of internal_server_exception
+         | `InvalidRequestException of invalid_request_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_cluster_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ClusterRunning] waiter: polls {!module-DescribeCluster}, waiting between 30 s and 120 s \
+     in between."]
+
+  val cluster_terminated :
+    ( describe_cluster_input,
+      describe_cluster_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_cluster_terminated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_cluster_input ->
+    ( ( describe_cluster_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerException of internal_server_exception
+         | `InvalidRequestException of invalid_request_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_cluster_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ClusterTerminated] waiter: polls {!module-DescribeCluster}, waiting between 30 s and 120 \
+     s in between."]
+
+  val step_complete :
+    ( describe_step_input,
+      describe_step_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_step_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_step_input ->
+    ( ( describe_step_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerException of internal_server_exception
+         | `InvalidRequestException of invalid_request_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_step_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [StepComplete] waiter: polls {!module-DescribeStep}, waiting between 30 s and 120 s in \
+     between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

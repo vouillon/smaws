@@ -538,6 +538,31 @@ module ListFHIRDatastores : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_fhir_datastores_request,
+      list_fhir_datastores_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_fhir_datastores_request ->
+    ( list_fhir_datastores_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "List all FHIR-enabled data stores in a user\226\128\153s account, regardless of data store \
@@ -589,6 +614,35 @@ module ListFHIRExportJobs : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_fhir_export_jobs_request,
+      list_fhir_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_fhir_export_jobs_request ->
+    ( list_fhir_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists all FHIR export jobs associated with an account and their statuses."]
 
@@ -638,6 +692,35 @@ module ListFHIRImportJobs : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_fhir_import_jobs_request,
+      list_fhir_import_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_fhir_import_jobs_request ->
+    ( list_fhir_import_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "List all FHIR import jobs associated with an account and their statuses."]
 
@@ -854,7 +937,6 @@ module UntagResource : sig
 end
 [@@ocaml.doc "Remove a user-specifed key and value tag from a data store."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateFHIRDatastore : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -907,6 +989,132 @@ module UpdateFHIRDatastore : sig
     result
 end
 [@@ocaml.doc "Update the properties of a FHIR-enabled data store."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val fhir_datastore_active :
+    ( describe_fhir_datastore_request,
+      describe_fhir_datastore_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_fhir_datastore_active :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_fhir_datastore_request ->
+    ( ( describe_fhir_datastore_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_fhir_datastore_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [FHIRDatastoreActive] waiter: polls {!module-DescribeFHIRDatastore}, waiting between 60 s \
+     and 120 s in between."]
+
+  val fhir_datastore_deleted :
+    ( describe_fhir_datastore_request,
+      describe_fhir_datastore_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_fhir_datastore_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_fhir_datastore_request ->
+    ( ( describe_fhir_datastore_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_fhir_datastore_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [FHIRDatastoreDeleted] waiter: polls {!module-DescribeFHIRDatastore}, waiting between 120 \
+     s and 120 s in between."]
+
+  val fhir_export_job_completed :
+    ( describe_fhir_export_job_request,
+      describe_fhir_export_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_fhir_export_job_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_fhir_export_job_request ->
+    ( ( describe_fhir_export_job_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_fhir_export_job_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [FHIRExportJobCompleted] waiter: polls {!module-DescribeFHIRExportJob}, waiting between \
+     120 s and 120 s in between."]
+
+  val fhir_import_job_completed :
+    ( describe_fhir_import_job_request,
+      describe_fhir_import_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_fhir_import_job_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_fhir_import_job_request ->
+    ( ( describe_fhir_import_job_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_fhir_import_job_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [FHIRImportJobCompleted] waiter: polls {!module-DescribeFHIRImportJob}, waiting between \
+     120 s and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

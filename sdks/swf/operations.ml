@@ -482,6 +482,23 @@ module GetWorkflowExecutionHistory = struct
 
   let request_with_metadata context (request : get_workflow_execution_history_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_workflow_execution_history_input) (output : history) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : get_workflow_execution_history_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : history) = match Some output.events with Some items -> items | None -> []
 end
 
 module ListActivityTypes = struct
@@ -515,6 +532,24 @@ module ListActivityTypes = struct
 
   let request_with_metadata context (request : list_activity_types_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_activity_types_input) (output : activity_type_infos) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : list_activity_types_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : activity_type_infos) =
+    match Some output.type_infos with Some items -> items | None -> []
 end
 
 module ListClosedWorkflowExecutions = struct
@@ -548,6 +583,24 @@ module ListClosedWorkflowExecutions = struct
 
   let request_with_metadata context (request : list_closed_workflow_executions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_closed_workflow_executions_input) (output : workflow_execution_infos) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : list_closed_workflow_executions_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : workflow_execution_infos) =
+    match Some output.execution_infos with Some items -> items | None -> []
 end
 
 module ListDomains = struct
@@ -578,6 +631,23 @@ module ListDomains = struct
 
   let request_with_metadata context (request : list_domains_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_domains_input) (output : domain_infos) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : list_domains_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : domain_infos) =
+    match Some output.domain_infos with Some items -> items | None -> []
 end
 
 module ListOpenWorkflowExecutions = struct
@@ -611,6 +681,24 @@ module ListOpenWorkflowExecutions = struct
 
   let request_with_metadata context (request : list_open_workflow_executions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_open_workflow_executions_input) (output : workflow_execution_infos) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : list_open_workflow_executions_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : workflow_execution_infos) =
+    match Some output.execution_infos with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -681,6 +769,24 @@ module ListWorkflowTypes = struct
 
   let request_with_metadata context (request : list_workflow_types_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workflow_types_input) (output : workflow_type_infos) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : list_workflow_types_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : workflow_type_infos) =
+    match Some output.type_infos with Some items -> items | None -> []
 end
 
 module PollForActivityTask = struct
@@ -753,6 +859,24 @@ module PollForDecisionTask = struct
 
   let request_with_metadata context (request : poll_for_decision_task_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : poll_for_decision_task_input) (output : decision_task) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_page_token = Some token -> None
+          | Some token -> Some { input with next_page_token = Some token });
+    }
+
+  let pages context (input : poll_for_decision_task_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : decision_task) =
+    match Some output.events with Some items -> items | None -> []
 end
 
 module RecordActivityTaskHeartbeat = struct

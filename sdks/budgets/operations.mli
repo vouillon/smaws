@@ -617,6 +617,40 @@ module DescribeBudgetActionHistories : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_budget_action_histories_request,
+      describe_budget_action_histories_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_budget_action_histories_request ->
+    ( describe_budget_action_histories_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_budget_action_histories_response -> action_histories
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes a budget action history detail."]
 
@@ -666,6 +700,38 @@ module DescribeBudgetActionsForAccount : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_budget_actions_for_account_request,
+      describe_budget_actions_for_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_budget_actions_for_account_request ->
+    ( describe_budget_actions_for_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_budget_actions_for_account_response -> actions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes all of the budget actions for an account."]
 
@@ -719,6 +785,40 @@ module DescribeBudgetActionsForBudget : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_budget_actions_for_budget_request,
+      describe_budget_actions_for_budget_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_budget_actions_for_budget_request ->
+    ( describe_budget_actions_for_budget_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_budget_actions_for_budget_response -> actions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes all of the budget actions for a budget."]
 
@@ -776,6 +876,43 @@ module DescribeBudgetNotificationsForAccount : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_budget_notifications_for_account_request,
+      describe_budget_notifications_for_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_budget_notifications_for_account_request ->
+    ( describe_budget_notifications_for_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_budget_notifications_for_account_response -> budget_notifications_for_account_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the budget names and notifications that are associated with an account."]
 
@@ -837,6 +974,41 @@ module DescribeBudgetPerformanceHistory : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_budget_performance_history_request,
+      describe_budget_performance_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_budget_performance_history_request ->
+    ( describe_budget_performance_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Describes the history for [DAILY], [MONTHLY], and [QUARTERLY] budgets. Budget history isn't \
@@ -896,6 +1068,42 @@ module DescribeBudgets : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_budgets_request,
+      describe_budgets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_budgets_request ->
+    ( describe_budgets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_budgets_response -> budgets
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the budgets that are associated with an account.\n\n\
@@ -958,6 +1166,42 @@ module DescribeNotificationsForBudget : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_notifications_for_budget_request,
+      describe_notifications_for_budget_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_notifications_for_budget_request ->
+    ( describe_notifications_for_budget_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_notifications_for_budget_response -> notifications
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the notifications that are associated with a budget."]
 
@@ -1015,6 +1259,42 @@ module DescribeSubscribersForNotification : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_subscribers_for_notification_request,
+      describe_subscribers_for_notification_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_subscribers_for_notification_request ->
+    ( describe_subscribers_for_notification_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_subscribers_for_notification_response -> subscribers
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the subscribers that are associated with a notification."]
 

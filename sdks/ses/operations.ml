@@ -1200,6 +1200,23 @@ module ListCustomVerificationEmailTemplates = struct
 
   let request_with_metadata context (request : list_custom_verification_email_templates_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_custom_verification_email_templates_request)
+          (output : list_custom_verification_email_templates_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_custom_verification_email_templates_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListIdentities = struct
@@ -1221,6 +1238,24 @@ module ListIdentities = struct
 
   let request_with_metadata context (request : list_identities_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_identities_request) (output : list_identities_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_identities_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_identities_response) =
+    match Some output.identities with Some items -> items | None -> []
 end
 
 module ListIdentityPolicies = struct
@@ -2504,4 +2539,64 @@ module VerifyEmailIdentity = struct
 
   let request_with_metadata context (request : verify_email_identity_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_get_identity_verification_attributes_response
+      (x : get_identity_verification_attributes_response) =
+    Smaws_Lib.Jmespath.Object
+      [ ("VerificationAttributes", jmespath_of_verification_attributes x.verification_attributes) ]
+
+  and jmespath_of_verification_attributes (x : verification_attributes) =
+    Smaws_Lib.Jmespath.Object
+      (List.map
+         (fun (k, v) ->
+           ( Smaws_Lib.Waiter.Convert.key (Smaws_Lib.Jmespath.String k),
+             jmespath_of_identity_verification_attributes v ))
+         x)
+
+  and jmespath_of_identity_verification_attributes (x : identity_verification_attributes) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "VerificationToken",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.verification_token );
+        ("VerificationStatus", jmespath_of_verification_status x.verification_status);
+      ]
+
+  and jmespath_of_verification_status (x : verification_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | NotStarted -> "NotStarted"
+      | TemporaryFailure -> "TemporaryFailure"
+      | Failed -> "Failed"
+      | Success -> "Success"
+      | Pending -> "Pending"
+      | Unknown_value v -> v)
+
+  let identity_exists =
+    {
+      Smaws_Lib.Waiter.name = "IdentityExists";
+      operation = GetIdentityVerificationAttributes.operation;
+      to_jmespath = jmespath_of_get_identity_verification_attributes_response;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "VerificationAttributes.*.VerificationStatus";
+                  expected = "Success";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+        ];
+      min_delay = 3.;
+      max_delay = 120.;
+    }
+
+  let wait_until_identity_exists context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait identity_exists input
 end

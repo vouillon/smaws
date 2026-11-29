@@ -2423,6 +2423,36 @@ module GetAnalysisReportResults : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_analysis_report_results_request,
+      get_analysis_report_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_analysis_report_results_request ->
+    ( get_analysis_report_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_analysis_report_results_response -> analysis_report_results
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "The results of a [COMPLETED] analysis report generated with {!module-StartAnalysisReport}.\n\n\
@@ -2470,6 +2500,36 @@ module ListAnalysisReports : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_analysis_reports_request,
+      list_analysis_reports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_analysis_reports_request ->
+    ( list_analysis_reports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_analysis_reports_response -> analysis_reports
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of all traffic analysis reports generated within the last 30 days."]
 
@@ -2511,6 +2571,34 @@ module ListContainerAssociations : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_container_associations_request,
+      list_container_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_container_associations_request ->
+    ( list_container_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_container_associations_response -> container_associations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the metadata for the container associations that you have defined. You can optionally \
@@ -2554,6 +2642,34 @@ module ListFirewallPolicies : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_firewall_policies_request,
+      list_firewall_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_firewall_policies_request ->
+    ( list_firewall_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_firewall_policies_response -> firewall_policies
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the metadata for the firewall policies that you have defined. Depending on your \
@@ -2598,6 +2714,34 @@ module ListFirewalls : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_firewalls_request,
+      list_firewalls_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_firewalls_request ->
+    ( list_firewalls_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_firewalls_response -> firewalls
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the metadata for the firewalls that you have defined. If you provide VPC identifiers \
@@ -2647,6 +2791,36 @@ module ListFlowOperationResults : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_flow_operation_results_request,
+      list_flow_operation_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_flow_operation_results_request ->
+    ( list_flow_operation_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_flow_operation_results_response -> flows
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the results of a specific flow operation. \n\n\
@@ -2698,6 +2872,36 @@ module ListFlowOperations : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_flow_operations_request,
+      list_flow_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_flow_operations_request ->
+    ( list_flow_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_flow_operations_response -> flow_operations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of all flow operations ran in a specific firewall. You can optionally narrow the \
@@ -2747,6 +2951,34 @@ module ListProxies : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_proxies_request,
+      list_proxies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_proxies_request ->
+    ( list_proxies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_proxies_response -> proxies
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the metadata for the proxies that you have defined. Depending on your setting for max \
@@ -2794,6 +3026,36 @@ module ListProxyConfigurations : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_proxy_configurations_request,
+      list_proxy_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_proxy_configurations_request ->
+    ( list_proxy_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_proxy_configurations_response -> proxy_configurations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the metadata for the proxy configuration that you have defined. Depending on your \
@@ -2842,6 +3104,36 @@ module ListProxyRuleGroups : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_proxy_rule_groups_request,
+      list_proxy_rule_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_proxy_rule_groups_request ->
+    ( list_proxy_rule_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_proxy_rule_groups_response -> proxy_rule_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the metadata for the proxy rule groups that you have defined. Depending on your \
@@ -2886,6 +3178,34 @@ module ListRuleGroups : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_rule_groups_request,
+      list_rule_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_rule_groups_request ->
+    ( list_rule_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_rule_groups_response -> rule_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the metadata for the rule groups that you have defined. Depending on your setting for \
@@ -2933,6 +3253,36 @@ module ListTagsForResource : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_request ->
+    ( list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_for_resource_response -> tag_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the tags associated with the specified resource. Tags are key:value pairs that you \
@@ -2980,6 +3330,34 @@ module ListTLSInspectionConfigurations : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tls_inspection_configurations_request,
+      list_tls_inspection_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tls_inspection_configurations_request ->
+    ( list_tls_inspection_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tls_inspection_configurations_response -> tls_inspection_configurations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the metadata for the TLS inspection configurations that you have defined. Depending \
@@ -3024,6 +3402,34 @@ module ListVpcEndpointAssociations : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_vpc_endpoint_associations_request,
+      list_vpc_endpoint_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_vpc_endpoint_associations_request ->
+    ( list_vpc_endpoint_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_vpc_endpoint_associations_response -> vpc_endpoint_associations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the metadata for the VPC endpoint associations that you have defined. If you specify \

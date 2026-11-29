@@ -110,6 +110,23 @@ module DescribeDimensionKeys = struct
 
   let request_with_metadata context (request : describe_dimension_keys_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_dimension_keys_request)
+          (output : describe_dimension_keys_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_dimension_keys_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetDimensionKeyDetails = struct
@@ -258,6 +275,21 @@ module GetResourceMetrics = struct
 
   let request_with_metadata context (request : get_resource_metrics_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_resource_metrics_request) (output : get_resource_metrics_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_resource_metrics_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListAvailableResourceDimensions = struct
@@ -295,6 +327,23 @@ module ListAvailableResourceDimensions = struct
 
   let request_with_metadata context (request : list_available_resource_dimensions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_available_resource_dimensions_request)
+          (output : list_available_resource_dimensions_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_available_resource_dimensions_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListAvailableResourceMetrics = struct
@@ -332,6 +381,23 @@ module ListAvailableResourceMetrics = struct
 
   let request_with_metadata context (request : list_available_resource_metrics_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_available_resource_metrics_request)
+          (output : list_available_resource_metrics_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_available_resource_metrics_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListPerformanceAnalysisReportRecommendations = struct
@@ -372,6 +438,26 @@ module ListPerformanceAnalysisReportRecommendations = struct
   let request_with_metadata context
       (request : list_performance_analysis_report_recommendations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_performance_analysis_report_recommendations_request)
+          (output : list_performance_analysis_report_recommendations_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_performance_analysis_report_recommendations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_performance_analysis_report_recommendations_response) =
+    match output.recommendations with Some items -> items | None -> []
 end
 
 module ListPerformanceAnalysisReports = struct
@@ -409,6 +495,23 @@ module ListPerformanceAnalysisReports = struct
 
   let request_with_metadata context (request : list_performance_analysis_reports_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_performance_analysis_reports_request)
+          (output : list_performance_analysis_reports_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_performance_analysis_reports_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListTagsForResource = struct

@@ -1073,6 +1073,44 @@ module ListAccounts : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_accounts_request,
+      list_accounts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NotManagementAccountException of not_management_account_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_accounts_request ->
+    ( list_accounts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NotManagementAccountException of not_management_account_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_accounts_response -> account_info_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the accounts in your organization that are enrolled in Compute Optimizer and whether they \
@@ -1137,6 +1175,44 @@ module ListAutomationEventSteps : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_automation_event_steps_request,
+      list_automation_event_steps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_automation_event_steps_request ->
+    ( list_automation_event_steps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_automation_event_steps_response -> automation_event_steps
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the steps for a specific automation event. You can only list steps for events created \
@@ -1196,6 +1272,42 @@ module ListAutomationEventSummaries : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_automation_event_summaries_request,
+      list_automation_event_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_automation_event_summaries_request ->
+    ( list_automation_event_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_automation_event_summaries_response -> automation_event_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides a summary of automation events based on specified filters. Only events created within \
@@ -1255,6 +1367,42 @@ module ListAutomationEvents : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_automation_events_request,
+      list_automation_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_automation_events_request ->
+    ( list_automation_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_automation_events_response -> automation_events
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists automation events based on specified filters. You can retrieve events that were created \
@@ -1314,6 +1462,42 @@ module ListAutomationRulePreview : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_automation_rule_preview_request,
+      list_automation_rule_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_automation_rule_preview_request ->
+    ( list_automation_rule_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_automation_rule_preview_response -> preview_results
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a preview of the recommended actions that match your Automation rule's configuration \
@@ -1373,6 +1557,42 @@ module ListAutomationRulePreviewSummaries : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_automation_rule_preview_summaries_request,
+      list_automation_rule_preview_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_automation_rule_preview_summaries_request ->
+    ( list_automation_rule_preview_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_automation_rule_preview_summaries_response -> preview_result_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a summary of the recommended actions that match your rule preview configuration and \
@@ -1432,6 +1652,42 @@ module ListAutomationRules : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_automation_rules_request,
+      list_automation_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_automation_rules_request ->
+    ( list_automation_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_automation_rules_response -> automation_rules
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the automation rules that match specified filters."]
 
@@ -1489,6 +1745,42 @@ module ListRecommendedActionSummaries : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_recommended_action_summaries_request,
+      list_recommended_action_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_recommended_action_summaries_request ->
+    ( list_recommended_action_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_recommended_action_summaries_response -> recommended_action_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides a summary of recommended actions based on specified filters. \n\n\
@@ -1550,6 +1842,42 @@ module ListRecommendedActions : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_recommended_actions_request,
+      list_recommended_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_recommended_actions_request ->
+    ( list_recommended_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ForbiddenException of forbidden_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_recommended_actions_response -> recommended_actions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the recommended actions based that match specified filters. \n\n\

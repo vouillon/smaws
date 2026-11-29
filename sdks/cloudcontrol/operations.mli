@@ -428,6 +428,25 @@ module ListResourceRequests : sig
     ( list_resource_requests_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resource_requests_input,
+      list_resource_requests_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resource_requests_input ->
+    (list_resource_requests_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_resource_requests_output -> resource_request_status_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns existing resource operation requests. This includes requests of all status types. For \
@@ -531,6 +550,62 @@ module ListResources : sig
       | `UnsupportedActionException of unsupported_action_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resources_input,
+      list_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AlreadyExistsException of already_exists_exception
+      | `GeneralServiceException of general_service_exception
+      | `HandlerFailureException of handler_failure_exception
+      | `HandlerInternalFailureException of handler_internal_failure_exception
+      | `InvalidCredentialsException of invalid_credentials_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NetworkFailureException of network_failure_exception
+      | `NotStabilizedException of not_stabilized_exception
+      | `NotUpdatableException of not_updatable_exception
+      | `PrivateTypeException of private_type_exception
+      | `ResourceConflictException of resource_conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceInternalErrorException of service_internal_error_exception
+      | `ServiceLimitExceededException of service_limit_exceeded_exception
+      | `ThrottlingException of throttling_exception
+      | `TypeNotFoundException of type_not_found_exception
+      | `UnsupportedActionException of unsupported_action_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resources_input ->
+    ( list_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AlreadyExistsException of already_exists_exception
+      | `GeneralServiceException of general_service_exception
+      | `HandlerFailureException of handler_failure_exception
+      | `HandlerInternalFailureException of handler_internal_failure_exception
+      | `InvalidCredentialsException of invalid_credentials_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NetworkFailureException of network_failure_exception
+      | `NotStabilizedException of not_stabilized_exception
+      | `NotUpdatableException of not_updatable_exception
+      | `PrivateTypeException of private_type_exception
+      | `ResourceConflictException of resource_conflict_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceInternalErrorException of service_internal_error_exception
+      | `ServiceLimitExceededException of service_limit_exceeded_exception
+      | `ThrottlingException of throttling_exception
+      | `TypeNotFoundException of type_not_found_exception
+      | `UnsupportedActionException of unsupported_action_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_resources_output -> resource_descriptions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about the specified resources. For more information, see {{: \
@@ -659,3 +734,33 @@ end
    for the resource in the {{: \
    https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html \
    }Resource and property types reference} in the {i CloudFormation Users Guide}."]
+
+module Waiters : sig
+  val resource_request_success :
+    ( get_resource_request_status_input,
+      get_resource_request_status_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestTokenNotFoundException of request_token_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_resource_request_success :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_resource_request_status_input ->
+    ( ( get_resource_request_status_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `RequestTokenNotFoundException of request_token_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_resource_request_status_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until resource operation request is successful\n\n\
+     The [ResourceRequestSuccess] waiter: polls {!module-GetResourceRequestStatus}, waiting \
+     between 5 s and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]

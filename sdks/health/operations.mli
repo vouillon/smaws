@@ -28,6 +28,30 @@ module DescribeAffectedAccountsForOrganization : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_affected_accounts_for_organization_request,
+      describe_affected_accounts_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_affected_accounts_for_organization_request ->
+    ( describe_affected_accounts_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_affected_accounts_for_organization_response -> affected_accounts_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of accounts in the organization from Organizations that are affected by the \
@@ -76,6 +100,32 @@ module DescribeAffectedEntities : sig
       | `UnsupportedLocale of unsupported_locale ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_affected_entities_request,
+      describe_affected_entities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_affected_entities_request ->
+    ( describe_affected_entities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_affected_entities_response -> entity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of entities that have been affected by the specified events, based on the \
@@ -126,6 +176,32 @@ module DescribeAffectedEntitiesForOrganization : sig
       | `UnsupportedLocale of unsupported_locale ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_affected_entities_for_organization_request,
+      describe_affected_entities_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_affected_entities_for_organization_request ->
+    ( describe_affected_entities_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_affected_entities_for_organization_response -> entity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of entities that have been affected by one or more events for one or more \
@@ -227,6 +303,30 @@ module DescribeEventAggregates : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_event_aggregates_request,
+      describe_event_aggregates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_event_aggregates_request ->
+    ( describe_event_aggregates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidPaginationToken of invalid_pagination_token ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_event_aggregates_response -> event_aggregate_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the number of events of each event type (issue, scheduled change, and account \
@@ -367,6 +467,32 @@ module DescribeEventTypes : sig
       | `UnsupportedLocale of unsupported_locale ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_event_types_request,
+      describe_event_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_event_types_request ->
+    ( describe_event_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_event_types_response -> event_type_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the event types that meet the specified filter criteria. You can use this API operation \
@@ -413,6 +539,32 @@ module DescribeEvents : sig
       | `UnsupportedLocale of unsupported_locale ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_events_request,
+      describe_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_events_request ->
+    ( describe_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_events_response -> event_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about events that meet the specified filter criteria. Events are returned \
@@ -469,6 +621,32 @@ module DescribeEventsForOrganization : sig
       | `UnsupportedLocale of unsupported_locale ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_events_for_organization_request,
+      describe_events_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_events_for_organization_request ->
+    ( describe_events_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidPaginationToken of invalid_pagination_token
+      | `UnsupportedLocale of unsupported_locale ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_events_for_organization_response -> organization_event_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about events across your organization in Organizations. You can use \

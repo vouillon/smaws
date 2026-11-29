@@ -2996,6 +2996,29 @@ module DescribeAppBlockBuilderAppBlockAssociations : sig
       | `OperationNotPermittedException of operation_not_permitted_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_app_block_builder_app_block_associations_request,
+      describe_app_block_builder_app_block_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_app_block_builder_app_block_associations_request ->
+    ( describe_app_block_builder_app_block_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves a list that describes one or more app block builder associations."]
 
@@ -3033,6 +3056,29 @@ module DescribeAppBlockBuilders : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_app_block_builders_request,
+      describe_app_block_builders_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_app_block_builders_request ->
+    ( describe_app_block_builders_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves a list that describes one or more app block builders."]
 
@@ -3370,6 +3416,27 @@ module DescribeImagePermissions : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_image_permissions_request,
+      describe_image_permissions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_image_permissions_request ->
+    ( describe_image_permissions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves a list that describes the permissions for shared AWS account IDs on a private image \
@@ -3409,6 +3476,29 @@ module DescribeImages : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_images_request,
+      describe_images_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_images_request ->
+    ( describe_images_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves a list that describes one or more specified images, if the image names or image ARNs \
@@ -5077,7 +5167,6 @@ module UpdateStack : sig
 end
 [@@ocaml.doc "Updates the specified fields for the specified stack."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateThemeForStack : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -5132,6 +5221,60 @@ end
 [@@ocaml.doc
   "Updates custom branding that customizes the appearance of the streaming application catalog \
    page."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val fleet_started :
+    ( describe_fleets_request,
+      describe_fleets_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_fleet_started :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_fleets_request ->
+    ( ( describe_fleets_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_fleets_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [FleetStarted] waiter: polls {!module-DescribeFleets}, waiting between 30 s and 120 s in \
+     between."]
+
+  val fleet_stopped :
+    ( describe_fleets_request,
+      describe_fleets_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_fleet_stopped :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_fleets_request ->
+    ( ( describe_fleets_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_fleets_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [FleetStopped] waiter: polls {!module-DescribeFleets}, waiting between 30 s and 120 s in \
+     between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

@@ -2608,6 +2608,35 @@ module ListAliases : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_aliases_request,
+      list_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_aliases_request ->
+    ( list_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Creates a paginated call to list the aliases associated with a given entity."]
 
@@ -2649,6 +2678,34 @@ module ListAvailabilityConfigurations : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_availability_configurations_request,
+      list_availability_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_availability_configurations_request ->
+    ( list_availability_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_availability_configurations_response -> availability_configuration_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List all the {!Types.type-availability_configuration}'s for the given WorkMail organization."]
@@ -2699,6 +2756,35 @@ module ListGroupMembers : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_group_members_request,
+      list_group_members_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_group_members_request ->
+    ( list_group_members_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns an overview of the members of a group. Users and groups can be members of a group."]
@@ -2745,6 +2831,33 @@ module ListGroups : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_groups_request,
+      list_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_groups_request ->
+    ( list_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns summaries of the organization's groups."]
 
@@ -2794,6 +2907,35 @@ module ListGroupsForEntity : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_groups_for_entity_request,
+      list_groups_for_entity_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_groups_for_entity_request ->
+    ( list_groups_for_entity_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns all the groups to which an entity belongs."]
 
@@ -2835,6 +2977,31 @@ module ListImpersonationRoles : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_impersonation_roles_request,
+      list_impersonation_roles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_impersonation_roles_request ->
+    ( list_impersonation_roles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists all the impersonation roles for the given WorkMail organization."]
 
@@ -2876,6 +3043,31 @@ module ListMailboxExportJobs : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_mailbox_export_jobs_request,
+      list_mailbox_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_mailbox_export_jobs_request ->
+    ( list_mailbox_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the mailbox export jobs started for the specified organization within the last seven days."]
@@ -2922,6 +3114,33 @@ module ListMailboxPermissions : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_mailbox_permissions_request,
+      list_mailbox_permissions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_mailbox_permissions_request ->
+    ( list_mailbox_permissions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists the mailbox permissions associated with a user, group, or resource mailbox."]
 
@@ -2963,6 +3182,31 @@ module ListMailDomains : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_mail_domains_request,
+      list_mail_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_mail_domains_request ->
+    ( list_mail_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists the mail domains in a given WorkMail organization."]
 
@@ -3008,6 +3252,33 @@ module ListMobileDeviceAccessOverrides : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_mobile_device_access_overrides_request,
+      list_mobile_device_access_overrides_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_mobile_device_access_overrides_request ->
+    ( list_mobile_device_access_overrides_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all the mobile device access overrides for any given combination of WorkMail \
@@ -3083,6 +3354,27 @@ module ListOrganizations : sig
       | `InvalidParameterException of invalid_parameter_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_organizations_request,
+      list_organizations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_organizations_request ->
+    ( list_organizations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns summaries of the customer's organizations."]
 
@@ -3132,6 +3424,38 @@ module ListPersonalAccessTokens : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_personal_access_tokens_request,
+      list_personal_access_tokens_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_personal_access_tokens_request ->
+    ( list_personal_access_tokens_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_personal_access_tokens_response -> personal_access_token_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a summary of your Personal Access Tokens."]
 
@@ -3185,6 +3509,37 @@ module ListResourceDelegates : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resource_delegates_request,
+      list_resource_delegates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resource_delegates_request ->
+    ( list_resource_delegates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `EntityStateException of entity_state_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the delegates associated with a resource. Users and groups can be resource delegates and \
@@ -3232,6 +3587,33 @@ module ListResources : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resources_request,
+      list_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resources_request ->
+    ( list_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns summaries of the organization's resources."]
 
@@ -3306,6 +3688,31 @@ module ListUsers : sig
       | `OrganizationStateException of organization_state_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_users_request,
+      list_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_users_request ->
+    ( list_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OrganizationNotFoundException of organization_not_found_exception
+      | `OrganizationStateException of organization_state_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns summaries of the organization's users."]
 

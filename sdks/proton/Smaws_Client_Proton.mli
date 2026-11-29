@@ -2057,6 +2057,36 @@ module ListRepositorySyncDefinitions : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_repository_sync_definitions_input,
+      list_repository_sync_definitions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_repository_sync_definitions_input ->
+    ( list_repository_sync_definitions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_repository_sync_definitions_output -> repository_sync_definition_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List repository sync definitions with detail data."]
 
@@ -2106,6 +2136,38 @@ module ListTagsForResource : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_for_resource_input,
+      list_tags_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_input ->
+    ( list_tags_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_for_resource_output -> tag_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List tags for a resource. For more information, see {{: \
@@ -2439,6 +2501,38 @@ module ListComponentOutputs : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_component_outputs_input,
+      list_component_outputs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_component_outputs_input ->
+    ( list_component_outputs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_component_outputs_output -> outputs_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Get a list of component Infrastructure as Code (IaC) outputs.\n\n\
@@ -2494,6 +2588,38 @@ module ListComponentProvisionedResources : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_component_provisioned_resources_input,
+      list_component_provisioned_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_component_provisioned_resources_input ->
+    ( list_component_provisioned_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_component_provisioned_resources_output -> provisioned_resource_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List provisioned resources for a component with details.\n\n\
@@ -2716,6 +2842,36 @@ module ListComponents : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_components_input,
+      list_components_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_components_input ->
+    ( list_components_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_components_output -> component_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List components with summary data. You can filter the result list by environment, service, or a \
@@ -2935,6 +3091,38 @@ module ListDeployments : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_deployments_input,
+      list_deployments_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_deployments_input ->
+    ( list_deployments_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_deployments_output -> deployment_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List deployments. You can filter the result list by environment, service, or a single service \
@@ -3219,6 +3407,37 @@ module ListEnvironmentAccountConnections : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_environment_account_connections_input,
+      list_environment_account_connections_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_environment_account_connections_input ->
+    ( list_environment_account_connections_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_environment_account_connections_output -> environment_account_connection_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "View a list of environment account connections.\n\n\
@@ -3393,6 +3612,38 @@ module ListEnvironmentOutputs : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_environment_outputs_input,
+      list_environment_outputs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_environment_outputs_input ->
+    ( list_environment_outputs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_environment_outputs_output -> outputs_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the infrastructure as code outputs for your environment."]
 
@@ -3444,6 +3695,38 @@ module ListEnvironmentProvisionedResources : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_environment_provisioned_resources_input,
+      list_environment_provisioned_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_environment_provisioned_resources_input ->
+    ( list_environment_provisioned_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_environment_provisioned_resources_output -> provisioned_resource_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the provisioned resources for your environment."]
 
@@ -3666,6 +3949,38 @@ module ListEnvironments : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_environments_input,
+      list_environments_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_environments_input ->
+    ( list_environments_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_environments_output -> environment_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List environments with detail data summaries."]
 
@@ -3978,6 +4293,36 @@ module ListEnvironmentTemplates : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_environment_templates_input,
+      list_environment_templates_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_environment_templates_input ->
+    ( list_environment_templates_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_environment_templates_output -> environment_template_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List environment templates."]
 
@@ -4253,6 +4598,38 @@ module ListEnvironmentTemplateVersions : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_environment_template_versions_input,
+      list_environment_template_versions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_environment_template_versions_input ->
+    ( list_environment_template_versions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_environment_template_versions_output -> environment_template_version_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List major or minor versions of an environment template with detail data."]
 
@@ -4526,6 +4903,38 @@ module ListRepositories : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_repositories_input,
+      list_repositories_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_repositories_input ->
+    ( list_repositories_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_repositories_output -> repository_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List linked repositories with detail data."]
 
@@ -4577,6 +4986,38 @@ module ListServiceInstanceOutputs : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_service_instance_outputs_input,
+      list_service_instance_outputs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_service_instance_outputs_input ->
+    ( list_service_instance_outputs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_service_instance_outputs_output -> outputs_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Get a list service of instance Infrastructure as Code (IaC) outputs."]
 
@@ -4628,6 +5069,38 @@ module ListServiceInstanceProvisionedResources : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_service_instance_provisioned_resources_input,
+      list_service_instance_provisioned_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_service_instance_provisioned_resources_input ->
+    ( list_service_instance_provisioned_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_service_instance_provisioned_resources_output -> provisioned_resource_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List provisioned resources for a service instance with details."]
 
@@ -4783,6 +5256,38 @@ module ListServiceInstances : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_service_instances_input,
+      list_service_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_service_instances_input ->
+    ( list_service_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_service_instances_output -> service_instance_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List service instances with summary data. This action lists service instances of all services \
@@ -4897,6 +5402,38 @@ module ListServicePipelineOutputs : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_service_pipeline_outputs_input,
+      list_service_pipeline_outputs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_service_pipeline_outputs_input ->
+    ( list_service_pipeline_outputs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_service_pipeline_outputs_output -> outputs_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Get a list of service pipeline Infrastructure as Code (IaC) outputs."]
 
@@ -4948,6 +5485,38 @@ module ListServicePipelineProvisionedResources : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_service_pipeline_provisioned_resources_input,
+      list_service_pipeline_provisioned_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_service_pipeline_provisioned_resources_input ->
+    ( list_service_pipeline_provisioned_resources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_service_pipeline_provisioned_resources_output -> provisioned_resource_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List provisioned resources for a service and pipeline with details."]
 
@@ -5235,6 +5804,36 @@ module ListServices : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_services_input,
+      list_services_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_services_input ->
+    ( list_services_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_services_output -> service_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List services with summaries of detail data."]
 
@@ -5826,6 +6425,36 @@ module ListServiceTemplates : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_service_templates_input,
+      list_service_templates_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_service_templates_input ->
+    ( list_service_templates_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_service_templates_output -> service_template_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List service templates with detail data."]
 
@@ -6099,6 +6728,38 @@ module ListServiceTemplateVersions : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_service_template_versions_input,
+      list_service_template_versions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_service_template_versions_input ->
+    ( list_service_template_versions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_service_template_versions_output -> service_template_version_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List major or minor versions of a service template with detail data."]
 
@@ -6321,7 +6982,6 @@ module GetTemplateSyncConfig : sig
 end
 [@@ocaml.doc "Get detail data for a template sync configuration."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTemplateSyncConfig : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -6379,6 +7039,351 @@ end
    {!Types.type-update_template_sync_config_input.template_type}. Repository details (branch, \
    name, and provider) should be of a linked repository. A linked repository is a repository that \
    has been registered with Proton. For more information, see {!module-CreateRepository}."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val component_deployed :
+    ( get_component_input,
+      get_component_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_component_deployed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_component_input ->
+    ( ( get_component_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_component_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until a Component is deployed. Use this after invoking CreateComponent or \
+     UpdateComponent\n\n\
+     The [ComponentDeployed] waiter: polls {!module-GetComponent}, waiting between 5 s and 4999 s \
+     in between."]
+
+  val component_deleted :
+    ( get_component_input,
+      get_component_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_component_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_component_input ->
+    ( ( get_component_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_component_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until a Component is deleted. Use this after invoking DeleteComponent\n\n\
+     The [ComponentDeleted] waiter: polls {!module-GetComponent}, waiting between 5 s and 4999 s \
+     in between."]
+
+  val environment_deployed :
+    ( get_environment_input,
+      get_environment_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_environment_deployed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_environment_input ->
+    ( ( get_environment_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_environment_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until an Environment is deployed. Use this after invoking CreateEnvironment or \
+     UpdateEnvironment\n\n\
+     The [EnvironmentDeployed] waiter: polls {!module-GetEnvironment}, waiting between 5 s and \
+     4999 s in between."]
+
+  val environment_template_version_registered :
+    ( get_environment_template_version_input,
+      get_environment_template_version_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_environment_template_version_registered :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_environment_template_version_input ->
+    ( ( get_environment_template_version_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_environment_template_version_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until an EnvironmentTemplateVersion is registered. Use this after invoking \
+     CreateEnvironmentTemplateVersion\n\n\
+     The [EnvironmentTemplateVersionRegistered] waiter: polls \
+     {!module-GetEnvironmentTemplateVersion}, waiting between 2 s and 300 s in between."]
+
+  val service_created :
+    ( get_service_input,
+      get_service_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_service_created :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_service_input ->
+    ( ( get_service_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_service_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until an Service has deployed its instances and possibly pipeline. Use this after \
+     invoking CreateService\n\n\
+     The [ServiceCreated] waiter: polls {!module-GetService}, waiting between 5 s and 4999 s in \
+     between."]
+
+  val service_updated :
+    ( get_service_input,
+      get_service_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_service_updated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_service_input ->
+    ( ( get_service_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_service_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until a Service, its instances, and possibly pipeline have been deployed after \
+     UpdateService is invoked\n\n\
+     The [ServiceUpdated] waiter: polls {!module-GetService}, waiting between 5 s and 4999 s in \
+     between."]
+
+  val service_deleted :
+    ( get_service_input,
+      get_service_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_service_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_service_input ->
+    ( ( get_service_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_service_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until a Service, its instances, and possibly pipeline have been deleted after \
+     DeleteService is invoked\n\n\
+     The [ServiceDeleted] waiter: polls {!module-GetService}, waiting between 5 s and 4999 s in \
+     between."]
+
+  val service_pipeline_deployed :
+    ( get_service_input,
+      get_service_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_service_pipeline_deployed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_service_input ->
+    ( ( get_service_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_service_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until an ServicePipeline is deployed. Use this after invoking CreateService or \
+     UpdateServicePipeline\n\n\
+     The [ServicePipelineDeployed] waiter: polls {!module-GetService}, waiting between 10 s and \
+     3600 s in between."]
+
+  val service_instance_deployed :
+    ( get_service_instance_input,
+      get_service_instance_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_service_instance_deployed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_service_instance_input ->
+    ( ( get_service_instance_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_service_instance_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until a ServiceInstance is deployed. Use this after invoking CreateService or \
+     UpdateServiceInstance\n\n\
+     The [ServiceInstanceDeployed] waiter: polls {!module-GetServiceInstance}, waiting between 5 s \
+     and 4999 s in between."]
+
+  val service_template_version_registered :
+    ( get_service_template_version_input,
+      get_service_template_version_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_service_template_version_registered :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_service_template_version_input ->
+    ( ( get_service_template_version_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_service_template_version_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until a ServiceTemplateVersion is registered. Use this after invoking \
+     CreateServiceTemplateVersion\n\n\
+     The [ServiceTemplateVersionRegistered] waiter: polls {!module-GetServiceTemplateVersion}, \
+     waiting between 2 s and 300 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

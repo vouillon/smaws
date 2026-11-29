@@ -647,6 +647,36 @@ module DescribeScalableTargets : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_scalable_targets_request,
+      describe_scalable_targets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_scalable_targets_request ->
+    ( describe_scalable_targets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_scalable_targets_response -> scalable_targets
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about the scalable targets in the specified namespace.\n\n\
@@ -695,6 +725,36 @@ module DescribeScalingActivities : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_scaling_activities_request,
+      describe_scaling_activities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_scaling_activities_request ->
+    ( describe_scaling_activities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_scaling_activities_response -> scaling_activities
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides descriptive information about the scaling activities in the specified namespace from \
@@ -751,6 +811,38 @@ module DescribeScalingPolicies : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_scaling_policies_request,
+      describe_scaling_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `FailedResourceAccessException of failed_resource_access_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_scaling_policies_request ->
+    ( describe_scaling_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `FailedResourceAccessException of failed_resource_access_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_scaling_policies_response -> scaling_policies
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the Application Auto Scaling scaling policies for the specified service namespace.\n\n\
@@ -805,6 +897,36 @@ module DescribeScheduledActions : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_scheduled_actions_request,
+      describe_scheduled_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_scheduled_actions_request ->
+    ( describe_scheduled_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConcurrentUpdateException of concurrent_update_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_scheduled_actions_response -> scheduled_actions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the Application Auto Scaling scheduled actions for the specified service namespace.\n\n\

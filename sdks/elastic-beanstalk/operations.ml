@@ -892,6 +892,26 @@ module DescribeEnvironmentManagedActionHistory = struct
   let request_with_metadata context (request : describe_environment_managed_action_history_request)
       =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_environment_managed_action_history_request)
+          (output : describe_environment_managed_action_history_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_environment_managed_action_history_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_environment_managed_action_history_result) =
+    match output.managed_action_history_items with Some items -> items | None -> []
 end
 
 module DescribeEnvironmentManagedActions = struct
@@ -1002,6 +1022,24 @@ module DescribeEvents = struct
 
   let request_with_metadata context (request : describe_events_message) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_events_message) (output : event_descriptions_message) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_events_message) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : event_descriptions_message) =
+    match output.events with Some items -> items | None -> []
 end
 
 module DescribeInstancesHealth = struct
@@ -1162,6 +1200,21 @@ module ListPlatformBranches = struct
 
   let request_with_metadata context (request : list_platform_branches_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_platform_branches_request) (output : list_platform_branches_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_platform_branches_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListPlatformVersions = struct
@@ -1204,6 +1257,24 @@ module ListPlatformVersions = struct
 
   let request_with_metadata context (request : list_platform_versions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_platform_versions_request) (output : list_platform_versions_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_platform_versions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_platform_versions_result) =
+    match output.platform_summary_list with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -1676,4 +1747,292 @@ module ValidateConfigurationSettings = struct
 
   let request_with_metadata context (request : validate_configuration_settings_message) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_environment_descriptions_message (x : environment_descriptions_message) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "NextToken",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
+        ( "Environments",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_environment_descriptions_list v)
+            x.environments );
+      ]
+
+  and jmespath_of_environment_descriptions_list (x : environment_descriptions_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_environment_description v) x)
+
+  and jmespath_of_environment_description (x : environment_description) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "OperationsRole",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.operations_role );
+        ( "EnvironmentArn",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.environment_arn );
+        ( "EnvironmentLinks",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_environment_links v)
+            x.environment_links );
+        ("Tier", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_environment_tier v) x.tier);
+        ( "Resources",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_environment_resources_description v)
+            x.resources );
+        ( "HealthStatus",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_environment_health_status v)
+            x.health_status );
+        ( "Health",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_environment_health v) x.health );
+        ( "AbortableOperationInProgress",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Bool v)
+            x.abortable_operation_in_progress );
+        ( "Status",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_environment_status v) x.status );
+        ( "DateUpdated",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.date_updated );
+        ( "DateCreated",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.date_created );
+        ("CNAME", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.cnam_e);
+        ( "EndpointURL",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.endpoint_ur_l
+        );
+        ( "Description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ( "TemplateName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.template_name
+        );
+        ( "PlatformArn",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.platform_arn
+        );
+        ( "SolutionStackName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.solution_stack_name );
+        ( "VersionLabel",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.version_label
+        );
+        ( "ApplicationName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.application_name );
+        ( "EnvironmentId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.environment_id
+        );
+        ( "EnvironmentName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.environment_name );
+      ]
+
+  and jmespath_of_environment_links (x : environment_links) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_environment_link v) x)
+
+  and jmespath_of_environment_link (x : environment_link) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "EnvironmentName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.environment_name );
+        ( "LinkName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.link_name );
+      ]
+
+  and jmespath_of_environment_tier (x : environment_tier) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Version",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.version );
+        ("Type", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.type_);
+        ("Name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name);
+      ]
+
+  and jmespath_of_environment_resources_description (x : environment_resources_description) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "LoadBalancer",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_load_balancer_description v)
+            x.load_balancer );
+      ]
+
+  and jmespath_of_load_balancer_description (x : load_balancer_description) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Listeners",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_load_balancer_listeners_description v)
+            x.listeners );
+        ( "Domain",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.domain );
+        ( "LoadBalancerName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.load_balancer_name );
+      ]
+
+  and jmespath_of_load_balancer_listeners_description (x : load_balancer_listeners_description) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_listener v) x)
+
+  and jmespath_of_listener (x : listener) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Port",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port );
+        ( "Protocol",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.protocol );
+      ]
+
+  and jmespath_of_environment_health_status (x : environment_health_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | Suspended -> "Suspended"
+      | Severe -> "Severe"
+      | Degraded -> "Degraded"
+      | Warning -> "Warning"
+      | Info -> "Info"
+      | Ok_ -> "Ok"
+      | Pending -> "Pending"
+      | Unknown -> "Unknown"
+      | NoData -> "NoData"
+      | Unknown_value v -> v)
+
+  and jmespath_of_environment_health (x : environment_health) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | Grey -> "Grey"
+      | Red -> "Red"
+      | Yellow -> "Yellow"
+      | Green -> "Green"
+      | Unknown_value v -> v)
+
+  and jmespath_of_environment_status (x : environment_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | Terminated -> "Terminated"
+      | Terminating -> "Terminating"
+      | Ready -> "Ready"
+      | LinkingTo -> "LinkingTo"
+      | LinkingFrom -> "LinkingFrom"
+      | Updating -> "Updating"
+      | Launching -> "Launching"
+      | Aborting -> "Aborting"
+      | Unknown_value v -> v)
+
+  let environment_exists =
+    {
+      Smaws_Lib.Waiter.name = "EnvironmentExists";
+      operation = DescribeEnvironments.operation;
+      to_jmespath = jmespath_of_environment_descriptions_message;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Environments[].Status";
+                  expected = "Ready";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Retry;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Environments[].Status";
+                  expected = "Launching";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+        ];
+      min_delay = 20.;
+      max_delay = 120.;
+    }
+
+  let wait_until_environment_exists context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait environment_exists input
+
+  let environment_terminated =
+    {
+      Smaws_Lib.Waiter.name = "EnvironmentTerminated";
+      operation = DescribeEnvironments.operation;
+      to_jmespath = jmespath_of_environment_descriptions_message;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Environments[].Status";
+                  expected = "Terminated";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Retry;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Environments[].Status";
+                  expected = "Terminating";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+        ];
+      min_delay = 20.;
+      max_delay = 120.;
+    }
+
+  let wait_until_environment_terminated context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait environment_terminated input
+
+  let environment_updated =
+    {
+      Smaws_Lib.Waiter.name = "EnvironmentUpdated";
+      operation = DescribeEnvironments.operation;
+      to_jmespath = jmespath_of_environment_descriptions_message;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Environments[].Status";
+                  expected = "Ready";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Retry;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Environments[].Status";
+                  expected = "Updating";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+        ];
+      min_delay = 20.;
+      max_delay = 120.;
+    }
+
+  let wait_until_environment_updated context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait environment_updated input
 end

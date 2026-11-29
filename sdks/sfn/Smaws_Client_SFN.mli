@@ -1770,6 +1770,40 @@ module GetExecutionHistory : sig
       | `KmsThrottlingException of kms_throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_execution_history_input,
+      get_execution_history_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExecutionDoesNotExist of execution_does_not_exist
+      | `InvalidArn of invalid_arn
+      | `InvalidToken of invalid_token
+      | `KmsAccessDeniedException of kms_access_denied_exception
+      | `KmsInvalidStateException of kms_invalid_state_exception
+      | `KmsThrottlingException of kms_throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_execution_history_input ->
+    ( get_execution_history_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExecutionDoesNotExist of execution_does_not_exist
+      | `InvalidArn of invalid_arn
+      | `InvalidToken of invalid_token
+      | `KmsAccessDeniedException of kms_access_denied_exception
+      | `KmsInvalidStateException of kms_invalid_state_exception
+      | `KmsThrottlingException of kms_throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_execution_history_output -> history_event_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the history of the specified execution as a list of events. By default, the results are \
@@ -1808,6 +1842,28 @@ module ListActivities : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_activities_input,
+      list_activities_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_activities_input ->
+    ( list_activities_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_activities_output -> activity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the existing activities.\n\n\
@@ -1869,6 +1925,40 @@ module ListExecutions : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_executions_input,
+      list_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArn of invalid_arn
+      | `InvalidToken of invalid_token
+      | `ResourceNotFound of resource_not_found
+      | `StateMachineDoesNotExist of state_machine_does_not_exist
+      | `StateMachineTypeNotSupported of state_machine_type_not_supported
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_executions_input ->
+    ( list_executions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArn of invalid_arn
+      | `InvalidToken of invalid_token
+      | `ResourceNotFound of resource_not_found
+      | `StateMachineDoesNotExist of state_machine_does_not_exist
+      | `StateMachineTypeNotSupported of state_machine_type_not_supported
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_executions_output -> execution_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all executions of a state machine or a Map Run. You can list all executions related to a \
@@ -1929,6 +2019,34 @@ module ListMapRuns : sig
       | `InvalidToken of invalid_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_map_runs_input,
+      list_map_runs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExecutionDoesNotExist of execution_does_not_exist
+      | `InvalidArn of invalid_arn
+      | `InvalidToken of invalid_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_map_runs_input ->
+    ( list_map_runs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExecutionDoesNotExist of execution_does_not_exist
+      | `InvalidArn of invalid_arn
+      | `InvalidToken of invalid_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_map_runs_output -> map_run_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all Map Runs that were started by a given state machine execution. Use this API action to \
@@ -2079,6 +2197,28 @@ module ListStateMachines : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_state_machines_input,
+      list_state_machines_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_state_machines_input ->
+    ( list_state_machines_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidToken of invalid_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_state_machines_output -> state_machine_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the existing state machines.\n\n\

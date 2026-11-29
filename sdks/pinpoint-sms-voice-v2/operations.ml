@@ -1898,6 +1898,26 @@ module DescribeAccountAttributes = struct
 
   let request_with_metadata context (request : describe_account_attributes_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_account_attributes_request)
+          (output : describe_account_attributes_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_account_attributes_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_account_attributes_result) =
+    match output.account_attributes with Some items -> items | None -> []
 end
 
 module DescribeAccountLimits = struct
@@ -1940,6 +1960,24 @@ module DescribeAccountLimits = struct
 
   let request_with_metadata context (request : describe_account_limits_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_account_limits_request) (output : describe_account_limits_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_account_limits_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_account_limits_result) =
+    match output.account_limits with Some items -> items | None -> []
 end
 
 module DescribeConfigurationSets = struct
@@ -1986,6 +2024,26 @@ module DescribeConfigurationSets = struct
 
   let request_with_metadata context (request : describe_configuration_sets_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_configuration_sets_request)
+          (output : describe_configuration_sets_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_configuration_sets_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_configuration_sets_result) =
+    match output.configuration_sets with Some items -> items | None -> []
 end
 
 module DescribeKeywords = struct
@@ -2032,6 +2090,24 @@ module DescribeKeywords = struct
 
   let request_with_metadata context (request : describe_keywords_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_keywords_request) (output : describe_keywords_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_keywords_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_keywords_result) =
+    match output.keywords with Some items -> items | None -> []
 end
 
 module DescribeNotifyConfigurations = struct
@@ -2078,6 +2154,26 @@ module DescribeNotifyConfigurations = struct
 
   let request_with_metadata context (request : describe_notify_configurations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_notify_configurations_request)
+          (output : describe_notify_configurations_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_notify_configurations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_notify_configurations_result) =
+    match output.notify_configurations with Some items -> items | None -> []
 end
 
 module DescribeNotifyTemplates = struct
@@ -2124,6 +2220,26 @@ module DescribeNotifyTemplates = struct
 
   let request_with_metadata context (request : describe_notify_templates_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_notify_templates_request)
+          (output : describe_notify_templates_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_notify_templates_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_notify_templates_result) =
+    match output.notify_templates with Some items -> items | None -> []
 end
 
 module DescribeOptedOutNumbers = struct
@@ -2170,6 +2286,26 @@ module DescribeOptedOutNumbers = struct
 
   let request_with_metadata context (request : describe_opted_out_numbers_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_opted_out_numbers_request)
+          (output : describe_opted_out_numbers_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_opted_out_numbers_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_opted_out_numbers_result) =
+    match output.opted_out_numbers with Some items -> items | None -> []
 end
 
 module DescribeOptOutLists = struct
@@ -2216,6 +2352,24 @@ module DescribeOptOutLists = struct
 
   let request_with_metadata context (request : describe_opt_out_lists_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_opt_out_lists_request) (output : describe_opt_out_lists_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_opt_out_lists_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_opt_out_lists_result) =
+    match output.opt_out_lists with Some items -> items | None -> []
 end
 
 module DescribePhoneNumbers = struct
@@ -2262,6 +2416,24 @@ module DescribePhoneNumbers = struct
 
   let request_with_metadata context (request : describe_phone_numbers_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_phone_numbers_request) (output : describe_phone_numbers_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_phone_numbers_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_phone_numbers_result) =
+    match output.phone_numbers with Some items -> items | None -> []
 end
 
 module DescribePools = struct
@@ -2307,6 +2479,24 @@ module DescribePools = struct
 
   let request_with_metadata context (request : describe_pools_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_pools_request) (output : describe_pools_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_pools_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_pools_result) =
+    match output.pools with Some items -> items | None -> []
 end
 
 module DescribeProtectConfigurations = struct
@@ -2353,6 +2543,26 @@ module DescribeProtectConfigurations = struct
 
   let request_with_metadata context (request : describe_protect_configurations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_protect_configurations_request)
+          (output : describe_protect_configurations_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_protect_configurations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_protect_configurations_result) =
+    match output.protect_configurations with Some items -> items | None -> []
 end
 
 module DescribeRcsAgentCountryLaunchStatus = struct
@@ -2400,6 +2610,26 @@ module DescribeRcsAgentCountryLaunchStatus = struct
 
   let request_with_metadata context (request : describe_rcs_agent_country_launch_status_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_rcs_agent_country_launch_status_request)
+          (output : describe_rcs_agent_country_launch_status_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_rcs_agent_country_launch_status_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_rcs_agent_country_launch_status_result) =
+    match output.country_launch_status with Some items -> items | None -> []
 end
 
 module DescribeRcsAgents = struct
@@ -2446,6 +2676,24 @@ module DescribeRcsAgents = struct
 
   let request_with_metadata context (request : describe_rcs_agents_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_rcs_agents_request) (output : describe_rcs_agents_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_rcs_agents_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_rcs_agents_result) =
+    match output.rcs_agents with Some items -> items | None -> []
 end
 
 module DescribeRegistrationAttachments = struct
@@ -2492,6 +2740,26 @@ module DescribeRegistrationAttachments = struct
 
   let request_with_metadata context (request : describe_registration_attachments_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_registration_attachments_request)
+          (output : describe_registration_attachments_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_registration_attachments_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_registration_attachments_result) =
+    match Some output.registration_attachments with Some items -> items | None -> []
 end
 
 module DescribeRegistrationFieldDefinitions = struct
@@ -2535,6 +2803,26 @@ module DescribeRegistrationFieldDefinitions = struct
 
   let request_with_metadata context (request : describe_registration_field_definitions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_registration_field_definitions_request)
+          (output : describe_registration_field_definitions_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_registration_field_definitions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_registration_field_definitions_result) =
+    match Some output.registration_field_definitions with Some items -> items | None -> []
 end
 
 module DescribeRegistrationFieldValues = struct
@@ -2581,6 +2869,26 @@ module DescribeRegistrationFieldValues = struct
 
   let request_with_metadata context (request : describe_registration_field_values_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_registration_field_values_request)
+          (output : describe_registration_field_values_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_registration_field_values_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_registration_field_values_result) =
+    match Some output.registration_field_values with Some items -> items | None -> []
 end
 
 module DescribeRegistrations = struct
@@ -2627,6 +2935,24 @@ module DescribeRegistrations = struct
 
   let request_with_metadata context (request : describe_registrations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_registrations_request) (output : describe_registrations_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_registrations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_registrations_result) =
+    match Some output.registrations with Some items -> items | None -> []
 end
 
 module DescribeRegistrationSectionDefinitions = struct
@@ -2670,6 +2996,26 @@ module DescribeRegistrationSectionDefinitions = struct
 
   let request_with_metadata context (request : describe_registration_section_definitions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_registration_section_definitions_request)
+          (output : describe_registration_section_definitions_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_registration_section_definitions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_registration_section_definitions_result) =
+    match Some output.registration_section_definitions with Some items -> items | None -> []
 end
 
 module DescribeRegistrationTypeDefinitions = struct
@@ -2713,6 +3059,26 @@ module DescribeRegistrationTypeDefinitions = struct
 
   let request_with_metadata context (request : describe_registration_type_definitions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_registration_type_definitions_request)
+          (output : describe_registration_type_definitions_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_registration_type_definitions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_registration_type_definitions_result) =
+    match Some output.registration_type_definitions with Some items -> items | None -> []
 end
 
 module DescribeRegistrationVersions = struct
@@ -2759,6 +3125,26 @@ module DescribeRegistrationVersions = struct
 
   let request_with_metadata context (request : describe_registration_versions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_registration_versions_request)
+          (output : describe_registration_versions_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_registration_versions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_registration_versions_result) =
+    match Some output.registration_versions with Some items -> items | None -> []
 end
 
 module DescribeSenderIds = struct
@@ -2805,6 +3191,24 @@ module DescribeSenderIds = struct
 
   let request_with_metadata context (request : describe_sender_ids_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_sender_ids_request) (output : describe_sender_ids_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_sender_ids_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_sender_ids_result) =
+    match output.sender_ids with Some items -> items | None -> []
 end
 
 module DescribeSpendLimits = struct
@@ -2847,6 +3251,24 @@ module DescribeSpendLimits = struct
 
   let request_with_metadata context (request : describe_spend_limits_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_spend_limits_request) (output : describe_spend_limits_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_spend_limits_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_spend_limits_result) =
+    match output.spend_limits with Some items -> items | None -> []
 end
 
 module DescribeVerifiedDestinationNumbers = struct
@@ -2894,6 +3316,26 @@ module DescribeVerifiedDestinationNumbers = struct
 
   let request_with_metadata context (request : describe_verified_destination_numbers_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_verified_destination_numbers_request)
+          (output : describe_verified_destination_numbers_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_verified_destination_numbers_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_verified_destination_numbers_result) =
+    match Some output.verified_destination_numbers with Some items -> items | None -> []
 end
 
 module DisassociateOriginationIdentity = struct
@@ -3176,6 +3618,24 @@ module ListNotifyCountries = struct
 
   let request_with_metadata context (request : list_notify_countries_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_notify_countries_request) (output : list_notify_countries_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_notify_countries_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_notify_countries_result) =
+    match output.notify_countries with Some items -> items | None -> []
 end
 
 module ListPoolOriginationIdentities = struct
@@ -3222,6 +3682,26 @@ module ListPoolOriginationIdentities = struct
 
   let request_with_metadata context (request : list_pool_origination_identities_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_pool_origination_identities_request)
+          (output : list_pool_origination_identities_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_pool_origination_identities_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_pool_origination_identities_result) =
+    match output.origination_identities with Some items -> items | None -> []
 end
 
 module ListProtectConfigurationRuleSetNumberOverrides = struct
@@ -3273,6 +3753,26 @@ module ListProtectConfigurationRuleSetNumberOverrides = struct
   let request_with_metadata context
       (request : list_protect_configuration_rule_set_number_overrides_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_protect_configuration_rule_set_number_overrides_request)
+          (output : list_protect_configuration_rule_set_number_overrides_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_protect_configuration_rule_set_number_overrides_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_protect_configuration_rule_set_number_overrides_result) =
+    match output.rule_set_number_overrides with Some items -> items | None -> []
 end
 
 module ListRegistrationAssociations = struct
@@ -3319,6 +3819,26 @@ module ListRegistrationAssociations = struct
 
   let request_with_metadata context (request : list_registration_associations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_registration_associations_request)
+          (output : list_registration_associations_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_registration_associations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_registration_associations_result) =
+    match Some output.registration_associations with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct

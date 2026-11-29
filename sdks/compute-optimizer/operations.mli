@@ -123,6 +123,44 @@ module DescribeRecommendationExportJobs : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_recommendation_export_jobs_request,
+      describe_recommendation_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingAuthenticationToken of missing_authentication_token
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_recommendation_export_jobs_request ->
+    ( describe_recommendation_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingAuthenticationToken of missing_authentication_token
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_recommendation_export_jobs_response -> recommendation_export_jobs
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes recommendation export jobs created in the last seven days.\n\n\
@@ -1243,6 +1281,40 @@ module GetEnrollmentStatusesForOrganization : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_enrollment_statuses_for_organization_request,
+      get_enrollment_statuses_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingAuthenticationToken of missing_authentication_token
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_enrollment_statuses_for_organization_request ->
+    ( get_enrollment_statuses_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingAuthenticationToken of missing_authentication_token
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_enrollment_statuses_for_organization_response -> account_enrollment_statuses
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the Compute Optimizer enrollment (opt-in) status of organization member accounts, if \
@@ -1373,6 +1445,44 @@ module GetLambdaFunctionRecommendations : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_lambda_function_recommendations_request,
+      get_lambda_function_recommendations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `MissingAuthenticationToken of missing_authentication_token
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_lambda_function_recommendations_request ->
+    ( get_lambda_function_recommendations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `MissingAuthenticationToken of missing_authentication_token
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_lambda_function_recommendations_response -> lambda_function_recommendations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns Lambda function recommendations.\n\n\
@@ -1632,6 +1742,44 @@ module GetRecommendationPreferences : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_recommendation_preferences_request,
+      get_recommendation_preferences_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingAuthenticationToken of missing_authentication_token
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_recommendation_preferences_request ->
+    ( get_recommendation_preferences_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingAuthenticationToken of missing_authentication_token
+      | `OptInRequiredException of opt_in_required_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_recommendation_preferences_response -> recommendation_preferences_details
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns existing recommendation preferences, such as enhanced infrastructure metrics.\n\n\
@@ -1696,6 +1844,42 @@ module GetRecommendationSummaries : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_recommendation_summaries_request,
+      get_recommendation_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingAuthenticationToken of missing_authentication_token
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_recommendation_summaries_request ->
+    ( get_recommendation_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingAuthenticationToken of missing_authentication_token
+      | `OptInRequiredException of opt_in_required_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_recommendation_summaries_response -> recommendation_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the optimization findings for an account.\n\n\

@@ -508,6 +508,26 @@ module GetAgreementEntitlements = struct
 
   let request_with_metadata context (request : get_agreement_entitlements_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_agreement_entitlements_input)
+          (output : get_agreement_entitlements_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_agreement_entitlements_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_agreement_entitlements_output) =
+    match output.agreement_entitlements with Some items -> items | None -> []
 end
 
 module GetAgreementPaymentRequest = struct
@@ -596,6 +616,24 @@ module GetAgreementTerms = struct
 
   let request_with_metadata context (request : get_agreement_terms_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_agreement_terms_input) (output : get_agreement_terms_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_agreement_terms_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_agreement_terms_output) =
+    match output.accepted_terms with Some items -> items | None -> []
 end
 
 module GetBillingAdjustmentRequest = struct
@@ -680,6 +718,26 @@ module ListAgreementCancellationRequests = struct
 
   let request_with_metadata context (request : list_agreement_cancellation_requests_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_agreement_cancellation_requests_input)
+          (output : list_agreement_cancellation_requests_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_agreement_cancellation_requests_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_agreement_cancellation_requests_output) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListAgreementCharges = struct
@@ -720,6 +778,24 @@ module ListAgreementCharges = struct
 
   let request_with_metadata context (request : list_agreement_charges_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_agreement_charges_input) (output : list_agreement_charges_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_agreement_charges_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_agreement_charges_output) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListAgreementInvoiceLineItems = struct
@@ -764,6 +840,26 @@ module ListAgreementInvoiceLineItems = struct
 
   let request_with_metadata context (request : list_agreement_invoice_line_items_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_agreement_invoice_line_items_input)
+          (output : list_agreement_invoice_line_items_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_agreement_invoice_line_items_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_agreement_invoice_line_items_output) =
+    match output.agreement_invoice_line_item_group_summaries with Some items -> items | None -> []
 end
 
 module ListAgreementPaymentRequests = struct
@@ -804,6 +900,26 @@ module ListAgreementPaymentRequests = struct
 
   let request_with_metadata context (request : list_agreement_payment_requests_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_agreement_payment_requests_input)
+          (output : list_agreement_payment_requests_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_agreement_payment_requests_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_agreement_payment_requests_output) =
+    match Some output.items with Some items -> items | None -> []
 end
 
 module ListBillingAdjustmentRequests = struct
@@ -844,6 +960,26 @@ module ListBillingAdjustmentRequests = struct
 
   let request_with_metadata context (request : list_billing_adjustment_requests_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_billing_adjustment_requests_input)
+          (output : list_billing_adjustment_requests_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_billing_adjustment_requests_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_billing_adjustment_requests_output) =
+    match Some output.items with Some items -> items | None -> []
 end
 
 module RejectAgreementCancellationRequest = struct
@@ -977,6 +1113,24 @@ module SearchAgreements = struct
 
   let request_with_metadata context (request : search_agreements_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : search_agreements_input) (output : search_agreements_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : search_agreements_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : search_agreements_output) =
+    match output.agreement_view_summaries with Some items -> items | None -> []
 end
 
 module SendAgreementCancellationRequest = struct

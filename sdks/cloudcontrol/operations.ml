@@ -373,6 +373,24 @@ module ListResourceRequests = struct
 
   let request_with_metadata context (request : list_resource_requests_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_resource_requests_input) (output : list_resource_requests_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_resource_requests_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_resource_requests_output) =
+    match output.resource_request_status_summaries with Some items -> items | None -> []
 end
 
 module ListResources = struct
@@ -462,6 +480,23 @@ module ListResources = struct
 
   let request_with_metadata context (request : list_resources_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_resources_input) (output : list_resources_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_resources_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_resources_output) =
+    match output.resource_descriptions with Some items -> items | None -> []
 end
 
 module UpdateResource = struct
@@ -559,4 +594,179 @@ module UpdateResource = struct
 
   let request_with_metadata context (request : update_resource_input) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_get_resource_request_status_output (x : get_resource_request_status_output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "HooksProgressEvent",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_hooks_progress_event v)
+            x.hooks_progress_event );
+        ( "ProgressEvent",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_progress_event v)
+            x.progress_event );
+      ]
+
+  and jmespath_of_hooks_progress_event (x : hooks_progress_event) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_hook_progress_event v) x)
+
+  and jmespath_of_hook_progress_event (x : hook_progress_event) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "FailureMode",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_mode
+        );
+        ( "HookStatusMessage",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.hook_status_message );
+        ( "HookEventTime",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.hook_event_time );
+        ( "HookStatus",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.hook_status );
+        ( "InvocationPoint",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.invocation_point );
+        ( "HookTypeArn",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.hook_type_arn
+        );
+        ( "HookTypeVersionId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.hook_type_version_id );
+        ( "HookTypeName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.hook_type_name
+        );
+      ]
+
+  and jmespath_of_progress_event (x : progress_event) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "RetryAfter",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.retry_after );
+        ( "ErrorCode",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_handler_error_code v)
+            x.error_code );
+        ( "StatusMessage",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_message
+        );
+        ( "ResourceModel",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.resource_model
+        );
+        ( "EventTime",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.event_time );
+        ( "OperationStatus",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_operation_status v)
+            x.operation_status );
+        ( "Operation",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_operation v) x.operation );
+        ( "HooksRequestToken",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.hooks_request_token );
+        ( "RequestToken",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.request_token
+        );
+        ( "Identifier",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.identifier );
+        ( "TypeName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.type_name );
+      ]
+
+  and jmespath_of_handler_error_code (x : handler_error_code) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | NOT_UPDATABLE -> "NotUpdatable"
+      | INVALID_REQUEST -> "InvalidRequest"
+      | ACCESS_DENIED -> "AccessDenied"
+      | UNAUTHORIZED_TAGGING_OPERATION -> "UnauthorizedTaggingOperation"
+      | INVALID_CREDENTIALS -> "InvalidCredentials"
+      | ALREADY_EXISTS -> "AlreadyExists"
+      | NOT_FOUND -> "NotFound"
+      | RESOURCE_CONFLICT -> "ResourceConflict"
+      | THROTTLING -> "Throttling"
+      | SERVICE_LIMIT_EXCEEDED -> "ServiceLimitExceeded"
+      | NOT_STABILIZED -> "NotStabilized"
+      | GENERAL_SERVICE_EXCEPTION -> "GeneralServiceException"
+      | SERVICE_INTERNAL_ERROR -> "ServiceInternalError"
+      | SERVICE_TIMEOUT -> "ServiceTimeout"
+      | NETWORK_FAILURE -> "NetworkFailure"
+      | INTERNAL_FAILURE -> "InternalFailure"
+      | Unknown_value v -> v)
+
+  and jmespath_of_operation_status (x : operation_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | PENDING -> "PENDING"
+      | IN_PROGRESS -> "IN_PROGRESS"
+      | SUCCESS -> "SUCCESS"
+      | FAILED -> "FAILED"
+      | CANCEL_IN_PROGRESS -> "CANCEL_IN_PROGRESS"
+      | CANCEL_COMPLETE -> "CANCEL_COMPLETE"
+      | Unknown_value v -> v)
+
+  and jmespath_of_operation (x : operation) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | CREATE -> "CREATE"
+      | DELETE -> "DELETE"
+      | UPDATE -> "UPDATE"
+      | Unknown_value v -> v)
+
+  let resource_request_success =
+    {
+      Smaws_Lib.Waiter.name = "ResourceRequestSuccess";
+      operation = GetResourceRequestStatus.operation;
+      to_jmespath = jmespath_of_get_resource_request_status_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ProgressEvent.OperationStatus";
+                  expected = "SUCCESS";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ProgressEvent.OperationStatus";
+                  expected = "FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ProgressEvent.OperationStatus";
+                  expected = "CANCEL_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 120.;
+    }
+
+  let wait_until_resource_request_success context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait resource_request_success input
 end

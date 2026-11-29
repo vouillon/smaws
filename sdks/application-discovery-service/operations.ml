@@ -419,6 +419,24 @@ module DescribeAgents = struct
 
   let request_with_metadata context (request : describe_agents_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_agents_request) (output : describe_agents_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_agents_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_agents_response) =
+    match output.agents_info with Some items -> items | None -> []
 end
 
 module DescribeBatchDeleteConfigurationTask = struct
@@ -581,6 +599,26 @@ module DescribeContinuousExports = struct
 
   let request_with_metadata context (request : describe_continuous_exports_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_continuous_exports_request)
+          (output : describe_continuous_exports_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_continuous_exports_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_continuous_exports_response) =
+    match output.descriptions with Some items -> items | None -> []
 end
 
 module DescribeExportConfigurations = struct
@@ -638,6 +676,26 @@ module DescribeExportConfigurations = struct
 
   let request_with_metadata context (request : describe_export_configurations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_export_configurations_request)
+          (output : describe_export_configurations_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_export_configurations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_export_configurations_response) =
+    match output.exports_info with Some items -> items | None -> []
 end
 
 module DescribeExportTasks = struct
@@ -690,6 +748,24 @@ module DescribeExportTasks = struct
 
   let request_with_metadata context (request : describe_export_tasks_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_export_tasks_request) (output : describe_export_tasks_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_export_tasks_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_export_tasks_response) =
+    match output.exports_info with Some items -> items | None -> []
 end
 
 module DescribeImportTasks = struct
@@ -742,6 +818,24 @@ module DescribeImportTasks = struct
 
   let request_with_metadata context (request : describe_import_tasks_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_import_tasks_request) (output : describe_import_tasks_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_import_tasks_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_import_tasks_response) =
+    match output.tasks with Some items -> items | None -> []
 end
 
 module DescribeTags = struct
@@ -798,6 +892,23 @@ module DescribeTags = struct
 
   let request_with_metadata context (request : describe_tags_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_tags_request) (output : describe_tags_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_tags_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_tags_response) =
+    match output.tags with Some items -> items | None -> []
 end
 
 module DisassociateConfigurationItemsFromApplication = struct
@@ -1020,6 +1131,24 @@ module ListConfigurations = struct
 
   let request_with_metadata context (request : list_configurations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_configurations_request) (output : list_configurations_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_configurations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_configurations_response) =
+    match output.configurations with Some items -> items | None -> []
 end
 
 module ListServerNeighbors = struct

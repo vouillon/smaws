@@ -48,6 +48,21 @@ module BatchGetSecretValue = struct
 
   let request_with_metadata context (request : batch_get_secret_value_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : batch_get_secret_value_request) (output : batch_get_secret_value_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : batch_get_secret_value_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module CancelRotateSecret = struct
@@ -439,6 +454,20 @@ module ListSecrets = struct
 
   let request_with_metadata context (request : list_secrets_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_secrets_request) (output : list_secrets_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_secrets_request) = Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListSecretVersionIds = struct
@@ -481,6 +510,23 @@ module ListSecretVersionIds = struct
 
   let request_with_metadata context (request : list_secret_version_ids_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_secret_version_ids_request)
+          (output : list_secret_version_ids_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_secret_version_ids_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module PutResourcePolicy = struct

@@ -392,6 +392,35 @@ module ListLanguages : sig
       | `UnsupportedDisplayLanguageCodeException of unsupported_display_language_code_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_languages_request,
+      list_languages_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedDisplayLanguageCodeException of unsupported_display_language_code_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_languages_request ->
+    ( list_languages_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedDisplayLanguageCodeException of unsupported_display_language_code_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides a list of languages (RFC-5646 codes and names) that Amazon Translate supports."]
@@ -434,6 +463,31 @@ module ListParallelData : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_parallel_data_request,
+      list_parallel_data_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_parallel_data_request ->
+    ( list_parallel_data_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Provides a list of your parallel data resources in Amazon Translate."]
 
@@ -518,6 +572,31 @@ module ListTerminologies : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_terminologies_request,
+      list_terminologies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_terminologies_request ->
+    ( list_terminologies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Provides a list of custom terminologies associated with your account."]
 
@@ -563,6 +642,33 @@ module ListTextTranslationJobs : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_text_translation_jobs_request,
+      list_text_translation_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_text_translation_jobs_request ->
+    ( list_text_translation_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of the batch translation jobs that you have submitted."]
 

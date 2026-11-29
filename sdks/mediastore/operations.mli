@@ -533,6 +533,25 @@ module ListContainers : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_containers_input,
+      list_containers_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_containers_input ->
+    ( list_containers_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the properties of all containers in AWS Elemental MediaStore. \n\n\

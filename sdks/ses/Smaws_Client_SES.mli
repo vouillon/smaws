@@ -2138,6 +2138,25 @@ module ListCustomVerificationEmailTemplates : sig
     ( list_custom_verification_email_templates_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_custom_verification_email_templates_request,
+      list_custom_verification_email_templates_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_custom_verification_email_templates_request ->
+    ( list_custom_verification_email_templates_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the existing custom verification email templates for your account in the current Amazon \
@@ -2168,6 +2187,25 @@ module ListIdentities : sig
     ( list_identities_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_identities_request,
+      list_identities_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_identities_request ->
+    (list_identities_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_identities_response -> identity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list containing all of the identities (email addresses and domains) for your Amazon \
@@ -3650,7 +3688,6 @@ end
 [@@ocaml.doc
   "Deprecated. Use the {!module-VerifyEmailIdentity} operation to verify a new email address."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module VerifyEmailIdentity : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
@@ -3678,6 +3715,31 @@ end
    Amazon Web Services Region and attempts to verify it. As a result of executing this operation, \
    a verification email is sent to the specified address.\n\n\
   \ You can execute this operation no more than once per second."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val identity_exists :
+    ( get_identity_verification_attributes_request,
+      get_identity_verification_attributes_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_identity_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_identity_verification_attributes_request ->
+    ( ( get_identity_verification_attributes_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (get_identity_verification_attributes_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [IdentityExists] waiter: polls {!module-GetIdentityVerificationAttributes}, waiting \
+     between 3 s and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

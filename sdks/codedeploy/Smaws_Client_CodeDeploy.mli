@@ -2532,6 +2532,48 @@ module ListApplicationRevisions : sig
       | `InvalidSortOrderException of invalid_sort_order_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_application_revisions_input,
+      list_application_revisions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ApplicationDoesNotExistException of application_does_not_exist_exception
+      | `ApplicationNameRequiredException of application_name_required_exception
+      | `BucketNameFilterRequiredException of bucket_name_filter_required_exception
+      | `InvalidApplicationNameException of invalid_application_name_exception
+      | `InvalidBucketNameFilterException of invalid_bucket_name_filter_exception
+      | `InvalidDeployedStateFilterException of invalid_deployed_state_filter_exception
+      | `InvalidKeyPrefixFilterException of invalid_key_prefix_filter_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidSortByException of invalid_sort_by_exception
+      | `InvalidSortOrderException of invalid_sort_order_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_application_revisions_input ->
+    ( list_application_revisions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ApplicationDoesNotExistException of application_does_not_exist_exception
+      | `ApplicationNameRequiredException of application_name_required_exception
+      | `BucketNameFilterRequiredException of bucket_name_filter_required_exception
+      | `InvalidApplicationNameException of invalid_application_name_exception
+      | `InvalidBucketNameFilterException of invalid_bucket_name_filter_exception
+      | `InvalidDeployedStateFilterException of invalid_deployed_state_filter_exception
+      | `InvalidKeyPrefixFilterException of invalid_key_prefix_filter_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidSortByException of invalid_sort_by_exception
+      | `InvalidSortOrderException of invalid_sort_order_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_application_revisions_output -> revision_location_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists information about revisions for an application."]
 
@@ -2565,6 +2607,30 @@ module ListApplications : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_applications_input,
+      list_applications_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_applications_input ->
+    ( list_applications_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_applications_output -> applications_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the applications registered with the user or Amazon Web Services account."]
 
@@ -2598,6 +2664,30 @@ module ListDeploymentConfigs : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_deployment_configs_input,
+      list_deployment_configs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_deployment_configs_input ->
+    ( list_deployment_configs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_deployment_configs_output -> deployment_configs_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the deployment configurations with the user or Amazon Web Services account."]
 
@@ -2643,6 +2733,36 @@ module ListDeploymentGroups : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_deployment_groups_input,
+      list_deployment_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ApplicationDoesNotExistException of application_does_not_exist_exception
+      | `ApplicationNameRequiredException of application_name_required_exception
+      | `InvalidApplicationNameException of invalid_application_name_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_deployment_groups_input ->
+    ( list_deployment_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ApplicationDoesNotExistException of application_does_not_exist_exception
+      | `ApplicationNameRequiredException of application_name_required_exception
+      | `InvalidApplicationNameException of invalid_application_name_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_deployment_groups_output -> deployment_groups_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the deployment groups for an application registered with the Amazon Web Services user or \
@@ -2714,6 +2834,48 @@ module ListDeploymentInstances : sig
       | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_deployment_instances_input,
+      list_deployment_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+      | `DeploymentIdRequiredException of deployment_id_required_exception
+      | `DeploymentNotStartedException of deployment_not_started_exception
+      | `InvalidComputePlatformException of invalid_compute_platform_exception
+      | `InvalidDeploymentIdException of invalid_deployment_id_exception
+      | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
+      | `InvalidInstanceStatusException of invalid_instance_status_exception
+      | `InvalidInstanceTypeException of invalid_instance_type_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_deployment_instances_input ->
+    ( list_deployment_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+      | `DeploymentIdRequiredException of deployment_id_required_exception
+      | `DeploymentNotStartedException of deployment_not_started_exception
+      | `InvalidComputePlatformException of invalid_compute_platform_exception
+      | `InvalidDeploymentIdException of invalid_deployment_id_exception
+      | `InvalidDeploymentInstanceTypeException of invalid_deployment_instance_type_exception
+      | `InvalidInstanceStatusException of invalid_instance_status_exception
+      | `InvalidInstanceTypeException of invalid_instance_type_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidTargetFilterNameException of invalid_target_filter_name_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_deployment_instances_output -> instances_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "The newer {!module-BatchGetDeploymentTargets} should be used instead because it works with all \
@@ -2856,6 +3018,50 @@ module ListDeployments : sig
       | `InvalidTimeRangeException of invalid_time_range_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_deployments_input,
+      list_deployments_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ApplicationDoesNotExistException of application_does_not_exist_exception
+      | `ApplicationNameRequiredException of application_name_required_exception
+      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
+      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
+      | `InvalidApplicationNameException of invalid_application_name_exception
+      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
+      | `InvalidDeploymentStatusException of invalid_deployment_status_exception
+      | `InvalidExternalIdException of invalid_external_id_exception
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidTimeRangeException of invalid_time_range_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_deployments_input ->
+    ( list_deployments_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ApplicationDoesNotExistException of application_does_not_exist_exception
+      | `ApplicationNameRequiredException of application_name_required_exception
+      | `DeploymentGroupDoesNotExistException of deployment_group_does_not_exist_exception
+      | `DeploymentGroupNameRequiredException of deployment_group_name_required_exception
+      | `InvalidApplicationNameException of invalid_application_name_exception
+      | `InvalidDeploymentGroupNameException of invalid_deployment_group_name_exception
+      | `InvalidDeploymentStatusException of invalid_deployment_status_exception
+      | `InvalidExternalIdException of invalid_external_id_exception
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidTimeRangeException of invalid_time_range_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_deployments_output -> deployments_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the deployments in a deployment group for an application registered with the user or \
@@ -3539,7 +3745,6 @@ module UpdateApplication : sig
 end
 [@@ocaml.doc "Changes the name of an application."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateDeploymentGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3700,6 +3905,40 @@ module UpdateDeploymentGroup : sig
     result
 end
 [@@ocaml.doc "Changes information about a deployment group."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val deployment_successful :
+    ( get_deployment_input,
+      get_deployment_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+      | `DeploymentIdRequiredException of deployment_id_required_exception
+      | `InvalidDeploymentIdException of invalid_deployment_id_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_deployment_successful :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_deployment_input ->
+    ( ( get_deployment_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `DeploymentDoesNotExistException of deployment_does_not_exist_exception
+         | `DeploymentIdRequiredException of deployment_id_required_exception
+         | `InvalidDeploymentIdException of invalid_deployment_id_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_deployment_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DeploymentSuccessful] waiter: polls {!module-GetDeployment}, waiting between 15 s and \
+     120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

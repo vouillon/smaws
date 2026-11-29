@@ -1377,6 +1377,36 @@ module ListEndpointsByPlatformApplication : sig
       | `NotFoundException of not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_endpoints_by_platform_application_input,
+      list_endpoints_by_platform_application_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_endpoints_by_platform_application_input ->
+    ( list_endpoints_by_platform_application_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_endpoints_by_platform_application_response -> list_of_endpoints
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the endpoints and endpoint attributes for devices in a supported push notification \
@@ -1436,6 +1466,38 @@ module ListOriginationNumbers : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_origination_numbers_request,
+      list_origination_numbers_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_origination_numbers_request ->
+    ( list_origination_numbers_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_origination_numbers_result -> phone_number_information_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the calling Amazon Web Services account's dedicated origination numbers and their \
@@ -1485,6 +1547,36 @@ module ListPhoneNumbersOptedOut : sig
       | `ThrottledException of throttled_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_phone_numbers_opted_out_input,
+      list_phone_numbers_opted_out_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_phone_numbers_opted_out_input ->
+    ( list_phone_numbers_opted_out_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ThrottledException of throttled_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_phone_numbers_opted_out_response -> phone_number_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of phone numbers that are opted out, meaning you cannot send SMS messages to \
@@ -1533,6 +1625,34 @@ module ListPlatformApplications : sig
       | `InvalidParameterException of invalid_parameter_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_platform_applications_input,
+      list_platform_applications_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_platform_applications_input ->
+    ( list_platform_applications_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_platform_applications_response -> list_of_platform_applications
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the platform application objects for the supported push notification services, such as \
@@ -1592,6 +1712,38 @@ module ListSMSSandboxPhoneNumbers : sig
       | `ThrottledException of throttled_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_sms_sandbox_phone_numbers_input,
+      list_sms_sandbox_phone_numbers_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottledException of throttled_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_sms_sandbox_phone_numbers_input ->
+    ( list_sms_sandbox_phone_numbers_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottledException of throttled_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_sms_sandbox_phone_numbers_result -> sms_sandbox_phone_number_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the calling Amazon Web Services account's current verified and pending destination phone \
@@ -1643,6 +1795,34 @@ module ListSubscriptions : sig
       | `InvalidParameterException of invalid_parameter_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_subscriptions_input,
+      list_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_subscriptions_input ->
+    ( list_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_subscriptions_response -> subscriptions_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the requester's subscriptions. Each call returns a limited list of \
@@ -1694,6 +1874,36 @@ module ListSubscriptionsByTopic : sig
       | `NotFoundException of not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_subscriptions_by_topic_input,
+      list_subscriptions_by_topic_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_subscriptions_by_topic_input ->
+    ( list_subscriptions_by_topic_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NotFoundException of not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_subscriptions_by_topic_response -> subscriptions_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the subscriptions to a specific topic. Each call returns a limited list of \
@@ -1793,6 +2003,34 @@ module ListTopics : sig
       | `InvalidParameterException of invalid_parameter_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_topics_input,
+      list_topics_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_topics_input ->
+    ( list_topics_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `InternalErrorException of internal_error_exception
+      | `InvalidParameterException of invalid_parameter_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_topics_response -> topics_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the requester's topics. Each call returns a limited list of topics, up to \

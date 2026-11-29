@@ -1284,6 +1284,32 @@ module DescribeBatchPredictions : sig
       | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_batch_predictions_input,
+      describe_batch_predictions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_batch_predictions_input ->
+    ( describe_batch_predictions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_batch_predictions_output -> batch_predictions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of {!Types.type-batch_prediction} operations that match the search criteria in \
@@ -1323,6 +1349,32 @@ module DescribeDataSources : sig
       | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_data_sources_input,
+      describe_data_sources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_data_sources_input ->
+    ( describe_data_sources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_data_sources_output -> data_sources
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of {!Types.type-data_source} that match the search criteria in the request."]
@@ -1361,6 +1413,32 @@ module DescribeEvaluations : sig
       | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_evaluations_input,
+      describe_evaluations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_evaluations_input ->
+    ( describe_evaluations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_evaluations_output -> evaluations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of {!module-DescribeEvaluations} that match the search criteria in the request."]
@@ -1399,6 +1477,32 @@ module DescribeMLModels : sig
       | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ml_models_input,
+      describe_ml_models_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ml_models_input ->
+    ( describe_ml_models_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_ml_models_output -> ml_models
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of {!Types.type-ml_model} that match the search criteria in the request."]
@@ -1806,7 +1910,6 @@ end
   \ You can use the {!module-GetEvaluation} operation to view the contents of the updated data \
    element."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateMLModel : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1851,6 +1954,116 @@ end
    {!Types.type-update_ml_model_input.score_threshold} of an {!Types.type-ml_model}.\n\n\
   \ You can use the {!module-GetMLModel} operation to view the contents of the updated data \
    element."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val batch_prediction_available :
+    ( describe_batch_predictions_input,
+      describe_batch_predictions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_batch_prediction_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_batch_predictions_input ->
+    ( ( describe_batch_predictions_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerException of internal_server_exception
+         | `InvalidInputException of invalid_input_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_batch_predictions_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [BatchPredictionAvailable] waiter: polls {!module-DescribeBatchPredictions}, waiting \
+     between 30 s and 120 s in between."]
+
+  val data_source_available :
+    ( describe_data_sources_input,
+      describe_data_sources_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_data_source_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_data_sources_input ->
+    ( ( describe_data_sources_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerException of internal_server_exception
+         | `InvalidInputException of invalid_input_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_data_sources_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DataSourceAvailable] waiter: polls {!module-DescribeDataSources}, waiting between 30 s \
+     and 120 s in between."]
+
+  val evaluation_available :
+    ( describe_evaluations_input,
+      describe_evaluations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_evaluation_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_evaluations_input ->
+    ( ( describe_evaluations_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerException of internal_server_exception
+         | `InvalidInputException of invalid_input_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_evaluations_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [EvaluationAvailable] waiter: polls {!module-DescribeEvaluations}, waiting between 30 s \
+     and 120 s in between."]
+
+  val ml_model_available :
+    ( describe_ml_models_input,
+      describe_ml_models_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_ml_model_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_ml_models_input ->
+    ( ( describe_ml_models_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerException of internal_server_exception
+         | `InvalidInputException of invalid_input_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_ml_models_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [MLModelAvailable] waiter: polls {!module-DescribeMLModels}, waiting between 30 s and 120 \
+     s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

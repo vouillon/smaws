@@ -514,6 +514,26 @@ module ListDeadLetterSourceQueues = struct
 
   let request_with_metadata context (request : list_dead_letter_source_queues_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_dead_letter_source_queues_request)
+          (output : list_dead_letter_source_queues_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_dead_letter_source_queues_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_dead_letter_source_queues_result) =
+    match Some output.queue_urls with Some items -> items | None -> []
 end
 
 module ListMessageMoveTasks = struct
@@ -636,6 +656,23 @@ module ListQueues = struct
 
   let request_with_metadata context (request : list_queues_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_queues_request) (output : list_queues_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_queues_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_queues_result) =
+    match output.queue_urls with Some items -> items | None -> []
 end
 
 module PurgeQueue = struct

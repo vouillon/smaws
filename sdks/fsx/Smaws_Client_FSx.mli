@@ -3119,6 +3119,35 @@ module DescribeBackups : sig
       | `VolumeNotFound of volume_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_backups_request,
+      describe_backups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BackupNotFound of backup_not_found
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error
+      | `VolumeNotFound of volume_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_backups_request ->
+    ( describe_backups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BackupNotFound of backup_not_found
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error
+      | `VolumeNotFound of volume_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the description of a specific Amazon FSx backup, if a \
@@ -3192,6 +3221,35 @@ module DescribeDataRepositoryAssociations : sig
       | `InvalidDataRepositoryType of invalid_data_repository_type ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_data_repository_associations_request,
+      describe_data_repository_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `DataRepositoryAssociationNotFound of data_repository_association_not_found
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error
+      | `InvalidDataRepositoryType of invalid_data_repository_type ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_data_repository_associations_request ->
+    ( describe_data_repository_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `DataRepositoryAssociationNotFound of data_repository_association_not_found
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error
+      | `InvalidDataRepositoryType of invalid_data_repository_type ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the description of specific Amazon FSx for Lustre or Amazon File Cache data repository \
@@ -3259,6 +3317,33 @@ module DescribeDataRepositoryTasks : sig
       | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_data_repository_tasks_request,
+      describe_data_repository_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `DataRepositoryTaskNotFound of data_repository_task_not_found
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_data_repository_tasks_request ->
+    ( describe_data_repository_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `DataRepositoryTaskNotFound of data_repository_task_not_found
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the description of specific Amazon FSx for Lustre or Amazon File Cache data repository \
@@ -3314,6 +3399,31 @@ module DescribeFileCaches : sig
       | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_file_caches_request,
+      describe_file_caches_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileCacheNotFound of file_cache_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_file_caches_request ->
+    ( describe_file_caches_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileCacheNotFound of file_cache_not_found
+      | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the description of a specific Amazon File Cache resource, if a \
@@ -3379,6 +3489,31 @@ module DescribeFileSystemAliases : sig
       | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_file_system_aliases_request,
+      describe_file_system_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_file_system_aliases_request ->
+    ( describe_file_system_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the DNS aliases that are associated with the specified Amazon FSx for Windows File \
@@ -3425,6 +3560,31 @@ module DescribeFileSystems : sig
       | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_file_systems_request,
+      describe_file_systems_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_file_systems_request ->
+    ( describe_file_systems_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `FileSystemNotFound of file_system_not_found
+      | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the description of specific Amazon FSx file systems, if a \
@@ -3494,6 +3654,36 @@ module DescribeS3AccessPointAttachments : sig
       | `UnsupportedOperation of unsupported_operation ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_s3_access_point_attachments_request,
+      describe_s3_access_point_attachments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `S3AccessPointAttachmentNotFound of s3_access_point_attachment_not_found
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_s3_access_point_attachments_request ->
+    ( describe_s3_access_point_attachments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `S3AccessPointAttachmentNotFound of s3_access_point_attachment_not_found
+      | `UnsupportedOperation of unsupported_operation ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_s3_access_point_attachments_response -> s3_access_point_attachments
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more S3 access points attached to Amazon FSx volumes.\n\n\
@@ -3581,6 +3771,34 @@ module DescribeSnapshots : sig
       | `SnapshotNotFound of snapshot_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_snapshots_request,
+      describe_snapshots_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `SnapshotNotFound of snapshot_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_snapshots_request ->
+    ( describe_snapshots_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `SnapshotNotFound of snapshot_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_snapshots_response -> snapshots
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the description of specific Amazon FSx for OpenZFS snapshots, if a \
@@ -3646,6 +3864,34 @@ module DescribeStorageVirtualMachines : sig
       | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_storage_virtual_machines_request,
+      describe_storage_virtual_machines_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_storage_virtual_machines_request ->
+    ( describe_storage_virtual_machines_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `StorageVirtualMachineNotFound of storage_virtual_machine_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_storage_virtual_machines_response -> storage_virtual_machines
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more Amazon FSx for NetApp ONTAP storage virtual machines (SVMs)."]
 
@@ -3687,6 +3933,34 @@ module DescribeVolumes : sig
       | `VolumeNotFound of volume_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_volumes_request,
+      describe_volumes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `VolumeNotFound of volume_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_volumes_request ->
+    ( describe_volumes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `VolumeNotFound of volume_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_volumes_response -> volumes
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more Amazon FSx for NetApp ONTAP or Amazon FSx for OpenZFS volumes."]
 
@@ -3839,6 +4113,35 @@ module ListTagsForResource : sig
       | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `NotServiceResourceError of not_service_resource_error
+      | `ResourceDoesNotSupportTagging of resource_does_not_support_tagging
+      | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_request ->
+    ( list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequest of bad_request
+      | `InternalServerError of internal_server_error
+      | `NotServiceResourceError of not_service_resource_error
+      | `ResourceDoesNotSupportTagging of resource_does_not_support_tagging
+      | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists tags for Amazon FSx resources.\n\n\

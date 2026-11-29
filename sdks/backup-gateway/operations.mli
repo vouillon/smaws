@@ -283,6 +283,25 @@ module ListGateways : sig
     ( list_gateways_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_gateways_input,
+      list_gateways_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_gateways_input ->
+    (list_gateways_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_gateways_output -> gateways
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists backup gateways owned by an Amazon Web Services account in an Amazon Web Services Region. \
@@ -651,6 +670,25 @@ module ListHypervisors : sig
     ( list_hypervisors_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_hypervisors_input,
+      list_hypervisors_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_hypervisors_input ->
+    (list_hypervisors_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_hypervisors_output -> hypervisors
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists your hypervisors."]
 
@@ -872,5 +910,24 @@ module ListVirtualMachines : sig
     ( list_virtual_machines_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_virtual_machines_input,
+      list_virtual_machines_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_virtual_machines_input ->
+    (list_virtual_machines_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_virtual_machines_output -> virtual_machines
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists your virtual machines."]

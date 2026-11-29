@@ -771,6 +771,26 @@ module ListBillEstimateCommitments = struct
 
   let request_with_metadata context (request : list_bill_estimate_commitments_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_bill_estimate_commitments_request)
+          (output : list_bill_estimate_commitments_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_bill_estimate_commitments_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_bill_estimate_commitments_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListBillEstimateInputCommitmentModifications = struct
@@ -809,6 +829,26 @@ module ListBillEstimateInputCommitmentModifications = struct
   let request_with_metadata context
       (request : list_bill_estimate_input_commitment_modifications_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_bill_estimate_input_commitment_modifications_request)
+          (output : list_bill_estimate_input_commitment_modifications_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_bill_estimate_input_commitment_modifications_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_bill_estimate_input_commitment_modifications_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListBillEstimateInputUsageModifications = struct
@@ -846,6 +886,26 @@ module ListBillEstimateInputUsageModifications = struct
   let request_with_metadata context (request : list_bill_estimate_input_usage_modifications_request)
       =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_bill_estimate_input_usage_modifications_request)
+          (output : list_bill_estimate_input_usage_modifications_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_bill_estimate_input_usage_modifications_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_bill_estimate_input_usage_modifications_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListBillEstimateLineItems = struct
@@ -881,6 +941,26 @@ module ListBillEstimateLineItems = struct
 
   let request_with_metadata context (request : list_bill_estimate_line_items_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_bill_estimate_line_items_request)
+          (output : list_bill_estimate_line_items_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_bill_estimate_line_items_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_bill_estimate_line_items_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListBillEstimates = struct
@@ -912,6 +992,24 @@ module ListBillEstimates = struct
 
   let request_with_metadata context (request : list_bill_estimates_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_bill_estimates_request) (output : list_bill_estimates_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_bill_estimates_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_bill_estimates_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListBillScenarioCommitmentModifications = struct
@@ -949,6 +1047,26 @@ module ListBillScenarioCommitmentModifications = struct
   let request_with_metadata context (request : list_bill_scenario_commitment_modifications_request)
       =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_bill_scenario_commitment_modifications_request)
+          (output : list_bill_scenario_commitment_modifications_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_bill_scenario_commitment_modifications_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_bill_scenario_commitment_modifications_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListBillScenarioUsageModifications = struct
@@ -985,6 +1103,26 @@ module ListBillScenarioUsageModifications = struct
 
   let request_with_metadata context (request : list_bill_scenario_usage_modifications_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_bill_scenario_usage_modifications_request)
+          (output : list_bill_scenario_usage_modifications_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_bill_scenario_usage_modifications_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_bill_scenario_usage_modifications_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListBillScenarios = struct
@@ -1016,6 +1154,24 @@ module ListBillScenarios = struct
 
   let request_with_metadata context (request : list_bill_scenarios_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_bill_scenarios_request) (output : list_bill_scenarios_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_bill_scenarios_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_bill_scenarios_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -1082,6 +1238,26 @@ module ListWorkloadEstimateUsage = struct
 
   let request_with_metadata context (request : list_workload_estimate_usage_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workload_estimate_usage_request)
+          (output : list_workload_estimate_usage_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_workload_estimate_usage_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_workload_estimate_usage_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListWorkloadEstimates = struct
@@ -1113,6 +1289,26 @@ module ListWorkloadEstimates = struct
 
   let request_with_metadata context (request : list_workload_estimates_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workload_estimates_request)
+          (output : list_workload_estimates_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_workload_estimates_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_workload_estimates_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module TagResource = struct

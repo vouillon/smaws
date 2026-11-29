@@ -498,6 +498,24 @@ module ListKeyspaces = struct
 
   let request_with_metadata context (request : list_keyspaces_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_keyspaces_request) (output : list_keyspaces_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_keyspaces_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_keyspaces_response) =
+    match Some output.keyspaces with Some items -> items | None -> []
 end
 
 module ListTables = struct
@@ -542,6 +560,23 @@ module ListTables = struct
 
   let request_with_metadata context (request : list_tables_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tables_request) (output : list_tables_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_tables_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tables_response) =
+    match output.tables with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -587,6 +622,24 @@ module ListTagsForResource = struct
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tags_for_resource_request) (output : list_tags_for_resource_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tags_for_resource_response) =
+    match output.tags with Some items -> items | None -> []
 end
 
 module ListTypes = struct
@@ -631,6 +684,23 @@ module ListTypes = struct
 
   let request_with_metadata context (request : list_types_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_types_request) (output : list_types_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_types_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_types_response) =
+    match Some output.types with Some items -> items | None -> []
 end
 
 module RestoreTable = struct

@@ -122,6 +122,26 @@ module ListEfficiencyMetrics = struct
 
   let request_with_metadata context (request : list_efficiency_metrics_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_efficiency_metrics_request)
+          (output : list_efficiency_metrics_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_efficiency_metrics_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_efficiency_metrics_response) =
+    match output.efficiency_metrics_by_group with Some items -> items | None -> []
 end
 
 module ListEnrollmentStatuses = struct
@@ -162,6 +182,26 @@ module ListEnrollmentStatuses = struct
 
   let request_with_metadata context (request : list_enrollment_statuses_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_enrollment_statuses_request)
+          (output : list_enrollment_statuses_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_enrollment_statuses_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_enrollment_statuses_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListRecommendationSummaries = struct
@@ -202,6 +242,26 @@ module ListRecommendationSummaries = struct
 
   let request_with_metadata context (request : list_recommendation_summaries_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_recommendation_summaries_request)
+          (output : list_recommendation_summaries_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_recommendation_summaries_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_recommendation_summaries_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module ListRecommendations = struct
@@ -242,6 +302,24 @@ module ListRecommendations = struct
 
   let request_with_metadata context (request : list_recommendations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_recommendations_request) (output : list_recommendations_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_recommendations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_recommendations_response) =
+    match output.items with Some items -> items | None -> []
 end
 
 module UpdateEnrollmentStatus = struct

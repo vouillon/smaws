@@ -865,6 +865,29 @@ module ListAssignmentsForHIT : sig
       | `ServiceFault of service_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_assignments_for_hit_request,
+      list_assignments_for_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_assignments_for_hit_request ->
+    ( list_assignments_for_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "The {!module-ListAssignmentsForHIT} operation retrieves completed assignments for a HIT. You \
@@ -915,6 +938,29 @@ module ListBonusPayments : sig
       | `ServiceFault of service_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_bonus_payments_request,
+      list_bonus_payments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_bonus_payments_request ->
+    ( list_bonus_payments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "The {!module-ListBonusPayments} operation retrieves the amounts of bonuses you have paid to \
@@ -954,6 +1000,29 @@ module ListHITs : sig
       | `ServiceFault of service_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_hi_ts_request,
+      list_hi_ts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_hi_ts_request ->
+    ( list_hi_ts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "The {!module-ListHITs} operation returns all of a Requester's HITs. The operation returns HITs \
@@ -994,6 +1063,29 @@ module ListHITsForQualificationType : sig
       | `ServiceFault of service_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_hi_ts_for_qualification_type_request,
+      list_hi_ts_for_qualification_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_hi_ts_for_qualification_type_request ->
+    ( list_hi_ts_for_qualification_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "The {!module-ListHITsForQualificationType} operation returns the HITs that use the given \
@@ -1035,6 +1127,29 @@ module ListQualificationRequests : sig
       | `ServiceFault of service_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_qualification_requests_request,
+      list_qualification_requests_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_qualification_requests_request ->
+    ( list_qualification_requests_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "The {!module-ListQualificationRequests} operation retrieves requests for Qualifications of a \
@@ -1075,6 +1190,29 @@ module ListQualificationTypes : sig
       | `ServiceFault of service_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_qualification_types_request,
+      list_qualification_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_qualification_types_request ->
+    ( list_qualification_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "The {!module-ListQualificationTypes} operation returns a list of Qualification types, filtered \
@@ -1114,6 +1252,29 @@ module ListReviewableHITs : sig
       | `ServiceFault of service_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_reviewable_hi_ts_request,
+      list_reviewable_hi_ts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_reviewable_hi_ts_request ->
+    ( list_reviewable_hi_ts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "The {!module-ListReviewableHITs} operation retrieves the HITs with Status equal to Reviewable \
@@ -1153,6 +1314,29 @@ module ListReviewPolicyResultsForHIT : sig
       | `ServiceFault of service_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_review_policy_results_for_hit_request,
+      list_review_policy_results_for_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_review_policy_results_for_hit_request ->
+    ( list_review_policy_results_for_hit_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "The {!module-ListReviewPolicyResultsForHIT} operation retrieves the computed results and the \
@@ -1195,6 +1379,29 @@ module ListWorkerBlocks : sig
       | `ServiceFault of service_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_worker_blocks_request,
+      list_worker_blocks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_worker_blocks_request ->
+    ( list_worker_blocks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "The [ListWorkersBlocks] operation retrieves a list of Workers who are blocked from working on \
@@ -1234,6 +1441,29 @@ module ListWorkersWithQualificationType : sig
       | `ServiceFault of service_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_workers_with_qualification_type_request,
+      list_workers_with_qualification_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_workers_with_qualification_type_request ->
+    ( list_workers_with_qualification_type_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `RequestError of request_error
+      | `ServiceFault of service_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "The {!module-ListWorkersWithQualificationType} operation returns all of the Workers that have \

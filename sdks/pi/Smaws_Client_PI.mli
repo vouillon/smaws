@@ -445,6 +445,31 @@ module DescribeDimensionKeys : sig
       | `NotAuthorizedException of not_authorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_dimension_keys_request,
+      describe_dimension_keys_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_dimension_keys_request ->
+    ( describe_dimension_keys_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "For a specific time period, retrieve the top [N] dimension keys for a metric. \n\n\
@@ -622,6 +647,31 @@ module GetResourceMetrics : sig
       | `NotAuthorizedException of not_authorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_resource_metrics_request,
+      get_resource_metrics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_resource_metrics_request ->
+    ( get_resource_metrics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieve Performance Insights metrics for a set of data sources over a time period. You can \
@@ -668,6 +718,31 @@ module ListAvailableResourceDimensions : sig
       | `NotAuthorizedException of not_authorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_available_resource_dimensions_request,
+      list_available_resource_dimensions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_available_resource_dimensions_request ->
+    ( list_available_resource_dimensions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieve the dimensions that can be queried for each specified metric type on a specified DB \
@@ -711,6 +786,31 @@ module ListAvailableResourceMetrics : sig
       | `NotAuthorizedException of not_authorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_available_resource_metrics_request,
+      list_available_resource_metrics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_available_resource_metrics_request ->
+    ( list_available_resource_metrics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieve metrics of the specified types that can be queried for a specified DB instance."]
@@ -753,6 +853,34 @@ module ListPerformanceAnalysisReportRecommendations : sig
       | `NotAuthorizedException of not_authorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_performance_analysis_report_recommendations_request,
+      list_performance_analysis_report_recommendations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_performance_analysis_report_recommendations_request ->
+    ( list_performance_analysis_report_recommendations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_performance_analysis_report_recommendations_response -> recommendation_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves recommendations for a performance analysis report."]
 
@@ -794,6 +922,31 @@ module ListPerformanceAnalysisReports : sig
       | `NotAuthorizedException of not_authorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_performance_analysis_reports_request,
+      list_performance_analysis_reports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_performance_analysis_reports_request ->
+    ( list_performance_analysis_reports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidArgumentException of invalid_argument_exception
+      | `NotAuthorizedException of not_authorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all the analysis reports created for the DB instance. The reports are sorted based on the \

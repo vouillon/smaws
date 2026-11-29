@@ -507,6 +507,26 @@ module ListEnvironmentConnectors = struct
 
   let request_with_metadata context (request : list_environment_connectors_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environment_connectors_request)
+          (output : list_environment_connectors_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environment_connectors_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_environment_connectors_response) =
+    match output.connectors with Some items -> items | None -> []
 end
 
 module ListEnvironmentHosts = struct
@@ -541,6 +561,24 @@ module ListEnvironmentHosts = struct
 
   let request_with_metadata context (request : list_environment_hosts_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environment_hosts_request) (output : list_environment_hosts_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environment_hosts_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_environment_hosts_response) =
+    match output.environment_hosts with Some items -> items | None -> []
 end
 
 module ListEnvironmentVlans = struct
@@ -575,6 +613,24 @@ module ListEnvironmentVlans = struct
 
   let request_with_metadata context (request : list_environment_vlans_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environment_vlans_request) (output : list_environment_vlans_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environment_vlans_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_environment_vlans_response) =
+    match output.environment_vlans with Some items -> items | None -> []
 end
 
 module ListEnvironments = struct
@@ -605,6 +661,24 @@ module ListEnvironments = struct
 
   let request_with_metadata context (request : list_environments_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environments_request) (output : list_environments_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environments_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_environments_response) =
+    match output.environment_summaries with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -670,6 +744,24 @@ module ListVmEntitlements = struct
 
   let request_with_metadata context (request : list_vm_entitlements_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_vm_entitlements_request) (output : list_vm_entitlements_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_vm_entitlements_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_vm_entitlements_response) =
+    match output.entitlements with Some items -> items | None -> []
 end
 
 module TagResource = struct

@@ -258,6 +258,25 @@ module ListAttachPoints : sig
     ( list_attach_points_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_attach_points_request,
+      list_attach_points_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_attach_points_request ->
+    (list_attach_points_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_attach_points_response -> attach_point_descriptor_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all Attach Points the caller has access to that are valid for the specified \
@@ -446,6 +465,25 @@ module ListConnections : sig
     ( list_connections_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_connections_request,
+      list_connections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_connections_request ->
+    (list_connections_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_connections_response -> connection_summaries_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all connection objects to which the caller has access.\n\n\
@@ -508,7 +546,6 @@ module GetEnvironment : sig
 end
 [@@ocaml.doc "Describes a specific {!Types.type-environment}"]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module ListEnvironments : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
 
@@ -530,10 +567,73 @@ module ListEnvironments : sig
     ( list_environments_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_environments_request,
+      list_environments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_environments_request ->
+    (list_environments_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_environments_response -> environment_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all of the environments that can produce connections that will land in the called AWS \
    region."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val connection_available :
+    ( get_connection_request,
+      get_connection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_connection_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_connection_request ->
+    ( ( get_connection_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (get_connection_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ConnectionAvailable] waiter: polls {!module-GetConnection}, waiting between 30 s and 120 \
+     s in between."]
+
+  val connection_deleted :
+    ( get_connection_request,
+      get_connection_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_connection_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_connection_request ->
+    ( ( get_connection_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (get_connection_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ConnectionDeleted] waiter: polls {!module-GetConnection}, waiting between 30 s and 120 s \
+     in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

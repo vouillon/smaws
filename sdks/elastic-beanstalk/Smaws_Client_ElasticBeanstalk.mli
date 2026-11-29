@@ -1727,6 +1727,30 @@ module DescribeEnvironmentManagedActionHistory : sig
       | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_environment_managed_action_history_request,
+      describe_environment_managed_action_history_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_environment_managed_action_history_request ->
+    ( describe_environment_managed_action_history_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_environment_managed_action_history_result -> managed_action_history_items
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists an environment's completed and failed managed actions."]
 
@@ -1841,6 +1865,25 @@ module DescribeEvents : sig
     ( event_descriptions_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_events_message,
+      event_descriptions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_events_message ->
+    (event_descriptions_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : event_descriptions_message -> event_description_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns list of event descriptions matching criteria up to the last 6 weeks.\n\n\
@@ -2015,6 +2058,22 @@ module ListPlatformBranches : sig
     ( list_platform_branches_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_platform_branches_request,
+      list_platform_branches_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_platform_branches_request ->
+    (list_platform_branches_result, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the platform branches available for your account in an AWS Region. Provides summary \
@@ -2057,6 +2116,32 @@ module ListPlatformVersions : sig
       | `InsufficientPrivilegesException of insufficient_privileges_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_platform_versions_request,
+      list_platform_versions_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
+      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_platform_versions_request ->
+    ( list_platform_versions_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ElasticBeanstalkServiceException of elastic_beanstalk_service_exception
+      | `InsufficientPrivilegesException of insufficient_privileges_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_platform_versions_result -> platform_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the platform versions available for your account in an AWS Region. Provides summary \
@@ -2542,7 +2627,6 @@ end
    https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html#AWSHowTo.iam.policies \
    }Creating a Custom User Policy}."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module ValidateConfigurationSettings : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -2583,6 +2667,69 @@ end
    determines whether those values are valid.\n\n\
   \ This action returns a list of messages indicating any errors or warnings associated with the \
    selection of option values."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val environment_exists :
+    ( describe_environments_message,
+      environment_descriptions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_environment_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_environments_message ->
+    ( ( environment_descriptions_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (environment_descriptions_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [EnvironmentExists] waiter: polls {!module-DescribeEnvironments}, waiting between 20 s \
+     and 120 s in between."]
+
+  val environment_terminated :
+    ( describe_environments_message,
+      environment_descriptions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_environment_terminated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_environments_message ->
+    ( ( environment_descriptions_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (environment_descriptions_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [EnvironmentTerminated] waiter: polls {!module-DescribeEnvironments}, waiting between 20 \
+     s and 120 s in between."]
+
+  val environment_updated :
+    ( describe_environments_message,
+      environment_descriptions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_environment_updated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_environments_message ->
+    ( ( environment_descriptions_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (environment_descriptions_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [EnvironmentUpdated] waiter: polls {!module-DescribeEnvironments}, waiting between 20 s \
+     and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

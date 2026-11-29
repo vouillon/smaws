@@ -1767,6 +1767,23 @@ module DescribeAppBlockBuilderAppBlockAssociations = struct
   let request_with_metadata context
       (request : describe_app_block_builder_app_block_associations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_app_block_builder_app_block_associations_request)
+          (output : describe_app_block_builder_app_block_associations_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_app_block_builder_app_block_associations_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeAppBlockBuilders = struct
@@ -1802,6 +1819,23 @@ module DescribeAppBlockBuilders = struct
 
   let request_with_metadata context (request : describe_app_block_builders_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_app_block_builders_request)
+          (output : describe_app_block_builders_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_app_block_builders_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeAppBlocks = struct
@@ -2111,6 +2145,23 @@ module DescribeImagePermissions = struct
 
   let request_with_metadata context (request : describe_image_permissions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_image_permissions_request)
+          (output : describe_image_permissions_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_image_permissions_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeImages = struct
@@ -2146,6 +2197,21 @@ module DescribeImages = struct
 
   let request_with_metadata context (request : describe_images_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_images_request) (output : describe_images_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_images_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeSessions = struct
@@ -3717,4 +3783,366 @@ module UpdateThemeForStack = struct
 
   let request_with_metadata context (request : update_theme_for_stack_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_describe_fleets_result (x : describe_fleets_result) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "NextToken",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
+        ("Fleets", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_fleet_list v) x.fleets);
+      ]
+
+  and jmespath_of_fleet_list (x : fleet_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_fleet v) x)
+
+  and jmespath_of_fleet (x : fleet) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "DisableIMDSV1",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.disable_imds_v1
+        );
+        ( "RootVolumeConfig",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_volume_config v)
+            x.root_volume_config );
+        ( "MaxSessionsPerInstance",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.max_sessions_per_instance );
+        ( "SessionScriptS3Location",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_s3_location v)
+            x.session_script_s3_location );
+        ( "UsbDeviceFilterStrings",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_usb_device_filter_strings v)
+            x.usb_device_filter_strings );
+        ( "MaxConcurrentSessions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.max_concurrent_sessions );
+        ( "Platform",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_platform_type v) x.platform );
+        ( "StreamView",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_stream_view v) x.stream_view );
+        ( "IamRoleArn",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.iam_role_arn
+        );
+        ( "IdleDisconnectTimeoutInSeconds",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.idle_disconnect_timeout_in_seconds );
+        ( "DomainJoinInfo",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_domain_join_info v)
+            x.domain_join_info );
+        ( "EnableDefaultInternetAccess",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Bool v)
+            x.enable_default_internet_access );
+        ( "FleetErrors",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_fleet_errors v) x.fleet_errors );
+        ( "CreatedTime",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.created_time );
+        ( "VpcConfig",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_vpc_config v) x.vpc_config );
+        ("State", jmespath_of_fleet_state x.state);
+        ( "DisconnectTimeoutInSeconds",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.disconnect_timeout_in_seconds );
+        ( "MaxUserDurationInSeconds",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.max_user_duration_in_seconds );
+        ("ComputeCapacityStatus", jmespath_of_compute_capacity_status x.compute_capacity_status);
+        ( "FleetType",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_fleet_type v) x.fleet_type );
+        ("InstanceType", Smaws_Lib.Jmespath.String x.instance_type);
+        ( "ImageArn",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.image_arn );
+        ( "ImageName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.image_name );
+        ( "Description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ( "DisplayName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.display_name
+        );
+        ("Name", Smaws_Lib.Jmespath.String x.name);
+        ("Arn", Smaws_Lib.Jmespath.String x.arn);
+      ]
+
+  and jmespath_of_volume_config (x : volume_config) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "VolumeSizeInGb",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.volume_size_in_gb );
+      ]
+
+  and jmespath_of_s3_location (x : s3_location) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("S3Key", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_key);
+        ("S3Bucket", Smaws_Lib.Jmespath.String x.s3_bucket);
+      ]
+
+  and jmespath_of_usb_device_filter_strings (x : usb_device_filter_strings) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_platform_type (x : platform_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | UBUNTU_PRO_2404 -> "UBUNTU_PRO_2404"
+      | ROCKY_LINUX8 -> "ROCKY_LINUX8"
+      | RHEL8 -> "RHEL8"
+      | AMAZON_LINUX2 -> "AMAZON_LINUX2"
+      | WINDOWS_SERVER_2025 -> "WINDOWS_SERVER_2025"
+      | WINDOWS_SERVER_2022 -> "WINDOWS_SERVER_2022"
+      | WINDOWS_SERVER_2019 -> "WINDOWS_SERVER_2019"
+      | WINDOWS_SERVER_2016 -> "WINDOWS_SERVER_2016"
+      | WINDOWS -> "WINDOWS"
+      | Unknown_value v -> v)
+
+  and jmespath_of_stream_view (x : stream_view) =
+    Smaws_Lib.Jmespath.String
+      (match x with DESKTOP -> "DESKTOP" | APP -> "APP" | Unknown_value v -> v)
+
+  and jmespath_of_domain_join_info (x : domain_join_info) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "OrganizationalUnitDistinguishedName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.organizational_unit_distinguished_name );
+        ( "DirectoryName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.directory_name
+        );
+      ]
+
+  and jmespath_of_fleet_errors (x : fleet_errors) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_fleet_error v) x)
+
+  and jmespath_of_fleet_error (x : fleet_error) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "ErrorMessage",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.error_message
+        );
+        ( "ErrorCode",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_fleet_error_code v) x.error_code
+        );
+      ]
+
+  and jmespath_of_fleet_error_code (x : fleet_error_code) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | VALIDATION_ERROR -> "VALIDATION_ERROR"
+      | DOMAIN_JOIN_INTERNAL_SERVICE_ERROR -> "DOMAIN_JOIN_INTERNAL_SERVICE_ERROR"
+      | DOMAIN_JOIN_NERR_PASSWORD_EXPIRED -> "DOMAIN_JOIN_NERR_PASSWORD_EXPIRED"
+      | DOMAIN_JOIN_ERROR_DS_MACHINE_ACCOUNT_QUOTA_EXCEEDED ->
+          "DOMAIN_JOIN_ERROR_DS_MACHINE_ACCOUNT_QUOTA_EXCEEDED"
+      | DOMAIN_JOIN_NERR_WORKSTATION_NOT_STARTED -> "DOMAIN_JOIN_NERR_WORKSTATION_NOT_STARTED"
+      | DOMAIN_JOIN_NERR_INVALID_WORKGROUP_NAME -> "DOMAIN_JOIN_NERR_INVALID_WORKGROUP_NAME"
+      | DOMAIN_JOIN_ERROR_NOT_SUPPORTED -> "DOMAIN_JOIN_ERROR_NOT_SUPPORTED"
+      | DOMAIN_JOIN_ERROR_NO_SUCH_DOMAIN -> "DOMAIN_JOIN_ERROR_NO_SUCH_DOMAIN"
+      | DOMAIN_JOIN_ERROR_MORE_DATA -> "DOMAIN_JOIN_ERROR_MORE_DATA"
+      | DOMAIN_JOIN_ERROR_INVALID_PARAMETER -> "DOMAIN_JOIN_ERROR_INVALID_PARAMETER"
+      | DOMAIN_JOIN_ERROR_LOGON_FAILURE -> "DOMAIN_JOIN_ERROR_LOGON_FAILURE"
+      | DOMAIN_JOIN_ERROR_ACCESS_DENIED -> "DOMAIN_JOIN_ERROR_ACCESS_DENIED"
+      | DOMAIN_JOIN_ERROR_FILE_NOT_FOUND -> "DOMAIN_JOIN_ERROR_FILE_NOT_FOUND"
+      | FLEET_INSTANCE_PROVISIONING_FAILURE -> "FLEET_INSTANCE_PROVISIONING_FAILURE"
+      | FLEET_STOPPED -> "FLEET_STOPPED"
+      | IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION ->
+          "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION"
+      | IGW_NOT_ATTACHED -> "IGW_NOT_ATTACHED"
+      | SECURITY_GROUPS_NOT_FOUND -> "SECURITY_GROUPS_NOT_FOUND"
+      | INVALID_SUBNET_CONFIGURATION -> "INVALID_SUBNET_CONFIGURATION"
+      | IMAGE_NOT_FOUND -> "IMAGE_NOT_FOUND"
+      | SUBNET_NOT_FOUND -> "SUBNET_NOT_FOUND"
+      | IAM_SERVICE_ROLE_MISSING_DESCRIBE_SUBNET_ACTION ->
+          "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SUBNET_ACTION"
+      | SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES -> "SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES"
+      | STS_DISABLED_IN_REGION -> "STS_DISABLED_IN_REGION"
+      | MACHINE_ROLE_IS_MISSING -> "MACHINE_ROLE_IS_MISSING"
+      | IAM_SERVICE_ROLE_IS_MISSING -> "IAM_SERVICE_ROLE_IS_MISSING"
+      | INTERNAL_SERVICE_ERROR -> "INTERNAL_SERVICE_ERROR"
+      | NETWORK_INTERFACE_LIMIT_EXCEEDED -> "NETWORK_INTERFACE_LIMIT_EXCEEDED"
+      | IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION -> "IAM_SERVICE_ROLE_MISSING_ENI_DELETE_ACTION"
+      | IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION -> "IAM_SERVICE_ROLE_MISSING_ENI_CREATE_ACTION"
+      | IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION ->
+          "IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"
+      | Unknown_value v -> v)
+
+  and jmespath_of_vpc_config (x : vpc_config) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "SecurityGroupIds",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_security_group_id_list v)
+            x.security_group_ids );
+        ( "SubnetIds",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_subnet_id_list v) x.subnet_ids );
+      ]
+
+  and jmespath_of_security_group_id_list (x : security_group_id_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_subnet_id_list (x : subnet_id_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_fleet_state (x : fleet_state) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | STOPPED -> "STOPPED"
+      | STOPPING -> "STOPPING"
+      | RUNNING -> "RUNNING"
+      | STARTING -> "STARTING"
+      | Unknown_value v -> v)
+
+  and jmespath_of_compute_capacity_status (x : compute_capacity_status) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "DrainModeUnusedUserSessions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.drain_mode_unused_user_sessions );
+        ( "DrainModeActiveUserSessions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.drain_mode_active_user_sessions );
+        ( "Draining",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.draining
+        );
+        ( "ActualUserSessions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.actual_user_sessions );
+        ( "ActiveUserSessions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.active_user_sessions );
+        ( "AvailableUserSessions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.available_user_sessions );
+        ( "DesiredUserSessions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.desired_user_sessions );
+        ( "Available",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.available );
+        ( "InUse",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.in_use
+        );
+        ( "Running",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.running
+        );
+        ("Desired", Smaws_Lib.Waiter.Convert.of_int x.desired);
+      ]
+
+  and jmespath_of_fleet_type (x : fleet_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | ELASTIC -> "ELASTIC"
+      | ON_DEMAND -> "ON_DEMAND"
+      | ALWAYS_ON -> "ALWAYS_ON"
+      | Unknown_value v -> v)
+
+  let fleet_started =
+    {
+      Smaws_Lib.Waiter.name = "FleetStarted";
+      operation = DescribeFleets.operation;
+      to_jmespath = jmespath_of_describe_fleets_result;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Fleets[].State";
+                  expected = "RUNNING";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Fleets[].State";
+                  expected = "STOPPING";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Fleets[].State";
+                  expected = "STOPPED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_fleet_started context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait fleet_started input
+
+  let fleet_stopped =
+    {
+      Smaws_Lib.Waiter.name = "FleetStopped";
+      operation = DescribeFleets.operation;
+      to_jmespath = jmespath_of_describe_fleets_result;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Fleets[].State";
+                  expected = "STOPPED";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Fleets[].State";
+                  expected = "STARTING";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Fleets[].State";
+                  expected = "RUNNING";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_fleet_stopped context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait fleet_stopped input
 end

@@ -1541,6 +1541,34 @@ module ListAccelerators : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_accelerators_request,
+      list_accelerators_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_accelerators_request ->
+    ( list_accelerators_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_accelerators_response -> accelerators
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the accelerators for an Amazon Web Services account."]
 
@@ -1586,6 +1614,36 @@ module ListByoipCidrs : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_byoip_cidrs_request,
+      list_byoip_cidrs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_byoip_cidrs_request ->
+    ( list_byoip_cidrs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_byoip_cidrs_response -> byoip_cidrs
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the IP address ranges that were specified in calls to {{: \
@@ -1634,6 +1692,36 @@ module ListCrossAccountAttachments : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cross_account_attachments_request,
+      list_cross_account_attachments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cross_account_attachments_request ->
+    ( list_cross_account_attachments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_cross_account_attachments_response -> attachments
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the cross-account attachments that have been created in Global Accelerator."]
 
@@ -1725,6 +1813,38 @@ module ListCrossAccountResources : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cross_account_resources_request,
+      list_cross_account_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AcceleratorNotFoundException of accelerator_not_found_exception
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cross_account_resources_request ->
+    ( list_cross_account_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AcceleratorNotFoundException of accelerator_not_found_exception
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_cross_account_resources_response -> cross_account_resources
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the cross-account resources available to work with."]
 
@@ -1766,6 +1886,34 @@ module ListCustomRoutingAccelerators : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_custom_routing_accelerators_request,
+      list_custom_routing_accelerators_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_custom_routing_accelerators_request ->
+    ( list_custom_routing_accelerators_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_custom_routing_accelerators_response -> custom_routing_accelerators
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the custom routing accelerators for an Amazon Web Services account."]
 
@@ -1811,6 +1959,36 @@ module ListCustomRoutingEndpointGroups : sig
       | `ListenerNotFoundException of listener_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_custom_routing_endpoint_groups_request,
+      list_custom_routing_endpoint_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ListenerNotFoundException of listener_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_custom_routing_endpoint_groups_request ->
+    ( list_custom_routing_endpoint_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ListenerNotFoundException of listener_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_custom_routing_endpoint_groups_response -> custom_routing_endpoint_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List the endpoint groups that are associated with a listener for a custom routing accelerator."]
@@ -1857,6 +2035,36 @@ module ListCustomRoutingListeners : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_custom_routing_listeners_request,
+      list_custom_routing_listeners_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AcceleratorNotFoundException of accelerator_not_found_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_custom_routing_listeners_request ->
+    ( list_custom_routing_listeners_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AcceleratorNotFoundException of accelerator_not_found_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_custom_routing_listeners_response -> custom_routing_listeners
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the listeners for a custom routing accelerator."]
 
@@ -1906,6 +2114,38 @@ module ListCustomRoutingPortMappings : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_custom_routing_port_mappings_request,
+      list_custom_routing_port_mappings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AcceleratorNotFoundException of accelerator_not_found_exception
+      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_custom_routing_port_mappings_request ->
+    ( list_custom_routing_port_mappings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AcceleratorNotFoundException of accelerator_not_found_exception
+      | `EndpointGroupNotFoundException of endpoint_group_not_found_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_custom_routing_port_mappings_response -> port_mappings
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides a complete mapping from the public accelerator IP address and port to destination EC2 \
@@ -1963,6 +2203,36 @@ module ListCustomRoutingPortMappingsByDestination : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_custom_routing_port_mappings_by_destination_request,
+      list_custom_routing_port_mappings_by_destination_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EndpointNotFoundException of endpoint_not_found_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_custom_routing_port_mappings_by_destination_request ->
+    ( list_custom_routing_port_mappings_by_destination_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EndpointNotFoundException of endpoint_not_found_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_custom_routing_port_mappings_by_destination_response -> destination_port_mappings
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List the port mappings for a specific EC2 instance (destination) in a VPC subnet endpoint. The \
@@ -2012,6 +2282,36 @@ module ListEndpointGroups : sig
       | `ListenerNotFoundException of listener_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_endpoint_groups_request,
+      list_endpoint_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ListenerNotFoundException of listener_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_endpoint_groups_request ->
+    ( list_endpoint_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ListenerNotFoundException of listener_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_endpoint_groups_response -> endpoint_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the endpoint groups that are associated with a listener."]
 
@@ -2057,6 +2357,36 @@ module ListListeners : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_listeners_request,
+      list_listeners_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AcceleratorNotFoundException of accelerator_not_found_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_listeners_request ->
+    ( list_listeners_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AcceleratorNotFoundException of accelerator_not_found_exception
+      | `InternalServiceErrorException of internal_service_error_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_listeners_response -> listeners
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the listeners for an accelerator."]
 

@@ -1012,6 +1012,38 @@ module ListDeadLetterSourceQueues : sig
       | `UnsupportedOperation of unsupported_operation ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_dead_letter_source_queues_request,
+      list_dead_letter_source_queues_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAddress of invalid_address
+      | `InvalidSecurity of invalid_security
+      | `QueueDoesNotExist of queue_does_not_exist
+      | `RequestThrottled of request_throttled
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_dead_letter_source_queues_request ->
+    ( list_dead_letter_source_queues_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAddress of invalid_address
+      | `InvalidSecurity of invalid_security
+      | `QueueDoesNotExist of queue_does_not_exist
+      | `RequestThrottled of request_throttled
+      | `UnsupportedOperation of unsupported_operation ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_dead_letter_source_queues_result -> queue_url_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of your queues that have the [RedrivePolicy] queue attribute configured with a \
@@ -1185,6 +1217,36 @@ module ListQueues : sig
       | `UnsupportedOperation of unsupported_operation ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_queues_request,
+      list_queues_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAddress of invalid_address
+      | `InvalidSecurity of invalid_security
+      | `RequestThrottled of request_throttled
+      | `UnsupportedOperation of unsupported_operation ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_queues_request ->
+    ( list_queues_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidAddress of invalid_address
+      | `InvalidSecurity of invalid_security
+      | `RequestThrottled of request_throttled
+      | `UnsupportedOperation of unsupported_operation ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_queues_result -> queue_url_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of your queues in the current region. The response includes a maximum of 1,000 \

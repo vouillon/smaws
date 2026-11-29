@@ -3376,6 +3376,32 @@ module DescribeTapeArchives : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_tape_archives_input,
+      describe_tape_archives_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_tape_archives_input ->
+    ( describe_tape_archives_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_tape_archives_output -> tape_archives
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a description of specified virtual tapes in the virtual tape shelf (VTS). This \
@@ -3417,6 +3443,32 @@ module DescribeTapeRecoveryPoints : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_tape_recovery_points_input,
+      describe_tape_recovery_points_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_tape_recovery_points_input ->
+    ( describe_tape_recovery_points_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_tape_recovery_points_output -> tape_recovery_point_infos
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of virtual tape recovery points that are available for the specified tape \
@@ -3459,6 +3511,32 @@ module DescribeTapes : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_tapes_input,
+      describe_tapes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_tapes_input ->
+    ( describe_tapes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_tapes_output -> tapes
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a description of virtual tapes that correspond to the specified Amazon Resource Names \
@@ -3547,6 +3625,32 @@ module DescribeVTLDevices : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_vtl_devices_input,
+      describe_vtl_devices_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_vtl_devices_input ->
+    ( describe_vtl_devices_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_vtl_devices_output -> vtl_devices
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a description of virtual tape library (VTL) devices for the specified tape gateway. In \
@@ -3886,6 +3990,32 @@ module ListCacheReports : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cache_reports_input,
+      list_cache_reports_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cache_reports_input ->
+    ( list_cache_reports_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_cache_reports_output -> cache_report_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of existing cache reports for all file shares associated with your Amazon Web \
@@ -3927,6 +4057,32 @@ module ListFileShares : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_file_shares_input,
+      list_file_shares_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_file_shares_input ->
+    ( list_file_shares_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_file_shares_output -> file_share_info_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of the file shares for a specific S3 File Gateway, or the list of file shares that \
@@ -3967,6 +4123,32 @@ module ListFileSystemAssociations : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_file_system_associations_input,
+      list_file_system_associations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_file_system_associations_input ->
+    ( list_file_system_associations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_file_system_associations_output -> file_system_association_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of {!Types.type-file_system_association_summary} objects. Each object contains a \
@@ -4006,6 +4188,32 @@ module ListGateways : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_gateways_input,
+      list_gateways_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_gateways_input ->
+    ( list_gateways_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_gateways_output -> gateways
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists gateways owned by an Amazon Web Services account in an Amazon Web Services Region \
@@ -4094,6 +4302,32 @@ module ListTagsForResource : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_for_resource_input,
+      list_tags_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_input ->
+    ( list_tags_for_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_for_resource_output -> tags
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tags that have been added to the specified resource. This operation is supported in \
@@ -4133,6 +4367,32 @@ module ListTapePools : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tape_pools_input,
+      list_tape_pools_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tape_pools_input ->
+    ( list_tape_pools_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tape_pools_output -> pool_infos
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists custom tape pools. You specify custom tape pools to list by specifying one or more custom \
@@ -4178,6 +4438,32 @@ module ListTapes : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tapes_input,
+      list_tapes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tapes_input ->
+    ( list_tapes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tapes_output -> tape_infos
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists virtual tapes in your virtual tape library (VTL) and your virtual tape shelf (VTS). You \
@@ -4307,6 +4593,32 @@ module ListVolumes : sig
       | `InvalidGatewayRequestException of invalid_gateway_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_volumes_input,
+      list_volumes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_volumes_input ->
+    ( list_volumes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidGatewayRequestException of invalid_gateway_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_volumes_output -> volume_infos
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the iSCSI stored volumes of a gateway. Results are sorted by volume ARN. The response \

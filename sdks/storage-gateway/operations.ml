@@ -1638,6 +1638,24 @@ module DescribeTapeArchives = struct
 
   let request_with_metadata context (request : describe_tape_archives_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_tape_archives_input) (output : describe_tape_archives_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : describe_tape_archives_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_tape_archives_output) =
+    match output.tape_archives with Some items -> items | None -> []
 end
 
 module DescribeTapeRecoveryPoints = struct
@@ -1673,6 +1691,26 @@ module DescribeTapeRecoveryPoints = struct
 
   let request_with_metadata context (request : describe_tape_recovery_points_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_tape_recovery_points_input)
+          (output : describe_tape_recovery_points_output)
+        ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : describe_tape_recovery_points_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_tape_recovery_points_output) =
+    match output.tape_recovery_point_infos with Some items -> items | None -> []
 end
 
 module DescribeTapes = struct
@@ -1707,6 +1745,23 @@ module DescribeTapes = struct
 
   let request_with_metadata context (request : describe_tapes_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_tapes_input) (output : describe_tapes_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : describe_tapes_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_tapes_output) =
+    match output.tapes with Some items -> items | None -> []
 end
 
 module DescribeUploadBuffer = struct
@@ -1777,6 +1832,24 @@ module DescribeVTLDevices = struct
 
   let request_with_metadata context (request : describe_vtl_devices_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_vtl_devices_input) (output : describe_vtl_devices_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : describe_vtl_devices_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_vtl_devices_output) =
+    match output.vtl_devices with Some items -> items | None -> []
 end
 
 module DescribeWorkingStorage = struct
@@ -2054,6 +2127,24 @@ module ListCacheReports = struct
 
   let request_with_metadata context (request : list_cache_reports_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_cache_reports_input) (output : list_cache_reports_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { marker = Some token });
+    }
+
+  let pages context (input : list_cache_reports_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_cache_reports_output) =
+    match output.cache_report_list with Some items -> items | None -> []
 end
 
 module ListFileShares = struct
@@ -2088,6 +2179,24 @@ module ListFileShares = struct
 
   let request_with_metadata context (request : list_file_shares_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_file_shares_input) (output : list_file_shares_output) ->
+          match output.next_marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_file_shares_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_file_shares_output) =
+    match output.file_share_info_list with Some items -> items | None -> []
 end
 
 module ListFileSystemAssociations = struct
@@ -2123,6 +2232,26 @@ module ListFileSystemAssociations = struct
 
   let request_with_metadata context (request : list_file_system_associations_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_file_system_associations_input)
+          (output : list_file_system_associations_output)
+        ->
+          match output.next_marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_file_system_associations_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_file_system_associations_output) =
+    match output.file_system_association_summary_list with Some items -> items | None -> []
 end
 
 module ListGateways = struct
@@ -2157,6 +2286,23 @@ module ListGateways = struct
 
   let request_with_metadata context (request : list_gateways_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_gateways_input) (output : list_gateways_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_gateways_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_gateways_output) =
+    match output.gateways with Some items -> items | None -> []
 end
 
 module ListLocalDisks = struct
@@ -2226,6 +2372,24 @@ module ListTagsForResource = struct
 
   let request_with_metadata context (request : list_tags_for_resource_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tags_for_resource_input) (output : list_tags_for_resource_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_tags_for_resource_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tags_for_resource_output) =
+    match output.tags with Some items -> items | None -> []
 end
 
 module ListTapePools = struct
@@ -2260,6 +2424,23 @@ module ListTapePools = struct
 
   let request_with_metadata context (request : list_tape_pools_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tape_pools_input) (output : list_tape_pools_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_tape_pools_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tape_pools_output) =
+    match output.pool_infos with Some items -> items | None -> []
 end
 
 module ListTapes = struct
@@ -2294,6 +2475,23 @@ module ListTapes = struct
 
   let request_with_metadata context (request : list_tapes_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tapes_input) (output : list_tapes_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_tapes_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tapes_output) =
+    match output.tape_infos with Some items -> items | None -> []
 end
 
 module ListVolumeInitiators = struct
@@ -2398,6 +2596,23 @@ module ListVolumes = struct
 
   let request_with_metadata context (request : list_volumes_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_volumes_input) (output : list_volumes_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_volumes_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_volumes_output) =
+    match output.volume_infos with Some items -> items | None -> []
 end
 
 module NotifyWhenUploaded = struct

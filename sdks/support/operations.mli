@@ -273,6 +273,32 @@ module DescribeCases : sig
       | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cases_request,
+      describe_cases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CaseIdNotFound of case_id_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cases_request ->
+    ( describe_cases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CaseIdNotFound of case_id_not_found
+      | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_cases_response -> case_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of cases that you specify by passing one or more case IDs. You can use the \
@@ -331,6 +357,32 @@ module DescribeCommunications : sig
       | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_communications_request,
+      describe_communications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CaseIdNotFound of case_id_not_found
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_communications_request ->
+    ( describe_communications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CaseIdNotFound of case_id_not_found
+      | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_communications_response -> communication_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns communications and attachments for one or more support cases. Use the \

@@ -1409,6 +1409,33 @@ module GetExclusionsPreview : sig
       | `NoSuchEntityException of no_such_entity_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_exclusions_preview_request,
+      get_exclusions_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_exclusions_preview_request ->
+    ( get_exclusions_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves the exclusions preview (a list of ExclusionPreview objects) specified by the preview \
@@ -1501,6 +1528,33 @@ module ListAssessmentRunAgents : sig
       | `NoSuchEntityException of no_such_entity_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_assessment_run_agents_request,
+      list_assessment_run_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_assessment_run_agents_request ->
+    ( list_assessment_run_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the agents of the assessment runs that are specified by the ARNs of the assessment runs."]
@@ -1547,6 +1601,33 @@ module ListAssessmentRuns : sig
       | `NoSuchEntityException of no_such_entity_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_assessment_runs_request,
+      list_assessment_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_assessment_runs_request ->
+    ( list_assessment_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the assessment runs that correspond to the assessment templates that are specified by the \
@@ -1590,6 +1671,31 @@ module ListAssessmentTargets : sig
       | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_assessment_targets_request,
+      list_assessment_targets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_assessment_targets_request ->
+    ( list_assessment_targets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the ARNs of the assessment targets within this AWS account. For more information about \
@@ -1639,6 +1745,33 @@ module ListAssessmentTemplates : sig
       | `NoSuchEntityException of no_such_entity_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_assessment_templates_request,
+      list_assessment_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_assessment_templates_request ->
+    ( list_assessment_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the assessment templates that correspond to the assessment targets that are specified by \
@@ -1686,6 +1819,33 @@ module ListEventSubscriptions : sig
       | `NoSuchEntityException of no_such_entity_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_event_subscriptions_request,
+      list_event_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_event_subscriptions_request ->
+    ( list_event_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all the event subscriptions for the assessment template that is specified by the ARN of \
@@ -1734,6 +1894,33 @@ module ListExclusions : sig
       | `NoSuchEntityException of no_such_entity_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_exclusions_request,
+      list_exclusions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_exclusions_request ->
+    ( list_exclusions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "List exclusions that are generated by the assessment run."]
 
@@ -1779,6 +1966,33 @@ module ListFindings : sig
       | `NoSuchEntityException of no_such_entity_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_findings_request,
+      list_findings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_findings_request ->
+    ( list_findings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists findings that are generated by the assessment runs that are specified by the ARNs of the \
@@ -1822,6 +2036,31 @@ module ListRulesPackages : sig
       | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_rules_packages_request,
+      list_rules_packages_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_rules_packages_request ->
+    ( list_rules_packages_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists all available Amazon Inspector rules packages."]
 
@@ -1916,6 +2155,35 @@ module PreviewAgents : sig
       | `NoSuchEntityException of no_such_entity_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( preview_agents_request,
+      preview_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidCrossAccountRoleException of invalid_cross_account_role_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    preview_agents_request ->
+    ( preview_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalException of internal_exception
+      | `InvalidCrossAccountRoleException of invalid_cross_account_role_exception
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Previews the agents installed on the EC2 instances that are part of the specified assessment \

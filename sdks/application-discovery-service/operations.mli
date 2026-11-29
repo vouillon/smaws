@@ -408,6 +408,38 @@ module DescribeAgents : sig
       | `ServerInternalErrorException of server_internal_error_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_agents_request,
+      describe_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_agents_request ->
+    ( describe_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_agents_response -> agents_info
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists agents or collectors as specified by ID or other filters. All agents/collectors \
@@ -575,6 +607,42 @@ module DescribeContinuousExports : sig
       | `ServerInternalErrorException of server_internal_error_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_continuous_exports_request,
+      describe_continuous_exports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_continuous_exports_request ->
+    ( describe_continuous_exports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_continuous_exports_response -> continuous_export_descriptions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists exports as specified by ID. All continuous exports associated with your user can be \
@@ -630,6 +698,40 @@ module DescribeExportConfigurations : sig
       | `ServerInternalErrorException of server_internal_error_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_export_configurations_request,
+      describe_export_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_export_configurations_request ->
+    ( describe_export_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_export_configurations_response -> exports_info
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{!module-DescribeExportConfigurations} is deprecated. Use {{: \
@@ -682,6 +784,38 @@ module DescribeExportTasks : sig
       | `ServerInternalErrorException of server_internal_error_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_export_tasks_request,
+      describe_export_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_export_tasks_request ->
+    ( describe_export_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_export_tasks_response -> exports_info
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieve status of one or more export tasks. You can retrieve the status of up to 100 export \
@@ -733,6 +867,38 @@ module DescribeImportTasks : sig
       | `ServerInternalErrorException of server_internal_error_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_import_tasks_request,
+      describe_import_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_import_tasks_request ->
+    ( describe_import_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_import_tasks_response -> import_task_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns an array of import tasks for your account, including status information, times, IDs, \
@@ -788,6 +954,40 @@ module DescribeTags : sig
       | `ServerInternalErrorException of server_internal_error_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_tags_request,
+      describe_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_tags_request ->
+    ( describe_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_tags_response -> configuration_tag_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves a list of configuration items that have tags as specified by the key-value pairs, \
@@ -1008,6 +1208,40 @@ module ListConfigurations : sig
       | `ServerInternalErrorException of server_internal_error_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_configurations_request,
+      list_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_configurations_request ->
+    ( list_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorizationErrorException of authorization_error_exception
+      | `HomeRegionNotSetException of home_region_not_set_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServerInternalErrorException of server_internal_error_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_configurations_response -> configurations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves a list of configuration items as specified by the value passed to the required \

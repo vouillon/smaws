@@ -235,6 +235,24 @@ module DescribeObjects = struct
 
   let request_with_metadata context (request : describe_objects_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_objects_input) (output : describe_objects_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : describe_objects_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_objects_output) =
+    match Some output.pipeline_objects with Some items -> items | None -> []
 end
 
 module DescribePipelines = struct
@@ -397,6 +415,23 @@ module ListPipelines = struct
 
   let request_with_metadata context (request : list_pipelines_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_pipelines_input) (output : list_pipelines_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { marker = Some token });
+    }
+
+  let pages context (input : list_pipelines_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_pipelines_output) =
+    match Some output.pipeline_id_list with Some items -> items | None -> []
 end
 
 module PollForTask = struct
@@ -516,6 +551,23 @@ module QueryObjects = struct
 
   let request_with_metadata context (request : query_objects_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : query_objects_input) (output : query_objects_output) ->
+          match output.marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : query_objects_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : query_objects_output) =
+    match output.ids with Some items -> items | None -> []
 end
 
 module RemoveTags = struct

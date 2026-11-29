@@ -675,6 +675,26 @@ module DescribeCustomKeyStores = struct
 
   let request_with_metadata context (request : describe_custom_key_stores_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_custom_key_stores_request)
+          (output : describe_custom_key_stores_response)
+        ->
+          match output.next_marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : describe_custom_key_stores_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_custom_key_stores_response) =
+    match output.custom_key_stores with Some items -> items | None -> []
 end
 
 module DescribeKey = struct
@@ -1702,6 +1722,23 @@ module ListAliases = struct
 
   let request_with_metadata context (request : list_aliases_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_aliases_request) (output : list_aliases_response) ->
+          match output.next_marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_aliases_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_aliases_response) =
+    match output.aliases with Some items -> items | None -> []
 end
 
 module ListGrants = struct
@@ -1752,6 +1789,23 @@ module ListGrants = struct
 
   let request_with_metadata context (request : list_grants_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_grants_request) (output : list_grants_response) ->
+          match output.next_marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_grants_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_grants_response) =
+    match output.grants with Some items -> items | None -> []
 end
 
 module ListKeyPolicies = struct
@@ -1796,6 +1850,24 @@ module ListKeyPolicies = struct
 
   let request_with_metadata context (request : list_key_policies_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_key_policies_request) (output : list_key_policies_response) ->
+          match output.next_marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_key_policies_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_key_policies_response) =
+    match output.policy_names with Some items -> items | None -> []
 end
 
 module ListKeyRotations = struct
@@ -1843,6 +1915,24 @@ module ListKeyRotations = struct
 
   let request_with_metadata context (request : list_key_rotations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_key_rotations_request) (output : list_key_rotations_response) ->
+          match output.next_marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_key_rotations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_key_rotations_response) =
+    match output.rotations with Some items -> items | None -> []
 end
 
 module ListKeys = struct
@@ -1879,6 +1969,23 @@ module ListKeys = struct
 
   let request_with_metadata context (request : list_keys_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_keys_request) (output : list_keys_response) ->
+          match output.next_marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_keys_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_keys_response) =
+    match output.keys with Some items -> items | None -> []
 end
 
 module ListResourceTags = struct
@@ -1918,6 +2025,24 @@ module ListResourceTags = struct
 
   let request_with_metadata context (request : list_resource_tags_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_resource_tags_request) (output : list_resource_tags_response) ->
+          match output.next_marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_resource_tags_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_resource_tags_response) =
+    match output.tags with Some items -> items | None -> []
 end
 
 module ListRetirableGrants = struct
@@ -1960,6 +2085,24 @@ module ListRetirableGrants = struct
 
   let request_with_metadata context (request : list_retirable_grants_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_retirable_grants_request) (output : list_grants_response) ->
+          match output.next_marker with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.marker = Some token -> None
+          | Some token -> Some { input with marker = Some token });
+    }
+
+  let pages context (input : list_retirable_grants_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_grants_response) =
+    match output.grants with Some items -> items | None -> []
 end
 
 module PutKeyPolicy = struct

@@ -922,6 +922,32 @@ module DescribeACLs : sig
       | `InvalidParameterCombinationException of invalid_parameter_combination_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ac_ls_request,
+      describe_ac_ls_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ACLNotFoundFault of acl_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ac_ls_request ->
+    ( describe_ac_ls_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ACLNotFoundFault of acl_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_ac_ls_response -> acl_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of ACLs."]
 
@@ -967,6 +993,36 @@ module DescribeClusters : sig
       | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_clusters_request,
+      describe_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_clusters_request ->
+    ( describe_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_clusters_response -> cluster_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about all provisioned clusters if no cluster identifier is specified, or \
@@ -1010,6 +1066,34 @@ module DescribeEngineVersions : sig
       | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_engine_versions_request,
+      describe_engine_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_engine_versions_request ->
+    ( describe_engine_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_engine_versions_response -> engine_version_info_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of the available Redis OSS engine versions."]
 
@@ -1051,6 +1135,34 @@ module DescribeEvents : sig
       | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_events_request,
+      describe_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_events_request ->
+    ( describe_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_events_response -> event_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns events related to clusters, security groups, and parameter groups. You can obtain \
@@ -1100,6 +1212,36 @@ module DescribeMultiRegionClusters : sig
       | `MultiRegionClusterNotFoundFault of multi_region_cluster_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_multi_region_clusters_request,
+      describe_multi_region_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MultiRegionClusterNotFoundFault of multi_region_cluster_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_multi_region_clusters_request ->
+    ( describe_multi_region_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MultiRegionClusterNotFoundFault of multi_region_cluster_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_multi_region_clusters_response -> multi_region_cluster_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns details about one or more multi-Region clusters."]
 
@@ -1235,6 +1377,36 @@ module DescribeParameterGroups : sig
       | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_parameter_groups_request,
+      describe_parameter_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ParameterGroupNotFoundFault of parameter_group_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_parameter_groups_request ->
+    ( describe_parameter_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ParameterGroupNotFoundFault of parameter_group_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_parameter_groups_response -> parameter_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of parameter group descriptions. If a parameter group name is specified, the \
@@ -1282,6 +1454,36 @@ module DescribeParameters : sig
       | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_parameters_request,
+      describe_parameters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ParameterGroupNotFoundFault of parameter_group_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_parameters_request ->
+    ( describe_parameters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ParameterGroupNotFoundFault of parameter_group_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_parameters_response -> parameters_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns the detailed parameter list for a particular parameter group."]
 
@@ -1327,6 +1529,36 @@ module DescribeReservedNodes : sig
       | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_reserved_nodes_request,
+      describe_reserved_nodes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReservedNodeNotFoundFault of reserved_node_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_reserved_nodes_request ->
+    ( describe_reserved_nodes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReservedNodeNotFoundFault of reserved_node_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_reserved_nodes_response -> reserved_node_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about reserved nodes for this account, or about a specified reserved node."]
@@ -1373,6 +1605,36 @@ module DescribeReservedNodesOfferings : sig
       | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_reserved_nodes_offerings_request,
+      describe_reserved_nodes_offerings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReservedNodesOfferingNotFoundFault of reserved_nodes_offering_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_reserved_nodes_offerings_request ->
+    ( describe_reserved_nodes_offerings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ReservedNodesOfferingNotFoundFault of reserved_nodes_offering_not_found_fault
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_reserved_nodes_offerings_response -> reserved_nodes_offering_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists available reserved node offerings."]
 
@@ -1410,6 +1672,32 @@ module DescribeServiceUpdates : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_service_updates_request,
+      describe_service_updates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_service_updates_request ->
+    ( describe_service_updates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_service_updates_response -> service_update_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns details of the service updates."]
 
@@ -1455,6 +1743,36 @@ module DescribeSnapshots : sig
       | `SnapshotNotFoundFault of snapshot_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_snapshots_request,
+      describe_snapshots_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `SnapshotNotFoundFault of snapshot_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_snapshots_request ->
+    ( describe_snapshots_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `SnapshotNotFoundFault of snapshot_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_snapshots_response -> snapshot_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about cluster snapshots. By default, DescribeSnapshots lists all of your \
@@ -1495,6 +1813,32 @@ module DescribeSubnetGroups : sig
       | `SubnetGroupNotFoundFault of subnet_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_subnet_groups_request,
+      describe_subnet_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `SubnetGroupNotFoundFault of subnet_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_subnet_groups_request ->
+    ( describe_subnet_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ServiceLinkedRoleNotFoundFault of service_linked_role_not_found_fault
+      | `SubnetGroupNotFoundFault of subnet_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_subnet_groups_response -> subnet_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of subnet group descriptions. If a subnet group name is specified, the list \
@@ -1534,6 +1878,32 @@ module DescribeUsers : sig
       | `UserNotFoundFault of user_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_users_request,
+      describe_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `UserNotFoundFault of user_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_users_request ->
+    ( describe_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `UserNotFoundFault of user_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_users_response -> user_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of users."]
 

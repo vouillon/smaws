@@ -1050,6 +1050,40 @@ module ListAWSDefaultServiceQuotas : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_aws_default_service_quotas_request,
+      list_aws_default_service_quotas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `NoSuchResourceException of no_such_resource_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_aws_default_service_quotas_request ->
+    ( list_aws_default_service_quotas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `NoSuchResourceException of no_such_resource_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_aws_default_service_quotas_response -> service_quota_list_definition
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the default values for the quotas for the specified Amazon Web Services service. A \
@@ -1105,6 +1139,42 @@ module ListRequestedServiceQuotaChangeHistory : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_requested_service_quota_change_history_request,
+      list_requested_service_quota_change_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `NoSuchResourceException of no_such_resource_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_requested_service_quota_change_history_request ->
+    ( list_requested_service_quota_change_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `NoSuchResourceException of no_such_resource_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_requested_service_quota_change_history_response ->
+    requested_service_quota_change_history_list_definition
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the quota increase requests for the specified Amazon Web Services service. Filter \
@@ -1161,6 +1231,42 @@ module ListRequestedServiceQuotaChangeHistoryByQuota : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_requested_service_quota_change_history_by_quota_request,
+      list_requested_service_quota_change_history_by_quota_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `NoSuchResourceException of no_such_resource_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_requested_service_quota_change_history_by_quota_request ->
+    ( list_requested_service_quota_change_history_by_quota_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `NoSuchResourceException of no_such_resource_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_requested_service_quota_change_history_by_quota_response ->
+    requested_service_quota_change_history_list_definition
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the quota increase requests for the specified quota. Filter responses to return quota \
@@ -1224,6 +1330,46 @@ module ListServiceQuotaIncreaseRequestsInTemplate : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_service_quota_increase_requests_in_template_request,
+      list_service_quota_increase_requests_in_template_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
+      | `DependencyAccessDeniedException of dependency_access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `NoAvailableOrganizationException of no_available_organization_exception
+      | `ServiceException of service_exception
+      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_service_quota_increase_requests_in_template_request ->
+    ( list_service_quota_increase_requests_in_template_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSServiceAccessNotEnabledException of aws_service_access_not_enabled_exception
+      | `DependencyAccessDeniedException of dependency_access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `NoAvailableOrganizationException of no_available_organization_exception
+      | `ServiceException of service_exception
+      | `TemplatesNotAvailableInRegionException of templates_not_available_in_region_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_service_quota_increase_requests_in_template_response ->
+    service_quota_increase_request_in_template_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the quota increase requests in the specified quota request template."]
 
@@ -1277,6 +1423,40 @@ module ListServiceQuotas : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_service_quotas_request,
+      list_service_quotas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `NoSuchResourceException of no_such_resource_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_service_quotas_request ->
+    ( list_service_quotas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `NoSuchResourceException of no_such_resource_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_service_quotas_response -> service_quota_list_definition
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the applied quota values for the specified Amazon Web Services service. For some quotas, \
@@ -1330,6 +1510,38 @@ module ListServices : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_services_request,
+      list_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_services_request ->
+    ( list_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `IllegalArgumentException of illegal_argument_exception
+      | `InvalidPaginationTokenException of invalid_pagination_token_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_services_response -> service_info_list_definition
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the names and codes for the Amazon Web Services services integrated with Service Quotas."]

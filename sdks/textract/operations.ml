@@ -911,6 +911,23 @@ module ListAdapters = struct
 
   let request_with_metadata context (request : list_adapters_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_adapters_request) (output : list_adapters_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_adapters_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_adapters_response) =
+    match output.adapters with Some items -> items | None -> []
 end
 
 module ListAdapterVersions = struct
@@ -963,6 +980,24 @@ module ListAdapterVersions = struct
 
   let request_with_metadata context (request : list_adapter_versions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_adapter_versions_request) (output : list_adapter_versions_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_adapter_versions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_adapter_versions_response) =
+    match output.adapter_versions with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct

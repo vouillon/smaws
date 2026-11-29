@@ -393,6 +393,24 @@ module ListDashboards = struct
 
   let request_with_metadata context (request : list_dashboards_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_dashboards_request) (output : list_dashboards_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_dashboards_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_dashboards_response) =
+    match Some output.dashboards with Some items -> items | None -> []
 end
 
 module ListScheduledReports = struct
@@ -433,6 +451,24 @@ module ListScheduledReports = struct
 
   let request_with_metadata context (request : list_scheduled_reports_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_scheduled_reports_request) (output : list_scheduled_reports_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_scheduled_reports_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_scheduled_reports_response) =
+    match Some output.scheduled_reports with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct

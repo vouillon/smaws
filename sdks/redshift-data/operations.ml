@@ -179,6 +179,24 @@ module DescribeTable = struct
 
   let request_with_metadata context (request : describe_table_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_table_request) (output : describe_table_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_table_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_table_response) =
+    match output.column_list with Some items -> items | None -> []
 end
 
 module ExecuteStatement = struct
@@ -268,6 +286,24 @@ module GetStatementResult = struct
 
   let request_with_metadata context (request : get_statement_result_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_statement_result_request) (output : get_statement_result_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_statement_result_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_statement_result_response) =
+    match Some output.records with Some items -> items | None -> []
 end
 
 module GetStatementResultV2 = struct
@@ -306,6 +342,26 @@ module GetStatementResultV2 = struct
 
   let request_with_metadata context (request : get_statement_result_v2_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_statement_result_v2_request)
+          (output : get_statement_result_v2_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_statement_result_v2_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_statement_result_v2_response) =
+    match Some output.records with Some items -> items | None -> []
 end
 
 module ListDatabases = struct
@@ -350,6 +406,24 @@ module ListDatabases = struct
 
   let request_with_metadata context (request : list_databases_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_databases_request) (output : list_databases_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_databases_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_databases_response) =
+    match output.databases with Some items -> items | None -> []
 end
 
 module ListSchemas = struct
@@ -394,6 +468,23 @@ module ListSchemas = struct
 
   let request_with_metadata context (request : list_schemas_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_schemas_request) (output : list_schemas_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_schemas_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_schemas_response) =
+    match output.schemas with Some items -> items | None -> []
 end
 
 module ListStatements = struct
@@ -431,6 +522,24 @@ module ListStatements = struct
 
   let request_with_metadata context (request : list_statements_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_statements_request) (output : list_statements_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_statements_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_statements_response) =
+    match Some output.statements with Some items -> items | None -> []
 end
 
 module ListTables = struct
@@ -475,4 +584,21 @@ module ListTables = struct
 
   let request_with_metadata context (request : list_tables_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tables_request) (output : list_tables_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_tables_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tables_response) =
+    match output.tables with Some items -> items | None -> []
 end

@@ -2289,6 +2289,35 @@ module ListDatasets : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_datasets_request,
+      list_datasets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_datasets_request ->
+    ( list_datasets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "List the datasets that you have configured in this Region. For more information about datasets, \
@@ -2337,6 +2366,33 @@ module ListDocumentClassificationJobs : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_document_classification_jobs_request,
+      list_document_classification_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_document_classification_jobs_request ->
+    ( list_document_classification_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of the documentation classification jobs that you have submitted."]
 
@@ -2378,6 +2434,31 @@ module ListDocumentClassifierSummaries : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_document_classifier_summaries_request,
+      list_document_classifier_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_document_classifier_summaries_request ->
+    ( list_document_classifier_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of summaries of the document classifiers that you have created"]
 
@@ -2423,6 +2504,33 @@ module ListDocumentClassifiers : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_document_classifiers_request,
+      list_document_classifiers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_document_classifiers_request ->
+    ( list_document_classifiers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of the document classifiers that you have created."]
 
@@ -2468,6 +2576,33 @@ module ListDominantLanguageDetectionJobs : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_dominant_language_detection_jobs_request,
+      list_dominant_language_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_dominant_language_detection_jobs_request ->
+    ( list_dominant_language_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of the dominant language detection jobs that you have submitted."]
 
@@ -2509,6 +2644,34 @@ module ListEndpoints : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_endpoints_request,
+      list_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_endpoints_request ->
+    ( list_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_endpoints_response -> endpoint_properties_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of all existing endpoints that you've created. For information about endpoints, see \
@@ -2557,6 +2720,33 @@ module ListEntitiesDetectionJobs : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_entities_detection_jobs_request,
+      list_entities_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_entities_detection_jobs_request ->
+    ( list_entities_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of the entity detection jobs that you have submitted."]
 
@@ -2598,6 +2788,31 @@ module ListEntityRecognizerSummaries : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_entity_recognizer_summaries_request,
+      list_entity_recognizer_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_entity_recognizer_summaries_request ->
+    ( list_entity_recognizer_summaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of summaries for the entity recognizers that you have created."]
 
@@ -2643,6 +2858,33 @@ module ListEntityRecognizers : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_entity_recognizers_request,
+      list_entity_recognizers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_entity_recognizers_request ->
+    ( list_entity_recognizers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets a list of the properties of all entity recognizers that you created, including recognizers \
@@ -2694,6 +2936,33 @@ module ListEventsDetectionJobs : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_events_detection_jobs_request,
+      list_events_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_events_detection_jobs_request ->
+    ( list_events_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of the events detection jobs that you have submitted."]
 
@@ -2743,6 +3012,35 @@ module ListFlywheelIterationHistory : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_flywheel_iteration_history_request,
+      list_flywheel_iteration_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_flywheel_iteration_history_request ->
+    ( list_flywheel_iteration_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Information about the history of a flywheel iteration. For more information about flywheels, \
@@ -2791,6 +3089,33 @@ module ListFlywheels : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_flywheels_request,
+      list_flywheels_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_flywheels_request ->
+    ( list_flywheels_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of the flywheels that you have created."]
 
@@ -2836,6 +3161,33 @@ module ListKeyPhrasesDetectionJobs : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_key_phrases_detection_jobs_request,
+      list_key_phrases_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_key_phrases_detection_jobs_request ->
+    ( list_key_phrases_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Get a list of key phrase detection jobs that you have submitted."]
 
@@ -2881,6 +3233,37 @@ module ListPiiEntitiesDetectionJobs : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_pii_entities_detection_jobs_request,
+      list_pii_entities_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_pii_entities_detection_jobs_request ->
+    ( list_pii_entities_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_pii_entities_detection_jobs_response -> pii_entities_detection_job_properties_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of the PII entity detection jobs that you have submitted."]
 
@@ -2926,6 +3309,33 @@ module ListSentimentDetectionJobs : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_sentiment_detection_jobs_request,
+      list_sentiment_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_sentiment_detection_jobs_request ->
+    ( list_sentiment_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of sentiment detection jobs that you have submitted."]
 
@@ -3012,6 +3422,33 @@ module ListTargetedSentimentDetectionJobs : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_targeted_sentiment_detection_jobs_request,
+      list_targeted_sentiment_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_targeted_sentiment_detection_jobs_request ->
+    ( list_targeted_sentiment_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of targeted sentiment detection jobs that you have submitted."]
 
@@ -3057,6 +3494,33 @@ module ListTopicsDetectionJobs : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_topics_detection_jobs_request,
+      list_topics_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_topics_detection_jobs_request ->
+    ( list_topics_detection_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `InvalidFilterException of invalid_filter_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of the topic detection jobs that you have submitted."]
 

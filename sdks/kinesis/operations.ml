@@ -918,6 +918,21 @@ module ListStreamConsumers = struct
 
   let request_with_metadata context (request : list_stream_consumers_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_stream_consumers_input) (output : list_stream_consumers_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_stream_consumers_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListStreams = struct
@@ -955,6 +970,20 @@ module ListStreams = struct
 
   let request_with_metadata context (request : list_streams_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_streams_input) (output : list_streams_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_streams_input) = Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListTagsForResource = struct
@@ -1965,4 +1994,163 @@ module UpdateStreamWarmThroughput = struct
 
   let request_with_metadata context (request : update_stream_warm_throughput_input) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_describe_stream_output (x : describe_stream_output) =
+    Smaws_Lib.Jmespath.Object
+      [ ("StreamDescription", jmespath_of_stream_description x.stream_description) ]
+
+  and jmespath_of_stream_description (x : stream_description) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("KeyId", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.key_id);
+        ( "EncryptionType",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_encryption_type v)
+            x.encryption_type );
+        ("EnhancedMonitoring", jmespath_of_enhanced_monitoring_list x.enhanced_monitoring);
+        ( "StreamCreationTimestamp",
+          Smaws_Lib.Waiter.Convert.of_timestamp x.stream_creation_timestamp );
+        ("RetentionPeriodHours", Smaws_Lib.Waiter.Convert.of_int x.retention_period_hours);
+        ("HasMoreShards", Smaws_Lib.Jmespath.Bool x.has_more_shards);
+        ("Shards", jmespath_of_shard_list x.shards);
+        ( "StreamModeDetails",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_stream_mode_details v)
+            x.stream_mode_details );
+        ("StreamStatus", jmespath_of_stream_status x.stream_status);
+        ("StreamARN", Smaws_Lib.Jmespath.String x.stream_ar_n);
+        ("StreamName", Smaws_Lib.Jmespath.String x.stream_name);
+      ]
+
+  and jmespath_of_encryption_type (x : encryption_type) =
+    Smaws_Lib.Jmespath.String (match x with KMS -> "KMS" | NONE -> "NONE" | Unknown_value v -> v)
+
+  and jmespath_of_enhanced_monitoring_list (x : enhanced_monitoring_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_enhanced_metrics v) x)
+
+  and jmespath_of_enhanced_metrics (x : enhanced_metrics) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "ShardLevelMetrics",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_metrics_name_list v)
+            x.shard_level_metrics );
+      ]
+
+  and jmespath_of_metrics_name_list (x : metrics_name_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_metrics_name v) x)
+
+  and jmespath_of_metrics_name (x : metrics_name) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | ALL -> "ALL"
+      | ITERATOR_AGE_MILLISECONDS -> "IteratorAgeMilliseconds"
+      | READ_PROVISIONED_THROUGHPUT_EXCEEDED -> "ReadProvisionedThroughputExceeded"
+      | WRITE_PROVISIONED_THROUGHPUT_EXCEEDED -> "WriteProvisionedThroughputExceeded"
+      | OUTGOING_RECORDS -> "OutgoingRecords"
+      | OUTGOING_BYTES -> "OutgoingBytes"
+      | INCOMING_RECORDS -> "IncomingRecords"
+      | INCOMING_BYTES -> "IncomingBytes"
+      | Unknown_value v -> v)
+
+  and jmespath_of_shard_list (x : shard_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_shard v) x)
+
+  and jmespath_of_shard (x : shard) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("SequenceNumberRange", jmespath_of_sequence_number_range x.sequence_number_range);
+        ("HashKeyRange", jmespath_of_hash_key_range x.hash_key_range);
+        ( "AdjacentParentShardId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.adjacent_parent_shard_id );
+        ( "ParentShardId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.parent_shard_id );
+        ("ShardId", Smaws_Lib.Jmespath.String x.shard_id);
+      ]
+
+  and jmespath_of_sequence_number_range (x : sequence_number_range) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "EndingSequenceNumber",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.ending_sequence_number );
+        ("StartingSequenceNumber", Smaws_Lib.Jmespath.String x.starting_sequence_number);
+      ]
+
+  and jmespath_of_hash_key_range (x : hash_key_range) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("EndingHashKey", Smaws_Lib.Jmespath.String x.ending_hash_key);
+        ("StartingHashKey", Smaws_Lib.Jmespath.String x.starting_hash_key);
+      ]
+
+  and jmespath_of_stream_mode_details (x : stream_mode_details) =
+    Smaws_Lib.Jmespath.Object [ ("StreamMode", jmespath_of_stream_mode x.stream_mode) ]
+
+  and jmespath_of_stream_mode (x : stream_mode) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | ON_DEMAND -> "ON_DEMAND"
+      | PROVISIONED -> "PROVISIONED"
+      | Unknown_value v -> v)
+
+  and jmespath_of_stream_status (x : stream_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | UPDATING -> "UPDATING"
+      | ACTIVE -> "ACTIVE"
+      | DELETING -> "DELETING"
+      | CREATING -> "CREATING"
+      | Unknown_value v -> v)
+
+  let stream_exists =
+    {
+      Smaws_Lib.Waiter.name = "StreamExists";
+      operation = DescribeStream.operation;
+      to_jmespath = jmespath_of_describe_stream_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "StreamDescription.StreamStatus";
+                  expected = "ACTIVE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 10.;
+      max_delay = 120.;
+    }
+
+  let wait_until_stream_exists context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait stream_exists input
+
+  let stream_not_exists =
+    {
+      Smaws_Lib.Waiter.name = "StreamNotExists";
+      operation = DescribeStream.operation;
+      to_jmespath = (fun _ -> Smaws_Lib.Jmespath.Null);
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher = Smaws_Lib.Waiter.Error_type "ResourceNotFoundException";
+          };
+        ];
+      min_delay = 10.;
+      max_delay = 120.;
+    }
+
+  let wait_until_stream_not_exists context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait stream_not_exists input
 end

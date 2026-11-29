@@ -1315,6 +1315,32 @@ module ListAgents : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_agents_request,
+      list_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_agents_request ->
+    ( list_agents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_agents_response -> agent_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of DataSync agents that belong to an Amazon Web Services account in the Amazon \
@@ -1364,6 +1390,32 @@ module ListLocations : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_locations_request,
+      list_locations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_locations_request ->
+    ( list_locations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_locations_response -> location_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of source and destination locations.\n\n\
@@ -1405,6 +1457,32 @@ module ListTagsForResource : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_request ->
+    ( list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_for_resource_response -> output_tag_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns all the tags associated with an Amazon Web Services resource."]
 
@@ -1442,6 +1520,32 @@ module ListTaskExecutions : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_task_executions_request,
+      list_task_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_task_executions_request ->
+    ( list_task_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_task_executions_response -> task_execution_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of executions for an DataSync transfer task."]
 
@@ -1479,6 +1583,32 @@ module ListTasks : sig
       | `InvalidRequestException of invalid_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tasks_request,
+      list_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tasks_request ->
+    ( list_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalException of internal_exception
+      | `InvalidRequestException of invalid_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tasks_response -> task_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of the DataSync tasks you created."]
 

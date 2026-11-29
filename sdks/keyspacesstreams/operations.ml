@@ -129,6 +129,23 @@ module GetStream = struct
 
   let request_with_metadata context (request : get_stream_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_stream_input) (output : get_stream_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_stream_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_stream_output) =
+    match output.shards with Some items -> items | None -> []
 end
 
 module ListStreams = struct
@@ -172,4 +189,21 @@ module ListStreams = struct
 
   let request_with_metadata context (request : list_streams_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_streams_input) (output : list_streams_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_streams_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_streams_output) =
+    match output.streams with Some items -> items | None -> []
 end

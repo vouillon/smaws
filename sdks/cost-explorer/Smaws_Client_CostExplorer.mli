@@ -1779,6 +1779,32 @@ module GetAnomalies : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_anomalies_request,
+      get_anomalies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_anomalies_request ->
+    ( get_anomalies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_anomalies_response -> anomalies
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves all of the cost anomalies detected on your account during the time period that's \
@@ -1823,6 +1849,34 @@ module GetAnomalyMonitors : sig
       | `UnknownMonitorException of unknown_monitor_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_anomaly_monitors_request,
+      get_anomaly_monitors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnknownMonitorException of unknown_monitor_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_anomaly_monitors_request ->
+    ( get_anomaly_monitors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnknownMonitorException of unknown_monitor_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_anomaly_monitors_response -> anomaly_monitors
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the cost anomaly monitor definitions for your account. You can filter using a list of \
@@ -1866,6 +1920,34 @@ module GetAnomalySubscriptions : sig
       | `UnknownSubscriptionException of unknown_subscription_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_anomaly_subscriptions_request,
+      get_anomaly_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnknownSubscriptionException of unknown_subscription_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_anomaly_subscriptions_request ->
+    ( get_anomaly_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `UnknownSubscriptionException of unknown_subscription_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_anomaly_subscriptions_response -> anomaly_subscriptions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the cost anomaly subscription objects for your account. You can filter using a list \
@@ -2067,6 +2149,38 @@ module GetCostAndUsageComparisons : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_cost_and_usage_comparisons_request,
+      get_cost_and_usage_comparisons_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_cost_and_usage_comparisons_request ->
+    ( get_cost_and_usage_comparisons_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_cost_and_usage_comparisons_response -> cost_and_usage_comparisons
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves cost and usage comparisons for your account between two periods within the last 13 \
@@ -2249,6 +2363,38 @@ module GetCostComparisonDrivers : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_cost_comparison_drivers_request,
+      get_cost_comparison_drivers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_cost_comparison_drivers_request ->
+    ( get_cost_comparison_drivers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BillingViewHealthStatusException of billing_view_health_status_exception
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_cost_comparison_drivers_response -> cost_comparison_drivers
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves key factors driving cost changes between two time periods within the last 13 months, \
@@ -2450,6 +2596,35 @@ module GetReservationPurchaseRecommendation : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_reservation_purchase_recommendation_request,
+      get_reservation_purchase_recommendation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_reservation_purchase_recommendation_request ->
+    ( get_reservation_purchase_recommendation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_reservation_purchase_recommendation_response -> reservation_purchase_recommendations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets recommendations for reservation purchases. These recommendations might help you to reduce \
@@ -2548,6 +2723,32 @@ module GetRightsizingRecommendation : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_rightsizing_recommendation_request,
+      get_rightsizing_recommendation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_rightsizing_recommendation_request ->
+    ( get_rightsizing_recommendation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_rightsizing_recommendation_response -> rightsizing_recommendation_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Creates recommendations that help you save cost by identifying idle and underutilized Amazon \
@@ -2634,6 +2835,31 @@ module GetSavingsPlansCoverage : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_savings_plans_coverage_request,
+      get_savings_plans_coverage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_savings_plans_coverage_request ->
+    ( get_savings_plans_coverage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves the Savings Plans covered for your account. This enables you to see how much of your \
@@ -2765,6 +2991,31 @@ module GetSavingsPlansUtilizationDetails : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_savings_plans_utilization_details_request,
+      get_savings_plans_utilization_details_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_savings_plans_utilization_details_request ->
+    ( get_savings_plans_utilization_details_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves attribute data along with aggregate utilization and savings data for a given time \
@@ -2923,6 +3174,34 @@ module ListCommitmentPurchaseAnalyses : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_commitment_purchase_analyses_request,
+      list_commitment_purchase_analyses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_commitment_purchase_analyses_request ->
+    ( list_commitment_purchase_analyses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_commitment_purchase_analyses_response -> analysis_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the commitment purchase analyses for your account."]
 
@@ -2960,6 +3239,33 @@ module ListCostAllocationTagBackfillHistory : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cost_allocation_tag_backfill_history_request,
+      list_cost_allocation_tag_backfill_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cost_allocation_tag_backfill_history_request ->
+    ( list_cost_allocation_tag_backfill_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_cost_allocation_tag_backfill_history_response -> cost_allocation_tag_backfill_request_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves a list of your historical cost allocation tag backfill requests."]
 
@@ -2997,6 +3303,32 @@ module ListCostAllocationTags : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cost_allocation_tags_request,
+      list_cost_allocation_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cost_allocation_tags_request ->
+    ( list_cost_allocation_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_cost_allocation_tags_response -> cost_allocation_tag_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Get a list of cost allocation tags. All inputs in the API are optional and serve as filters. By \
@@ -3030,6 +3362,30 @@ module ListCostCategoryDefinitions : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cost_category_definitions_request,
+      list_cost_category_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cost_category_definitions_request ->
+    ( list_cost_category_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_cost_category_definitions_response -> cost_category_references_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the name, Amazon Resource Name (ARN), [NumberOfRules] and effective dates of all cost \
@@ -3077,6 +3433,33 @@ module ListCostCategoryResourceAssociations : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cost_category_resource_associations_request,
+      list_cost_category_resource_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cost_category_resource_associations_request ->
+    ( list_cost_category_resource_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_cost_category_resource_associations_response -> cost_category_resource_associations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns resource associations of all cost categories defined in the account. You have the \
@@ -3123,6 +3506,35 @@ module ListSavingsPlansPurchaseRecommendationGeneration : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_savings_plans_purchase_recommendation_generation_request,
+      list_savings_plans_purchase_recommendation_generation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_savings_plans_purchase_recommendation_generation_request ->
+    ( list_savings_plans_purchase_recommendation_generation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DataUnavailableException of data_unavailable_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_savings_plans_purchase_recommendation_generation_response -> generation_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves a list of your historical recommendation generations within the past 30 days."]

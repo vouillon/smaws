@@ -408,6 +408,23 @@ module ListAliases = struct
 
   let request_with_metadata context (request : list_aliases_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_aliases_input) (output : list_aliases_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_aliases_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_aliases_output) =
+    match Some output.aliases with Some items -> items | None -> []
 end
 
 module ListKeys = struct
@@ -456,6 +473,23 @@ module ListKeys = struct
 
   let request_with_metadata context (request : list_keys_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_keys_input) (output : list_keys_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_keys_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_keys_output) =
+    match Some output.keys with Some items -> items | None -> []
 end
 
 module AssociateMpaTeam = struct
@@ -1254,6 +1288,24 @@ module ListTagsForResource = struct
 
   let request_with_metadata context (request : list_tags_for_resource_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tags_for_resource_input) (output : list_tags_for_resource_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_tags_for_resource_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tags_for_resource_output) =
+    match Some output.tags with Some items -> items | None -> []
 end
 
 module PutResourcePolicy = struct

@@ -1185,6 +1185,24 @@ module ListAgreements = struct
 
   let request_with_metadata context (request : list_agreements_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_agreements_request) (output : list_agreements_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_agreements_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_agreements_response) =
+    match Some output.agreements with Some items -> items | None -> []
 end
 
 module ListCertificates = struct
@@ -1231,6 +1249,24 @@ module ListCertificates = struct
 
   let request_with_metadata context (request : list_certificates_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_certificates_request) (output : list_certificates_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_certificates_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_certificates_response) =
+    match Some output.certificates with Some items -> items | None -> []
 end
 
 module ListConnectors = struct
@@ -1276,6 +1312,24 @@ module ListConnectors = struct
 
   let request_with_metadata context (request : list_connectors_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_connectors_request) (output : list_connectors_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_connectors_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_connectors_response) =
+    match Some output.connectors with Some items -> items | None -> []
 end
 
 module ListProfiles = struct
@@ -1321,6 +1375,23 @@ module ListProfiles = struct
 
   let request_with_metadata context (request : list_profiles_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_profiles_request) (output : list_profiles_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_profiles_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_profiles_response) =
+    match Some output.profiles with Some items -> items | None -> []
 end
 
 module ListServers = struct
@@ -1362,6 +1433,23 @@ module ListServers = struct
 
   let request_with_metadata context (request : list_servers_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_servers_request) (output : list_servers_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_servers_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_servers_response) =
+    match Some output.servers with Some items -> items | None -> []
 end
 
 module ListUsers = struct
@@ -1407,6 +1495,23 @@ module ListUsers = struct
 
   let request_with_metadata context (request : list_users_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_users_request) (output : list_users_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_users_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_users_response) =
+    match Some output.users with Some items -> items | None -> []
 end
 
 module ListWebApps = struct
@@ -1447,6 +1552,23 @@ module ListWebApps = struct
 
   let request_with_metadata context (request : list_web_apps_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_web_apps_request) (output : list_web_apps_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_web_apps_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_web_apps_response) =
+    match Some output.web_apps with Some items -> items | None -> []
 end
 
 module ListWorkflows = struct
@@ -1488,6 +1610,24 @@ module ListWorkflows = struct
 
   let request_with_metadata context (request : list_workflows_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workflows_request) (output : list_workflows_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_workflows_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_workflows_response) =
+    match Some output.workflows with Some items -> items | None -> []
 end
 
 module CreateAccess = struct
@@ -1974,6 +2114,23 @@ module ListAccesses = struct
 
   let request_with_metadata context (request : list_accesses_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_accesses_request) (output : list_accesses_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_accesses_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_accesses_response) =
+    match Some output.accesses with Some items -> items | None -> []
 end
 
 module ListExecutions = struct
@@ -2019,6 +2176,24 @@ module ListExecutions = struct
 
   let request_with_metadata context (request : list_executions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_executions_request) (output : list_executions_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_executions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_executions_response) =
+    match Some output.executions with Some items -> items | None -> []
 end
 
 module ListFileTransferResults = struct
@@ -2061,6 +2236,26 @@ module ListFileTransferResults = struct
 
   let request_with_metadata context (request : list_file_transfer_results_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_file_transfer_results_request)
+          (output : list_file_transfer_results_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_file_transfer_results_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_file_transfer_results_response) =
+    match Some output.file_transfer_results with Some items -> items | None -> []
 end
 
 module ListHostKeys = struct
@@ -2148,6 +2343,24 @@ module ListSecurityPolicies = struct
 
   let request_with_metadata context (request : list_security_policies_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_security_policies_request) (output : list_security_policies_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_security_policies_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_security_policies_response) =
+    match Some output.security_policy_names with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -2190,6 +2403,24 @@ module ListTagsForResource = struct
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tags_for_resource_request) (output : list_tags_for_resource_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tags_for_resource_response) =
+    match output.tags with Some items -> items | None -> []
 end
 
 module SendWorkflowStepState = struct
@@ -3145,4 +3376,349 @@ module UpdateWebAppCustomization = struct
 
   let request_with_metadata context (request : update_web_app_customization_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_describe_server_response (x : describe_server_response) =
+    Smaws_Lib.Jmespath.Object [ ("Server", jmespath_of_described_server x.server) ]
+
+  and jmespath_of_described_server (x : described_server) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "IpAddressType",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_ip_address_type v)
+            x.ip_address_type );
+        ( "As2ServiceManagedEgressIpAddresses",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_service_managed_egress_ip_addresses v)
+            x.as2_service_managed_egress_ip_addresses );
+        ( "S3StorageOptions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_s3_storage_options v)
+            x.s3_storage_options );
+        ( "StructuredLogDestinations",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_structured_log_destinations v)
+            x.structured_log_destinations );
+        ( "WorkflowDetails",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_workflow_details v)
+            x.workflow_details );
+        ( "UserCount",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.user_count );
+        ("Tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tags v) x.tags);
+        ("State", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_state v) x.state);
+        ( "ServerId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.server_id );
+        ( "SecurityPolicyName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.security_policy_name );
+        ( "Protocols",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_protocols v) x.protocols );
+        ( "PreAuthenticationLoginBanner",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.pre_authentication_login_banner );
+        ( "PostAuthenticationLoginBanner",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.post_authentication_login_banner );
+        ( "LoggingRole",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.logging_role
+        );
+        ( "IdentityProviderType",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_identity_provider_type v)
+            x.identity_provider_type );
+        ( "IdentityProviderDetails",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_identity_provider_details v)
+            x.identity_provider_details );
+        ( "HostKeyFingerprint",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.host_key_fingerprint );
+        ( "EndpointType",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_endpoint_type v) x.endpoint_type
+        );
+        ( "EndpointDetails",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_endpoint_details v)
+            x.endpoint_details );
+        ("Domain", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_domain v) x.domain);
+        ( "ProtocolDetails",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_protocol_details v)
+            x.protocol_details );
+        ( "Certificate",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.certificate );
+        ("Arn", Smaws_Lib.Jmespath.String x.arn);
+      ]
+
+  and jmespath_of_ip_address_type (x : ip_address_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with DUALSTACK -> "DUALSTACK" | IPV4 -> "IPV4" | Unknown_value v -> v)
+
+  and jmespath_of_service_managed_egress_ip_addresses (x : service_managed_egress_ip_addresses) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_s3_storage_options (x : s3_storage_options) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "DirectoryListingOptimization",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_directory_listing_optimization v)
+            x.directory_listing_optimization );
+      ]
+
+  and jmespath_of_directory_listing_optimization (x : directory_listing_optimization) =
+    Smaws_Lib.Jmespath.String
+      (match x with DISABLED -> "DISABLED" | ENABLED -> "ENABLED" | Unknown_value v -> v)
+
+  and jmespath_of_structured_log_destinations (x : structured_log_destinations) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_workflow_details (x : workflow_details) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "OnPartialUpload",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_on_partial_upload_workflow_details v)
+            x.on_partial_upload );
+        ( "OnUpload",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_on_upload_workflow_details v)
+            x.on_upload );
+      ]
+
+  and jmespath_of_on_partial_upload_workflow_details (x : on_partial_upload_workflow_details) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_workflow_detail v) x)
+
+  and jmespath_of_workflow_detail (x : workflow_detail) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("ExecutionRole", Smaws_Lib.Jmespath.String x.execution_role);
+        ("WorkflowId", Smaws_Lib.Jmespath.String x.workflow_id);
+      ]
+
+  and jmespath_of_on_upload_workflow_details (x : on_upload_workflow_details) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_workflow_detail v) x)
+
+  and jmespath_of_tags (x : tags) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_tag v) x)
+
+  and jmespath_of_tag (x : tag) =
+    Smaws_Lib.Jmespath.Object
+      [ ("Value", Smaws_Lib.Jmespath.String x.value); ("Key", Smaws_Lib.Jmespath.String x.key) ]
+
+  and jmespath_of_state (x : state) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | STOP_FAILED -> "STOP_FAILED"
+      | START_FAILED -> "START_FAILED"
+      | STOPPING -> "STOPPING"
+      | STARTING -> "STARTING"
+      | ONLINE -> "ONLINE"
+      | OFFLINE -> "OFFLINE"
+      | Unknown_value v -> v)
+
+  and jmespath_of_protocols (x : protocols) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_protocol v) x)
+
+  and jmespath_of_protocol (x : protocol) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | AS2 -> "AS2"
+      | FTPS -> "FTPS"
+      | FTP -> "FTP"
+      | SFTP -> "SFTP"
+      | Unknown_value v -> v)
+
+  and jmespath_of_identity_provider_type (x : identity_provider_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | AWS_LAMBDA -> "AWS_LAMBDA"
+      | AWS_DIRECTORY_SERVICE -> "AWS_DIRECTORY_SERVICE"
+      | API_GATEWAY -> "API_GATEWAY"
+      | SERVICE_MANAGED -> "SERVICE_MANAGED"
+      | Unknown_value v -> v)
+
+  and jmespath_of_identity_provider_details (x : identity_provider_details) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "SftpAuthenticationMethods",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_sftp_authentication_methods v)
+            x.sftp_authentication_methods );
+        ( "Function",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.\#function );
+        ( "DirectoryId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.directory_id
+        );
+        ( "InvocationRole",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.invocation_role );
+        ("Url", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.url);
+      ]
+
+  and jmespath_of_sftp_authentication_methods (x : sftp_authentication_methods) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | PUBLIC_KEY_AND_PASSWORD -> "PUBLIC_KEY_AND_PASSWORD"
+      | PUBLIC_KEY_OR_PASSWORD -> "PUBLIC_KEY_OR_PASSWORD"
+      | PUBLIC_KEY -> "PUBLIC_KEY"
+      | PASSWORD -> "PASSWORD"
+      | Unknown_value v -> v)
+
+  and jmespath_of_endpoint_type (x : endpoint_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | VPC_ENDPOINT -> "VPC_ENDPOINT"
+      | VPC -> "VPC"
+      | PUBLIC -> "PUBLIC"
+      | Unknown_value v -> v)
+
+  and jmespath_of_endpoint_details (x : endpoint_details) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "SecurityGroupIds",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_security_group_ids v)
+            x.security_group_ids );
+        ("VpcId", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.vpc_id);
+        ( "VpcEndpointId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.vpc_endpoint_id );
+        ( "SubnetIds",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_subnet_ids v) x.subnet_ids );
+        ( "AddressAllocationIds",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_address_allocation_ids v)
+            x.address_allocation_ids );
+      ]
+
+  and jmespath_of_security_group_ids (x : security_group_ids) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_subnet_ids (x : subnet_ids) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_address_allocation_ids (x : address_allocation_ids) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_domain (x : domain) =
+    Smaws_Lib.Jmespath.String (match x with EFS -> "EFS" | S3 -> "S3" | Unknown_value v -> v)
+
+  and jmespath_of_protocol_details (x : protocol_details) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "As2Transports",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_as2_transports v)
+            x.as2_transports );
+        ( "SetStatOption",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_set_stat_option v)
+            x.set_stat_option );
+        ( "TlsSessionResumptionMode",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_tls_session_resumption_mode v)
+            x.tls_session_resumption_mode );
+        ( "PassiveIp",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.passive_ip );
+      ]
+
+  and jmespath_of_as2_transports (x : as2_transports) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_as2_transport v) x)
+
+  and jmespath_of_as2_transport (x : as2_transport) =
+    Smaws_Lib.Jmespath.String (match x with HTTP -> "HTTP" | Unknown_value v -> v)
+
+  and jmespath_of_set_stat_option (x : set_stat_option) =
+    Smaws_Lib.Jmespath.String
+      (match x with ENABLE_NO_OP -> "ENABLE_NO_OP" | DEFAULT -> "DEFAULT" | Unknown_value v -> v)
+
+  and jmespath_of_tls_session_resumption_mode (x : tls_session_resumption_mode) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | ENFORCED -> "ENFORCED"
+      | ENABLED -> "ENABLED"
+      | DISABLED -> "DISABLED"
+      | Unknown_value v -> v)
+
+  let server_offline =
+    {
+      Smaws_Lib.Waiter.name = "ServerOffline";
+      operation = DescribeServer.operation;
+      to_jmespath = jmespath_of_describe_server_response;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Server.State";
+                  expected = "OFFLINE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Server.State";
+                  expected = "STOP_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 3600.;
+    }
+
+  let wait_until_server_offline context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait server_offline input
+
+  let server_online =
+    {
+      Smaws_Lib.Waiter.name = "ServerOnline";
+      operation = DescribeServer.operation;
+      to_jmespath = jmespath_of_describe_server_response;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Server.State";
+                  expected = "ONLINE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "Server.State";
+                  expected = "START_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 3600.;
+    }
+
+  let wait_until_server_online context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait server_online input
 end

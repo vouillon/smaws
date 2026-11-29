@@ -343,6 +343,24 @@ module DescribeAddresses = struct
 
   let request_with_metadata context (request : describe_addresses_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_addresses_request) (output : describe_addresses_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_addresses_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_addresses_result) =
+    match output.addresses with Some items -> items | None -> []
 end
 
 module DescribeCluster = struct
@@ -603,6 +621,24 @@ module ListClusterJobs = struct
 
   let request_with_metadata context (request : list_cluster_jobs_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_cluster_jobs_request) (output : list_cluster_jobs_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_cluster_jobs_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_cluster_jobs_result) =
+    match output.job_list_entries with Some items -> items | None -> []
 end
 
 module ListClusters = struct
@@ -633,6 +669,23 @@ module ListClusters = struct
 
   let request_with_metadata context (request : list_clusters_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_clusters_request) (output : list_clusters_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_clusters_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_clusters_result) =
+    match output.cluster_list_entries with Some items -> items | None -> []
 end
 
 module ListCompatibleImages = struct
@@ -668,6 +721,24 @@ module ListCompatibleImages = struct
 
   let request_with_metadata context (request : list_compatible_images_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_compatible_images_request) (output : list_compatible_images_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_compatible_images_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_compatible_images_result) =
+    match output.compatible_images with Some items -> items | None -> []
 end
 
 module ListJobs = struct
@@ -698,6 +769,23 @@ module ListJobs = struct
 
   let request_with_metadata context (request : list_jobs_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_jobs_request) (output : list_jobs_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_jobs_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_jobs_result) =
+    match output.job_list_entries with Some items -> items | None -> []
 end
 
 module ListLongTermPricing = struct
@@ -733,6 +821,24 @@ module ListLongTermPricing = struct
 
   let request_with_metadata context (request : list_long_term_pricing_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_long_term_pricing_request) (output : list_long_term_pricing_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_long_term_pricing_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_long_term_pricing_result) =
+    match output.long_term_pricing_entries with Some items -> items | None -> []
 end
 
 module ListPickupLocations = struct
@@ -764,6 +870,21 @@ module ListPickupLocations = struct
 
   let request_with_metadata context (request : list_pickup_locations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_pickup_locations_request) (output : list_pickup_locations_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_pickup_locations_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListServiceVersions = struct

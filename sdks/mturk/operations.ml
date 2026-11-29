@@ -616,6 +616,23 @@ module ListAssignmentsForHIT = struct
 
   let request_with_metadata context (request : list_assignments_for_hit_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_assignments_for_hit_request)
+          (output : list_assignments_for_hit_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_assignments_for_hit_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListBonusPayments = struct
@@ -647,6 +664,21 @@ module ListBonusPayments = struct
 
   let request_with_metadata context (request : list_bonus_payments_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_bonus_payments_request) (output : list_bonus_payments_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_bonus_payments_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListHITs = struct
@@ -677,6 +709,20 @@ module ListHITs = struct
 
   let request_with_metadata context (request : list_hi_ts_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_hi_ts_request) (output : list_hi_ts_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_hi_ts_request) = Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListHITsForQualificationType = struct
@@ -708,6 +754,23 @@ module ListHITsForQualificationType = struct
 
   let request_with_metadata context (request : list_hi_ts_for_qualification_type_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_hi_ts_for_qualification_type_request)
+          (output : list_hi_ts_for_qualification_type_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_hi_ts_for_qualification_type_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListQualificationRequests = struct
@@ -739,6 +802,23 @@ module ListQualificationRequests = struct
 
   let request_with_metadata context (request : list_qualification_requests_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_qualification_requests_request)
+          (output : list_qualification_requests_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_qualification_requests_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListQualificationTypes = struct
@@ -770,6 +850,23 @@ module ListQualificationTypes = struct
 
   let request_with_metadata context (request : list_qualification_types_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_qualification_types_request)
+          (output : list_qualification_types_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_qualification_types_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListReviewableHITs = struct
@@ -801,6 +898,21 @@ module ListReviewableHITs = struct
 
   let request_with_metadata context (request : list_reviewable_hi_ts_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_reviewable_hi_ts_request) (output : list_reviewable_hi_ts_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_reviewable_hi_ts_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListReviewPolicyResultsForHIT = struct
@@ -832,6 +944,23 @@ module ListReviewPolicyResultsForHIT = struct
 
   let request_with_metadata context (request : list_review_policy_results_for_hit_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_review_policy_results_for_hit_request)
+          (output : list_review_policy_results_for_hit_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_review_policy_results_for_hit_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListWorkerBlocks = struct
@@ -863,6 +992,21 @@ module ListWorkerBlocks = struct
 
   let request_with_metadata context (request : list_worker_blocks_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_worker_blocks_request) (output : list_worker_blocks_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_worker_blocks_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListWorkersWithQualificationType = struct
@@ -895,6 +1039,23 @@ module ListWorkersWithQualificationType = struct
 
   let request_with_metadata context (request : list_workers_with_qualification_type_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workers_with_qualification_type_request)
+          (output : list_workers_with_qualification_type_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_workers_with_qualification_type_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module NotifyWorkers = struct

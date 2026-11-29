@@ -1325,6 +1325,30 @@ module ListCertificateAuthorities : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_certificate_authorities_request,
+      list_certificate_authorities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_certificate_authorities_request ->
+    ( list_certificate_authorities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_certificate_authorities_response -> certificate_authorities
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the private certificate authorities that you created by using the {{: \
@@ -1377,6 +1401,38 @@ module ListPermissions : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_permissions_request,
+      list_permissions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidStateException of invalid_state_exception
+      | `RequestFailedException of request_failed_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_permissions_request ->
+    ( list_permissions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidStateException of invalid_state_exception
+      | `RequestFailedException of request_failed_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_permissions_response -> permission_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List all permissions on a private CA, if any, granted to the Certificate Manager (ACM) service \
@@ -1442,6 +1498,36 @@ module ListTags : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_request,
+      list_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidStateException of invalid_state_exception
+      | `RequestFailedException of request_failed_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_request ->
+    ( list_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidStateException of invalid_state_exception
+      | `RequestFailedException of request_failed_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_response -> tag_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tags, if any, that are associated with your private CA or one that has been shared \
@@ -1798,7 +1884,6 @@ end
    https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListTags.html }ListTags} action \
    to see what tags are associated with your CA."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateCertificateAuthority : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1859,6 +1944,107 @@ end
    to write to the bucket, then an exception is thrown. For more information, see {{: \
    https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#s3-policies }Access \
    policies for CRLs in Amazon S3}."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val audit_report_created :
+    ( describe_certificate_authority_audit_report_request,
+      describe_certificate_authority_audit_report_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArgsException of invalid_args_exception
+      | `InvalidArnException of invalid_arn_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_audit_report_created :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_certificate_authority_audit_report_request ->
+    ( ( describe_certificate_authority_audit_report_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InvalidArgsException of invalid_args_exception
+         | `InvalidArnException of invalid_arn_exception
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_certificate_authority_audit_report_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until a Audit Report is created\n\n\
+     The [AuditReportCreated] waiter: polls {!module-DescribeCertificateAuthorityAuditReport}, \
+     waiting between 3 s and 180 s in between."]
+
+  val certificate_issued :
+    ( get_certificate_request,
+      get_certificate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidStateException of invalid_state_exception
+      | `RequestFailedException of request_failed_exception
+      | `RequestInProgressException of request_in_progress_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_certificate_issued :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_certificate_request ->
+    ( ( get_certificate_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InvalidArnException of invalid_arn_exception
+         | `InvalidStateException of invalid_state_exception
+         | `RequestFailedException of request_failed_exception
+         | `RequestInProgressException of request_in_progress_exception
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_certificate_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until a certificate is issued\n\n\
+     The [CertificateIssued] waiter: polls {!module-GetCertificate}, waiting between 1 s and 60 s \
+     in between."]
+
+  val certificate_authority_csr_created :
+    ( get_certificate_authority_csr_request,
+      get_certificate_authority_csr_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidStateException of invalid_state_exception
+      | `RequestFailedException of request_failed_exception
+      | `RequestInProgressException of request_in_progress_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_certificate_authority_csr_created :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_certificate_authority_csr_request ->
+    ( ( get_certificate_authority_csr_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InvalidArnException of invalid_arn_exception
+         | `InvalidStateException of invalid_state_exception
+         | `RequestFailedException of request_failed_exception
+         | `RequestInProgressException of request_in_progress_exception
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_certificate_authority_csr_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until a Certificate Authority CSR is created\n\n\
+     The [CertificateAuthorityCSRCreated] waiter: polls {!module-GetCertificateAuthorityCsr}, \
+     waiting between 3 s and 180 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

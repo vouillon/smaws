@@ -1120,6 +1120,24 @@ module DescribeProjects = struct
 
   let request_with_metadata context (request : describe_projects_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_projects_request) (output : describe_projects_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_projects_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_projects_response) =
+    match output.project_descriptions with Some items -> items | None -> []
 end
 
 module DescribeProjectVersions = struct
@@ -1174,6 +1192,26 @@ module DescribeProjectVersions = struct
 
   let request_with_metadata context (request : describe_project_versions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_project_versions_request)
+          (output : describe_project_versions_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_project_versions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_project_versions_response) =
+    match output.project_version_descriptions with Some items -> items | None -> []
 end
 
 module DescribeStreamProcessor = struct
@@ -1793,6 +1831,23 @@ module GetCelebrityRecognition = struct
 
   let request_with_metadata context (request : get_celebrity_recognition_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_celebrity_recognition_request)
+          (output : get_celebrity_recognition_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_celebrity_recognition_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetContentModeration = struct
@@ -1847,6 +1902,21 @@ module GetContentModeration = struct
 
   let request_with_metadata context (request : get_content_moderation_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_content_moderation_request) (output : get_content_moderation_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_content_moderation_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetFaceDetection = struct
@@ -1901,6 +1971,21 @@ module GetFaceDetection = struct
 
   let request_with_metadata context (request : get_face_detection_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_face_detection_request) (output : get_face_detection_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_face_detection_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetFaceLivenessSessionResults = struct
@@ -2003,6 +2088,21 @@ module GetFaceSearch = struct
 
   let request_with_metadata context (request : get_face_search_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_face_search_request) (output : get_face_search_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_face_search_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetLabelDetection = struct
@@ -2057,6 +2157,21 @@ module GetLabelDetection = struct
 
   let request_with_metadata context (request : get_label_detection_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_label_detection_request) (output : get_label_detection_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_label_detection_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetMediaAnalysisJob = struct
@@ -2160,6 +2275,21 @@ module GetPersonTracking = struct
 
   let request_with_metadata context (request : get_person_tracking_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_person_tracking_request) (output : get_person_tracking_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_person_tracking_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetSegmentDetection = struct
@@ -2214,6 +2344,21 @@ module GetSegmentDetection = struct
 
   let request_with_metadata context (request : get_segment_detection_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_segment_detection_request) (output : get_segment_detection_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_segment_detection_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetTextDetection = struct
@@ -2268,6 +2413,21 @@ module GetTextDetection = struct
 
   let request_with_metadata context (request : get_text_detection_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_text_detection_request) (output : get_text_detection_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_text_detection_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module IndexFaces = struct
@@ -2385,6 +2545,24 @@ module ListCollections = struct
 
   let request_with_metadata context (request : list_collections_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_collections_request) (output : list_collections_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_collections_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_collections_response) =
+    match output.collection_ids with Some items -> items | None -> []
 end
 
 module ListDatasetEntries = struct
@@ -2446,6 +2624,24 @@ module ListDatasetEntries = struct
 
   let request_with_metadata context (request : list_dataset_entries_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_dataset_entries_request) (output : list_dataset_entries_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_dataset_entries_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_dataset_entries_response) =
+    match output.dataset_entries with Some items -> items | None -> []
 end
 
 module ListDatasetLabels = struct
@@ -2507,6 +2703,24 @@ module ListDatasetLabels = struct
 
   let request_with_metadata context (request : list_dataset_labels_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_dataset_labels_request) (output : list_dataset_labels_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_dataset_labels_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_dataset_labels_response) =
+    match output.dataset_label_descriptions with Some items -> items | None -> []
 end
 
 module ListFaces = struct
@@ -2560,6 +2774,23 @@ module ListFaces = struct
 
   let request_with_metadata context (request : list_faces_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_faces_request) (output : list_faces_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_faces_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_faces_response) =
+    match output.faces with Some items -> items | None -> []
 end
 
 module ListMediaAnalysisJobs = struct
@@ -2610,6 +2841,23 @@ module ListMediaAnalysisJobs = struct
 
   let request_with_metadata context (request : list_media_analysis_jobs_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_media_analysis_jobs_request)
+          (output : list_media_analysis_jobs_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_media_analysis_jobs_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListProjectPolicies = struct
@@ -2664,6 +2912,24 @@ module ListProjectPolicies = struct
 
   let request_with_metadata context (request : list_project_policies_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_project_policies_request) (output : list_project_policies_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_project_policies_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_project_policies_response) =
+    match output.project_policies with Some items -> items | None -> []
 end
 
 module ListStreamProcessors = struct
@@ -2714,6 +2980,21 @@ module ListStreamProcessors = struct
 
   let request_with_metadata context (request : list_stream_processors_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_stream_processors_request) (output : list_stream_processors_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_stream_processors_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListTagsForResource = struct
@@ -2816,6 +3097,23 @@ module ListUsers = struct
 
   let request_with_metadata context (request : list_users_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_users_request) (output : list_users_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_users_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_users_response) =
+    match output.users with Some items -> items | None -> []
 end
 
 module PutProjectPolicy = struct
@@ -4130,4 +4428,303 @@ module UpdateStreamProcessor = struct
 
   let request_with_metadata context (request : update_stream_processor_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_describe_project_versions_response (x : describe_project_versions_response) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "NextToken",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
+        ( "ProjectVersionDescriptions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_project_version_descriptions v)
+            x.project_version_descriptions );
+      ]
+
+  and jmespath_of_project_version_descriptions (x : project_version_descriptions) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_project_version_description v) x)
+
+  and jmespath_of_project_version_description (x : project_version_description) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "FeatureConfig",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_customization_feature_config v)
+            x.feature_config );
+        ( "BaseModelVersion",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.base_model_version );
+        ( "Feature",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_customization_feature v)
+            x.feature );
+        ( "VersionDescription",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.version_description );
+        ( "SourceProjectVersionArn",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.source_project_version_arn );
+        ( "MaxInferenceUnits",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.max_inference_units );
+        ( "KmsKeyId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
+        ( "ManifestSummary",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_ground_truth_manifest v)
+            x.manifest_summary );
+        ( "EvaluationResult",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_evaluation_result v)
+            x.evaluation_result );
+        ( "TestingDataResult",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_testing_data_result v)
+            x.testing_data_result );
+        ( "TrainingDataResult",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_training_data_result v)
+            x.training_data_result );
+        ( "OutputConfig",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_output_config v) x.output_config
+        );
+        ( "TrainingEndTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.training_end_timestamp );
+        ( "BillableTrainingTimeInSeconds",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+            x.billable_training_time_in_seconds );
+        ( "StatusMessage",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_message
+        );
+        ( "Status",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_project_version_status v)
+            x.status );
+        ( "MinInferenceUnits",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.min_inference_units );
+        ( "CreationTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.creation_timestamp );
+        ( "ProjectVersionArn",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.project_version_arn );
+      ]
+
+  and jmespath_of_customization_feature_config (x : customization_feature_config) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "ContentModeration",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_customization_feature_content_moderation_config v)
+            x.content_moderation );
+      ]
+
+  and jmespath_of_customization_feature_content_moderation_config
+      (x : customization_feature_content_moderation_config) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "ConfidenceThreshold",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.Number v)
+            x.confidence_threshold );
+      ]
+
+  and jmespath_of_customization_feature (x : customization_feature) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | CUSTOM_LABELS -> "CUSTOM_LABELS"
+      | CONTENT_MODERATION -> "CONTENT_MODERATION"
+      | Unknown_value v -> v)
+
+  and jmespath_of_ground_truth_manifest (x : ground_truth_manifest) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "S3Object",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_s3_object v) x.s3_object );
+      ]
+
+  and jmespath_of_s3_object (x : s3_object) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Version",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.version );
+        ("Name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name);
+        ( "Bucket",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.bucket );
+      ]
+
+  and jmespath_of_evaluation_result (x : evaluation_result) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("Summary", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_summary v) x.summary);
+        ( "F1Score",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.f1_score );
+      ]
+
+  and jmespath_of_summary (x : summary) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "S3Object",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_s3_object v) x.s3_object );
+      ]
+
+  and jmespath_of_testing_data_result (x : testing_data_result) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Validation",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_validation_data v) x.validation
+        );
+        ("Output", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_testing_data v) x.output);
+        ("Input", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_testing_data v) x.input);
+      ]
+
+  and jmespath_of_validation_data (x : validation_data) =
+    Smaws_Lib.Jmespath.Object
+      [ ("Assets", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_assets v) x.assets) ]
+
+  and jmespath_of_assets (x : assets) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_asset v) x)
+
+  and jmespath_of_asset (x : asset) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "GroundTruthManifest",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_ground_truth_manifest v)
+            x.ground_truth_manifest );
+      ]
+
+  and jmespath_of_testing_data (x : testing_data) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "AutoCreate",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.auto_create );
+        ("Assets", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_assets v) x.assets);
+      ]
+
+  and jmespath_of_training_data_result (x : training_data_result) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Validation",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_validation_data v) x.validation
+        );
+        ( "Output",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_training_data v) x.output );
+        ("Input", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_training_data v) x.input);
+      ]
+
+  and jmespath_of_training_data (x : training_data) =
+    Smaws_Lib.Jmespath.Object
+      [ ("Assets", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_assets v) x.assets) ]
+
+  and jmespath_of_output_config (x : output_config) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "S3KeyPrefix",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_key_prefix
+        );
+        ( "S3Bucket",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_bucket );
+      ]
+
+  and jmespath_of_project_version_status (x : project_version_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | EXPIRED -> "EXPIRED"
+      | DEPRECATED -> "DEPRECATED"
+      | COPYING_FAILED -> "COPYING_FAILED"
+      | COPYING_COMPLETED -> "COPYING_COMPLETED"
+      | COPYING_IN_PROGRESS -> "COPYING_IN_PROGRESS"
+      | DELETING -> "DELETING"
+      | STOPPED -> "STOPPED"
+      | STOPPING -> "STOPPING"
+      | FAILED -> "FAILED"
+      | RUNNING -> "RUNNING"
+      | STARTING -> "STARTING"
+      | TRAINING_FAILED -> "TRAINING_FAILED"
+      | TRAINING_COMPLETED -> "TRAINING_COMPLETED"
+      | TRAINING_IN_PROGRESS -> "TRAINING_IN_PROGRESS"
+      | Unknown_value v -> v)
+
+  let project_version_running =
+    {
+      Smaws_Lib.Waiter.name = "ProjectVersionRunning";
+      operation = DescribeProjectVersions.operation;
+      to_jmespath = jmespath_of_describe_project_versions_response;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ProjectVersionDescriptions[].Status";
+                  expected = "RUNNING";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ProjectVersionDescriptions[].Status";
+                  expected = "FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+        ];
+      min_delay = 30.;
+      max_delay = 120.;
+    }
+
+  let wait_until_project_version_running context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait project_version_running input
+
+  let project_version_training_completed =
+    {
+      Smaws_Lib.Waiter.name = "ProjectVersionTrainingCompleted";
+      operation = DescribeProjectVersions.operation;
+      to_jmespath = jmespath_of_describe_project_versions_response;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ProjectVersionDescriptions[].Status";
+                  expected = "TRAINING_COMPLETED";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "ProjectVersionDescriptions[].Status";
+                  expected = "TRAINING_FAILED";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+        ];
+      min_delay = 120.;
+      max_delay = 120.;
+    }
+
+  let wait_until_project_version_training_completed context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait project_version_training_completed input
 end

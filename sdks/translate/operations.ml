@@ -360,6 +360,21 @@ module ListLanguages = struct
 
   let request_with_metadata context (request : list_languages_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_languages_request) (output : list_languages_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_languages_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListParallelData = struct
@@ -399,6 +414,21 @@ module ListParallelData = struct
 
   let request_with_metadata context (request : list_parallel_data_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_parallel_data_request) (output : list_parallel_data_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_parallel_data_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListTagsForResource = struct
@@ -477,6 +507,21 @@ module ListTerminologies = struct
 
   let request_with_metadata context (request : list_terminologies_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_terminologies_request) (output : list_terminologies_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_terminologies_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListTextTranslationJobs = struct
@@ -519,6 +564,23 @@ module ListTextTranslationJobs = struct
 
   let request_with_metadata context (request : list_text_translation_jobs_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_text_translation_jobs_request)
+          (output : list_text_translation_jobs_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_text_translation_jobs_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module StartTextTranslationJob = struct

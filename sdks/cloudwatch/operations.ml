@@ -399,6 +399,24 @@ module DescribeAlarmHistory = struct
 
   let request_with_metadata context (request : describe_alarm_history_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_alarm_history_input) (output : describe_alarm_history_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_alarm_history_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_alarm_history_output) =
+    match output.alarm_history_items with Some items -> items | None -> []
 end
 
 module DescribeAlarms = struct
@@ -430,6 +448,20 @@ module DescribeAlarms = struct
 
   let request_with_metadata context (request : describe_alarms_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_alarms_input) (output : describe_alarms_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_alarms_input) = Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeAlarmsForMetric = struct
@@ -509,6 +541,26 @@ module DescribeAnomalyDetectors = struct
 
   let request_with_metadata context (request : describe_anomaly_detectors_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_anomaly_detectors_input)
+          (output : describe_anomaly_detectors_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_anomaly_detectors_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_anomaly_detectors_output) =
+    match output.anomaly_detectors with Some items -> items | None -> []
 end
 
 module DescribeInsightRules = struct
@@ -540,6 +592,21 @@ module DescribeInsightRules = struct
 
   let request_with_metadata context (request : describe_insight_rules_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_insight_rules_input) (output : describe_insight_rules_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_insight_rules_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DisableAlarmActions = struct
@@ -899,6 +966,20 @@ module GetMetricData = struct
 
   let request_with_metadata context (request : get_metric_data_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_metric_data_input) (output : get_metric_data_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_metric_data_input) = Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetMetricStatistics = struct
@@ -1102,6 +1183,24 @@ module ListAlarmMuteRules = struct
 
   let request_with_metadata context (request : list_alarm_mute_rules_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_alarm_mute_rules_input) (output : list_alarm_mute_rules_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_alarm_mute_rules_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_alarm_mute_rules_output) =
+    match output.alarm_mute_rule_summaries with Some items -> items | None -> []
 end
 
 module ListDashboards = struct
@@ -1141,6 +1240,23 @@ module ListDashboards = struct
 
   let request_with_metadata context (request : list_dashboards_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_dashboards_input) (output : list_dashboards_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_dashboards_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_dashboards_output) =
+    match output.dashboard_entries with Some items -> items | None -> []
 end
 
 module ListManagedInsightRules = struct
@@ -1190,6 +1306,23 @@ module ListManagedInsightRules = struct
 
   let request_with_metadata context (request : list_managed_insight_rules_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_managed_insight_rules_input)
+          (output : list_managed_insight_rules_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_managed_insight_rules_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListMetricStreams = struct
@@ -1246,6 +1379,21 @@ module ListMetricStreams = struct
 
   let request_with_metadata context (request : list_metric_streams_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_metric_streams_input) (output : list_metric_streams_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_metric_streams_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListMetrics = struct
@@ -1285,6 +1433,20 @@ module ListMetrics = struct
 
   let request_with_metadata context (request : list_metrics_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_metrics_input) (output : list_metrics_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_metrics_input) = Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListTagsForResource = struct
@@ -2098,4 +2260,588 @@ module UntagResource = struct
 
   let request_with_metadata context (request : untag_resource_input) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_describe_alarms_output (x : describe_alarms_output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "NextToken",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
+        ( "LogAlarms",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_log_alarms v) x.log_alarms );
+        ( "MetricAlarms",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_metric_alarms v) x.metric_alarms
+        );
+        ( "CompositeAlarms",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_composite_alarms v)
+            x.composite_alarms );
+      ]
+
+  and jmespath_of_log_alarms (x : log_alarms) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_log_alarm v) x)
+
+  and jmespath_of_log_alarm (x : log_alarm) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "ActionLogLineRoleArn",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.action_log_line_role_arn );
+        ( "ActionLogLineCount",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.action_log_line_count );
+        ( "EvaluationState",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_evaluation_state v)
+            x.evaluation_state );
+        ( "StateTransitionedTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.state_transitioned_timestamp );
+        ( "TreatMissingData",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.treat_missing_data );
+        ( "ComparisonOperator",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_comparison_operator v)
+            x.comparison_operator );
+        ( "Threshold",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.threshold );
+        ( "QueryResultsToAlarm",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.query_results_to_alarm );
+        ( "QueryResultsToEvaluate",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.query_results_to_evaluate );
+        ( "ScheduledQueryConfiguration",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_scheduled_query_configuration v)
+            x.scheduled_query_configuration );
+        ( "StateUpdatedTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.state_updated_timestamp );
+        ( "StateReasonData",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.state_reason_data );
+        ( "StateReason",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.state_reason
+        );
+        ( "StateValue",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_state_value v) x.state_value );
+        ( "InsufficientDataActions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_resource_list v)
+            x.insufficient_data_actions );
+        ( "AlarmActions",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_resource_list v) x.alarm_actions
+        );
+        ( "OKActions",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_resource_list v) x.ok_actions );
+        ( "ActionsEnabled",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.actions_enabled
+        );
+        ( "AlarmConfigurationUpdatedTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.alarm_configuration_updated_timestamp );
+        ( "AlarmDescription",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.alarm_description );
+        ( "AlarmArn",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.alarm_arn );
+        ( "AlarmName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.alarm_name );
+      ]
+
+  and jmespath_of_evaluation_state (x : evaluation_state) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | EVALUATION_ERROR -> "EVALUATION_ERROR"
+      | EVALUATION_FAILURE -> "EVALUATION_FAILURE"
+      | PARTIAL_DATA -> "PARTIAL_DATA"
+      | Unknown_value v -> v)
+
+  and jmespath_of_comparison_operator (x : comparison_operator) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | GreaterThanUpperThreshold -> "GreaterThanUpperThreshold"
+      | LessThanLowerThreshold -> "LessThanLowerThreshold"
+      | LessThanLowerOrGreaterThanUpperThreshold -> "LessThanLowerOrGreaterThanUpperThreshold"
+      | LessThanOrEqualToThreshold -> "LessThanOrEqualToThreshold"
+      | LessThanThreshold -> "LessThanThreshold"
+      | GreaterThanThreshold -> "GreaterThanThreshold"
+      | GreaterThanOrEqualToThreshold -> "GreaterThanOrEqualToThreshold"
+      | Unknown_value v -> v)
+
+  and jmespath_of_scheduled_query_configuration (x : scheduled_query_configuration) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("Tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_list v) x.tags);
+        ("AggregationExpression", Smaws_Lib.Jmespath.String x.aggregation_expression);
+        ("ScheduleConfiguration", jmespath_of_schedule_configuration x.schedule_configuration);
+        ("ScheduledQueryRoleARN", Smaws_Lib.Jmespath.String x.scheduled_query_role_ar_n);
+        ( "QueryARN",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.query_ar_n );
+        ( "LogGroupIdentifiers",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_log_group_identifiers v)
+            x.log_group_identifiers );
+        ("QueryString", Smaws_Lib.Jmespath.String x.query_string);
+      ]
+
+  and jmespath_of_tag_list (x : tag_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_tag v) x)
+
+  and jmespath_of_tag (x : tag) =
+    Smaws_Lib.Jmespath.Object
+      [ ("Value", Smaws_Lib.Jmespath.String x.value); ("Key", Smaws_Lib.Jmespath.String x.key) ]
+
+  and jmespath_of_schedule_configuration (x : schedule_configuration) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "EndTimeOffset",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+            x.end_time_offset );
+        ( "StartTimeOffset",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+            x.start_time_offset );
+        ("ScheduleExpression", Smaws_Lib.Jmespath.String x.schedule_expression);
+      ]
+
+  and jmespath_of_log_group_identifiers (x : log_group_identifiers) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_state_value (x : state_value) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | INSUFFICIENT_DATA -> "INSUFFICIENT_DATA"
+      | ALARM -> "ALARM"
+      | OK -> "OK"
+      | Unknown_value v -> v)
+
+  and jmespath_of_resource_list (x : resource_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_metric_alarms (x : metric_alarms) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_metric_alarm v) x)
+
+  and jmespath_of_metric_alarm (x : metric_alarm) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "EvaluationInterval",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.evaluation_interval );
+        ( "EvaluationCriteria",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_evaluation_criteria v)
+            x.evaluation_criteria );
+        ( "EvaluationWindow",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_evaluation_window v)
+            x.evaluation_window );
+        ( "StateTransitionedTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.state_transitioned_timestamp );
+        ( "EvaluationState",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_evaluation_state v)
+            x.evaluation_state );
+        ( "ThresholdMetricId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.threshold_metric_id );
+        ( "Metrics",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_metric_data_queries v) x.metrics
+        );
+        ( "EvaluateLowSampleCountPercentile",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.evaluate_low_sample_count_percentile );
+        ( "TreatMissingData",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.treat_missing_data );
+        ( "ComparisonOperator",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_comparison_operator v)
+            x.comparison_operator );
+        ( "Threshold",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.threshold );
+        ( "DatapointsToAlarm",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.datapoints_to_alarm );
+        ( "EvaluationPeriods",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.evaluation_periods );
+        ("Unit", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_standard_unit v) x.unit_);
+        ( "Period",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.period
+        );
+        ( "Dimensions",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_dimensions v) x.dimensions );
+        ( "ExtendedStatistic",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.extended_statistic );
+        ( "Statistic",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_statistic v) x.statistic );
+        ( "Namespace",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.namespace );
+        ( "MetricName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.metric_name );
+        ( "StateUpdatedTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.state_updated_timestamp );
+        ( "StateReasonData",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.state_reason_data );
+        ( "StateReason",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.state_reason
+        );
+        ( "StateValue",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_state_value v) x.state_value );
+        ( "InsufficientDataActions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_resource_list v)
+            x.insufficient_data_actions );
+        ( "AlarmActions",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_resource_list v) x.alarm_actions
+        );
+        ( "OKActions",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_resource_list v) x.ok_actions );
+        ( "ActionsEnabled",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.actions_enabled
+        );
+        ( "AlarmConfigurationUpdatedTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.alarm_configuration_updated_timestamp );
+        ( "AlarmDescription",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.alarm_description );
+        ( "AlarmArn",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.alarm_arn );
+        ( "AlarmName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.alarm_name );
+      ]
+
+  and jmespath_of_evaluation_criteria (x : evaluation_criteria) =
+    match x with
+    | PromQLCriteria v ->
+        Smaws_Lib.Jmespath.Object [ ("PromQLCriteria", jmespath_of_alarm_prom_ql_criteria v) ]
+    | Unknown_value _ -> Smaws_Lib.Jmespath.Object []
+
+  and jmespath_of_alarm_prom_ql_criteria (x : alarm_prom_ql_criteria) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "RecoveryPeriod",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.recovery_period );
+        ( "PendingPeriod",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.pending_period );
+        ("Query", Smaws_Lib.Jmespath.String x.query);
+      ]
+
+  and jmespath_of_evaluation_window (x : evaluation_window) =
+    match x with
+    | SlidingWindow v ->
+        Smaws_Lib.Jmespath.Object [ ("SlidingWindow", Smaws_Lib.Jmespath.Object []) ]
+    | WallClockWindow v ->
+        Smaws_Lib.Jmespath.Object [ ("WallClockWindow", jmespath_of_wall_clock_window v) ]
+    | Unknown_value _ -> Smaws_Lib.Jmespath.Object []
+
+  and jmespath_of_wall_clock_window (x : wall_clock_window) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Timezone",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.timezone );
+      ]
+
+  and jmespath_of_metric_data_queries (x : metric_data_queries) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_metric_data_query v) x)
+
+  and jmespath_of_metric_data_query (x : metric_data_query) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "AccountId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.account_id );
+        ( "Period",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.period
+        );
+        ( "ReturnData",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.return_data );
+        ("Label", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.label);
+        ( "Expression",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.expression );
+        ( "MetricStat",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_metric_stat v) x.metric_stat );
+        ("Id", Smaws_Lib.Jmespath.String x.id);
+      ]
+
+  and jmespath_of_metric_stat (x : metric_stat) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("Unit", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_standard_unit v) x.unit_);
+        ("Stat", Smaws_Lib.Jmespath.String x.stat);
+        ("Period", Smaws_Lib.Waiter.Convert.of_int x.period);
+        ("Metric", jmespath_of_metric x.metric);
+      ]
+
+  and jmespath_of_standard_unit (x : standard_unit) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | None_ -> "None"
+      | Count_Second -> "Count/Second"
+      | Terabits_Second -> "Terabits/Second"
+      | Gigabits_Second -> "Gigabits/Second"
+      | Megabits_Second -> "Megabits/Second"
+      | Kilobits_Second -> "Kilobits/Second"
+      | Bits_Second -> "Bits/Second"
+      | Terabytes_Second -> "Terabytes/Second"
+      | Gigabytes_Second -> "Gigabytes/Second"
+      | Megabytes_Second -> "Megabytes/Second"
+      | Kilobytes_Second -> "Kilobytes/Second"
+      | Bytes_Second -> "Bytes/Second"
+      | Count -> "Count"
+      | Percent -> "Percent"
+      | Terabits -> "Terabits"
+      | Gigabits -> "Gigabits"
+      | Megabits -> "Megabits"
+      | Kilobits -> "Kilobits"
+      | Bits -> "Bits"
+      | Terabytes -> "Terabytes"
+      | Gigabytes -> "Gigabytes"
+      | Megabytes -> "Megabytes"
+      | Kilobytes -> "Kilobytes"
+      | Bytes -> "Bytes"
+      | Milliseconds -> "Milliseconds"
+      | Microseconds -> "Microseconds"
+      | Seconds -> "Seconds"
+      | Unknown_value v -> v)
+
+  and jmespath_of_metric (x : metric) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "Dimensions",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_dimensions v) x.dimensions );
+        ( "MetricName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.metric_name );
+        ( "Namespace",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.namespace );
+      ]
+
+  and jmespath_of_dimensions (x : dimensions) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_dimension v) x)
+
+  and jmespath_of_dimension (x : dimension) =
+    Smaws_Lib.Jmespath.Object
+      [ ("Value", Smaws_Lib.Jmespath.String x.value); ("Name", Smaws_Lib.Jmespath.String x.name) ]
+
+  and jmespath_of_statistic (x : statistic) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | Maximum -> "Maximum"
+      | Minimum -> "Minimum"
+      | Sum -> "Sum"
+      | Average -> "Average"
+      | SampleCount -> "SampleCount"
+      | Unknown_value v -> v)
+
+  and jmespath_of_composite_alarms (x : composite_alarms) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_composite_alarm v) x)
+
+  and jmespath_of_composite_alarm (x : composite_alarm) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "ActionsSuppressorExtensionPeriod",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.actions_suppressor_extension_period );
+        ( "ActionsSuppressorWaitPeriod",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+            x.actions_suppressor_wait_period );
+        ( "ActionsSuppressor",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.actions_suppressor );
+        ( "ActionsSuppressedReason",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.actions_suppressed_reason );
+        ( "ActionsSuppressedBy",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_actions_suppressed_by v)
+            x.actions_suppressed_by );
+        ( "StateTransitionedTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.state_transitioned_timestamp );
+        ( "StateValue",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_state_value v) x.state_value );
+        ( "StateUpdatedTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.state_updated_timestamp );
+        ( "StateReasonData",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.state_reason_data );
+        ( "StateReason",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.state_reason
+        );
+        ( "OKActions",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_resource_list v) x.ok_actions );
+        ( "InsufficientDataActions",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_resource_list v)
+            x.insufficient_data_actions );
+        ( "AlarmRule",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.alarm_rule );
+        ( "AlarmName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.alarm_name );
+        ( "AlarmDescription",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.alarm_description );
+        ( "AlarmConfigurationUpdatedTimestamp",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.alarm_configuration_updated_timestamp );
+        ( "AlarmArn",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.alarm_arn );
+        ( "AlarmActions",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_resource_list v) x.alarm_actions
+        );
+        ( "ActionsEnabled",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.actions_enabled
+        );
+      ]
+
+  and jmespath_of_actions_suppressed_by (x : actions_suppressed_by) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | Alarm -> "Alarm"
+      | ExtensionPeriod -> "ExtensionPeriod"
+      | WaitPeriod -> "WaitPeriod"
+      | Unknown_value v -> v)
+
+  let alarm_exists =
+    {
+      Smaws_Lib.Waiter.name = "AlarmExists";
+      operation = DescribeAlarms.operation;
+      to_jmespath = jmespath_of_describe_alarms_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "length(MetricAlarms[]) > `0`";
+                  expected = "true";
+                  comparator = Smaws_Lib.Waiter.Boolean_equals;
+                };
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 120.;
+    }
+
+  let wait_until_alarm_exists context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait alarm_exists input
+
+  let composite_alarm_exists =
+    {
+      Smaws_Lib.Waiter.name = "CompositeAlarmExists";
+      operation = DescribeAlarms.operation;
+      to_jmespath = jmespath_of_describe_alarms_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "length(CompositeAlarms[]) > `0`";
+                  expected = "true";
+                  comparator = Smaws_Lib.Waiter.Boolean_equals;
+                };
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 120.;
+    }
+
+  let wait_until_composite_alarm_exists context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait composite_alarm_exists input
+
+  let log_alarm_exists =
+    {
+      Smaws_Lib.Waiter.name = "LogAlarmExists";
+      operation = DescribeAlarms.operation;
+      to_jmespath = jmespath_of_describe_alarms_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "length(LogAlarms[]) > `0`";
+                  expected = "true";
+                  comparator = Smaws_Lib.Waiter.Boolean_equals;
+                };
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 120.;
+    }
+
+  let wait_until_log_alarm_exists context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait log_alarm_exists input
+
+  let alarm_mute_rule_exists =
+    {
+      Smaws_Lib.Waiter.name = "AlarmMuteRuleExists";
+      operation = GetAlarmMuteRule.operation;
+      to_jmespath = (fun _ -> Smaws_Lib.Jmespath.Null);
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher = Smaws_Lib.Waiter.Succeeded true;
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Retry;
+            matcher = Smaws_Lib.Waiter.Error_type "ResourceNotFoundException";
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 120.;
+    }
+
+  let wait_until_alarm_mute_rule_exists context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait alarm_mute_rule_exists input
 end

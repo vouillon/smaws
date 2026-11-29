@@ -636,6 +636,26 @@ module ListCertificateAuthorities = struct
 
   let request_with_metadata context (request : list_certificate_authorities_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_certificate_authorities_request)
+          (output : list_certificate_authorities_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_certificate_authorities_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_certificate_authorities_response) =
+    match output.certificate_authorities with Some items -> items | None -> []
 end
 
 module ListPermissions = struct
@@ -680,6 +700,24 @@ module ListPermissions = struct
 
   let request_with_metadata context (request : list_permissions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_permissions_request) (output : list_permissions_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_permissions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_permissions_response) =
+    match output.permissions with Some items -> items | None -> []
 end
 
 module ListTags = struct
@@ -719,6 +757,23 @@ module ListTags = struct
 
   let request_with_metadata context (request : list_tags_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tags_request) (output : list_tags_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_tags_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tags_response) =
+    match output.tags with Some items -> items | None -> []
 end
 
 module PutPolicy = struct
@@ -996,4 +1051,125 @@ module UpdateCertificateAuthority = struct
 
   let request_with_metadata context (request : update_certificate_authority_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_describe_certificate_authority_audit_report_response
+      (x : describe_certificate_authority_audit_report_response) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "CreatedAt",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.created_at );
+        ("S3Key", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_key);
+        ( "S3BucketName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_bucket_name
+        );
+        ( "AuditReportStatus",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_audit_report_status v)
+            x.audit_report_status );
+      ]
+
+  and jmespath_of_audit_report_status (x : audit_report_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | FAILED -> "FAILED"
+      | SUCCESS -> "SUCCESS"
+      | CREATING -> "CREATING"
+      | Unknown_value v -> v)
+
+  let audit_report_created =
+    {
+      Smaws_Lib.Waiter.name = "AuditReportCreated";
+      operation = DescribeCertificateAuthorityAuditReport.operation;
+      to_jmespath = jmespath_of_describe_certificate_authority_audit_report_response;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "AuditReportStatus";
+                  expected = "SUCCESS";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "AuditReportStatus";
+                  expected = "FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher = Smaws_Lib.Waiter.Error_type "AccessDeniedException";
+          };
+        ];
+      min_delay = 3.;
+      max_delay = 180.;
+    }
+
+  let wait_until_audit_report_created context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait audit_report_created input
+
+  let certificate_issued =
+    {
+      Smaws_Lib.Waiter.name = "CertificateIssued";
+      operation = GetCertificate.operation;
+      to_jmespath = (fun _ -> Smaws_Lib.Jmespath.Null);
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher = Smaws_Lib.Waiter.Succeeded true;
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Retry;
+            matcher = Smaws_Lib.Waiter.Error_type "RequestInProgressException";
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher = Smaws_Lib.Waiter.Error_type "AccessDeniedException";
+          };
+        ];
+      min_delay = 1.;
+      max_delay = 60.;
+    }
+
+  let wait_until_certificate_issued context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait certificate_issued input
+
+  let certificate_authority_csr_created =
+    {
+      Smaws_Lib.Waiter.name = "CertificateAuthorityCSRCreated";
+      operation = GetCertificateAuthorityCsr.operation;
+      to_jmespath = (fun _ -> Smaws_Lib.Jmespath.Null);
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher = Smaws_Lib.Waiter.Succeeded true;
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Retry;
+            matcher = Smaws_Lib.Waiter.Error_type "RequestInProgressException";
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher = Smaws_Lib.Waiter.Error_type "AccessDeniedException";
+          };
+        ];
+      min_delay = 3.;
+      max_delay = 180.;
+    }
+
+  let wait_until_certificate_authority_csr_created context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait certificate_authority_csr_created input
 end

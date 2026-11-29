@@ -2766,6 +2766,36 @@ module ListAccountSettings : sig
       | `ServerException of server_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_account_settings_request,
+      list_account_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_account_settings_request ->
+    ( list_account_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_account_settings_response -> settings
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the account settings for a specified principal."]
 
@@ -2815,6 +2845,38 @@ module ListServicesByNamespace : sig
       | `ServerException of server_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_services_by_namespace_request,
+      list_services_by_namespace_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NamespaceNotFoundException of namespace_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_services_by_namespace_request ->
+    ( list_services_by_namespace_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NamespaceNotFoundException of namespace_not_found_exception
+      | `ServerException of server_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_services_by_namespace_response -> string_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "This operation lists all of the services that are associated with a Cloud Map namespace. This \
@@ -2915,6 +2977,36 @@ module ListTaskDefinitionFamilies : sig
       | `ServerException of server_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_task_definition_families_request,
+      list_task_definition_families_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_task_definition_families_request ->
+    ( list_task_definition_families_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_task_definition_families_response -> string_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of task definition families that are registered to your account. This list \
@@ -3745,6 +3837,38 @@ module ListAttributes : sig
       | `ServerException of server_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_attributes_request,
+      list_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_attributes_request ->
+    ( list_attributes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_attributes_response -> attributes
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the attributes for Amazon ECS resources within a specified target type and cluster. When \
@@ -3796,6 +3920,36 @@ module ListClusters : sig
       | `ServerException of server_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_clusters_request,
+      list_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_clusters_request ->
+    ( list_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_clusters_response -> string_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of existing clusters."]
 
@@ -3845,6 +3999,38 @@ module ListContainerInstances : sig
       | `ServerException of server_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_container_instances_request,
+      list_container_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_container_instances_request ->
+    ( list_container_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_container_instances_response -> string_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of container instances in a specified cluster. You can filter the results of a \
@@ -4345,6 +4531,40 @@ module ListTasks : sig
       | `ServiceNotFoundException of service_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tasks_request,
+      list_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceNotFoundException of service_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tasks_request ->
+    ( list_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ServiceNotFoundException of service_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tasks_response -> string_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of tasks. You can filter the results by cluster, task definition family, \
@@ -6036,6 +6256,38 @@ module ListServices : sig
       | `ServerException of server_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_services_request,
+      list_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_services_request ->
+    ( list_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_services_response -> string_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of services. You can filter the results by cluster, launch type, and scheduling \
@@ -6594,6 +6846,36 @@ module ListTaskDefinitions : sig
       | `ServerException of server_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_task_definitions_request,
+      list_task_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_task_definitions_request ->
+    ( list_task_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_task_definitions_response -> string_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of task definitions that are registered to your account. You can filter the \
@@ -7350,7 +7632,6 @@ end
    https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html }Amazon ECS \
    Deployment Types} in the {i Amazon Elastic Container Service Developer Guide}."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTaskSet : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -7423,6 +7704,304 @@ end
    type. For more information, see {{: \
    https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html }Amazon ECS \
    Deployment Types} in the {i Amazon Elastic Container Service Developer Guide}."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val daemon_active :
+    ( describe_daemon_request,
+      describe_daemon_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `DaemonNotFoundException of daemon_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_daemon_active :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_daemon_request ->
+    ( ( describe_daemon_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `ClientException of client_exception
+         | `ClusterNotFoundException of cluster_not_found_exception
+         | `DaemonNotFoundException of daemon_not_found_exception
+         | `InvalidParameterException of invalid_parameter_exception
+         | `ServerException of server_exception
+         | `UnsupportedFeatureException of unsupported_feature_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_daemon_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DaemonActive] waiter: polls {!module-DescribeDaemon}, waiting between 15 s and 120 s in \
+     between."]
+
+  val daemon_deployment_successful :
+    ( describe_daemon_deployments_request,
+      describe_daemon_deployments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_daemon_deployment_successful :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_daemon_deployments_request ->
+    ( ( describe_daemon_deployments_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `ClientException of client_exception
+         | `ClusterNotFoundException of cluster_not_found_exception
+         | `InvalidParameterException of invalid_parameter_exception
+         | `ServerException of server_exception
+         | `UnsupportedFeatureException of unsupported_feature_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_daemon_deployments_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DaemonDeploymentSuccessful] waiter: polls {!module-DescribeDaemonDeployments}, waiting \
+     between 15 s and 120 s in between."]
+
+  val daemon_deployment_stopped :
+    ( describe_daemon_deployments_request,
+      describe_daemon_deployments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `UnsupportedFeatureException of unsupported_feature_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_daemon_deployment_stopped :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_daemon_deployments_request ->
+    ( ( describe_daemon_deployments_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `ClientException of client_exception
+         | `ClusterNotFoundException of cluster_not_found_exception
+         | `InvalidParameterException of invalid_parameter_exception
+         | `ServerException of server_exception
+         | `UnsupportedFeatureException of unsupported_feature_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_daemon_deployments_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DaemonDeploymentStopped] waiter: polls {!module-DescribeDaemonDeployments}, waiting \
+     between 15 s and 120 s in between."]
+
+  val daemon_task_definition_active :
+    ( describe_daemon_task_definition_request,
+      describe_daemon_task_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_daemon_task_definition_active :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_daemon_task_definition_request ->
+    ( ( describe_daemon_task_definition_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `ClientException of client_exception
+         | `InvalidParameterException of invalid_parameter_exception
+         | `ServerException of server_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_daemon_task_definition_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DaemonTaskDefinitionActive] waiter: polls {!module-DescribeDaemonTaskDefinition}, \
+     waiting between 15 s and 120 s in between."]
+
+  val daemon_task_definition_deleted :
+    ( describe_daemon_task_definition_request,
+      describe_daemon_task_definition_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_daemon_task_definition_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_daemon_task_definition_request ->
+    ( ( describe_daemon_task_definition_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `ClientException of client_exception
+         | `InvalidParameterException of invalid_parameter_exception
+         | `ServerException of server_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_daemon_task_definition_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [DaemonTaskDefinitionDeleted] waiter: polls {!module-DescribeDaemonTaskDefinition}, \
+     waiting between 15 s and 120 s in between."]
+
+  val services_inactive :
+    ( describe_services_request,
+      describe_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_services_inactive :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_services_request ->
+    ( ( describe_services_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `ClientException of client_exception
+         | `ClusterNotFoundException of cluster_not_found_exception
+         | `InvalidParameterException of invalid_parameter_exception
+         | `ServerException of server_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_services_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ServicesInactive] waiter: polls {!module-DescribeServices}, waiting between 15 s and 600 \
+     s in between."]
+
+  val services_stable :
+    ( describe_services_request,
+      describe_services_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_services_stable :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_services_request ->
+    ( ( describe_services_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `ClientException of client_exception
+         | `ClusterNotFoundException of cluster_not_found_exception
+         | `InvalidParameterException of invalid_parameter_exception
+         | `ServerException of server_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_services_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ServicesStable] waiter: polls {!module-DescribeServices}, waiting between 15 s and 600 s \
+     in between."]
+
+  val tasks_running :
+    ( describe_tasks_request,
+      describe_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_tasks_running :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_tasks_request ->
+    ( ( describe_tasks_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `ClientException of client_exception
+         | `ClusterNotFoundException of cluster_not_found_exception
+         | `InvalidParameterException of invalid_parameter_exception
+         | `ServerException of server_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_tasks_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [TasksRunning] waiter: polls {!module-DescribeTasks}, waiting between 6 s and 600 s in \
+     between."]
+
+  val tasks_stopped :
+    ( describe_tasks_request,
+      describe_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ClientException of client_exception
+      | `ClusterNotFoundException of cluster_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_tasks_stopped :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_tasks_request ->
+    ( ( describe_tasks_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `ClientException of client_exception
+         | `ClusterNotFoundException of cluster_not_found_exception
+         | `InvalidParameterException of invalid_parameter_exception
+         | `ServerException of server_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_tasks_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [TasksStopped] waiter: polls {!module-DescribeTasks}, waiting between 6 s and 600 s in \
+     between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

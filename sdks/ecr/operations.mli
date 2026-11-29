@@ -930,6 +930,37 @@ module DescribeImageScanFindings : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_image_scan_findings_request,
+      describe_image_scan_findings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageNotFoundException of image_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ScanNotFoundException of scan_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_image_scan_findings_request ->
+    ( describe_image_scan_findings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageNotFoundException of image_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ScanNotFoundException of scan_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns the scan findings for the specified image."]
 
@@ -1029,6 +1060,36 @@ module DescribeImages : sig
       | `ServerException of server_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_images_request,
+      describe_images_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageNotFoundException of image_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_images_request ->
+    ( describe_images_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageNotFoundException of image_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_images_response -> image_detail_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns metadata about the images in a repository.\n\n\
@@ -1085,6 +1146,36 @@ module DescribePullThroughCacheRules : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_pull_through_cache_rules_request,
+      describe_pull_through_cache_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PullThroughCacheRuleNotFoundException of pull_through_cache_rule_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_pull_through_cache_rules_request ->
+    ( describe_pull_through_cache_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `PullThroughCacheRuleNotFoundException of pull_through_cache_rule_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_pull_through_cache_rules_response -> pull_through_cache_rule_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns the pull through cache rules for a registry."]
 
@@ -1169,6 +1260,34 @@ module DescribeRepositories : sig
       | `ServerException of server_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_repositories_request,
+      describe_repositories_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_repositories_request ->
+    ( describe_repositories_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_repositories_response -> repository_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes image repositories in a registry."]
 
@@ -1210,6 +1329,34 @@ module DescribeRepositoryCreationTemplates : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_repository_creation_templates_request,
+      describe_repository_creation_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_repository_creation_templates_request ->
+    ( describe_repository_creation_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_repository_creation_templates_response -> repository_creation_template_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns details about the repository creation templates in a registry. The \
@@ -1457,6 +1604,38 @@ module GetLifecyclePolicyPreview : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_lifecycle_policy_preview_request,
+      get_lifecycle_policy_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LifecyclePolicyPreviewNotFoundException of lifecycle_policy_preview_not_found_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_lifecycle_policy_preview_request ->
+    ( get_lifecycle_policy_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LifecyclePolicyPreviewNotFoundException of lifecycle_policy_preview_not_found_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_lifecycle_policy_preview_response -> lifecycle_policy_preview_result_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the results of the lifecycle policy preview request for the specified repository."]
@@ -1787,6 +1966,34 @@ module ListImages : sig
       | `ServerException of server_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_images_request,
+      list_images_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_images_request ->
+    ( list_images_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_images_response -> image_identifier_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all the image IDs for the specified repository.\n\n\
@@ -2930,3 +3137,76 @@ end
    authentication. This will retrieve the contents of the Amazon Web Services Secrets Manager \
    secret, verify the syntax, and then validate that authentication to the upstream registry is \
    successful."]
+
+module Waiters : sig
+  val image_scan_complete :
+    ( describe_image_scan_findings_request,
+      describe_image_scan_findings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ImageNotFoundException of image_not_found_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ScanNotFoundException of scan_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_image_scan_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_image_scan_findings_request ->
+    ( ( describe_image_scan_findings_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `ImageNotFoundException of image_not_found_exception
+         | `InvalidParameterException of invalid_parameter_exception
+         | `RepositoryNotFoundException of repository_not_found_exception
+         | `ScanNotFoundException of scan_not_found_exception
+         | `ServerException of server_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_image_scan_findings_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until an image scan is complete and findings can be accessed\n\n\
+     The [ImageScanComplete] waiter: polls {!module-DescribeImageScanFindings}, waiting between 5 \
+     s and 120 s in between."]
+
+  val lifecycle_policy_preview_complete :
+    ( get_lifecycle_policy_preview_request,
+      get_lifecycle_policy_preview_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `LifecyclePolicyPreviewNotFoundException of lifecycle_policy_preview_not_found_exception
+      | `RepositoryNotFoundException of repository_not_found_exception
+      | `ServerException of server_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_lifecycle_policy_preview_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_lifecycle_policy_preview_request ->
+    ( ( get_lifecycle_policy_preview_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InvalidParameterException of invalid_parameter_exception
+         | `LifecyclePolicyPreviewNotFoundException of lifecycle_policy_preview_not_found_exception
+         | `RepositoryNotFoundException of repository_not_found_exception
+         | `ServerException of server_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_lifecycle_policy_preview_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until a lifecycle policy preview request is complete and results can be accessed\n\n\
+     The [LifecyclePolicyPreviewComplete] waiter: polls {!module-GetLifecyclePolicyPreview}, \
+     waiting between 5 s and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]

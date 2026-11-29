@@ -2363,6 +2363,32 @@ module ListBatchInferenceJobs : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_batch_inference_jobs_request,
+      list_batch_inference_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_batch_inference_jobs_request ->
+    ( list_batch_inference_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_batch_inference_jobs_response -> batch_inference_jobs
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of the batch inference jobs that have been performed off of a solution version."]
@@ -2401,6 +2427,32 @@ module ListBatchSegmentJobs : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_batch_segment_jobs_request,
+      list_batch_segment_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_batch_segment_jobs_request ->
+    ( list_batch_segment_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_batch_segment_jobs_response -> batch_segment_jobs
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of the batch segment jobs that have been performed off of a solution version that \
@@ -2440,6 +2492,32 @@ module ListCampaigns : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_campaigns_request,
+      list_campaigns_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_campaigns_request ->
+    ( list_campaigns_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_campaigns_response -> campaigns
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of campaigns that use the given solution. When a solution is not specified, all \
@@ -2523,6 +2601,32 @@ module ListDatasetExportJobs : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_dataset_export_jobs_request,
+      list_dataset_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_dataset_export_jobs_request ->
+    ( list_dataset_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_dataset_export_jobs_response -> dataset_export_jobs
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of dataset export jobs that use the given dataset. When a dataset is not \
@@ -2563,6 +2667,30 @@ module ListDatasetGroups : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_dataset_groups_request,
+      list_dataset_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_dataset_groups_request ->
+    ( list_dataset_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_dataset_groups_response -> dataset_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of dataset groups. The response provides the properties for each dataset group, \
@@ -2604,6 +2732,32 @@ module ListDatasetImportJobs : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_dataset_import_jobs_request,
+      list_dataset_import_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_dataset_import_jobs_request ->
+    ( list_dataset_import_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_dataset_import_jobs_response -> dataset_import_jobs
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of dataset import jobs that use the given dataset. When a dataset is not \
@@ -2648,6 +2802,32 @@ module ListDatasets : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_datasets_request,
+      list_datasets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_datasets_request ->
+    ( list_datasets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_datasets_response -> datasets
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the list of datasets contained in the given dataset group. The response provides the \
@@ -2689,6 +2869,32 @@ module ListEventTrackers : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_event_trackers_request,
+      list_event_trackers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_event_trackers_request ->
+    ( list_event_trackers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_event_trackers_response -> event_trackers
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the list of event trackers associated with the account. The response provides the \
@@ -2731,6 +2937,32 @@ module ListFilters : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_filters_request,
+      list_filters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_filters_request ->
+    ( list_filters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_filters_response -> filters
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all filters that belong to a given dataset group."]
 
@@ -2768,6 +3000,32 @@ module ListMetricAttributionMetrics : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_metric_attribution_metrics_request,
+      list_metric_attribution_metrics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_metric_attribution_metrics_request ->
+    ( list_metric_attribution_metrics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_metric_attribution_metrics_response -> metric_attributes
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the metrics for the metric attribution."]
 
@@ -2805,6 +3063,32 @@ module ListMetricAttributions : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_metric_attributions_request,
+      list_metric_attributions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_metric_attributions_request ->
+    ( list_metric_attributions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_metric_attributions_response -> metric_attributions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists metric attributions."]
 
@@ -2842,6 +3126,32 @@ module ListRecipes : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_recipes_request,
+      list_recipes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_recipes_request ->
+    ( list_recipes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_recipes_response -> recipes
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of available recipes. The response provides the properties for each recipe, \
@@ -2881,6 +3191,32 @@ module ListRecommenders : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_recommenders_request,
+      list_recommenders_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_recommenders_request ->
+    ( list_recommenders_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_recommenders_response -> recommenders
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of recommenders in a given Domain dataset group. When a Domain dataset group is \
@@ -2920,6 +3256,30 @@ module ListSchemas : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_schemas_request,
+      list_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_schemas_request ->
+    ( list_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_schemas_response -> schemas
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the list of schemas associated with the account. The response provides the properties \
@@ -2964,6 +3324,34 @@ module ListSolutionVersions : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_solution_versions_request,
+      list_solution_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_solution_versions_request ->
+    ( list_solution_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_solution_versions_response -> solution_versions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of solution versions for the given solution. When a solution is not specified, \
@@ -3004,6 +3392,32 @@ module ListSolutions : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_solutions_request,
+      list_solutions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_solutions_request ->
+    ( list_solutions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_solutions_response -> solutions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of solutions in a given dataset group. When a dataset group is not specified, \

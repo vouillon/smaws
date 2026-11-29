@@ -12057,6 +12057,42 @@ module DescribeEntity : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_entity_request,
+      describe_entity_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_entity_request ->
+    ( describe_entity_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_entity_response -> fields_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides details regarding the entity used with the connection type, with a description of the \
@@ -12467,6 +12503,33 @@ module GetBlueprintRuns : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_blueprint_runs_request,
+      get_blueprint_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_blueprint_runs_request ->
+    ( get_blueprint_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves the details of blueprint runs for a specified blueprint."]
 
@@ -12698,6 +12761,27 @@ module GetClassifiers : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_classifiers_request,
+      get_classifiers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_classifiers_request ->
+    ( get_classifiers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists all classifier objects in the Data Catalog."]
 
@@ -12875,6 +12959,27 @@ module GetColumnStatisticsTaskRuns : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_column_statistics_task_runs_request,
+      get_column_statistics_task_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_column_statistics_task_runs_request ->
+    ( get_column_statistics_task_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves information about all runs associated with the specified table."]
 
@@ -13006,6 +13111,33 @@ module GetConnections : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_connections_request,
+      get_connections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_connections_request ->
+    ( get_connections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves a list of connection definitions from the Data Catalog."]
 
@@ -13075,6 +13207,27 @@ module GetCrawlerMetrics : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_crawler_metrics_request,
+      get_crawler_metrics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_crawler_metrics_request ->
+    ( get_crawler_metrics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves metrics about specified crawlers."]
 
@@ -13107,6 +13260,27 @@ module GetCrawlers : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_crawlers_request,
+      get_crawlers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_crawlers_request ->
+    ( get_crawlers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves metadata for all crawlers defined in the customer account."]
 
@@ -13632,6 +13806,39 @@ module GetDatabases : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_databases_request,
+      get_databases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `FederationSourceRetryableException of federation_source_retryable_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_databases_request ->
+    ( get_databases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `FederationSourceRetryableException of federation_source_retryable_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves all databases defined in a given Data Catalog."]
 
@@ -13767,6 +13974,33 @@ module GetDevEndpoints : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_dev_endpoints_request,
+      get_dev_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_dev_endpoints_request ->
+    ( get_dev_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves all the development endpoints in this Amazon Web Services account.\n\n\
@@ -14343,6 +14577,36 @@ module GetJobRuns : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_job_runs_request,
+      get_job_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_job_runs_request ->
+    ( get_job_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_job_runs_response -> job_run_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves metadata for all runs of a given job definition.\n\n\
@@ -14391,6 +14655,36 @@ module GetJobs : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_jobs_request,
+      get_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_jobs_request ->
+    ( get_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_jobs_response -> job_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves all current job definitions."]
 
@@ -14485,6 +14779,33 @@ module GetMLTaskRuns : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ml_task_runs_request,
+      get_ml_task_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ml_task_runs_request ->
+    ( get_ml_task_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets a list of runs for a machine learning transform. Machine learning task runs are \
@@ -14586,6 +14907,33 @@ module GetMLTransforms : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ml_transforms_request,
+      get_ml_transforms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ml_transforms_request ->
+    ( get_ml_transforms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets a sortable, filterable list of existing Glue machine learning transforms. Machine learning \
@@ -14787,6 +15135,38 @@ module GetPartitionIndexes : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_partition_indexes_request,
+      get_partition_indexes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_partition_indexes_request ->
+    ( get_partition_indexes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ConflictException of conflict_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_partition_indexes_response -> partition_index_descriptor_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves the partition indexes associated with a table."]
 
@@ -14852,6 +15232,43 @@ module GetPartitions : sig
       | `ResourceNotReadyException of resource_not_ready_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_partitions_request,
+      get_partitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `FederationSourceRetryableException of federation_source_retryable_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidStateException of invalid_state_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotReadyException of resource_not_ready_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_partitions_request ->
+    ( get_partitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `FederationSourceRetryableException of federation_source_retryable_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `InvalidStateException of invalid_state_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ResourceNotReadyException of resource_not_ready_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves information about the partitions in a table."]
 
@@ -14983,6 +15400,36 @@ module GetResourcePolicies : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_resource_policies_request,
+      get_resource_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_resource_policies_request ->
+    ( get_resource_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_resource_policies_response -> get_resource_policies_response_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the resource policies set on individual resources by Resource Access Manager during \
@@ -15313,6 +15760,36 @@ module GetSecurityConfigurations : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_security_configurations_request,
+      get_security_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_security_configurations_request ->
+    ( get_security_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_security_configurations_response -> security_configuration_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves a list of all security configurations."]
 
@@ -15683,6 +16160,35 @@ module GetTableVersions : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_table_versions_request,
+      get_table_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_table_versions_request ->
+    ( get_table_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves a list of strings that identify available versions of a specified table."]
 
@@ -15740,6 +16246,39 @@ module GetTables : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_tables_request,
+      get_tables_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `FederationSourceRetryableException of federation_source_retryable_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_tables_request ->
+    ( get_tables_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `FederationSourceRetryableException of federation_source_retryable_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves the definitions of some or all of the tables in a given {!Types.type-database}."]
@@ -15876,6 +16415,36 @@ module GetTriggers : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_triggers_request,
+      get_triggers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_triggers_request ->
+    ( get_triggers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_triggers_response -> trigger_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets all the triggers associated with a job."]
 
@@ -16000,6 +16569,41 @@ module GetUnfilteredPartitionsMetadata : sig
       | `PermissionTypeMismatchException of permission_type_mismatch_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_unfiltered_partitions_metadata_request,
+      get_unfiltered_partitions_metadata_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `FederationSourceRetryableException of federation_source_retryable_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `PermissionTypeMismatchException of permission_type_mismatch_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_unfiltered_partitions_metadata_request ->
+    ( get_unfiltered_partitions_metadata_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `FederationSourceRetryableException of federation_source_retryable_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `PermissionTypeMismatchException of permission_type_mismatch_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves partition metadata from the Data Catalog that contains unfiltered metadata.\n\n\
@@ -16213,6 +16817,35 @@ module GetUserDefinedFunctions : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_user_defined_functions_request,
+      get_user_defined_functions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_user_defined_functions_request ->
+    ( get_user_defined_functions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves multiple function definitions from the Data Catalog."]
 
@@ -16395,6 +17028,36 @@ module GetWorkflowRuns : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_workflow_runs_request,
+      get_workflow_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_workflow_runs_request ->
+    ( get_workflow_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_workflow_runs_response -> workflow_runs
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves metadata for all runs of a given workflow."]
 
@@ -16477,6 +17140,36 @@ module ListAssetTypes : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_asset_types_request,
+      list_asset_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_asset_types_request ->
+    ( list_asset_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_asset_types_response -> asset_type_item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the asset types defined in Glue Data Catalog."]
 
@@ -16518,6 +17211,34 @@ module ListBlueprints : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_blueprints_request,
+      list_blueprints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_blueprints_request ->
+    ( list_blueprints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_blueprints_response -> blueprint_names
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all the blueprint names in an account."]
 
@@ -16550,6 +17271,27 @@ module ListColumnStatisticsTaskRuns : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_column_statistics_task_runs_request,
+      list_column_statistics_task_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_column_statistics_task_runs_request ->
+    ( list_column_statistics_task_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "List all task runs for a particular account."]
 
@@ -16587,6 +17329,32 @@ module ListConnectionTypes : sig
       | `InternalServiceException of internal_service_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_connection_types_request,
+      list_connection_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_connection_types_request ->
+    ( list_connection_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_connection_types_response -> connection_type_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "The {!module-ListConnectionTypes} API provides a discovery mechanism to learn available \
@@ -16627,6 +17395,27 @@ module ListCrawlers : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_crawlers_request,
+      list_crawlers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_crawlers_request ->
+    ( list_crawlers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves the names of all crawler resources in this Amazon Web Services account, or the \
@@ -16724,6 +17513,31 @@ module ListCustomEntityTypes : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_custom_entity_types_request,
+      list_custom_entity_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_custom_entity_types_request ->
+    ( list_custom_entity_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists all the custom patterns that have been created."]
 
@@ -16765,6 +17579,31 @@ module ListDataQualityResults : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_data_quality_results_request,
+      list_data_quality_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_data_quality_results_request ->
+    ( list_data_quality_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns all data quality execution results for your account."]
 
@@ -16806,6 +17645,31 @@ module ListDataQualityRuleRecommendationRuns : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_data_quality_rule_recommendation_runs_request,
+      list_data_quality_rule_recommendation_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_data_quality_rule_recommendation_runs_request ->
+    ( list_data_quality_rule_recommendation_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists the recommendation runs meeting the filter criteria."]
 
@@ -16847,6 +17711,31 @@ module ListDataQualityRulesetEvaluationRuns : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_data_quality_ruleset_evaluation_runs_request,
+      list_data_quality_ruleset_evaluation_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_data_quality_ruleset_evaluation_runs_request ->
+    ( list_data_quality_ruleset_evaluation_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all the runs meeting the filter criteria, where a ruleset is evaluated against a data \
@@ -16894,6 +17783,33 @@ module ListDataQualityRulesets : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_data_quality_rulesets_request,
+      list_data_quality_rulesets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_data_quality_rulesets_request ->
+    ( list_data_quality_rulesets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns a paginated list of rulesets for the specified list of Glue tables."]
 
@@ -17017,6 +17933,33 @@ module ListDevEndpoints : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_dev_endpoints_request,
+      list_dev_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_dev_endpoints_request ->
+    ( list_dev_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves the names of all {!Types.type-dev_endpoint} resources in this Amazon Web Services \
@@ -17080,6 +18023,42 @@ module ListEntities : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_entities_request,
+      list_entities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_entities_request ->
+    ( list_entities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `FederationSourceException of federation_source_exception
+      | `GlueEncryptionException of glue_encryption_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_entities_response -> entity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns the available entities supported by the connection type."]
 
@@ -17125,6 +18104,36 @@ module ListFormTypes : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_form_types_request,
+      list_form_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_form_types_request ->
+    ( list_form_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_form_types_response -> form_type_item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the form types defined in Glue Data Catalog."]
 
@@ -17170,6 +18179,36 @@ module ListGlossaries : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_glossaries_request,
+      list_glossaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_glossaries_request ->
+    ( list_glossaries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_glossaries_response -> glossary_item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists business glossaries in Glue Data Catalog."]
 
@@ -17215,6 +18254,36 @@ module ListGlossaryTerms : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_glossary_terms_request,
+      list_glossary_terms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_glossary_terms_request ->
+    ( list_glossary_terms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_glossary_terms_response -> glossary_term_item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists glossary terms within a business glossary in Glue Data Catalog."]
 
@@ -17323,6 +18392,38 @@ module ListIterableForms : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_iterable_forms_request,
+      list_iterable_forms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_iterable_forms_request ->
+    ( list_iterable_forms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_iterable_forms_response -> iterable_form_list_item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the items in an iterable form on an asset in Glue Data Catalog. For example, lists the \
@@ -17370,6 +18471,36 @@ module ListJobs : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_jobs_request,
+      list_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_jobs_request ->
+    ( list_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_jobs_response -> job_name_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the names of all job resources in this Amazon Web Services account, or the resources \
@@ -17421,6 +18552,33 @@ module ListMLTransforms : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_ml_transforms_request,
+      list_ml_transforms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_ml_transforms_request ->
+    ( list_ml_transforms_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves a sortable, filterable list of existing Glue machine learning transforms in this \
@@ -17467,6 +18625,35 @@ module ListMaterializedViewRefreshTaskRuns : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_materialized_view_refresh_task_runs_request,
+      list_materialized_view_refresh_task_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_materialized_view_refresh_task_runs_request ->
+    ( list_materialized_view_refresh_task_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_materialized_view_refresh_task_runs_response -> materialized_view_refresh_task_runs_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List all task runs for a particular account."]
 
@@ -17508,6 +18695,34 @@ module ListRegistries : sig
       | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_registries_input,
+      list_registries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_registries_input ->
+    ( list_registries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_registries_response -> registry_list_definition
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of registries that you have created, with minimal registry information. \
@@ -17556,6 +18771,36 @@ module ListSchemaVersions : sig
       | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_schema_versions_input,
+      list_schema_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_schema_versions_input ->
+    ( list_schema_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_schema_versions_response -> schema_version_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of schema versions that you have created, with minimal information. Schema \
@@ -17604,6 +18849,36 @@ module ListSchemas : sig
       | `InvalidInputException of invalid_input_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_schemas_input,
+      list_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_schemas_input ->
+    ( list_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_schemas_response -> schema_list_definition
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of schemas with minimal details. Schemas in Deleting status will not be included \
@@ -17653,6 +18928,33 @@ module ListSessions : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_sessions_request,
+      list_sessions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_sessions_request ->
+    ( list_sessions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieve a list of sessions."]
 
@@ -17759,6 +19061,40 @@ module ListTableOptimizerRuns : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_table_optimizer_runs_request,
+      list_table_optimizer_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_table_optimizer_runs_request ->
+    ( list_table_optimizer_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_table_optimizer_runs_response -> table_optimizer_runs
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the history of previous optimizer runs for a specific table."]
 
@@ -17804,6 +19140,36 @@ module ListTriggers : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_triggers_request,
+      list_triggers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_triggers_request ->
+    ( list_triggers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EntityNotFoundException of entity_not_found_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_triggers_response -> trigger_name_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the names of all trigger resources in this Amazon Web Services account, or the \
@@ -17855,6 +19221,36 @@ module ListUsageProfiles : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_usage_profiles_request,
+      list_usage_profiles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_usage_profiles_request ->
+    ( list_usage_profiles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationNotSupportedException of operation_not_supported_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_usage_profiles_response -> usage_profile_definition_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List all the Glue usage profiles."]
 
@@ -17896,6 +19292,34 @@ module ListWorkflows : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_workflows_request,
+      list_workflows_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_workflows_request ->
+    ( list_workflows_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_workflows_response -> workflow_names
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists names of workflows created in the account."]
 
@@ -18858,6 +20282,36 @@ module SearchAssets : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_assets_input,
+      search_assets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_assets_input ->
+    ( search_assets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_assets_output -> search_result_item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Searches for assets in Glue Data Catalog using full-text search, filters, sorting, and \
@@ -18901,6 +20355,31 @@ module SearchTables : sig
       | `OperationTimeoutException of operation_timeout_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_tables_request,
+      search_tables_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_tables_request ->
+    ( search_tables_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidInputException of invalid_input_exception
+      | `OperationTimeoutException of operation_timeout_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Searches a set of tables based on properties in the table metadata as well as on the parent \

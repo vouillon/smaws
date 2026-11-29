@@ -655,6 +655,37 @@ module DescribeBackups : sig
       | `CloudHsmTagException of cloud_hsm_tag_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_backups_request,
+      describe_backups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_backups_request ->
+    ( describe_backups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets information about backups of CloudHSM clusters. Lists either the backups you own or the \
@@ -714,6 +745,35 @@ module DescribeClusters : sig
       | `CloudHsmTagException of cloud_hsm_tag_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_clusters_request,
+      describe_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_clusters_request ->
+    ( describe_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets information about CloudHSM clusters.\n\n\
@@ -883,6 +943,37 @@ module ListTags : sig
       | `CloudHsmTagException of cloud_hsm_tag_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_request,
+      list_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_request ->
+    ( list_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CloudHsmAccessDeniedException of cloud_hsm_access_denied_exception
+      | `CloudHsmInternalFailureException of cloud_hsm_internal_failure_exception
+      | `CloudHsmInvalidRequestException of cloud_hsm_invalid_request_exception
+      | `CloudHsmResourceNotFoundException of cloud_hsm_resource_not_found_exception
+      | `CloudHsmServiceException of cloud_hsm_service_exception
+      | `CloudHsmTagException of cloud_hsm_tag_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets a list of tags for the specified CloudHSM cluster.\n\n\

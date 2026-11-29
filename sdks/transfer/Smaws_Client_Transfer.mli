@@ -1711,6 +1711,38 @@ module ListAccesses : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_accesses_request,
+      list_accesses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_accesses_request ->
+    ( list_accesses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_accesses_response -> listed_accesses
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the details for all the accesses you have on your server."]
 
@@ -1760,6 +1792,38 @@ module ListExecutions : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_executions_request,
+      list_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_executions_request ->
+    ( list_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_executions_response -> listed_executions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all in-progress executions for the specified workflow.\n\n\
@@ -1808,6 +1872,36 @@ module ListFileTransferResults : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_file_transfer_results_request,
+      list_file_transfer_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_file_transfer_results_request ->
+    ( list_file_transfer_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_file_transfer_results_response -> connector_file_transfer_results
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns real-time updates and detailed information on the status of each individual file being \
@@ -1909,6 +2003,36 @@ module ListSecurityPolicies : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_security_policies_request,
+      list_security_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_security_policies_request ->
+    ( list_security_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_security_policies_response -> security_policy_names
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the security policies that are attached to your servers and SFTP connectors. For more \
@@ -1960,6 +2084,36 @@ module ListTagsForResource : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_request ->
+    ( list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_for_resource_response -> tags
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The \
@@ -2906,6 +3060,38 @@ module ListAgreements : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_agreements_request,
+      list_agreements_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_agreements_request ->
+    ( list_agreements_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_agreements_response -> listed_agreements
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the agreements for the server that's identified by the \
@@ -3189,6 +3375,38 @@ module ListCertificates : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_certificates_request,
+      list_certificates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_certificates_request ->
+    ( list_certificates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_certificates_response -> listed_certificates
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the current certificates that have been imported into Transfer Family. If you \
@@ -3450,6 +3668,38 @@ module ListConnectors : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_connectors_request,
+      list_connectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_connectors_request ->
+    ( list_connectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_connectors_response -> listed_connectors
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the connectors for the specified Region."]
 
@@ -3700,6 +3950,38 @@ module ListProfiles : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_profiles_request,
+      list_profiles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_profiles_request ->
+    ( list_profiles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_profiles_response -> listed_profiles
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the profiles for your system. If you want to limit the results to a certain \
@@ -3967,6 +4249,36 @@ module ListServers : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_servers_request,
+      list_servers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_servers_request ->
+    ( list_servers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_servers_response -> listed_servers
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the file transfer protocol-enabled servers that are associated with your Amazon Web \
@@ -4238,6 +4550,38 @@ module ListUsers : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_users_request,
+      list_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_users_request ->
+    ( list_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_users_response -> listed_users
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the users for a file transfer protocol-enabled server that you specify by passing the \
@@ -4672,6 +5016,36 @@ module ListWebApps : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_web_apps_request,
+      list_web_apps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_web_apps_request ->
+    ( list_web_apps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_web_apps_response -> listed_web_apps
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all web apps associated with your Amazon Web Services account for your current region. \
@@ -4892,7 +5266,6 @@ module DescribeWorkflow : sig
 end
 [@@ocaml.doc "Describes the specified workflow."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module ListWorkflows : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4935,9 +5308,105 @@ module ListWorkflows : sig
       | `ServiceUnavailableException of service_unavailable_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_workflows_request,
+      list_workflows_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_workflows_request ->
+    ( list_workflows_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_workflows_response -> listed_workflows
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all workflows associated with your Amazon Web Services account for your current region."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val server_offline :
+    ( describe_server_request,
+      describe_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_server_offline :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_server_request ->
+    ( ( describe_server_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServiceError of internal_service_error
+         | `InvalidRequestException of invalid_request_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ServiceUnavailableException of service_unavailable_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_server_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ServerOffline] waiter: polls {!module-DescribeServer}, waiting between 30 s and 3600 s \
+     in between."]
+
+  val server_online :
+    ( describe_server_request,
+      describe_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_server_online :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_server_request ->
+    ( ( describe_server_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServiceError of internal_service_error
+         | `InvalidRequestException of invalid_request_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ServiceUnavailableException of service_unavailable_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_server_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ServerOnline] waiter: polls {!module-DescribeServer}, waiting between 30 s and 3600 s in \
+     between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

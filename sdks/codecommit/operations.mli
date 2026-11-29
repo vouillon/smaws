@@ -1923,6 +1923,75 @@ module DescribeMergeConflicts : sig
       | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_merge_conflicts_input,
+      describe_merge_conflicts_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitRequiredException of commit_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `FileDoesNotExistException of file_does_not_exist_exception
+      | `InvalidCommitException of invalid_commit_exception
+      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
+      | `InvalidConflictResolutionStrategyException of
+        invalid_conflict_resolution_strategy_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxMergeHunksException of invalid_max_merge_hunks_exception
+      | `InvalidMergeOptionException of invalid_merge_option_exception
+      | `InvalidPathException of invalid_path_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `MaximumFileContentToLoadExceededException of
+        maximum_file_content_to_load_exceeded_exception
+      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
+      | `MergeOptionRequiredException of merge_option_required_exception
+      | `PathRequiredException of path_required_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception
+      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_merge_conflicts_input ->
+    ( describe_merge_conflicts_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitRequiredException of commit_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `FileDoesNotExistException of file_does_not_exist_exception
+      | `InvalidCommitException of invalid_commit_exception
+      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
+      | `InvalidConflictResolutionStrategyException of
+        invalid_conflict_resolution_strategy_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxMergeHunksException of invalid_max_merge_hunks_exception
+      | `InvalidMergeOptionException of invalid_merge_option_exception
+      | `InvalidPathException of invalid_path_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `MaximumFileContentToLoadExceededException of
+        maximum_file_content_to_load_exceeded_exception
+      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
+      | `MergeOptionRequiredException of merge_option_required_exception
+      | `PathRequiredException of path_required_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception
+      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns information about one or more merge conflicts in the attempted merge of two commit \
@@ -2007,6 +2076,51 @@ module DescribePullRequestEvents : sig
       | `PullRequestIdRequiredException of pull_request_id_required_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_pull_request_events_input,
+      describe_pull_request_events_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ActorDoesNotExistException of actor_does_not_exist_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidActorArnException of invalid_actor_arn_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidPullRequestEventTypeException of invalid_pull_request_event_type_exception
+      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
+      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
+      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_pull_request_events_input ->
+    ( describe_pull_request_events_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ActorDoesNotExistException of actor_does_not_exist_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidActorArnException of invalid_actor_arn_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidPullRequestEventTypeException of invalid_pull_request_event_type_exception
+      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
+      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
+      | `PullRequestIdRequiredException of pull_request_id_required_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns information about one or more pull request events."]
 
@@ -2485,6 +2599,39 @@ module GetCommentReactions : sig
       | `InvalidReactionUserArnException of invalid_reaction_user_arn_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_comment_reactions_input,
+      get_comment_reactions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommentDeletedException of comment_deleted_exception
+      | `CommentDoesNotExistException of comment_does_not_exist_exception
+      | `CommentIdRequiredException of comment_id_required_exception
+      | `InvalidCommentIdException of invalid_comment_id_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidReactionUserArnException of invalid_reaction_user_arn_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_comment_reactions_input ->
+    ( get_comment_reactions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommentDeletedException of comment_deleted_exception
+      | `CommentDoesNotExistException of comment_does_not_exist_exception
+      | `CommentIdRequiredException of comment_id_required_exception
+      | `InvalidCommentIdException of invalid_comment_id_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidReactionUserArnException of invalid_reaction_user_arn_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns information about reactions to a specified comment ID. Reactions from users who have \
@@ -2568,6 +2715,51 @@ module GetCommentsForComparedCommit : sig
       | `RepositoryNameRequiredException of repository_name_required_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_comments_for_compared_commit_input,
+      get_comments_for_compared_commit_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitIdRequiredException of commit_id_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidCommitIdException of invalid_commit_id_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_comments_for_compared_commit_input ->
+    ( get_comments_for_compared_commit_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitIdRequiredException of commit_id_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidCommitIdException of invalid_commit_id_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns information about comments made on the comparison between two commits.\n\n\
@@ -2672,6 +2864,61 @@ module GetCommentsForPullRequest : sig
         repository_not_associated_with_pull_request_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_comments_for_pull_request_input,
+      get_comments_for_pull_request_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitIdRequiredException of commit_id_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidCommitIdException of invalid_commit_id_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
+      | `PullRequestIdRequiredException of pull_request_id_required_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception
+      | `RepositoryNotAssociatedWithPullRequestException of
+        repository_not_associated_with_pull_request_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_comments_for_pull_request_input ->
+    ( get_comments_for_pull_request_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitIdRequiredException of commit_id_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidCommitIdException of invalid_commit_id_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidPullRequestIdException of invalid_pull_request_id_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `PullRequestDoesNotExistException of pull_request_does_not_exist_exception
+      | `PullRequestIdRequiredException of pull_request_id_required_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception
+      | `RepositoryNotAssociatedWithPullRequestException of
+        repository_not_associated_with_pull_request_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns comments made on a pull request.\n\n\
@@ -2842,6 +3089,57 @@ module GetDifferences : sig
       | `RepositoryNameRequiredException of repository_name_required_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_differences_input,
+      get_differences_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitRequiredException of commit_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidCommitException of invalid_commit_exception
+      | `InvalidCommitIdException of invalid_commit_id_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidPathException of invalid_path_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `PathDoesNotExistException of path_does_not_exist_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_differences_input ->
+    ( get_differences_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitRequiredException of commit_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidCommitException of invalid_commit_exception
+      | `InvalidCommitIdException of invalid_commit_id_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidPathException of invalid_path_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `PathDoesNotExistException of path_does_not_exist_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns information about the differences in a valid commit specifier (such as a branch, tag, \
@@ -3221,6 +3519,75 @@ module GetMergeConflicts : sig
       | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_merge_conflicts_input,
+      get_merge_conflicts_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitRequiredException of commit_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidCommitException of invalid_commit_exception
+      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
+      | `InvalidConflictResolutionStrategyException of
+        invalid_conflict_resolution_strategy_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidDestinationCommitSpecifierException of
+        invalid_destination_commit_specifier_exception
+      | `InvalidMaxConflictFilesException of invalid_max_conflict_files_exception
+      | `InvalidMergeOptionException of invalid_merge_option_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `InvalidSourceCommitSpecifierException of invalid_source_commit_specifier_exception
+      | `MaximumFileContentToLoadExceededException of
+        maximum_file_content_to_load_exceeded_exception
+      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
+      | `MergeOptionRequiredException of merge_option_required_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception
+      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_merge_conflicts_input ->
+    ( get_merge_conflicts_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitRequiredException of commit_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidCommitException of invalid_commit_exception
+      | `InvalidConflictDetailLevelException of invalid_conflict_detail_level_exception
+      | `InvalidConflictResolutionStrategyException of
+        invalid_conflict_resolution_strategy_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidDestinationCommitSpecifierException of
+        invalid_destination_commit_specifier_exception
+      | `InvalidMaxConflictFilesException of invalid_max_conflict_files_exception
+      | `InvalidMergeOptionException of invalid_merge_option_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `InvalidSourceCommitSpecifierException of invalid_source_commit_specifier_exception
+      | `MaximumFileContentToLoadExceededException of
+        maximum_file_content_to_load_exceeded_exception
+      | `MaximumItemsToCompareExceededException of maximum_items_to_compare_exceeded_exception
+      | `MergeOptionRequiredException of merge_option_required_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception
+      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns information about merge conflicts between the before and after commit IDs for a pull \
@@ -3693,6 +4060,29 @@ module ListApprovalRuleTemplates : sig
       | `InvalidMaxResultsException of invalid_max_results_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_approval_rule_templates_input,
+      list_approval_rule_templates_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_approval_rule_templates_input ->
+    ( list_approval_rule_templates_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all approval rule templates in the specified Amazon Web Services Region in your Amazon \
@@ -3765,6 +4155,45 @@ module ListAssociatedApprovalRuleTemplatesForRepository : sig
       | `RepositoryNameRequiredException of repository_name_required_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_associated_approval_rule_templates_for_repository_input,
+      list_associated_approval_rule_templates_for_repository_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_associated_approval_rule_templates_for_repository_input ->
+    ( list_associated_approval_rule_templates_for_repository_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists all approval rule templates that are associated with a specified repository."]
 
@@ -3830,6 +4259,46 @@ module ListBranches : sig
       | `RepositoryNameRequiredException of repository_name_required_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_branches_input,
+      list_branches_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_branches_input ->
+    ( list_branches_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_branches_output -> branch_name_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about one or more branches in a repository."]
 
@@ -3915,6 +4384,53 @@ module ListFileCommitHistory : sig
       | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_file_commit_history_request,
+      list_file_commit_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitRequiredException of commit_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidCommitException of invalid_commit_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception
+      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_file_commit_history_request ->
+    ( list_file_commit_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CommitDoesNotExistException of commit_does_not_exist_exception
+      | `CommitRequiredException of commit_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidCommitException of invalid_commit_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception
+      | `TipsDivergenceExceededException of tips_divergence_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Retrieves a list of commits and changes to a specified file."]
 
@@ -3996,6 +4512,51 @@ module ListPullRequests : sig
       | `RepositoryNameRequiredException of repository_name_required_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_pull_requests_input,
+      list_pull_requests_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorDoesNotExistException of author_does_not_exist_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidAuthorArnException of invalid_author_arn_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_pull_requests_input ->
+    ( list_pull_requests_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AuthorDoesNotExistException of author_does_not_exist_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidAuthorArnException of invalid_author_arn_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidPullRequestStatusException of invalid_pull_request_status_exception
+      | `InvalidRepositoryNameException of invalid_repository_name_exception
+      | `RepositoryDoesNotExistException of repository_does_not_exist_exception
+      | `RepositoryNameRequiredException of repository_name_required_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of pull requests for a specified repository. The return list can be refined by \
@@ -4039,6 +4600,34 @@ module ListRepositories : sig
       | `InvalidSortByException of invalid_sort_by_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_repositories_input,
+      list_repositories_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidOrderException of invalid_order_exception
+      | `InvalidSortByException of invalid_sort_by_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_repositories_input ->
+    ( list_repositories_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidOrderException of invalid_order_exception
+      | `InvalidSortByException of invalid_sort_by_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_repositories_output -> repository_name_id_pair_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about one or more repositories."]
 
@@ -4111,6 +4700,47 @@ module ListRepositoriesForApprovalRuleTemplate : sig
       | `InvalidMaxResultsException of invalid_max_results_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_repositories_for_approval_rule_template_input,
+      list_repositories_for_approval_rule_template_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ApprovalRuleTemplateDoesNotExistException of
+        approval_rule_template_does_not_exist_exception
+      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_repositories_for_approval_rule_template_input ->
+    ( list_repositories_for_approval_rule_template_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ApprovalRuleTemplateDoesNotExistException of
+        approval_rule_template_does_not_exist_exception
+      | `ApprovalRuleTemplateNameRequiredException of approval_rule_template_name_required_exception
+      | `EncryptionIntegrityChecksFailedException of encryption_integrity_checks_failed_exception
+      | `EncryptionKeyAccessDeniedException of encryption_key_access_denied_exception
+      | `EncryptionKeyDisabledException of encryption_key_disabled_exception
+      | `EncryptionKeyNotFoundException of encryption_key_not_found_exception
+      | `EncryptionKeyUnavailableException of encryption_key_unavailable_exception
+      | `InvalidApprovalRuleTemplateNameException of invalid_approval_rule_template_name_exception
+      | `InvalidContinuationTokenException of invalid_continuation_token_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists all repositories associated with the specified approval rule template."]
 

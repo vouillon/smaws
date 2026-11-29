@@ -1003,6 +1003,32 @@ module DescribeAutoScalingGroups : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( auto_scaling_group_names_type,
+      auto_scaling_groups_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    auto_scaling_group_names_type ->
+    ( auto_scaling_groups_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : auto_scaling_groups_type -> auto_scaling_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about the Auto Scaling groups in the account and Region.\n\n\
@@ -1049,6 +1075,32 @@ module DescribeAutoScalingInstances : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_auto_scaling_instances_type,
+      auto_scaling_instances_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_auto_scaling_instances_type ->
+    ( auto_scaling_instances_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : auto_scaling_instances_type -> auto_scaling_instances
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about the Auto Scaling instances in the account and Region."]
 
@@ -1117,6 +1169,29 @@ module DescribeInstanceRefreshes : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_refreshes_type,
+      describe_instance_refreshes_answer,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_refreshes_type ->
+    ( describe_instance_refreshes_answer,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets information about the instance refreshes for the specified Auto Scaling group from the \
@@ -1166,6 +1241,32 @@ module DescribeLaunchConfigurations : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( launch_configuration_names_type,
+      launch_configurations_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    launch_configuration_names_type ->
+    ( launch_configurations_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : launch_configurations_type -> launch_configurations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about the launch configurations in the account and Region."]
 
@@ -1269,6 +1370,29 @@ module DescribeLoadBalancerTargetGroups : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_load_balancer_target_groups_request,
+      describe_load_balancer_target_groups_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_load_balancer_target_groups_request ->
+    ( describe_load_balancer_target_groups_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "This API operation is superseded by {{: \
@@ -1341,6 +1465,29 @@ module DescribeLoadBalancers : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_load_balancers_request,
+      describe_load_balancers_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_load_balancers_request ->
+    ( describe_load_balancers_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "This API operation is superseded by {{: \
@@ -1443,6 +1590,32 @@ module DescribeNotificationConfigurations : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_notification_configurations_type,
+      describe_notification_configurations_answer,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_notification_configurations_type ->
+    ( describe_notification_configurations_answer,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_notification_configurations_answer -> notification_configurations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about the Amazon SNS notifications that are configured for one or more Auto \
@@ -1486,6 +1659,34 @@ module DescribePolicies : sig
       | `ServiceLinkedRoleFailure of service_linked_role_failure ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_policies_type,
+      policies_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault
+      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_policies_type ->
+    ( policies_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault
+      | `ServiceLinkedRoleFailure of service_linked_role_failure ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : policies_type -> scaling_policies
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about the scaling policies in the account and Region."]
 
@@ -1523,6 +1724,32 @@ module DescribeScalingActivities : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_scaling_activities_type,
+      activities_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_scaling_activities_type ->
+    ( activities_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : activities_type -> activities
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about the scaling activities in the account and Region.\n\n\
@@ -1607,6 +1834,32 @@ module DescribeScheduledActions : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_scheduled_actions_type,
+      scheduled_actions_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_scheduled_actions_type ->
+    ( scheduled_actions_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : scheduled_actions_type -> scheduled_update_group_actions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about the scheduled actions that haven't run or that have not reached their \
@@ -1649,6 +1902,32 @@ module DescribeTags : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_tags_type,
+      tags_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_tags_type ->
+    ( tags_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : tags_type -> tag_description_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified tags.\n\n\
@@ -1731,6 +2010,29 @@ module DescribeTrafficSources : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_traffic_sources_request,
+      describe_traffic_sources_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_traffic_sources_request ->
+    ( describe_traffic_sources_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets information about the traffic sources for the specified Auto Scaling group.\n\n\
@@ -1777,6 +2079,34 @@ module DescribeWarmPool : sig
       | `ResourceContentionFault of resource_contention_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_warm_pool_type,
+      describe_warm_pool_answer,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `LimitExceededFault of limit_exceeded_fault
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_warm_pool_type ->
+    ( describe_warm_pool_answer,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `LimitExceededFault of limit_exceeded_fault
+      | `ResourceContentionFault of resource_contention_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_warm_pool_answer -> instances
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about a warm pool and its instances.\n\n\
@@ -3037,3 +3367,86 @@ end
    }DescribePolicies} API. If the group has scaling policies, you can update them by calling the \
    {{: https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_PutScalingPolicy.html \
    }PutScalingPolicy} API."]
+
+module Waiters : sig
+  val group_exists :
+    ( auto_scaling_group_names_type,
+      auto_scaling_groups_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_group_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    auto_scaling_group_names_type ->
+    ( ( auto_scaling_groups_type Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `InvalidNextToken of invalid_next_token
+         | `ResourceContentionFault of resource_contention_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (auto_scaling_groups_type, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [GroupExists] waiter: polls {!module-DescribeAutoScalingGroups}, waiting between 5 s and \
+     120 s in between."]
+
+  val group_in_service :
+    ( auto_scaling_group_names_type,
+      auto_scaling_groups_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_group_in_service :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    auto_scaling_group_names_type ->
+    ( ( auto_scaling_groups_type Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `InvalidNextToken of invalid_next_token
+         | `ResourceContentionFault of resource_contention_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (auto_scaling_groups_type, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [GroupInService] waiter: polls {!module-DescribeAutoScalingGroups}, waiting between 15 s \
+     and 120 s in between."]
+
+  val group_not_exists :
+    ( auto_scaling_group_names_type,
+      auto_scaling_groups_type,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceContentionFault of resource_contention_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_group_not_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    auto_scaling_group_names_type ->
+    ( ( auto_scaling_groups_type Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `InvalidNextToken of invalid_next_token
+         | `ResourceContentionFault of resource_contention_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (auto_scaling_groups_type, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [GroupNotExists] waiter: polls {!module-DescribeAutoScalingGroups}, waiting between 15 s \
+     and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]

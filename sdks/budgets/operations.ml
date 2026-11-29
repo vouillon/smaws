@@ -522,6 +522,26 @@ module DescribeBudgetActionHistories = struct
 
   let request_with_metadata context (request : describe_budget_action_histories_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_budget_action_histories_request)
+          (output : describe_budget_action_histories_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_budget_action_histories_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_budget_action_histories_response) =
+    match Some output.action_histories with Some items -> items | None -> []
 end
 
 module DescribeBudgetActionsForAccount = struct
@@ -566,6 +586,26 @@ module DescribeBudgetActionsForAccount = struct
 
   let request_with_metadata context (request : describe_budget_actions_for_account_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_budget_actions_for_account_request)
+          (output : describe_budget_actions_for_account_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_budget_actions_for_account_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_budget_actions_for_account_response) =
+    match Some output.actions with Some items -> items | None -> []
 end
 
 module DescribeBudgetActionsForBudget = struct
@@ -613,6 +653,26 @@ module DescribeBudgetActionsForBudget = struct
 
   let request_with_metadata context (request : describe_budget_actions_for_budget_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_budget_actions_for_budget_request)
+          (output : describe_budget_actions_for_budget_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_budget_actions_for_budget_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_budget_actions_for_budget_response) =
+    match Some output.actions with Some items -> items | None -> []
 end
 
 module DescribeBudgetNotificationsForAccount = struct
@@ -665,6 +725,26 @@ module DescribeBudgetNotificationsForAccount = struct
 
   let request_with_metadata context (request : describe_budget_notifications_for_account_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_budget_notifications_for_account_request)
+          (output : describe_budget_notifications_for_account_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_budget_notifications_for_account_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_budget_notifications_for_account_response) =
+    match output.budget_notifications_for_account with Some items -> items | None -> []
 end
 
 module DescribeBudgetPerformanceHistory = struct
@@ -721,6 +801,23 @@ module DescribeBudgetPerformanceHistory = struct
 
   let request_with_metadata context (request : describe_budget_performance_history_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_budget_performance_history_request)
+          (output : describe_budget_performance_history_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_budget_performance_history_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeBudgets = struct
@@ -772,6 +869,24 @@ module DescribeBudgets = struct
 
   let request_with_metadata context (request : describe_budgets_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_budgets_request) (output : describe_budgets_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_budgets_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_budgets_response) =
+    match output.budgets with Some items -> items | None -> []
 end
 
 module DescribeNotificationsForBudget = struct
@@ -823,6 +938,26 @@ module DescribeNotificationsForBudget = struct
 
   let request_with_metadata context (request : describe_notifications_for_budget_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_notifications_for_budget_request)
+          (output : describe_notifications_for_budget_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_notifications_for_budget_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_notifications_for_budget_response) =
+    match output.notifications with Some items -> items | None -> []
 end
 
 module DescribeSubscribersForNotification = struct
@@ -875,6 +1010,26 @@ module DescribeSubscribersForNotification = struct
 
   let request_with_metadata context (request : describe_subscribers_for_notification_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_subscribers_for_notification_request)
+          (output : describe_subscribers_for_notification_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_subscribers_for_notification_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_subscribers_for_notification_response) =
+    match output.subscribers with Some items -> items | None -> []
 end
 
 module ExecuteBudgetAction = struct

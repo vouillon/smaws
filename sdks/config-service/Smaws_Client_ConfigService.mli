@@ -2782,6 +2782,33 @@ module DescribeAggregateComplianceByConfigRules : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_aggregate_compliance_by_config_rules_request,
+      describe_aggregate_compliance_by_config_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_aggregate_compliance_by_config_rules_request ->
+    ( describe_aggregate_compliance_by_config_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of compliant and noncompliant rules with the number of resources for compliant \
@@ -2831,6 +2858,38 @@ module DescribeAggregateComplianceByConformancePacks : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_aggregate_compliance_by_conformance_packs_request,
+      describe_aggregate_compliance_by_conformance_packs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_aggregate_compliance_by_conformance_packs_request ->
+    ( describe_aggregate_compliance_by_conformance_packs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_aggregate_compliance_by_conformance_packs_response ->
+    aggregate_compliance_by_conformance_pack_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the existing and deleted conformance packs and their associated compliance \
@@ -2878,6 +2937,34 @@ module DescribeAggregationAuthorizations : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_aggregation_authorizations_request,
+      describe_aggregation_authorizations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_aggregation_authorizations_request ->
+    ( describe_aggregation_authorizations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_aggregation_authorizations_response -> aggregation_authorization_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of authorizations granted to various aggregator accounts and regions."]
 
@@ -2919,6 +3006,34 @@ module DescribeComplianceByConfigRule : sig
       | `NoSuchConfigRuleException of no_such_config_rule_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_compliance_by_config_rule_request,
+      describe_compliance_by_config_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_compliance_by_config_rule_request ->
+    ( describe_compliance_by_config_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_compliance_by_config_rule_response -> compliance_by_config_rules
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Indicates whether the specified Config rules are compliant. If a rule is noncompliant, this \
@@ -2972,6 +3087,32 @@ module DescribeComplianceByResource : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_compliance_by_resource_request,
+      describe_compliance_by_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_compliance_by_resource_request ->
+    ( describe_compliance_by_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_compliance_by_resource_response -> compliance_by_resources
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Indicates whether the specified Amazon Web Services resources are compliant. If a resource is \
@@ -3030,6 +3171,34 @@ module DescribeConfigRuleEvaluationStatus : sig
       | `NoSuchConfigRuleException of no_such_config_rule_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_config_rule_evaluation_status_request,
+      describe_config_rule_evaluation_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_config_rule_evaluation_status_request ->
+    ( describe_config_rule_evaluation_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_config_rule_evaluation_status_response -> config_rule_evaluation_status_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns status information for each of your Config managed rules. The status includes \
@@ -3074,6 +3243,34 @@ module DescribeConfigRules : sig
       | `NoSuchConfigRuleException of no_such_config_rule_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_config_rules_request,
+      describe_config_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_config_rules_request ->
+    ( describe_config_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_config_rules_response -> config_rules
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns details about your Config rules."]
 
@@ -3119,6 +3316,36 @@ module DescribeConfigurationAggregators : sig
       | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_configuration_aggregators_request,
+      describe_configuration_aggregators_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_configuration_aggregators_request ->
+    ( describe_configuration_aggregators_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_configuration_aggregators_response -> configuration_aggregator_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the details of one or more configuration aggregators. If the configuration aggregator \
@@ -3167,6 +3394,37 @@ module DescribeConfigurationAggregatorSourcesStatus : sig
       | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_configuration_aggregator_sources_status_request,
+      describe_configuration_aggregator_sources_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_configuration_aggregator_sources_status_request ->
+    ( describe_configuration_aggregator_sources_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_configuration_aggregator_sources_status_response -> aggregated_source_status_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns status information for sources within an aggregator. The status includes information \
@@ -3308,6 +3566,40 @@ module DescribeConformancePackCompliance : sig
       | `NoSuchConformancePackException of no_such_conformance_pack_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_conformance_pack_compliance_request,
+      describe_conformance_pack_compliance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleInConformancePackException of
+        no_such_config_rule_in_conformance_pack_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_conformance_pack_compliance_request ->
+    ( describe_conformance_pack_compliance_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleInConformancePackException of
+        no_such_config_rule_in_conformance_pack_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_conformance_pack_compliance_response -> conformance_pack_rule_compliance_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns compliance details for each rule in that conformance pack.\n\n\
@@ -3355,6 +3647,36 @@ module DescribeConformancePacks : sig
       | `NoSuchConformancePackException of no_such_conformance_pack_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_conformance_packs_request,
+      describe_conformance_packs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_conformance_packs_request ->
+    ( describe_conformance_packs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_conformance_packs_response -> conformance_pack_detail_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of one or more conformance packs."]
 
@@ -3396,6 +3718,34 @@ module DescribeConformancePackStatus : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_conformance_pack_status_request,
+      describe_conformance_pack_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_conformance_pack_status_request ->
+    ( describe_conformance_pack_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_conformance_pack_status_response -> conformance_pack_status_details_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides one or more conformance packs deployment status.\n\n\
@@ -3516,6 +3866,36 @@ module DescribeOrganizationConfigRules : sig
       | `OrganizationAccessDeniedException of organization_access_denied_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_organization_config_rules_request,
+      describe_organization_config_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_organization_config_rules_request ->
+    ( describe_organization_config_rules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_organization_config_rules_response -> organization_config_rules
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of organization Config rules. \n\n\
@@ -3575,6 +3955,37 @@ module DescribeOrganizationConfigRuleStatuses : sig
       | `OrganizationAccessDeniedException of organization_access_denied_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_organization_config_rule_statuses_request,
+      describe_organization_config_rule_statuses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_organization_config_rule_statuses_request ->
+    ( describe_organization_config_rule_statuses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_organization_config_rule_statuses_response -> organization_config_rule_statuses
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides organization Config rule deployment status for an organization.\n\n\
@@ -3629,6 +4040,38 @@ module DescribeOrganizationConformancePacks : sig
       | `OrganizationAccessDeniedException of organization_access_denied_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_organization_conformance_packs_request,
+      describe_organization_conformance_packs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConformancePackException of
+        no_such_organization_conformance_pack_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_organization_conformance_packs_request ->
+    ( describe_organization_conformance_packs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConformancePackException of
+        no_such_organization_conformance_pack_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_organization_conformance_packs_response -> organization_conformance_packs
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of organization conformance packs. \n\n\
@@ -3691,6 +4134,40 @@ module DescribeOrganizationConformancePackStatuses : sig
       | `OrganizationAccessDeniedException of organization_access_denied_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_organization_conformance_pack_statuses_request,
+      describe_organization_conformance_pack_statuses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConformancePackException of
+        no_such_organization_conformance_pack_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_organization_conformance_pack_statuses_request ->
+    ( describe_organization_conformance_pack_statuses_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConformancePackException of
+        no_such_organization_conformance_pack_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_organization_conformance_pack_statuses_response ->
+    organization_conformance_pack_statuses
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides organization conformance pack deployment status for an organization. \n\n\
@@ -3738,6 +4215,34 @@ module DescribePendingAggregationRequests : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_pending_aggregation_requests_request,
+      describe_pending_aggregation_requests_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_pending_aggregation_requests_request ->
+    ( describe_pending_aggregation_requests_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_pending_aggregation_requests_response -> pending_aggregation_request_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of all pending aggregation requests."]
 
@@ -3799,6 +4304,29 @@ module DescribeRemediationExceptions : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_remediation_exceptions_request,
+      describe_remediation_exceptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_remediation_exceptions_request ->
+    ( describe_remediation_exceptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the details of one or more remediation exceptions. A detailed view of a remediation \
@@ -3852,6 +4380,36 @@ module DescribeRemediationExecutionStatus : sig
       | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_remediation_execution_status_request,
+      describe_remediation_execution_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_remediation_execution_status_request ->
+    ( describe_remediation_execution_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchRemediationConfigurationException of no_such_remediation_configuration_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_remediation_execution_status_response -> remediation_execution_statuses
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides a detailed view of a Remediation Execution for a set of resources including state, \
@@ -3897,6 +4455,34 @@ module DescribeRetentionConfigurations : sig
       | `NoSuchRetentionConfigurationException of no_such_retention_configuration_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_retention_configurations_request,
+      describe_retention_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchRetentionConfigurationException of no_such_retention_configuration_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_retention_configurations_request ->
+    ( describe_retention_configurations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchRetentionConfigurationException of no_such_retention_configuration_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_retention_configurations_response -> retention_configuration_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the details of one or more retention configurations. If the retention configuration \
@@ -3995,6 +4581,37 @@ module GetAggregateComplianceDetailsByConfigRule : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_aggregate_compliance_details_by_config_rule_request,
+      get_aggregate_compliance_details_by_config_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_aggregate_compliance_details_by_config_rule_request ->
+    ( get_aggregate_compliance_details_by_config_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_aggregate_compliance_details_by_config_rule_response -> aggregate_evaluation_result_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the evaluation results for the specified Config rule for a specific resource in a rule. \
@@ -4045,6 +4662,33 @@ module GetAggregateConfigRuleComplianceSummary : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_aggregate_config_rule_compliance_summary_request,
+      get_aggregate_config_rule_compliance_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_aggregate_config_rule_compliance_summary_request ->
+    ( get_aggregate_config_rule_compliance_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the number of compliant and noncompliant rules for one or more accounts and regions in \
@@ -4094,6 +4738,33 @@ module GetAggregateConformancePackComplianceSummary : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_aggregate_conformance_pack_compliance_summary_request,
+      get_aggregate_conformance_pack_compliance_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_aggregate_conformance_pack_compliance_summary_request ->
+    ( get_aggregate_conformance_pack_compliance_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the count of compliant and noncompliant conformance packs across all Amazon Web \
@@ -4144,6 +4815,33 @@ module GetAggregateDiscoveredResourceCounts : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_aggregate_discovered_resource_counts_request,
+      get_aggregate_discovered_resource_counts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_aggregate_discovered_resource_counts_request ->
+    ( get_aggregate_discovered_resource_counts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the resource counts across accounts and regions that are present in your Config \
@@ -4239,6 +4937,34 @@ module GetComplianceDetailsByConfigRule : sig
       | `NoSuchConfigRuleException of no_such_config_rule_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_compliance_details_by_config_rule_request,
+      get_compliance_details_by_config_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_compliance_details_by_config_rule_request ->
+    ( get_compliance_details_by_config_rule_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleException of no_such_config_rule_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_compliance_details_by_config_rule_response -> evaluation_results
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the evaluation results for the specified Config rule. The results indicate which Amazon \
@@ -4275,6 +5001,30 @@ module GetComplianceDetailsByResource : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_compliance_details_by_resource_request,
+      get_compliance_details_by_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_compliance_details_by_resource_request ->
+    ( get_compliance_details_by_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_compliance_details_by_resource_response -> evaluation_results
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the evaluation results for the specified Amazon Web Services resource. The results \
@@ -4393,6 +5143,37 @@ module GetConformancePackComplianceDetails : sig
       | `NoSuchConformancePackException of no_such_conformance_pack_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_conformance_pack_compliance_details_request,
+      get_conformance_pack_compliance_details_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleInConformancePackException of
+        no_such_config_rule_in_conformance_pack_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_conformance_pack_compliance_details_request ->
+    ( get_conformance_pack_compliance_details_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `NoSuchConfigRuleInConformancePackException of
+        no_such_config_rule_in_conformance_pack_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns compliance details of a conformance pack for all Amazon Web Services resources that are \
@@ -4436,6 +5217,35 @@ module GetConformancePackComplianceSummary : sig
       | `NoSuchConformancePackException of no_such_conformance_pack_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_conformance_pack_compliance_summary_request,
+      get_conformance_pack_compliance_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_conformance_pack_compliance_summary_request ->
+    ( get_conformance_pack_compliance_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConformancePackException of no_such_conformance_pack_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_conformance_pack_compliance_summary_response -> conformance_pack_compliance_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns compliance details for the conformance pack based on the cumulative compliance results \
@@ -4513,6 +5323,31 @@ module GetDiscoveredResourceCounts : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_discovered_resource_counts_request,
+      get_discovered_resource_counts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_discovered_resource_counts_request ->
+    ( get_discovered_resource_counts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the resource types, the number of each resource type, and the total number of resources \
@@ -4581,6 +5416,38 @@ module GetOrganizationConfigRuleDetailedStatus : sig
       | `OrganizationAccessDeniedException of organization_access_denied_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_organization_config_rule_detailed_status_request,
+      get_organization_config_rule_detailed_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_organization_config_rule_detailed_status_request ->
+    ( get_organization_config_rule_detailed_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConfigRuleException of no_such_organization_config_rule_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_organization_config_rule_detailed_status_response ->
+    organization_config_rule_detailed_status
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns detailed status for each member account within an organization for a given organization \
@@ -4631,6 +5498,40 @@ module GetOrganizationConformancePackDetailedStatus : sig
       | `OrganizationAccessDeniedException of organization_access_denied_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_organization_conformance_pack_detailed_status_request,
+      get_organization_conformance_pack_detailed_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConformancePackException of
+        no_such_organization_conformance_pack_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_organization_conformance_pack_detailed_status_request ->
+    ( get_organization_conformance_pack_detailed_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchOrganizationConformancePackException of
+        no_such_organization_conformance_pack_exception
+      | `OrganizationAccessDeniedException of organization_access_denied_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_organization_conformance_pack_detailed_status_response ->
+    organization_conformance_pack_detailed_statuses
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns detailed status for each member account within an organization for a given organization \
@@ -4725,6 +5626,40 @@ module GetResourceConfigHistory : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_resource_config_history_request,
+      get_resource_config_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidTimeRangeException of invalid_time_range_exception
+      | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+      | `ResourceNotDiscoveredException of resource_not_discovered_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_resource_config_history_request ->
+    ( get_resource_config_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidTimeRangeException of invalid_time_range_exception
+      | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+      | `ResourceNotDiscoveredException of resource_not_discovered_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_resource_config_history_response -> configuration_item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "For accurate reporting on the compliance status, you must record the \
@@ -4871,6 +5806,36 @@ module ListAggregateDiscoveredResources : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_aggregate_discovered_resources_request,
+      list_aggregate_discovered_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_aggregate_discovered_resources_request ->
+    ( list_aggregate_discovered_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_aggregate_discovered_resources_response -> discovered_resource_identifier_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Accepts a resource type and returns a list of resource identifiers that are aggregated for a \
@@ -4907,6 +5872,28 @@ module ListConfigurationRecorders : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_configuration_recorders_request,
+      list_configuration_recorders_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_configuration_recorders_request ->
+    ( list_configuration_recorders_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_configuration_recorders_response -> configuration_recorder_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of configuration recorders depending on the filters you specify."]
 
@@ -4948,6 +5935,31 @@ module ListConformancePackComplianceScores : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_conformance_pack_compliance_scores_request,
+      list_conformance_pack_compliance_scores_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_conformance_pack_compliance_scores_request ->
+    ( list_conformance_pack_compliance_scores_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of conformance pack compliance scores. A compliance score is the percentage of \
@@ -5000,6 +6012,36 @@ module ListDiscoveredResources : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_discovered_resources_request,
+      list_discovered_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_discovered_resources_request ->
+    ( list_discovered_resources_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoAvailableConfigurationRecorderException of no_available_configuration_recorder_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_discovered_resources_response -> resource_identifier_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of resource resource identifiers for the specified resource types for the \
@@ -5058,6 +6100,34 @@ module ListResourceEvaluations : sig
       | `InvalidTimeRangeException of invalid_time_range_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resource_evaluations_request,
+      list_resource_evaluations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidTimeRangeException of invalid_time_range_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resource_evaluations_request ->
+    ( list_resource_evaluations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `InvalidTimeRangeException of invalid_time_range_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_resource_evaluations_response -> resource_evaluations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of proactive resource evaluations."]
 
@@ -5095,6 +6165,29 @@ module ListStoredQueries : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_stored_queries_request,
+      list_stored_queries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_stored_queries_request ->
+    ( list_stored_queries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the stored queries for a single Amazon Web Services account and a single Amazon Web \
@@ -5142,6 +6235,36 @@ module ListTagsForResource : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_request ->
+    ( list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_for_resource_response -> tag_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the tags for Config resource."]
 
@@ -6304,6 +7427,36 @@ module SelectAggregateResourceConfig : sig
       | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( select_aggregate_resource_config_request,
+      select_aggregate_resource_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidExpressionException of invalid_expression_exception
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    select_aggregate_resource_config_request ->
+    ( select_aggregate_resource_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidExpressionException of invalid_expression_exception
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoSuchConfigurationAggregatorException of no_such_configuration_aggregator_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : select_aggregate_resource_config_response -> results
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Accepts a structured query language (SQL) SELECT command and an aggregator to query \
@@ -6363,6 +7516,34 @@ module SelectResourceConfig : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( select_resource_config_request,
+      select_resource_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidExpressionException of invalid_expression_exception
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    select_resource_config_request ->
+    ( select_resource_config_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidExpressionException of invalid_expression_exception
+      | `InvalidLimitException of invalid_limit_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : select_resource_config_response -> results
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Accepts a structured query language (SQL) [SELECT] command, performs the corresponding search, \

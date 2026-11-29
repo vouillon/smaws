@@ -172,6 +172,26 @@ module DescribeScalableTargets = struct
 
   let request_with_metadata context (request : describe_scalable_targets_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_scalable_targets_request)
+          (output : describe_scalable_targets_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_scalable_targets_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_scalable_targets_response) =
+    match output.scalable_targets with Some items -> items | None -> []
 end
 
 module DescribeScalingActivities = struct
@@ -216,6 +236,26 @@ module DescribeScalingActivities = struct
 
   let request_with_metadata context (request : describe_scaling_activities_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_scaling_activities_request)
+          (output : describe_scaling_activities_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_scaling_activities_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_scaling_activities_response) =
+    match output.scaling_activities with Some items -> items | None -> []
 end
 
 module DescribeScalingPolicies = struct
@@ -265,6 +305,26 @@ module DescribeScalingPolicies = struct
 
   let request_with_metadata context (request : describe_scaling_policies_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_scaling_policies_request)
+          (output : describe_scaling_policies_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_scaling_policies_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_scaling_policies_response) =
+    match output.scaling_policies with Some items -> items | None -> []
 end
 
 module DescribeScheduledActions = struct
@@ -309,6 +369,26 @@ module DescribeScheduledActions = struct
 
   let request_with_metadata context (request : describe_scheduled_actions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_scheduled_actions_request)
+          (output : describe_scheduled_actions_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_scheduled_actions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_scheduled_actions_response) =
+    match output.scheduled_actions with Some items -> items | None -> []
 end
 
 module GetPredictiveScalingForecast = struct

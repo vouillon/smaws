@@ -1061,6 +1061,21 @@ module DescribeBackups = struct
 
   let request_with_metadata context (request : describe_backups_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_backups_request) (output : describe_backups_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_backups_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeDataRepositoryAssociations = struct
@@ -1105,6 +1120,23 @@ module DescribeDataRepositoryAssociations = struct
 
   let request_with_metadata context (request : describe_data_repository_associations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_data_repository_associations_request)
+          (output : describe_data_repository_associations_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_data_repository_associations_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeDataRepositoryTasks = struct
@@ -1144,6 +1176,23 @@ module DescribeDataRepositoryTasks = struct
 
   let request_with_metadata context (request : describe_data_repository_tasks_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_data_repository_tasks_request)
+          (output : describe_data_repository_tasks_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_data_repository_tasks_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeFileCaches = struct
@@ -1179,6 +1228,21 @@ module DescribeFileCaches = struct
 
   let request_with_metadata context (request : describe_file_caches_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_file_caches_request) (output : describe_file_caches_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_file_caches_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeFileSystemAliases = struct
@@ -1214,6 +1278,23 @@ module DescribeFileSystemAliases = struct
 
   let request_with_metadata context (request : describe_file_system_aliases_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_file_system_aliases_request)
+          (output : describe_file_system_aliases_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_file_system_aliases_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeFileSystems = struct
@@ -1249,6 +1330,21 @@ module DescribeFileSystems = struct
 
   let request_with_metadata context (request : describe_file_systems_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_file_systems_request) (output : describe_file_systems_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_file_systems_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeS3AccessPointAttachments = struct
@@ -1289,6 +1385,26 @@ module DescribeS3AccessPointAttachments = struct
 
   let request_with_metadata context (request : describe_s3_access_point_attachments_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_s3_access_point_attachments_request)
+          (output : describe_s3_access_point_attachments_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_s3_access_point_attachments_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_s3_access_point_attachments_response) =
+    match output.s3_access_point_attachments with Some items -> items | None -> []
 end
 
 module DescribeSharedVpcConfiguration = struct
@@ -1356,6 +1472,24 @@ module DescribeSnapshots = struct
 
   let request_with_metadata context (request : describe_snapshots_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_snapshots_request) (output : describe_snapshots_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_snapshots_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_snapshots_response) =
+    match output.snapshots with Some items -> items | None -> []
 end
 
 module DescribeStorageVirtualMachines = struct
@@ -1392,6 +1526,26 @@ module DescribeStorageVirtualMachines = struct
 
   let request_with_metadata context (request : describe_storage_virtual_machines_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_storage_virtual_machines_request)
+          (output : describe_storage_virtual_machines_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_storage_virtual_machines_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_storage_virtual_machines_response) =
+    match output.storage_virtual_machines with Some items -> items | None -> []
 end
 
 module DescribeVolumes = struct
@@ -1427,6 +1581,24 @@ module DescribeVolumes = struct
 
   let request_with_metadata context (request : describe_volumes_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_volumes_request) (output : describe_volumes_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_volumes_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_volumes_response) =
+    match output.volumes with Some items -> items | None -> []
 end
 
 module DetachAndDeleteS3AccessPoint = struct
@@ -1548,6 +1720,21 @@ module ListTagsForResource = struct
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tags_for_resource_request) (output : list_tags_for_resource_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ReleaseFileSystemNfsV3Locks = struct

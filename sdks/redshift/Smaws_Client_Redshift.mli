@@ -4787,6 +4787,32 @@ module DescribeClusterDbRevisions : sig
       | `InvalidClusterStateFault of invalid_cluster_state_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cluster_db_revisions_message,
+      cluster_db_revisions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `InvalidClusterStateFault of invalid_cluster_state_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cluster_db_revisions_message ->
+    ( cluster_db_revisions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `InvalidClusterStateFault of invalid_cluster_state_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cluster_db_revisions_message -> cluster_db_revisions_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns an array of {!Types.type-cluster_db_revision} objects."]
 
@@ -4824,6 +4850,32 @@ module DescribeClusterParameterGroups : sig
       | `InvalidTagFault of invalid_tag_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cluster_parameter_groups_message,
+      cluster_parameter_groups_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterParameterGroupNotFoundFault of cluster_parameter_group_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cluster_parameter_groups_message ->
+    ( cluster_parameter_groups_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterParameterGroupNotFoundFault of cluster_parameter_group_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cluster_parameter_groups_message -> parameter_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of Amazon Redshift parameter groups, including parameter groups you created and \
@@ -4870,6 +4922,30 @@ module DescribeClusterParameters : sig
       | `ClusterParameterGroupNotFoundFault of cluster_parameter_group_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cluster_parameters_message,
+      cluster_parameter_group_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterParameterGroupNotFoundFault of cluster_parameter_group_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cluster_parameters_message ->
+    ( cluster_parameter_group_details,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterParameterGroupNotFoundFault of cluster_parameter_group_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cluster_parameter_group_details -> parameters_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a detailed list of parameters contained within the specified Amazon Redshift parameter \
@@ -4916,6 +4992,32 @@ module DescribeClusters : sig
       | `InvalidTagFault of invalid_tag_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_clusters_message,
+      clusters_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_clusters_message ->
+    ( clusters_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : clusters_message -> cluster_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns properties of provisioned clusters including general cluster properties, cluster \
@@ -4964,6 +5066,32 @@ module DescribeClusterSecurityGroups : sig
       | `InvalidTagFault of invalid_tag_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cluster_security_groups_message,
+      cluster_security_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterSecurityGroupNotFoundFault of cluster_security_group_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cluster_security_groups_message ->
+    ( cluster_security_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterSecurityGroupNotFoundFault of cluster_security_group_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cluster_security_group_message -> cluster_security_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about Amazon Redshift security groups. If the name of a security group is \
@@ -5020,6 +5148,36 @@ module DescribeClusterSnapshots : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cluster_snapshots_message,
+      snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `ClusterSnapshotNotFoundFault of cluster_snapshot_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cluster_snapshots_message ->
+    ( snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `ClusterSnapshotNotFoundFault of cluster_snapshot_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : snapshot_message -> snapshot_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns one or more snapshot objects, which contain metadata about your cluster snapshots. By \
@@ -5069,6 +5227,32 @@ module DescribeClusterSubnetGroups : sig
       | `InvalidTagFault of invalid_tag_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cluster_subnet_groups_message,
+      cluster_subnet_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterSubnetGroupNotFoundFault of cluster_subnet_group_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cluster_subnet_groups_message ->
+    ( cluster_subnet_group_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterSubnetGroupNotFoundFault of cluster_subnet_group_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cluster_subnet_group_message -> cluster_subnet_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns one or more cluster subnet group objects, which contain metadata about your cluster \
@@ -5115,6 +5299,32 @@ module DescribeClusterTracks : sig
       | `UnauthorizedOperation of unauthorized_operation ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cluster_tracks_message,
+      track_list_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidClusterTrackFault of invalid_cluster_track_fault
+      | `UnauthorizedOperation of unauthorized_operation ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cluster_tracks_message ->
+    ( track_list_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidClusterTrackFault of invalid_cluster_track_fault
+      | `UnauthorizedOperation of unauthorized_operation ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : track_list_message -> track_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of all the available maintenance tracks."]
 
@@ -5139,6 +5349,25 @@ module DescribeClusterVersions : sig
     ( cluster_versions_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_cluster_versions_message,
+      cluster_versions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_cluster_versions_message ->
+    (cluster_versions_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : cluster_versions_message -> cluster_version_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns descriptions of the available Amazon Redshift cluster versions. You can call this \
@@ -5181,6 +5410,32 @@ module DescribeCustomDomainAssociations : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_custom_domain_associations_message,
+      custom_domain_associations_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CustomDomainAssociationNotFoundFault of custom_domain_association_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_custom_domain_associations_message ->
+    ( custom_domain_associations_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `CustomDomainAssociationNotFoundFault of custom_domain_association_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : custom_domain_associations_message -> association_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Contains information about custom domain associations for a cluster."]
 
@@ -5212,6 +5467,30 @@ module DescribeDataShares : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidDataShareFault of invalid_data_share_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_data_shares_message,
+      describe_data_shares_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidDataShareFault of invalid_data_share_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_data_shares_message ->
+    ( describe_data_shares_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidDataShareFault of invalid_data_share_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_data_shares_result -> data_share_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Shows the status of any inbound or outbound datashares available in the specified account."]
@@ -5244,6 +5523,30 @@ module DescribeDataSharesForConsumer : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNamespaceFault of invalid_namespace_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_data_shares_for_consumer_message,
+      describe_data_shares_for_consumer_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNamespaceFault of invalid_namespace_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_data_shares_for_consumer_message ->
+    ( describe_data_shares_for_consumer_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNamespaceFault of invalid_namespace_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_data_shares_for_consumer_result -> data_share_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of datashares where the account identifier being called is a consumer account \
@@ -5277,6 +5580,30 @@ module DescribeDataSharesForProducer : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNamespaceFault of invalid_namespace_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_data_shares_for_producer_message,
+      describe_data_shares_for_producer_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNamespaceFault of invalid_namespace_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_data_shares_for_producer_message ->
+    ( describe_data_shares_for_producer_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNamespaceFault of invalid_namespace_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_data_shares_for_producer_result -> data_share_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of datashares when the account identifier being called is a producer account \
@@ -5303,6 +5630,26 @@ module DescribeDefaultClusterParameters : sig
     ( describe_default_cluster_parameters_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_default_cluster_parameters_message,
+      describe_default_cluster_parameters_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_default_cluster_parameters_message ->
+    (describe_default_cluster_parameters_result, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_default_cluster_parameters_result -> parameters_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of parameter settings for the specified parameter group family.\n\n\
@@ -5348,6 +5695,34 @@ module DescribeEndpointAccess : sig
       | `InvalidClusterStateFault of invalid_cluster_state_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_endpoint_access_message,
+      endpoint_access_list,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `EndpointNotFoundFault of endpoint_not_found_fault
+      | `InvalidClusterStateFault of invalid_cluster_state_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_endpoint_access_message ->
+    ( endpoint_access_list,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `EndpointNotFoundFault of endpoint_not_found_fault
+      | `InvalidClusterStateFault of invalid_cluster_state_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : endpoint_access_list -> endpoint_accesses
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes a Redshift-managed VPC endpoint."]
 
@@ -5385,6 +5760,32 @@ module DescribeEndpointAuthorization : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_endpoint_authorization_message,
+      endpoint_authorization_list,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_endpoint_authorization_message ->
+    ( endpoint_authorization_list,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : endpoint_authorization_list -> endpoint_authorizations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes an endpoint authorization."]
 
@@ -5437,6 +5838,25 @@ module DescribeEvents : sig
     ( events_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_events_message,
+      events_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_events_message ->
+    (events_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : events_message -> event_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns events related to clusters, security groups, snapshots, and parameter groups for the \
@@ -5478,6 +5898,32 @@ module DescribeEventSubscriptions : sig
       | `SubscriptionNotFoundFault of subscription_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_event_subscriptions_message,
+      event_subscriptions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidTagFault of invalid_tag_fault
+      | `SubscriptionNotFoundFault of subscription_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_event_subscriptions_message ->
+    ( event_subscriptions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidTagFault of invalid_tag_fault
+      | `SubscriptionNotFoundFault of subscription_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : event_subscriptions_message -> event_subscriptions_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists descriptions of all the Amazon Redshift event notification subscriptions for a customer \
@@ -5523,6 +5969,32 @@ module DescribeHsmClientCertificates : sig
       | `InvalidTagFault of invalid_tag_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_hsm_client_certificates_message,
+      hsm_client_certificate_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `HsmClientCertificateNotFoundFault of hsm_client_certificate_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_hsm_client_certificates_message ->
+    ( hsm_client_certificate_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `HsmClientCertificateNotFoundFault of hsm_client_certificate_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : hsm_client_certificate_message -> hsm_client_certificate_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about the specified HSM client certificate. If no certificate ID is \
@@ -5569,6 +6041,32 @@ module DescribeHsmConfigurations : sig
       | `InvalidTagFault of invalid_tag_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_hsm_configurations_message,
+      hsm_configuration_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `HsmConfigurationNotFoundFault of hsm_configuration_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_hsm_configurations_message ->
+    ( hsm_configuration_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `HsmConfigurationNotFoundFault of hsm_configuration_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : hsm_configuration_message -> hsm_configuration_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about the specified Amazon Redshift HSM configuration. If no configuration \
@@ -5619,6 +6117,34 @@ module DescribeInboundIntegrations : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_inbound_integrations_message,
+      inbound_integrations_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `IntegrationNotFoundFault of integration_not_found_fault
+      | `InvalidNamespaceFault of invalid_namespace_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_inbound_integrations_message ->
+    ( inbound_integrations_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `IntegrationNotFoundFault of integration_not_found_fault
+      | `InvalidNamespaceFault of invalid_namespace_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : inbound_integrations_message -> inbound_integration_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of inbound integrations."]
 
@@ -5656,6 +6182,32 @@ module DescribeIntegrations : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_integrations_message,
+      integrations_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `IntegrationNotFoundFault of integration_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_integrations_message ->
+    ( integrations_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `IntegrationNotFoundFault of integration_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : integrations_message -> integration_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more zero-ETL or S3 event integrations with Amazon Redshift."]
 
@@ -5744,6 +6296,38 @@ module DescribeNodeConfigurationOptions : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_node_configuration_options_message,
+      node_configuration_options_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AccessToSnapshotDeniedFault of access_to_snapshot_denied_fault
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `ClusterSnapshotNotFoundFault of cluster_snapshot_not_found_fault
+      | `InvalidClusterSnapshotStateFault of invalid_cluster_snapshot_state_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_node_configuration_options_message ->
+    ( node_configuration_options_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AccessToSnapshotDeniedFault of access_to_snapshot_denied_fault
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `ClusterSnapshotNotFoundFault of cluster_snapshot_not_found_fault
+      | `InvalidClusterSnapshotStateFault of invalid_cluster_snapshot_state_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : node_configuration_options_message -> node_configuration_option_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns properties of possible node configurations such as node type, number of nodes, and disk \
@@ -5770,6 +6354,25 @@ module DescribeOrderableClusterOptions : sig
     ( orderable_cluster_options_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_orderable_cluster_options_message,
+      orderable_cluster_options_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_orderable_cluster_options_message ->
+    (orderable_cluster_options_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : orderable_cluster_options_message -> orderable_cluster_options_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of orderable cluster options. Before you create a new cluster you can use this \
@@ -5864,6 +6467,36 @@ module DescribeRedshiftIdcApplications : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_redshift_idc_applications_message,
+      describe_redshift_idc_applications_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DependentServiceAccessDeniedFault of dependent_service_access_denied_fault
+      | `DependentServiceUnavailableFault of dependent_service_unavailable_fault
+      | `RedshiftIdcApplicationNotExistsFault of redshift_idc_application_not_exists_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_redshift_idc_applications_message ->
+    ( describe_redshift_idc_applications_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DependentServiceAccessDeniedFault of dependent_service_access_denied_fault
+      | `DependentServiceUnavailableFault of dependent_service_unavailable_fault
+      | `RedshiftIdcApplicationNotExistsFault of redshift_idc_application_not_exists_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_redshift_idc_applications_result -> redshift_idc_application_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the Amazon Redshift IAM Identity Center applications."]
 
@@ -5905,6 +6538,35 @@ module DescribeReservedNodeExchangeStatus : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_reserved_node_exchange_status_input_message,
+      describe_reserved_node_exchange_status_output_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ReservedNodeExchangeNotFoundFault of reserved_node_exchange_not_found_fault
+      | `ReservedNodeNotFoundFault of reserved_node_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_reserved_node_exchange_status_input_message ->
+    ( describe_reserved_node_exchange_status_output_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ReservedNodeExchangeNotFoundFault of reserved_node_exchange_not_found_fault
+      | `ReservedNodeNotFoundFault of reserved_node_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_reserved_node_exchange_status_output_message -> reserved_node_exchange_status_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns exchange status details and associated metadata for a reserved-node exchange. Statuses \
@@ -5948,6 +6610,34 @@ module DescribeReservedNodeOfferings : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_reserved_node_offerings_message,
+      reserved_node_offerings_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DependentServiceUnavailableFault of dependent_service_unavailable_fault
+      | `ReservedNodeOfferingNotFoundFault of reserved_node_offering_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_reserved_node_offerings_message ->
+    ( reserved_node_offerings_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DependentServiceUnavailableFault of dependent_service_unavailable_fault
+      | `ReservedNodeOfferingNotFoundFault of reserved_node_offering_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : reserved_node_offerings_message -> reserved_node_offering_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the available reserved node offerings by Amazon Redshift with their \
@@ -5994,6 +6684,32 @@ module DescribeReservedNodes : sig
       | `ReservedNodeNotFoundFault of reserved_node_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_reserved_nodes_message,
+      reserved_nodes_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DependentServiceUnavailableFault of dependent_service_unavailable_fault
+      | `ReservedNodeNotFoundFault of reserved_node_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_reserved_nodes_message ->
+    ( reserved_nodes_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DependentServiceUnavailableFault of dependent_service_unavailable_fault
+      | `ReservedNodeNotFoundFault of reserved_node_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : reserved_nodes_message -> reserved_node_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns the descriptions of the reserved nodes."]
 
@@ -6078,6 +6794,32 @@ module DescribeScheduledActions : sig
       | `UnauthorizedOperation of unauthorized_operation ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_scheduled_actions_message,
+      scheduled_actions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ScheduledActionNotFoundFault of scheduled_action_not_found_fault
+      | `UnauthorizedOperation of unauthorized_operation ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_scheduled_actions_message ->
+    ( scheduled_actions_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ScheduledActionNotFoundFault of scheduled_action_not_found_fault
+      | `UnauthorizedOperation of unauthorized_operation ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : scheduled_actions_message -> scheduled_action_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes properties of scheduled actions."]
 
@@ -6115,6 +6857,32 @@ module DescribeSnapshotCopyGrants : sig
       | `SnapshotCopyGrantNotFoundFault of snapshot_copy_grant_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_snapshot_copy_grants_message,
+      snapshot_copy_grant_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidTagFault of invalid_tag_fault
+      | `SnapshotCopyGrantNotFoundFault of snapshot_copy_grant_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_snapshot_copy_grants_message ->
+    ( snapshot_copy_grant_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidTagFault of invalid_tag_fault
+      | `SnapshotCopyGrantNotFoundFault of snapshot_copy_grant_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : snapshot_copy_grant_message -> snapshot_copy_grant_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of snapshot copy grants owned by the Amazon Web Services account in the \
@@ -6144,6 +6912,26 @@ module DescribeSnapshotSchedules : sig
     ( describe_snapshot_schedules_output_message Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_snapshot_schedules_message,
+      describe_snapshot_schedules_output_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_snapshot_schedules_message ->
+    (describe_snapshot_schedules_output_message, [> Smaws_Lib.Protocols.AwsQuery.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_snapshot_schedules_output_message -> snapshot_schedule_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of snapshot schedules."]
 
@@ -6205,6 +6993,32 @@ module DescribeTableRestoreStatus : sig
       | `TableRestoreNotFoundFault of table_restore_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_table_restore_status_message,
+      table_restore_status_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `TableRestoreNotFoundFault of table_restore_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_table_restore_status_message ->
+    ( table_restore_status_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `TableRestoreNotFoundFault of table_restore_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : table_restore_status_message -> table_restore_status_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the status of one or more table restore requests made using the \
@@ -6249,6 +7063,32 @@ module DescribeTags : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_tags_message,
+      tagged_resource_list_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidTagFault of invalid_tag_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_tags_message ->
+    ( tagged_resource_list_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidTagFault of invalid_tag_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : tagged_resource_list_message -> tagged_resource_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of tags. You can return tags from a specific resource by specifying an ARN, or \
@@ -6301,6 +7141,32 @@ module DescribeUsageLimits : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_usage_limits_message,
+      usage_limit_list,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_usage_limits_message ->
+    ( usage_limit_list,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : usage_limit_list -> usage_limits
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Shows usage limits on a cluster. Results are filtered based on the combination of input usage \
@@ -6846,6 +7712,46 @@ module GetReservedNodeExchangeConfigurationOptions : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_reserved_node_exchange_configuration_options_input_message,
+      get_reserved_node_exchange_configuration_options_output_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `ClusterSnapshotNotFoundFault of cluster_snapshot_not_found_fault
+      | `DependentServiceUnavailableFault of dependent_service_unavailable_fault
+      | `InvalidReservedNodeStateFault of invalid_reserved_node_state_fault
+      | `ReservedNodeAlreadyMigratedFault of reserved_node_already_migrated_fault
+      | `ReservedNodeNotFoundFault of reserved_node_not_found_fault
+      | `ReservedNodeOfferingNotFoundFault of reserved_node_offering_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_reserved_node_exchange_configuration_options_input_message ->
+    ( get_reserved_node_exchange_configuration_options_output_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `ClusterSnapshotNotFoundFault of cluster_snapshot_not_found_fault
+      | `DependentServiceUnavailableFault of dependent_service_unavailable_fault
+      | `InvalidReservedNodeStateFault of invalid_reserved_node_state_fault
+      | `ReservedNodeAlreadyMigratedFault of reserved_node_already_migrated_fault
+      | `ReservedNodeNotFoundFault of reserved_node_not_found_fault
+      | `ReservedNodeOfferingNotFoundFault of reserved_node_offering_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_reserved_node_exchange_configuration_options_output_message ->
+    reserved_node_configuration_option_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets the configuration options for the reserved-node exchange. These options include \
@@ -6902,6 +7808,40 @@ module GetReservedNodeExchangeOfferings : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_reserved_node_exchange_offerings_input_message,
+      get_reserved_node_exchange_offerings_output_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DependentServiceUnavailableFault of dependent_service_unavailable_fault
+      | `InvalidReservedNodeStateFault of invalid_reserved_node_state_fault
+      | `ReservedNodeAlreadyMigratedFault of reserved_node_already_migrated_fault
+      | `ReservedNodeNotFoundFault of reserved_node_not_found_fault
+      | `ReservedNodeOfferingNotFoundFault of reserved_node_offering_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_reserved_node_exchange_offerings_input_message ->
+    ( get_reserved_node_exchange_offerings_output_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `DependentServiceUnavailableFault of dependent_service_unavailable_fault
+      | `InvalidReservedNodeStateFault of invalid_reserved_node_state_fault
+      | `ReservedNodeAlreadyMigratedFault of reserved_node_already_migrated_fault
+      | `ReservedNodeNotFoundFault of reserved_node_not_found_fault
+      | `ReservedNodeOfferingNotFoundFault of reserved_node_offering_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_reserved_node_exchange_offerings_output_message -> reserved_node_offering_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns an array of DC2 ReservedNodeOfferings that matches the payment type, term, and usage \
@@ -6982,6 +7922,32 @@ module ListRecommendations : sig
       | `UnsupportedOperationFault of unsupported_operation_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_recommendations_message,
+      list_recommendations_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_recommendations_message ->
+    ( list_recommendations_result,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_recommendations_result -> recommendation_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List the Amazon Redshift Advisor recommendations for one or multiple Amazon Redshift clusters \
@@ -8957,7 +9923,6 @@ module RotateEncryptionKey : sig
 end
 [@@ocaml.doc "Rotates the encryption keys for a cluster."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdatePartnerStatus : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -9002,6 +9967,120 @@ module UpdatePartnerStatus : sig
     result
 end
 [@@ocaml.doc "Updates the status of a partner integration."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val cluster_available :
+    ( describe_clusters_message,
+      clusters_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_cluster_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_clusters_message ->
+    ( ( clusters_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `ClusterNotFoundFault of cluster_not_found_fault
+         | `InvalidTagFault of invalid_tag_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (clusters_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ClusterAvailable] waiter: polls {!module-DescribeClusters}, waiting between 60 s and 120 \
+     s in between."]
+
+  val cluster_deleted :
+    ( describe_clusters_message,
+      clusters_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_cluster_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_clusters_message ->
+    ( ( clusters_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `ClusterNotFoundFault of cluster_not_found_fault
+         | `InvalidTagFault of invalid_tag_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (clusters_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ClusterDeleted] waiter: polls {!module-DescribeClusters}, waiting between 60 s and 120 s \
+     in between."]
+
+  val cluster_restored :
+    ( describe_clusters_message,
+      clusters_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_cluster_restored :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_clusters_message ->
+    ( ( clusters_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `ClusterNotFoundFault of cluster_not_found_fault
+         | `InvalidTagFault of invalid_tag_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (clusters_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ClusterRestored] waiter: polls {!module-DescribeClusters}, waiting between 60 s and 120 \
+     s in between."]
+
+  val snapshot_available :
+    ( describe_cluster_snapshots_message,
+      snapshot_message,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ClusterNotFoundFault of cluster_not_found_fault
+      | `ClusterSnapshotNotFoundFault of cluster_snapshot_not_found_fault
+      | `InvalidTagFault of invalid_tag_fault
+      | `UnsupportedOperationFault of unsupported_operation_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_snapshot_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_cluster_snapshots_message ->
+    ( ( snapshot_message Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `ClusterNotFoundFault of cluster_not_found_fault
+         | `ClusterSnapshotNotFoundFault of cluster_snapshot_not_found_fault
+         | `InvalidTagFault of invalid_tag_fault
+         | `UnsupportedOperationFault of unsupported_operation_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (snapshot_message, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SnapshotAvailable] waiter: polls {!module-DescribeClusterSnapshots}, waiting between 15 \
+     s and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

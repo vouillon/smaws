@@ -3405,6 +3405,39 @@ module ListAWSServiceAccessForOrganization : sig
       | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_aws_service_access_for_organization_request,
+      list_aws_service_access_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_aws_service_access_for_organization_request ->
+    ( list_aws_service_access_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of the Amazon Web Services services that you enabled to integrate with your \
@@ -3463,6 +3496,35 @@ module ListAccounts : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_accounts_request,
+      list_accounts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_accounts_request ->
+    ( list_accounts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all the accounts in the organization. To request only the accounts in a specified root or \
@@ -3527,6 +3589,37 @@ module ListAccountsForParent : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_accounts_for_parent_request,
+      list_accounts_for_parent_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ParentNotFoundException of parent_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_accounts_for_parent_request ->
+    ( list_accounts_for_parent_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ParentNotFoundException of parent_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the accounts in an organization that are contained by the specified target root or \
@@ -3602,6 +3695,44 @@ module ListAccountsWithInvalidEffectivePolicy : sig
       | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_accounts_with_invalid_effective_policy_request,
+      list_accounts_with_invalid_effective_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `EffectivePolicyNotFoundException of effective_policy_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_accounts_with_invalid_effective_policy_request ->
+    ( list_accounts_with_invalid_effective_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `EffectivePolicyNotFoundException of effective_policy_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_accounts_with_invalid_effective_policy_response -> accounts
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all the accounts in an organization that have invalid effective policies. An {i invalid \
@@ -3662,6 +3793,37 @@ module ListChildren : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_children_request,
+      list_children_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ParentNotFoundException of parent_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_children_request ->
+    ( list_children_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ParentNotFoundException of parent_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all of the organizational units (OUs) or accounts that are contained in the specified \
@@ -3727,6 +3889,37 @@ module ListCreateAccountStatus : sig
       | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_create_account_status_request,
+      list_create_account_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_create_account_status_request ->
+    ( list_create_account_status_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the account creation requests that match the specified status that is currently being \
@@ -3795,6 +3988,42 @@ module ListDelegatedAdministrators : sig
       | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_delegated_administrators_request,
+      list_delegated_administrators_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_delegated_administrators_request ->
+    ( list_delegated_administrators_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_delegated_administrators_response -> delegated_administrators
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the Amazon Web Services accounts that are designated as delegated administrators in this \
@@ -3864,6 +4093,46 @@ module ListDelegatedServicesForAccount : sig
       | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_delegated_services_for_account_request,
+      list_delegated_services_for_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AccountNotRegisteredException of account_not_registered_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_delegated_services_for_account_request ->
+    ( list_delegated_services_for_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AccountNotRegisteredException of account_not_registered_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_delegated_services_for_account_response -> delegated_services
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List the Amazon Web Services services for which the specified account is a delegated \
@@ -3933,6 +4202,46 @@ module ListEffectivePolicyValidationErrors : sig
       | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_effective_policy_validation_errors_request,
+      list_effective_policy_validation_errors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `EffectivePolicyNotFoundException of effective_policy_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_effective_policy_validation_errors_request ->
+    ( list_effective_policy_validation_errors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AccountNotFoundException of account_not_found_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConstraintViolationException of constraint_violation_exception
+      | `EffectivePolicyNotFoundException of effective_policy_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_effective_policy_validation_errors_response -> effective_policy_validation_errors
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all the validation errors on an {{: \
@@ -3987,6 +4296,35 @@ module ListHandshakesForAccount : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_handshakes_for_account_request,
+      list_handshakes_for_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_handshakes_for_account_request ->
+    ( list_handshakes_for_account_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the recent handshakes that you have received.\n\n\
@@ -4051,6 +4389,37 @@ module ListHandshakesForOrganization : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_handshakes_for_organization_request,
+      list_handshakes_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_handshakes_for_organization_request ->
+    ( list_handshakes_for_organization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ConcurrentModificationException of concurrent_modification_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the recent handshakes that you have sent.\n\n\
@@ -4186,6 +4555,37 @@ module ListOrganizationalUnitsForParent : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_organizational_units_for_parent_request,
+      list_organizational_units_for_parent_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ParentNotFoundException of parent_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_organizational_units_for_parent_request ->
+    ( list_organizational_units_for_parent_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ParentNotFoundException of parent_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the organizational units (OUs) in a parent organizational unit or root.\n\n\
@@ -4316,6 +4716,37 @@ module ListParents : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_parents_request,
+      list_parents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ChildNotFoundException of child_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_parents_request ->
+    ( list_parents_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `ChildNotFoundException of child_not_found_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the root or organizational units (OUs) that serve as the immediate parent of the \
@@ -4381,6 +4812,37 @@ module ListPolicies : sig
       | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_policies_request,
+      list_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_policies_request ->
+    ( list_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves the list of all policies in an organization of a specified type.\n\n\
@@ -4448,6 +4910,39 @@ module ListPoliciesForTarget : sig
       | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_policies_for_target_request,
+      list_policies_for_target_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TargetNotFoundException of target_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_policies_for_target_request ->
+    ( list_policies_for_target_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TargetNotFoundException of target_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the policies that are directly attached to the specified target root, organizational unit \
@@ -4509,6 +5004,35 @@ module ListRoots : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_roots_request,
+      list_roots_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_roots_request ->
+    ( list_roots_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the roots that are defined in the current organization.\n\n\
@@ -4576,6 +5100,40 @@ module ListTagsForResource : sig
       | `TooManyRequestsException of too_many_requests_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TargetNotFoundException of target_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_request ->
+    ( list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `ServiceException of service_exception
+      | `TargetNotFoundException of target_not_found_exception
+      | `TooManyRequestsException of too_many_requests_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_for_resource_response -> tags
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists tags that are attached to the specified resource.\n\n\
@@ -4640,6 +5198,39 @@ module ListTargetsForPolicy : sig
       | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_targets_for_policy_request,
+      list_targets_for_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `PolicyNotFoundException of policy_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_targets_for_policy_request ->
+    ( list_targets_for_policy_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `AWSOrganizationsNotInUseException of aws_organizations_not_in_use_exception
+      | `InvalidInputException of invalid_input_exception
+      | `PolicyNotFoundException of policy_not_found_exception
+      | `ServiceException of service_exception
+      | `TooManyRequestsException of too_many_requests_exception
+      | `UnsupportedAPIEndpointException of unsupported_api_endpoint_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all the roots, organizational units (OUs), and accounts that the specified policy is \

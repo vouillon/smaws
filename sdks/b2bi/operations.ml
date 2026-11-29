@@ -763,6 +763,24 @@ module ListCapabilities = struct
 
   let request_with_metadata context (request : list_capabilities_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_capabilities_request) (output : list_capabilities_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_capabilities_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_capabilities_response) =
+    match Some output.capabilities with Some items -> items | None -> []
 end
 
 module ListPartnerships = struct
@@ -809,6 +827,24 @@ module ListPartnerships = struct
 
   let request_with_metadata context (request : list_partnerships_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_partnerships_request) (output : list_partnerships_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_partnerships_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_partnerships_response) =
+    match Some output.partnerships with Some items -> items | None -> []
 end
 
 module ListProfiles = struct
@@ -851,6 +887,23 @@ module ListProfiles = struct
 
   let request_with_metadata context (request : list_profiles_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_profiles_request) (output : list_profiles_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_profiles_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_profiles_response) =
+    match Some output.profiles with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -933,6 +986,24 @@ module ListTransformers = struct
 
   let request_with_metadata context (request : list_transformers_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_transformers_request) (output : list_transformers_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_transformers_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_transformers_response) =
+    match Some output.transformers with Some items -> items | None -> []
 end
 
 module StartTransformerJob = struct
@@ -1413,4 +1484,72 @@ module UpdateTransformer = struct
 
   let request_with_metadata context (request : update_transformer_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_get_transformer_job_response (x : get_transformer_job_response) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "message",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.message );
+        ( "outputFiles",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_s3_location_list v)
+            x.output_files );
+        ("status", jmespath_of_transformer_job_status x.status);
+      ]
+
+  and jmespath_of_s3_location_list (x : s3_location_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_s3_location v) x)
+
+  and jmespath_of_s3_location (x : s3_location) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("key", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.key);
+        ( "bucketName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.bucket_name );
+      ]
+
+  and jmespath_of_transformer_job_status (x : transformer_job_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | FAILED -> "failed"
+      | SUCCEEDED -> "succeeded"
+      | RUNNING -> "running"
+      | Unknown_value v -> v)
+
+  let transformer_job_succeeded =
+    {
+      Smaws_Lib.Waiter.name = "TransformerJobSucceeded";
+      operation = GetTransformerJob.operation;
+      to_jmespath = jmespath_of_get_transformer_job_response;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "status";
+                  expected = "succeeded";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "status";
+                  expected = "failed";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 10.;
+      max_delay = 120.;
+    }
+
+  let wait_until_transformer_job_succeeded context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait transformer_job_succeeded input
 end

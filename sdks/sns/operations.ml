@@ -1167,6 +1167,26 @@ module ListEndpointsByPlatformApplication = struct
 
   let request_with_metadata context (request : list_endpoints_by_platform_application_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_endpoints_by_platform_application_input)
+          (output : list_endpoints_by_platform_application_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_endpoints_by_platform_application_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_endpoints_by_platform_application_response) =
+    match output.endpoints with Some items -> items | None -> []
 end
 
 module ListOriginationNumbers = struct
@@ -1230,6 +1250,26 @@ module ListOriginationNumbers = struct
 
   let request_with_metadata context (request : list_origination_numbers_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_origination_numbers_request)
+          (output : list_origination_numbers_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_origination_numbers_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_origination_numbers_result) =
+    match output.phone_numbers with Some items -> items | None -> []
 end
 
 module ListPhoneNumbersOptedOut = struct
@@ -1285,6 +1325,26 @@ module ListPhoneNumbersOptedOut = struct
 
   let request_with_metadata context (request : list_phone_numbers_opted_out_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_phone_numbers_opted_out_input)
+          (output : list_phone_numbers_opted_out_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { next_token = Some token });
+    }
+
+  let pages context (input : list_phone_numbers_opted_out_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_phone_numbers_opted_out_response) =
+    match output.phone_numbers with Some items -> items | None -> []
 end
 
 module ListPlatformApplications = struct
@@ -1332,6 +1392,26 @@ module ListPlatformApplications = struct
 
   let request_with_metadata context (request : list_platform_applications_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_platform_applications_input)
+          (output : list_platform_applications_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { next_token = Some token });
+    }
+
+  let pages context (input : list_platform_applications_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_platform_applications_response) =
+    match output.platform_applications with Some items -> items | None -> []
 end
 
 module ListSMSSandboxPhoneNumbers = struct
@@ -1395,6 +1475,26 @@ module ListSMSSandboxPhoneNumbers = struct
 
   let request_with_metadata context (request : list_sms_sandbox_phone_numbers_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_sms_sandbox_phone_numbers_input)
+          (output : list_sms_sandbox_phone_numbers_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_sms_sandbox_phone_numbers_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_sms_sandbox_phone_numbers_result) =
+    match Some output.phone_numbers with Some items -> items | None -> []
 end
 
 module ListSubscriptions = struct
@@ -1442,6 +1542,24 @@ module ListSubscriptions = struct
 
   let request_with_metadata context (request : list_subscriptions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_subscriptions_input) (output : list_subscriptions_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { next_token = Some token });
+    }
+
+  let pages context (input : list_subscriptions_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_subscriptions_response) =
+    match output.subscriptions with Some items -> items | None -> []
 end
 
 module ListSubscriptionsByTopic = struct
@@ -1497,6 +1615,26 @@ module ListSubscriptionsByTopic = struct
 
   let request_with_metadata context (request : list_subscriptions_by_topic_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_subscriptions_by_topic_input)
+          (output : list_subscriptions_by_topic_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_subscriptions_by_topic_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_subscriptions_by_topic_response) =
+    match output.subscriptions with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -1606,6 +1744,23 @@ module ListTopics = struct
 
   let request_with_metadata context (request : list_topics_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_topics_input) (output : list_topics_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { next_token = Some token });
+    }
+
+  let pages context (input : list_topics_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_topics_response) =
+    match output.topics with Some items -> items | None -> []
 end
 
 module OptInPhoneNumber = struct

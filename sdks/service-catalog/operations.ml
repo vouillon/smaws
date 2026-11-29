@@ -1152,6 +1152,23 @@ module DescribePortfolioShares = struct
 
   let request_with_metadata context (request : describe_portfolio_shares_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_portfolio_shares_input)
+          (output : describe_portfolio_shares_output)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : describe_portfolio_shares_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeProduct = struct
@@ -1936,6 +1953,23 @@ module GetProvisionedProductOutputs = struct
 
   let request_with_metadata context (request : get_provisioned_product_outputs_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_provisioned_product_outputs_input)
+          (output : get_provisioned_product_outputs_output)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : get_provisioned_product_outputs_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ImportAsProvisionedProduct = struct
@@ -2014,6 +2048,23 @@ module ListAcceptedPortfolioShares = struct
 
   let request_with_metadata context (request : list_accepted_portfolio_shares_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_accepted_portfolio_shares_input)
+          (output : list_accepted_portfolio_shares_output)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_accepted_portfolio_shares_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListBudgetsForResource = struct
@@ -2049,6 +2100,23 @@ module ListBudgetsForResource = struct
 
   let request_with_metadata context (request : list_budgets_for_resource_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_budgets_for_resource_input)
+          (output : list_budgets_for_resource_output)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_budgets_for_resource_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListConstraintsForPortfolio = struct
@@ -2084,6 +2152,23 @@ module ListConstraintsForPortfolio = struct
 
   let request_with_metadata context (request : list_constraints_for_portfolio_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_constraints_for_portfolio_input)
+          (output : list_constraints_for_portfolio_output)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_constraints_for_portfolio_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListLaunchPaths = struct
@@ -2118,6 +2203,21 @@ module ListLaunchPaths = struct
 
   let request_with_metadata context (request : list_launch_paths_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_launch_paths_input) (output : list_launch_paths_output) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_launch_paths_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListOrganizationPortfolioAccess = struct
@@ -2158,6 +2258,23 @@ module ListOrganizationPortfolioAccess = struct
 
   let request_with_metadata context (request : list_organization_portfolio_access_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_organization_portfolio_access_input)
+          (output : list_organization_portfolio_access_output)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_organization_portfolio_access_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListPortfolioAccess = struct
@@ -2193,6 +2310,21 @@ module ListPortfolioAccess = struct
 
   let request_with_metadata context (request : list_portfolio_access_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_portfolio_access_input) (output : list_portfolio_access_output) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_portfolio_access_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListPortfolios = struct
@@ -2223,6 +2355,20 @@ module ListPortfolios = struct
 
   let request_with_metadata context (request : list_portfolios_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_portfolios_input) (output : list_portfolios_output) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_portfolios_input) = Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListPortfoliosForProduct = struct
@@ -2258,6 +2404,23 @@ module ListPortfoliosForProduct = struct
 
   let request_with_metadata context (request : list_portfolios_for_product_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_portfolios_for_product_input)
+          (output : list_portfolios_for_product_output)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_portfolios_for_product_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListPrincipalsForPortfolio = struct
@@ -2293,6 +2456,23 @@ module ListPrincipalsForPortfolio = struct
 
   let request_with_metadata context (request : list_principals_for_portfolio_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_principals_for_portfolio_input)
+          (output : list_principals_for_portfolio_output)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_principals_for_portfolio_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListProvisionedProductPlans = struct
@@ -2400,6 +2580,23 @@ module ListProvisioningArtifactsForServiceAction = struct
   let request_with_metadata context (request : list_provisioning_artifacts_for_service_action_input)
       =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_provisioning_artifacts_for_service_action_input)
+          (output : list_provisioning_artifacts_for_service_action_output)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_provisioning_artifacts_for_service_action_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListRecordHistory = struct
@@ -2471,6 +2668,23 @@ module ListResourcesForTagOption = struct
 
   let request_with_metadata context (request : list_resources_for_tag_option_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_resources_for_tag_option_input)
+          (output : list_resources_for_tag_option_output)
+        ->
+          match output.page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_resources_for_tag_option_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListServiceActions = struct
@@ -2502,6 +2716,21 @@ module ListServiceActions = struct
 
   let request_with_metadata context (request : list_service_actions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_service_actions_input) (output : list_service_actions_output) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_service_actions_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListServiceActionsForProvisioningArtifact = struct
@@ -2539,6 +2768,23 @@ module ListServiceActionsForProvisioningArtifact = struct
   let request_with_metadata context (request : list_service_actions_for_provisioning_artifact_input)
       =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_service_actions_for_provisioning_artifact_input)
+          (output : list_service_actions_for_provisioning_artifact_output)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_service_actions_for_provisioning_artifact_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListStackInstancesForProvisionedProduct = struct
@@ -2610,6 +2856,21 @@ module ListTagOptions = struct
 
   let request_with_metadata context (request : list_tag_options_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tag_options_input) (output : list_tag_options_output) ->
+          match output.page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : list_tag_options_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module NotifyProvisionProductEngineWorkflowResult = struct
@@ -2862,6 +3123,20 @@ module SearchProducts = struct
 
   let request_with_metadata context (request : search_products_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : search_products_input) (output : search_products_output) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : search_products_input) = Smaws_Lib.Direct.pages context paginator input
 end
 
 module SearchProductsAsAdmin = struct
@@ -2897,6 +3172,21 @@ module SearchProductsAsAdmin = struct
 
   let request_with_metadata context (request : search_products_as_admin_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : search_products_as_admin_input) (output : search_products_as_admin_output) ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : search_products_as_admin_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module SearchProvisionedProducts = struct
@@ -2928,6 +3218,23 @@ module SearchProvisionedProducts = struct
 
   let request_with_metadata context (request : search_provisioned_products_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : search_provisioned_products_input)
+          (output : search_provisioned_products_output)
+        ->
+          match output.next_page_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.page_token = Some token -> None
+          | Some token -> Some { input with page_token = Some token });
+    }
+
+  let pages context (input : search_provisioned_products_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module TerminateProvisionedProduct = struct

@@ -3415,6 +3415,29 @@ module ListContributorInsights : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_contributor_insights_input,
+      list_contributor_insights_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_contributor_insights_input ->
+    ( list_contributor_insights_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of ContributorInsightsSummary for a table and all its global secondary indexes."]
@@ -3453,6 +3476,29 @@ module ListExports : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_exports_input,
+      list_exports_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_exports_input ->
+    ( list_exports_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists completed exports within the past 90 days, in reverse alphanumeric order of \
@@ -3535,6 +3581,27 @@ module ListImports : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_imports_input,
+      list_imports_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_imports_input ->
+    ( list_imports_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `LimitExceededException of limit_exceeded_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists completed imports within the past 90 days."]
 
@@ -3572,6 +3639,32 @@ module ListTables : sig
       | `InvalidEndpointException of invalid_endpoint_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tables_input,
+      list_tables_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidEndpointException of invalid_endpoint_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tables_input ->
+    ( list_tables_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidEndpointException of invalid_endpoint_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tables_output -> table_name_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns an array of table names associated with the current account and endpoint. The output \
@@ -3832,6 +3925,40 @@ module Query : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( query_input,
+      query_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidEndpointException of invalid_endpoint_exception
+      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+      | `RequestLimitExceeded of request_limit_exceeded
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    query_input ->
+    ( query_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidEndpointException of invalid_endpoint_exception
+      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+      | `RequestLimitExceeded of request_limit_exceeded
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : query_output -> item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "You must provide the name of the partition key attribute and a single value for that attribute. \
@@ -4069,6 +4196,39 @@ module Scan : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( scan_input,
+      scan_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidEndpointException of invalid_endpoint_exception
+      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+      | `RequestLimitExceeded of request_limit_exceeded
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    scan_input ->
+    ( scan_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidEndpointException of invalid_endpoint_exception
+      | `ProvisionedThroughputExceededException of provisioned_throughput_exceeded_exception
+      | `RequestLimitExceeded of request_limit_exceeded
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : scan_output -> item_list [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "The {!module-Scan} operation returns one or more items and item attributes by accessing every \
@@ -4886,7 +5046,6 @@ module UpdateTableReplicaAutoScaling : sig
 end
 [@@ocaml.doc "Updates auto scaling settings on your global tables at once."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTimeToLive : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4955,6 +5114,174 @@ end
   \ For more information, see {{: \
    https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html }Time To Live} in the \
    Amazon DynamoDB Developer Guide."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val contributor_insights_enabled :
+    ( describe_contributor_insights_input,
+      describe_contributor_insights_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_contributor_insights_enabled :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_contributor_insights_input ->
+    ( ( describe_contributor_insights_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerError of internal_server_error
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_contributor_insights_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ContributorInsightsEnabled] waiter: polls {!module-DescribeContributorInsights}, waiting \
+     between 20 s and 120 s in between."]
+
+  val export_completed :
+    ( describe_export_input,
+      describe_export_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExportNotFoundException of export_not_found_exception
+      | `InternalServerError of internal_server_error
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_export_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_export_input ->
+    ( ( describe_export_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `ExportNotFoundException of export_not_found_exception
+         | `InternalServerError of internal_server_error
+         | `LimitExceededException of limit_exceeded_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_export_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ExportCompleted] waiter: polls {!module-DescribeExport}, waiting between 20 s and 120 s \
+     in between."]
+
+  val import_completed :
+    ( describe_import_input,
+      describe_import_output,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ImportNotFoundException of import_not_found_exception ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_import_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_import_input ->
+    ( ( describe_import_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `ImportNotFoundException of import_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_import_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ImportCompleted] waiter: polls {!module-DescribeImport}, waiting between 20 s and 120 s \
+     in between."]
+
+  val kinesis_streaming_destination_active :
+    ( describe_kinesis_streaming_destination_input,
+      describe_kinesis_streaming_destination_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidEndpointException of invalid_endpoint_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_kinesis_streaming_destination_active :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_kinesis_streaming_destination_input ->
+    ( ( describe_kinesis_streaming_destination_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerError of internal_server_error
+         | `InvalidEndpointException of invalid_endpoint_exception
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_kinesis_streaming_destination_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [KinesisStreamingDestinationActive] waiter: polls \
+     {!module-DescribeKinesisStreamingDestination}, waiting between 20 s and 120 s in between."]
+
+  val table_exists :
+    ( describe_table_input,
+      describe_table_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidEndpointException of invalid_endpoint_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_table_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_table_input ->
+    ( ( describe_table_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerError of internal_server_error
+         | `InvalidEndpointException of invalid_endpoint_exception
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_table_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [TableExists] waiter: polls {!module-DescribeTable}, waiting between 20 s and 120 s in \
+     between."]
+
+  val table_not_exists :
+    ( describe_table_input,
+      describe_table_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidEndpointException of invalid_endpoint_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_table_not_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_table_input ->
+    ( ( describe_table_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerError of internal_server_error
+         | `InvalidEndpointException of invalid_endpoint_exception
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_table_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [TableNotExists] waiter: polls {!module-DescribeTable}, waiting between 20 s and 120 s in \
+     between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

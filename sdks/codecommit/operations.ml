@@ -1926,6 +1926,21 @@ module DescribeMergeConflicts = struct
 
   let request_with_metadata context (request : describe_merge_conflicts_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_merge_conflicts_input) (output : describe_merge_conflicts_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_merge_conflicts_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribePullRequestEvents = struct
@@ -2011,6 +2026,23 @@ module DescribePullRequestEvents = struct
 
   let request_with_metadata context (request : describe_pull_request_events_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_pull_request_events_input)
+          (output : describe_pull_request_events_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_pull_request_events_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DisassociateApprovalRuleTemplateFromRepository = struct
@@ -2483,6 +2515,21 @@ module GetCommentReactions = struct
 
   let request_with_metadata context (request : get_comment_reactions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_comment_reactions_input) (output : get_comment_reactions_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_comment_reactions_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetCommentsForComparedCommit = struct
@@ -2568,6 +2615,23 @@ module GetCommentsForComparedCommit = struct
 
   let request_with_metadata context (request : get_comments_for_compared_commit_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_comments_for_compared_commit_input)
+          (output : get_comments_for_compared_commit_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_comments_for_compared_commit_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetCommentsForPullRequest = struct
@@ -2672,6 +2736,23 @@ module GetCommentsForPullRequest = struct
 
   let request_with_metadata context (request : get_comments_for_pull_request_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_comments_for_pull_request_input)
+          (output : get_comments_for_pull_request_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_comments_for_pull_request_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetCommit = struct
@@ -2841,6 +2922,20 @@ module GetDifferences = struct
 
   let request_with_metadata context (request : get_differences_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_differences_input) (output : get_differences_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_differences_input) = Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetFile = struct
@@ -3216,6 +3311,21 @@ module GetMergeConflicts = struct
 
   let request_with_metadata context (request : get_merge_conflicts_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_merge_conflicts_input) (output : get_merge_conflicts_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_merge_conflicts_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetMergeOptions = struct
@@ -3682,6 +3792,23 @@ module ListApprovalRuleTemplates = struct
 
   let request_with_metadata context (request : list_approval_rule_templates_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_approval_rule_templates_input)
+          (output : list_approval_rule_templates_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_approval_rule_templates_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListAssociatedApprovalRuleTemplatesForRepository = struct
@@ -3760,6 +3887,23 @@ module ListAssociatedApprovalRuleTemplatesForRepository = struct
   let request_with_metadata context
       (request : list_associated_approval_rule_templates_for_repository_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_associated_approval_rule_templates_for_repository_input)
+          (output : list_associated_approval_rule_templates_for_repository_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_associated_approval_rule_templates_for_repository_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListBranches = struct
@@ -3828,6 +3972,23 @@ module ListBranches = struct
 
   let request_with_metadata context (request : list_branches_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_branches_input) (output : list_branches_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_branches_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_branches_output) =
+    match output.branches with Some items -> items | None -> []
 end
 
 module ListFileCommitHistory = struct
@@ -3917,6 +4078,23 @@ module ListFileCommitHistory = struct
 
   let request_with_metadata context (request : list_file_commit_history_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_file_commit_history_request)
+          (output : list_file_commit_history_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_file_commit_history_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListPullRequests = struct
@@ -4003,6 +4181,21 @@ module ListPullRequests = struct
 
   let request_with_metadata context (request : list_pull_requests_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_pull_requests_input) (output : list_pull_requests_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_pull_requests_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListRepositories = struct
@@ -4040,6 +4233,24 @@ module ListRepositories = struct
 
   let request_with_metadata context (request : list_repositories_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_repositories_input) (output : list_repositories_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_repositories_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_repositories_output) =
+    match output.repositories with Some items -> items | None -> []
 end
 
 module ListRepositoriesForApprovalRuleTemplate = struct
@@ -4115,6 +4326,23 @@ module ListRepositoriesForApprovalRuleTemplate = struct
 
   let request_with_metadata context (request : list_repositories_for_approval_rule_template_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_repositories_for_approval_rule_template_input)
+          (output : list_repositories_for_approval_rule_template_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_repositories_for_approval_rule_template_input) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListTagsForResource = struct

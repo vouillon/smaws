@@ -1737,6 +1737,35 @@ module ListStreamConsumers : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_stream_consumers_input,
+      list_stream_consumers_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_stream_consumers_input ->
+    ( list_stream_consumers_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceInUseException of resource_in_use_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the consumers registered to receive data from a stream using enhanced fan-out, and \
@@ -1781,6 +1810,31 @@ module ListStreams : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_streams_input,
+      list_streams_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_streams_input ->
+    ( list_streams_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ExpiredNextTokenException of expired_next_token_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists your Kinesis data streams.\n\n\
@@ -3105,7 +3159,6 @@ end
    [MinimumThroughputBillingCommitment] enabled, you can specify the warm throughput in MiB per \
    second that your stream can support in writes."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateStreamWarmThroughput : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3186,6 +3239,72 @@ end
    limit, the shard limit for this API, or your overall shard limit, use the {{: \
    https://console.aws.amazon.com/support/v1#/case/create?issueType=service-limit-increase&limitType=service-code-kinesis \
    }limits form}."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val stream_exists :
+    ( describe_stream_input,
+      describe_stream_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_stream_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_stream_input ->
+    ( ( describe_stream_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InvalidArgumentException of invalid_argument_exception
+         | `LimitExceededException of limit_exceeded_exception
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_stream_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [StreamExists] waiter: polls {!module-DescribeStream}, waiting between 10 s and 120 s in \
+     between."]
+
+  val stream_not_exists :
+    ( describe_stream_input,
+      describe_stream_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InvalidArgumentException of invalid_argument_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_stream_not_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_stream_input ->
+    ( ( describe_stream_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InvalidArgumentException of invalid_argument_exception
+         | `LimitExceededException of limit_exceeded_exception
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_stream_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [StreamNotExists] waiter: polls {!module-DescribeStream}, waiting between 10 s and 120 s \
+     in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

@@ -908,6 +908,25 @@ module DescribeAccountLimits : sig
     ( describe_account_limits_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_account_limits_input,
+      describe_account_limits_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_account_limits_input ->
+    (describe_account_limits_output, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_account_limits_output -> limits
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the current Elastic Load Balancing resource limits for your Amazon Web Services \
@@ -1018,6 +1037,30 @@ module DescribeListenerCertificates : sig
       | `ListenerNotFoundException of listener_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_listener_certificates_input,
+      describe_listener_certificates_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ListenerNotFoundException of listener_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_listener_certificates_input ->
+    ( describe_listener_certificates_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ListenerNotFoundException of listener_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_listener_certificates_output -> certificate_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the default certificate and the certificate list for the specified HTTPS or TLS \
@@ -1069,6 +1112,34 @@ module DescribeListeners : sig
       | `UnsupportedProtocolException of unsupported_protocol_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_listeners_input,
+      describe_listeners_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ListenerNotFoundException of listener_not_found_exception
+      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_listeners_input ->
+    ( describe_listeners_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ListenerNotFoundException of listener_not_found_exception
+      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_listeners_output -> listeners
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified listeners or the listeners for the specified Application Load Balancer, \
@@ -1149,6 +1220,30 @@ module DescribeLoadBalancers : sig
       | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_load_balancers_input,
+      describe_load_balancers_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_load_balancers_input ->
+    ( describe_load_balancers_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_load_balancers_output -> load_balancers
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified load balancers or all of your load balancers."]
 
@@ -1190,6 +1285,34 @@ module DescribeRules : sig
       | `UnsupportedProtocolException of unsupported_protocol_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_rules_input,
+      describe_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ListenerNotFoundException of listener_not_found_exception
+      | `RuleNotFoundException of rule_not_found_exception
+      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_rules_input ->
+    ( describe_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ListenerNotFoundException of listener_not_found_exception
+      | `RuleNotFoundException of rule_not_found_exception
+      | `UnsupportedProtocolException of unsupported_protocol_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_rules_output -> rules
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified rules or the rules for the specified listener. You must specify either \
@@ -1363,6 +1486,32 @@ module DescribeTargetGroups : sig
       | `TargetGroupNotFoundException of target_group_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_target_groups_input,
+      describe_target_groups_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_target_groups_input ->
+    ( describe_target_groups_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `LoadBalancerNotFoundException of load_balancer_not_found_exception
+      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_target_groups_output -> target_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified target groups or all of your target groups. By default, all target \
@@ -1441,6 +1590,30 @@ module DescribeTrustStoreAssociations : sig
       | `TrustStoreNotFoundException of trust_store_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_trust_store_associations_input,
+      describe_trust_store_associations_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_trust_store_associations_input ->
+    ( describe_trust_store_associations_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_trust_store_associations_output -> trust_store_associations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes all resources associated with the specified trust store."]
 
@@ -1478,6 +1651,32 @@ module DescribeTrustStoreRevocations : sig
       | `TrustStoreNotFoundException of trust_store_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_trust_store_revocations_input,
+      describe_trust_store_revocations_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `RevocationIdNotFoundException of revocation_id_not_found_exception
+      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_trust_store_revocations_input ->
+    ( describe_trust_store_revocations_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `RevocationIdNotFoundException of revocation_id_not_found_exception
+      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_trust_store_revocations_output -> describe_trust_store_revocation_response
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the revocation files in use by the specified trust store or revocation files."]
@@ -1512,6 +1711,30 @@ module DescribeTrustStores : sig
       | `TrustStoreNotFoundException of trust_store_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_trust_stores_input,
+      describe_trust_stores_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_trust_stores_input ->
+    ( describe_trust_stores_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `TrustStoreNotFoundException of trust_store_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_trust_stores_output -> trust_stores
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes all trust stores for the specified account."]
 
@@ -2501,3 +2724,136 @@ end
   "Enables the Availability Zones for the specified public subnets for the specified Application \
    Load Balancer, Network Load Balancer or Gateway Load Balancer. The specified subnets replace \
    the previously enabled subnets."]
+
+module Waiters : sig
+  val load_balancer_available :
+    ( describe_load_balancers_input,
+      describe_load_balancers_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_load_balancer_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_load_balancers_input ->
+    ( ( describe_load_balancers_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_load_balancers_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [LoadBalancerAvailable] waiter: polls {!module-DescribeLoadBalancers}, waiting between 15 \
+     s and 120 s in between."]
+
+  val load_balancer_exists :
+    ( describe_load_balancers_input,
+      describe_load_balancers_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_load_balancer_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_load_balancers_input ->
+    ( ( describe_load_balancers_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_load_balancers_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [LoadBalancerExists] waiter: polls {!module-DescribeLoadBalancers}, waiting between 15 s \
+     and 120 s in between."]
+
+  val load_balancers_deleted :
+    ( describe_load_balancers_input,
+      describe_load_balancers_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `LoadBalancerNotFoundException of load_balancer_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_load_balancers_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_load_balancers_input ->
+    ( ( describe_load_balancers_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `LoadBalancerNotFoundException of load_balancer_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_load_balancers_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [LoadBalancersDeleted] waiter: polls {!module-DescribeLoadBalancers}, waiting between 15 \
+     s and 120 s in between."]
+
+  val target_deregistered :
+    ( describe_target_health_input,
+      describe_target_health_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `HealthUnavailableException of health_unavailable_exception
+      | `InvalidTargetException of invalid_target_exception
+      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_target_deregistered :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_target_health_input ->
+    ( ( describe_target_health_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `HealthUnavailableException of health_unavailable_exception
+         | `InvalidTargetException of invalid_target_exception
+         | `TargetGroupNotFoundException of target_group_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_target_health_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [TargetDeregistered] waiter: polls {!module-DescribeTargetHealth}, waiting between 15 s \
+     and 120 s in between."]
+
+  val target_in_service :
+    ( describe_target_health_input,
+      describe_target_health_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `HealthUnavailableException of health_unavailable_exception
+      | `InvalidTargetException of invalid_target_exception
+      | `TargetGroupNotFoundException of target_group_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_target_in_service :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_target_health_input ->
+    ( ( describe_target_health_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `HealthUnavailableException of health_unavailable_exception
+         | `InvalidTargetException of invalid_target_exception
+         | `TargetGroupNotFoundException of target_group_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_target_health_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [TargetInService] waiter: polls {!module-DescribeTargetHealth}, waiting between 15 s and \
+     120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]

@@ -2352,6 +2352,24 @@ module ListComponentOutputs = struct
 
   let request_with_metadata context (request : list_component_outputs_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_component_outputs_input) (output : list_component_outputs_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_component_outputs_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_component_outputs_output) =
+    match Some output.outputs with Some items -> items | None -> []
 end
 
 module ListComponentProvisionedResources = struct
@@ -2399,6 +2417,26 @@ module ListComponentProvisionedResources = struct
 
   let request_with_metadata context (request : list_component_provisioned_resources_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_component_provisioned_resources_input)
+          (output : list_component_provisioned_resources_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_component_provisioned_resources_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_component_provisioned_resources_output) =
+    match Some output.provisioned_resources with Some items -> items | None -> []
 end
 
 module ListComponents = struct
@@ -2441,6 +2479,23 @@ module ListComponents = struct
 
   let request_with_metadata context (request : list_components_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_components_input) (output : list_components_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_components_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_components_output) =
+    match Some output.components with Some items -> items | None -> []
 end
 
 module ListDeployments = struct
@@ -2487,6 +2542,24 @@ module ListDeployments = struct
 
   let request_with_metadata context (request : list_deployments_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_deployments_input) (output : list_deployments_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_deployments_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_deployments_output) =
+    match Some output.deployments with Some items -> items | None -> []
 end
 
 module ListEnvironmentAccountConnections = struct
@@ -2530,6 +2603,26 @@ module ListEnvironmentAccountConnections = struct
 
   let request_with_metadata context (request : list_environment_account_connections_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environment_account_connections_input)
+          (output : list_environment_account_connections_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environment_account_connections_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_environment_account_connections_output) =
+    match Some output.environment_account_connections with Some items -> items | None -> []
 end
 
 module ListEnvironmentOutputs = struct
@@ -2576,6 +2669,24 @@ module ListEnvironmentOutputs = struct
 
   let request_with_metadata context (request : list_environment_outputs_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environment_outputs_input) (output : list_environment_outputs_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environment_outputs_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_environment_outputs_output) =
+    match Some output.outputs with Some items -> items | None -> []
 end
 
 module ListEnvironmentProvisionedResources = struct
@@ -2623,6 +2734,26 @@ module ListEnvironmentProvisionedResources = struct
 
   let request_with_metadata context (request : list_environment_provisioned_resources_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environment_provisioned_resources_input)
+          (output : list_environment_provisioned_resources_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environment_provisioned_resources_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_environment_provisioned_resources_output) =
+    match Some output.provisioned_resources with Some items -> items | None -> []
 end
 
 module ListEnvironmentTemplateVersions = struct
@@ -2669,6 +2800,26 @@ module ListEnvironmentTemplateVersions = struct
 
   let request_with_metadata context (request : list_environment_template_versions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environment_template_versions_input)
+          (output : list_environment_template_versions_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environment_template_versions_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_environment_template_versions_output) =
+    match Some output.template_versions with Some items -> items | None -> []
 end
 
 module ListEnvironmentTemplates = struct
@@ -2711,6 +2862,26 @@ module ListEnvironmentTemplates = struct
 
   let request_with_metadata context (request : list_environment_templates_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environment_templates_input)
+          (output : list_environment_templates_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environment_templates_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_environment_templates_output) =
+    match Some output.templates with Some items -> items | None -> []
 end
 
 module ListEnvironments = struct
@@ -2757,6 +2928,24 @@ module ListEnvironments = struct
 
   let request_with_metadata context (request : list_environments_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environments_input) (output : list_environments_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environments_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_environments_output) =
+    match Some output.environments with Some items -> items | None -> []
 end
 
 module ListRepositories = struct
@@ -2803,6 +2992,24 @@ module ListRepositories = struct
 
   let request_with_metadata context (request : list_repositories_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_repositories_input) (output : list_repositories_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_repositories_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_repositories_output) =
+    match Some output.repositories with Some items -> items | None -> []
 end
 
 module ListRepositorySyncDefinitions = struct
@@ -2845,6 +3052,26 @@ module ListRepositorySyncDefinitions = struct
 
   let request_with_metadata context (request : list_repository_sync_definitions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_repository_sync_definitions_input)
+          (output : list_repository_sync_definitions_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_repository_sync_definitions_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_repository_sync_definitions_output) =
+    match Some output.sync_definitions with Some items -> items | None -> []
 end
 
 module ListServiceInstanceOutputs = struct
@@ -2891,6 +3118,26 @@ module ListServiceInstanceOutputs = struct
 
   let request_with_metadata context (request : list_service_instance_outputs_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_service_instance_outputs_input)
+          (output : list_service_instance_outputs_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_service_instance_outputs_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_service_instance_outputs_output) =
+    match Some output.outputs with Some items -> items | None -> []
 end
 
 module ListServiceInstanceProvisionedResources = struct
@@ -2938,6 +3185,26 @@ module ListServiceInstanceProvisionedResources = struct
 
   let request_with_metadata context (request : list_service_instance_provisioned_resources_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_service_instance_provisioned_resources_input)
+          (output : list_service_instance_provisioned_resources_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_service_instance_provisioned_resources_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_service_instance_provisioned_resources_output) =
+    match Some output.provisioned_resources with Some items -> items | None -> []
 end
 
 module ListServiceInstances = struct
@@ -2984,6 +3251,24 @@ module ListServiceInstances = struct
 
   let request_with_metadata context (request : list_service_instances_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_service_instances_input) (output : list_service_instances_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_service_instances_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_service_instances_output) =
+    match Some output.service_instances with Some items -> items | None -> []
 end
 
 module ListServicePipelineOutputs = struct
@@ -3030,6 +3315,26 @@ module ListServicePipelineOutputs = struct
 
   let request_with_metadata context (request : list_service_pipeline_outputs_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_service_pipeline_outputs_input)
+          (output : list_service_pipeline_outputs_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_service_pipeline_outputs_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_service_pipeline_outputs_output) =
+    match Some output.outputs with Some items -> items | None -> []
 end
 
 module ListServicePipelineProvisionedResources = struct
@@ -3077,6 +3382,26 @@ module ListServicePipelineProvisionedResources = struct
 
   let request_with_metadata context (request : list_service_pipeline_provisioned_resources_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_service_pipeline_provisioned_resources_input)
+          (output : list_service_pipeline_provisioned_resources_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_service_pipeline_provisioned_resources_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_service_pipeline_provisioned_resources_output) =
+    match Some output.provisioned_resources with Some items -> items | None -> []
 end
 
 module ListServiceTemplateVersions = struct
@@ -3123,6 +3448,26 @@ module ListServiceTemplateVersions = struct
 
   let request_with_metadata context (request : list_service_template_versions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_service_template_versions_input)
+          (output : list_service_template_versions_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_service_template_versions_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_service_template_versions_output) =
+    match Some output.template_versions with Some items -> items | None -> []
 end
 
 module ListServiceTemplates = struct
@@ -3165,6 +3510,24 @@ module ListServiceTemplates = struct
 
   let request_with_metadata context (request : list_service_templates_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_service_templates_input) (output : list_service_templates_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_service_templates_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_service_templates_output) =
+    match Some output.templates with Some items -> items | None -> []
 end
 
 module ListServices = struct
@@ -3206,6 +3569,23 @@ module ListServices = struct
 
   let request_with_metadata context (request : list_services_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_services_input) (output : list_services_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_services_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_services_output) =
+    match Some output.services with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -3252,6 +3632,24 @@ module ListTagsForResource = struct
 
   let request_with_metadata context (request : list_tags_for_resource_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tags_for_resource_input) (output : list_tags_for_resource_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_tags_for_resource_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tags_for_resource_output) =
+    match Some output.tags with Some items -> items | None -> []
 end
 
 module NotifyResourceDeploymentStatusChange = struct
@@ -4143,4 +4541,775 @@ module UpdateTemplateSyncConfig = struct
 
   let request_with_metadata context (request : update_template_sync_config_input) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_get_component_output (x : get_component_output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "component",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_component v) x.component );
+      ]
+
+  and jmespath_of_component (x : component) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "lastSucceededDeploymentId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.last_succeeded_deployment_id );
+        ( "lastAttemptedDeploymentId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.last_attempted_deployment_id );
+        ( "lastClientRequestToken",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.last_client_request_token );
+        ( "serviceSpec",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.service_spec
+        );
+        ( "deploymentStatusMessage",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.deployment_status_message );
+        ("deploymentStatus", jmespath_of_deployment_status x.deployment_status);
+        ( "lastDeploymentSucceededAt",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.last_deployment_succeeded_at );
+        ( "lastDeploymentAttemptedAt",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.last_deployment_attempted_at );
+        ("lastModifiedAt", Smaws_Lib.Waiter.Convert.of_timestamp x.last_modified_at);
+        ("createdAt", Smaws_Lib.Waiter.Convert.of_timestamp x.created_at);
+        ( "serviceInstanceName",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.service_instance_name );
+        ( "serviceName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.service_name
+        );
+        ("environmentName", Smaws_Lib.Jmespath.String x.environment_name);
+        ("arn", Smaws_Lib.Jmespath.String x.arn);
+        ( "description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ("name", Smaws_Lib.Jmespath.String x.name);
+      ]
+
+  and jmespath_of_deployment_status (x : deployment_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | IN_PROGRESS -> "IN_PROGRESS"
+      | FAILED -> "FAILED"
+      | SUCCEEDED -> "SUCCEEDED"
+      | DELETE_IN_PROGRESS -> "DELETE_IN_PROGRESS"
+      | DELETE_FAILED -> "DELETE_FAILED"
+      | DELETE_COMPLETE -> "DELETE_COMPLETE"
+      | CANCELLING -> "CANCELLING"
+      | CANCELLED -> "CANCELLED"
+      | Unknown_value v -> v)
+
+  and jmespath_of_get_environment_output (x : get_environment_output) =
+    Smaws_Lib.Jmespath.Object [ ("environment", jmespath_of_environment x.environment) ]
+
+  and jmespath_of_environment (x : environment) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "lastSucceededDeploymentId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.last_succeeded_deployment_id );
+        ( "lastAttemptedDeploymentId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.last_attempted_deployment_id );
+        ( "codebuildRoleArn",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.codebuild_role_arn );
+        ( "componentRoleArn",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.component_role_arn );
+        ( "provisioningRepository",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_repository_branch v)
+            x.provisioning_repository );
+        ( "provisioning",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_provisioning v) x.provisioning );
+        ("spec", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.spec);
+        ( "environmentAccountId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.environment_account_id );
+        ( "environmentAccountConnectionId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.environment_account_connection_id );
+        ( "protonServiceRoleArn",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.proton_service_role_arn );
+        ( "deploymentStatusMessage",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.deployment_status_message );
+        ("deploymentStatus", jmespath_of_deployment_status x.deployment_status);
+        ("templateMinorVersion", Smaws_Lib.Jmespath.String x.template_minor_version);
+        ("templateMajorVersion", Smaws_Lib.Jmespath.String x.template_major_version);
+        ("templateName", Smaws_Lib.Jmespath.String x.template_name);
+        ("arn", Smaws_Lib.Jmespath.String x.arn);
+        ( "lastDeploymentSucceededAt",
+          Smaws_Lib.Waiter.Convert.of_timestamp x.last_deployment_succeeded_at );
+        ( "lastDeploymentAttemptedAt",
+          Smaws_Lib.Waiter.Convert.of_timestamp x.last_deployment_attempted_at );
+        ("createdAt", Smaws_Lib.Waiter.Convert.of_timestamp x.created_at);
+        ( "description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ("name", Smaws_Lib.Jmespath.String x.name);
+      ]
+
+  and jmespath_of_repository_branch (x : repository_branch) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("branch", Smaws_Lib.Jmespath.String x.branch);
+        ("name", Smaws_Lib.Jmespath.String x.name);
+        ("provider", jmespath_of_repository_provider x.provider);
+        ("arn", Smaws_Lib.Jmespath.String x.arn);
+      ]
+
+  and jmespath_of_repository_provider (x : repository_provider) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | GITHUB -> "GITHUB"
+      | GITHUB_ENTERPRISE -> "GITHUB_ENTERPRISE"
+      | BITBUCKET -> "BITBUCKET"
+      | Unknown_value v -> v)
+
+  and jmespath_of_provisioning (x : provisioning) =
+    Smaws_Lib.Jmespath.String
+      (match x with CUSTOMER_MANAGED -> "CUSTOMER_MANAGED" | Unknown_value v -> v)
+
+  and jmespath_of_get_environment_template_version_output
+      (x : get_environment_template_version_output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "environmentTemplateVersion",
+          jmespath_of_environment_template_version x.environment_template_version );
+      ]
+
+  and jmespath_of_environment_template_version (x : environment_template_version) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "schema",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.schema );
+        ("lastModifiedAt", Smaws_Lib.Waiter.Convert.of_timestamp x.last_modified_at);
+        ("createdAt", Smaws_Lib.Waiter.Convert.of_timestamp x.created_at);
+        ("arn", Smaws_Lib.Jmespath.String x.arn);
+        ( "description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ( "statusMessage",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_message
+        );
+        ("status", jmespath_of_template_version_status x.status);
+        ( "recommendedMinorVersion",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.recommended_minor_version );
+        ("minorVersion", Smaws_Lib.Jmespath.String x.minor_version);
+        ("majorVersion", Smaws_Lib.Jmespath.String x.major_version);
+        ("templateName", Smaws_Lib.Jmespath.String x.template_name);
+      ]
+
+  and jmespath_of_template_version_status (x : template_version_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | REGISTRATION_IN_PROGRESS -> "REGISTRATION_IN_PROGRESS"
+      | REGISTRATION_FAILED -> "REGISTRATION_FAILED"
+      | DRAFT -> "DRAFT"
+      | PUBLISHED -> "PUBLISHED"
+      | Unknown_value v -> v)
+
+  and jmespath_of_get_service_output (x : get_service_output) =
+    Smaws_Lib.Jmespath.Object
+      [ ("service", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_service v) x.service) ]
+
+  and jmespath_of_service (x : service) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "branchName",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.branch_name );
+        ( "repositoryId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.repository_id
+        );
+        ( "repositoryConnectionArn",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.repository_connection_arn );
+        ( "pipeline",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_service_pipeline v) x.pipeline );
+        ("spec", Smaws_Lib.Jmespath.String x.spec);
+        ( "statusMessage",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_message
+        );
+        ("status", jmespath_of_service_status x.status);
+        ("lastModifiedAt", Smaws_Lib.Waiter.Convert.of_timestamp x.last_modified_at);
+        ("createdAt", Smaws_Lib.Waiter.Convert.of_timestamp x.created_at);
+        ("templateName", Smaws_Lib.Jmespath.String x.template_name);
+        ("arn", Smaws_Lib.Jmespath.String x.arn);
+        ( "description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ("name", Smaws_Lib.Jmespath.String x.name);
+      ]
+
+  and jmespath_of_service_pipeline (x : service_pipeline) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "lastSucceededDeploymentId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.last_succeeded_deployment_id );
+        ( "lastAttemptedDeploymentId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.last_attempted_deployment_id );
+        ("spec", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.spec);
+        ( "deploymentStatusMessage",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.deployment_status_message );
+        ("deploymentStatus", jmespath_of_deployment_status x.deployment_status);
+        ("templateMinorVersion", Smaws_Lib.Jmespath.String x.template_minor_version);
+        ("templateMajorVersion", Smaws_Lib.Jmespath.String x.template_major_version);
+        ("templateName", Smaws_Lib.Jmespath.String x.template_name);
+        ( "lastDeploymentSucceededAt",
+          Smaws_Lib.Waiter.Convert.of_timestamp x.last_deployment_succeeded_at );
+        ( "lastDeploymentAttemptedAt",
+          Smaws_Lib.Waiter.Convert.of_timestamp x.last_deployment_attempted_at );
+        ("createdAt", Smaws_Lib.Waiter.Convert.of_timestamp x.created_at);
+        ("arn", Smaws_Lib.Jmespath.String x.arn);
+      ]
+
+  and jmespath_of_service_status (x : service_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | CREATE_IN_PROGRESS -> "CREATE_IN_PROGRESS"
+      | CREATE_FAILED_CLEANUP_IN_PROGRESS -> "CREATE_FAILED_CLEANUP_IN_PROGRESS"
+      | CREATE_FAILED_CLEANUP_COMPLETE -> "CREATE_FAILED_CLEANUP_COMPLETE"
+      | CREATE_FAILED_CLEANUP_FAILED -> "CREATE_FAILED_CLEANUP_FAILED"
+      | CREATE_FAILED -> "CREATE_FAILED"
+      | ACTIVE -> "ACTIVE"
+      | DELETE_IN_PROGRESS -> "DELETE_IN_PROGRESS"
+      | DELETE_FAILED -> "DELETE_FAILED"
+      | UPDATE_IN_PROGRESS -> "UPDATE_IN_PROGRESS"
+      | UPDATE_FAILED_CLEANUP_IN_PROGRESS -> "UPDATE_FAILED_CLEANUP_IN_PROGRESS"
+      | UPDATE_FAILED_CLEANUP_COMPLETE -> "UPDATE_FAILED_CLEANUP_COMPLETE"
+      | UPDATE_FAILED_CLEANUP_FAILED -> "UPDATE_FAILED_CLEANUP_FAILED"
+      | UPDATE_FAILED -> "UPDATE_FAILED"
+      | UPDATE_COMPLETE_CLEANUP_FAILED -> "UPDATE_COMPLETE_CLEANUP_FAILED"
+      | Unknown_value v -> v)
+
+  and jmespath_of_get_service_instance_output (x : get_service_instance_output) =
+    Smaws_Lib.Jmespath.Object
+      [ ("serviceInstance", jmespath_of_service_instance x.service_instance) ]
+
+  and jmespath_of_service_instance (x : service_instance) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "lastSucceededDeploymentId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.last_succeeded_deployment_id );
+        ( "lastAttemptedDeploymentId",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.last_attempted_deployment_id );
+        ( "lastClientRequestToken",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.last_client_request_token );
+        ("spec", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.spec);
+        ( "deploymentStatusMessage",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.deployment_status_message );
+        ("deploymentStatus", jmespath_of_deployment_status x.deployment_status);
+        ("templateMinorVersion", Smaws_Lib.Jmespath.String x.template_minor_version);
+        ("templateMajorVersion", Smaws_Lib.Jmespath.String x.template_major_version);
+        ("templateName", Smaws_Lib.Jmespath.String x.template_name);
+        ("environmentName", Smaws_Lib.Jmespath.String x.environment_name);
+        ("serviceName", Smaws_Lib.Jmespath.String x.service_name);
+        ( "lastDeploymentSucceededAt",
+          Smaws_Lib.Waiter.Convert.of_timestamp x.last_deployment_succeeded_at );
+        ( "lastDeploymentAttemptedAt",
+          Smaws_Lib.Waiter.Convert.of_timestamp x.last_deployment_attempted_at );
+        ("createdAt", Smaws_Lib.Waiter.Convert.of_timestamp x.created_at);
+        ("arn", Smaws_Lib.Jmespath.String x.arn);
+        ("name", Smaws_Lib.Jmespath.String x.name);
+      ]
+
+  and jmespath_of_get_service_template_version_output (x : get_service_template_version_output) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("serviceTemplateVersion", jmespath_of_service_template_version x.service_template_version);
+      ]
+
+  and jmespath_of_service_template_version (x : service_template_version) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "supportedComponentSources",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_service_template_supported_component_source_input_list v)
+            x.supported_component_sources );
+        ( "schema",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.schema );
+        ( "compatibleEnvironmentTemplates",
+          jmespath_of_compatible_environment_template_list x.compatible_environment_templates );
+        ("lastModifiedAt", Smaws_Lib.Waiter.Convert.of_timestamp x.last_modified_at);
+        ("createdAt", Smaws_Lib.Waiter.Convert.of_timestamp x.created_at);
+        ("arn", Smaws_Lib.Jmespath.String x.arn);
+        ( "description",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
+        ( "statusMessage",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_message
+        );
+        ("status", jmespath_of_template_version_status x.status);
+        ( "recommendedMinorVersion",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Jmespath.String v)
+            x.recommended_minor_version );
+        ("minorVersion", Smaws_Lib.Jmespath.String x.minor_version);
+        ("majorVersion", Smaws_Lib.Jmespath.String x.major_version);
+        ("templateName", Smaws_Lib.Jmespath.String x.template_name);
+      ]
+
+  and jmespath_of_service_template_supported_component_source_input_list
+      (x : service_template_supported_component_source_input_list) =
+    Smaws_Lib.Jmespath.List
+      (List.map (fun v -> jmespath_of_service_template_supported_component_source_type v) x)
+
+  and jmespath_of_service_template_supported_component_source_type
+      (x : service_template_supported_component_source_type) =
+    Smaws_Lib.Jmespath.String
+      (match x with DIRECTLY_DEFINED -> "DIRECTLY_DEFINED" | Unknown_value v -> v)
+
+  and jmespath_of_compatible_environment_template_list (x : compatible_environment_template_list) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_compatible_environment_template v) x)
+
+  and jmespath_of_compatible_environment_template (x : compatible_environment_template) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ("majorVersion", Smaws_Lib.Jmespath.String x.major_version);
+        ("templateName", Smaws_Lib.Jmespath.String x.template_name);
+      ]
+
+  let component_deployed =
+    {
+      Smaws_Lib.Waiter.name = "ComponentDeployed";
+      operation = GetComponent.operation;
+      to_jmespath = jmespath_of_get_component_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "component.deploymentStatus";
+                  expected = "SUCCEEDED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "component.deploymentStatus";
+                  expected = "FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 4999.;
+    }
+
+  let wait_until_component_deployed context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait component_deployed input
+
+  let component_deleted =
+    {
+      Smaws_Lib.Waiter.name = "ComponentDeleted";
+      operation = GetComponent.operation;
+      to_jmespath = jmespath_of_get_component_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher = Smaws_Lib.Waiter.Error_type "ResourceNotFoundException";
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "component.deploymentStatus";
+                  expected = "DELETE_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 4999.;
+    }
+
+  let wait_until_component_deleted context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait component_deleted input
+
+  let environment_deployed =
+    {
+      Smaws_Lib.Waiter.name = "EnvironmentDeployed";
+      operation = GetEnvironment.operation;
+      to_jmespath = jmespath_of_get_environment_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "environment.deploymentStatus";
+                  expected = "SUCCEEDED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "environment.deploymentStatus";
+                  expected = "FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 4999.;
+    }
+
+  let wait_until_environment_deployed context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait environment_deployed input
+
+  let environment_template_version_registered =
+    {
+      Smaws_Lib.Waiter.name = "EnvironmentTemplateVersionRegistered";
+      operation = GetEnvironmentTemplateVersion.operation;
+      to_jmespath = jmespath_of_get_environment_template_version_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "environmentTemplateVersion.status";
+                  expected = "DRAFT";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "environmentTemplateVersion.status";
+                  expected = "PUBLISHED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "environmentTemplateVersion.status";
+                  expected = "REGISTRATION_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 2.;
+      max_delay = 300.;
+    }
+
+  let wait_until_environment_template_version_registered context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait environment_template_version_registered input
+
+  let service_created =
+    {
+      Smaws_Lib.Waiter.name = "ServiceCreated";
+      operation = GetService.operation;
+      to_jmespath = jmespath_of_get_service_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.status";
+                  expected = "ACTIVE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.status";
+                  expected = "CREATE_FAILED_CLEANUP_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.status";
+                  expected = "CREATE_FAILED_CLEANUP_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.status";
+                  expected = "CREATE_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 4999.;
+    }
+
+  let wait_until_service_created context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait service_created input
+
+  let service_updated =
+    {
+      Smaws_Lib.Waiter.name = "ServiceUpdated";
+      operation = GetService.operation;
+      to_jmespath = jmespath_of_get_service_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.status";
+                  expected = "ACTIVE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.status";
+                  expected = "UPDATE_FAILED_CLEANUP_COMPLETE";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.status";
+                  expected = "UPDATE_FAILED_CLEANUP_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.status";
+                  expected = "UPDATE_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.status";
+                  expected = "UPDATE_COMPLETE_CLEANUP_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 4999.;
+    }
+
+  let wait_until_service_updated context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait service_updated input
+
+  let service_deleted =
+    {
+      Smaws_Lib.Waiter.name = "ServiceDeleted";
+      operation = GetService.operation;
+      to_jmespath = jmespath_of_get_service_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher = Smaws_Lib.Waiter.Error_type "ResourceNotFoundException";
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.status";
+                  expected = "DELETE_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 4999.;
+    }
+
+  let wait_until_service_deleted context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait service_deleted input
+
+  let service_pipeline_deployed =
+    {
+      Smaws_Lib.Waiter.name = "ServicePipelineDeployed";
+      operation = GetService.operation;
+      to_jmespath = jmespath_of_get_service_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.pipeline.deploymentStatus";
+                  expected = "SUCCEEDED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "service.pipeline.deploymentStatus";
+                  expected = "FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 10.;
+      max_delay = 3600.;
+    }
+
+  let wait_until_service_pipeline_deployed context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait service_pipeline_deployed input
+
+  let service_instance_deployed =
+    {
+      Smaws_Lib.Waiter.name = "ServiceInstanceDeployed";
+      operation = GetServiceInstance.operation;
+      to_jmespath = jmespath_of_get_service_instance_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "serviceInstance.deploymentStatus";
+                  expected = "SUCCEEDED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "serviceInstance.deploymentStatus";
+                  expected = "FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 5.;
+      max_delay = 4999.;
+    }
+
+  let wait_until_service_instance_deployed context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait service_instance_deployed input
+
+  let service_template_version_registered =
+    {
+      Smaws_Lib.Waiter.name = "ServiceTemplateVersionRegistered";
+      operation = GetServiceTemplateVersion.operation;
+      to_jmespath = jmespath_of_get_service_template_version_output;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "serviceTemplateVersion.status";
+                  expected = "DRAFT";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "serviceTemplateVersion.status";
+                  expected = "PUBLISHED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "serviceTemplateVersion.status";
+                  expected = "REGISTRATION_FAILED";
+                  comparator = Smaws_Lib.Waiter.String_equals;
+                };
+          };
+        ];
+      min_delay = 2.;
+      max_delay = 300.;
+    }
+
+  let wait_until_service_template_version_registered context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait service_template_version_registered input
 end

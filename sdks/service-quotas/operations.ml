@@ -657,6 +657,26 @@ module ListAWSDefaultServiceQuotas = struct
 
   let request_with_metadata context (request : list_aws_default_service_quotas_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_aws_default_service_quotas_request)
+          (output : list_aws_default_service_quotas_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_aws_default_service_quotas_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_aws_default_service_quotas_response) =
+    match output.quotas with Some items -> items | None -> []
 end
 
 module ListRequestedServiceQuotaChangeHistory = struct
@@ -709,6 +729,26 @@ module ListRequestedServiceQuotaChangeHistory = struct
   let request_with_metadata context (request : list_requested_service_quota_change_history_request)
       =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_requested_service_quota_change_history_request)
+          (output : list_requested_service_quota_change_history_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_requested_service_quota_change_history_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_requested_service_quota_change_history_response) =
+    match output.requested_quotas with Some items -> items | None -> []
 end
 
 module ListRequestedServiceQuotaChangeHistoryByQuota = struct
@@ -764,6 +804,26 @@ module ListRequestedServiceQuotaChangeHistoryByQuota = struct
   let request_with_metadata context
       (request : list_requested_service_quota_change_history_by_quota_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_requested_service_quota_change_history_by_quota_request)
+          (output : list_requested_service_quota_change_history_by_quota_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_requested_service_quota_change_history_by_quota_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_requested_service_quota_change_history_by_quota_response) =
+    match output.requested_quotas with Some items -> items | None -> []
 end
 
 module ListServiceQuotaIncreaseRequestsInTemplate = struct
@@ -827,6 +887,28 @@ module ListServiceQuotaIncreaseRequestsInTemplate = struct
   let request_with_metadata context
       (request : list_service_quota_increase_requests_in_template_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_service_quota_increase_requests_in_template_request)
+          (output : list_service_quota_increase_requests_in_template_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_service_quota_increase_requests_in_template_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_service_quota_increase_requests_in_template_response) =
+    match output.service_quota_increase_request_in_template_list with
+    | Some items -> items
+    | None -> []
 end
 
 module ListServiceQuotas = struct
@@ -877,6 +959,24 @@ module ListServiceQuotas = struct
 
   let request_with_metadata context (request : list_service_quotas_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_service_quotas_request) (output : list_service_quotas_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_service_quotas_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_service_quotas_response) =
+    match output.quotas with Some items -> items | None -> []
 end
 
 module ListServices = struct
@@ -922,6 +1022,23 @@ module ListServices = struct
 
   let request_with_metadata context (request : list_services_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_services_request) (output : list_services_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_services_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_services_response) =
+    match output.services with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct

@@ -2058,6 +2058,31 @@ module ListCallAnalyticsCategories : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_call_analytics_categories_request,
+      list_call_analytics_categories_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_call_analytics_categories_request ->
+    ( list_call_analytics_categories_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides a list of Call Analytics categories, including all rules that make up each category.\n\n\
@@ -2101,6 +2126,31 @@ module ListCallAnalyticsJobs : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_call_analytics_jobs_request,
+      list_call_analytics_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_call_analytics_jobs_request ->
+    ( list_call_analytics_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides a list of Call Analytics jobs that match the specified criteria. If no criteria are \
@@ -2145,6 +2195,31 @@ module ListLanguageModels : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_language_models_request,
+      list_language_models_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_language_models_request ->
+    ( list_language_models_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides a list of custom language models that match the specified criteria. If no criteria are \
@@ -2189,6 +2264,31 @@ module ListMedicalScribeJobs : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_medical_scribe_jobs_request,
+      list_medical_scribe_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_medical_scribe_jobs_request ->
+    ( list_medical_scribe_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides a list of Medical Scribe jobs that match the specified criteria. If no criteria are \
@@ -2233,6 +2333,31 @@ module ListMedicalTranscriptionJobs : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_medical_transcription_jobs_request,
+      list_medical_transcription_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_medical_transcription_jobs_request ->
+    ( list_medical_transcription_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides a list of medical transcription jobs that match the specified criteria. If no criteria \
@@ -2277,6 +2402,31 @@ module ListMedicalVocabularies : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_medical_vocabularies_request,
+      list_medical_vocabularies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_medical_vocabularies_request ->
+    ( list_medical_vocabularies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides a list of custom medical vocabularies that match the specified criteria. If no \
@@ -2369,6 +2519,31 @@ module ListTranscriptionJobs : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_transcription_jobs_request,
+      list_transcription_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_transcription_jobs_request ->
+    ( list_transcription_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides a list of transcription jobs that match the specified criteria. If no criteria are \
@@ -2413,6 +2588,31 @@ module ListVocabularies : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_vocabularies_request,
+      list_vocabularies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_vocabularies_request ->
+    ( list_vocabularies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides a list of custom vocabularies that match the specified criteria. If no criteria are \
@@ -2457,6 +2657,31 @@ module ListVocabularyFilters : sig
       | `LimitExceededException of limit_exceeded_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_vocabulary_filters_request,
+      list_vocabulary_filters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_vocabulary_filters_request ->
+    ( list_vocabulary_filters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides a list of custom vocabulary filters that match the specified criteria. If no criteria \
@@ -3026,7 +3251,6 @@ end
    information with your new values; you cannot append new terms onto an existing custom \
    vocabulary."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateVocabularyFilter : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3074,6 +3298,222 @@ end
   "Updates an existing custom vocabulary filter with a new list of words. The new list you provide \
    overwrites all previous entries; you cannot append new terms onto an existing custom vocabulary \
    filter."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val language_model_completed :
+    ( describe_language_model_request,
+      describe_language_model_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_language_model_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_language_model_request ->
+    ( ( describe_language_model_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `BadRequestException of bad_request_exception
+         | `InternalFailureException of internal_failure_exception
+         | `LimitExceededException of limit_exceeded_exception
+         | `NotFoundException of not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_language_model_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [LanguageModelCompleted] waiter: polls {!module-DescribeLanguageModel}, waiting between \
+     120 s and 120 s in between."]
+
+  val call_analytics_job_completed :
+    ( get_call_analytics_job_request,
+      get_call_analytics_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_call_analytics_job_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_call_analytics_job_request ->
+    ( ( get_call_analytics_job_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `BadRequestException of bad_request_exception
+         | `InternalFailureException of internal_failure_exception
+         | `LimitExceededException of limit_exceeded_exception
+         | `NotFoundException of not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_call_analytics_job_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [CallAnalyticsJobCompleted] waiter: polls {!module-GetCallAnalyticsJob}, waiting between \
+     10 s and 120 s in between."]
+
+  val medical_scribe_job_completed :
+    ( get_medical_scribe_job_request,
+      get_medical_scribe_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_medical_scribe_job_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_medical_scribe_job_request ->
+    ( ( get_medical_scribe_job_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `BadRequestException of bad_request_exception
+         | `InternalFailureException of internal_failure_exception
+         | `LimitExceededException of limit_exceeded_exception
+         | `NotFoundException of not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_medical_scribe_job_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [MedicalScribeJobCompleted] waiter: polls {!module-GetMedicalScribeJob}, waiting between \
+     10 s and 120 s in between."]
+
+  val medical_transcription_job_completed :
+    ( get_medical_transcription_job_request,
+      get_medical_transcription_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_medical_transcription_job_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_medical_transcription_job_request ->
+    ( ( get_medical_transcription_job_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `BadRequestException of bad_request_exception
+         | `InternalFailureException of internal_failure_exception
+         | `LimitExceededException of limit_exceeded_exception
+         | `NotFoundException of not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_medical_transcription_job_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [MedicalTranscriptionJobCompleted] waiter: polls {!module-GetMedicalTranscriptionJob}, \
+     waiting between 10 s and 120 s in between."]
+
+  val medical_vocabulary_ready :
+    ( get_medical_vocabulary_request,
+      get_medical_vocabulary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_medical_vocabulary_ready :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_medical_vocabulary_request ->
+    ( ( get_medical_vocabulary_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `BadRequestException of bad_request_exception
+         | `InternalFailureException of internal_failure_exception
+         | `LimitExceededException of limit_exceeded_exception
+         | `NotFoundException of not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_medical_vocabulary_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [MedicalVocabularyReady] waiter: polls {!module-GetMedicalVocabulary}, waiting between 10 \
+     s and 120 s in between."]
+
+  val transcription_job_completed :
+    ( get_transcription_job_request,
+      get_transcription_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_transcription_job_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_transcription_job_request ->
+    ( ( get_transcription_job_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `BadRequestException of bad_request_exception
+         | `InternalFailureException of internal_failure_exception
+         | `LimitExceededException of limit_exceeded_exception
+         | `NotFoundException of not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_transcription_job_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [TranscriptionJobCompleted] waiter: polls {!module-GetTranscriptionJob}, waiting between \
+     10 s and 120 s in between."]
+
+  val vocabulary_ready :
+    ( get_vocabulary_request,
+      get_vocabulary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `BadRequestException of bad_request_exception
+      | `InternalFailureException of internal_failure_exception
+      | `LimitExceededException of limit_exceeded_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_vocabulary_ready :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_vocabulary_request ->
+    ( ( get_vocabulary_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `BadRequestException of bad_request_exception
+         | `InternalFailureException of internal_failure_exception
+         | `LimitExceededException of limit_exceeded_exception
+         | `NotFoundException of not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_vocabulary_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [VocabularyReady] waiter: polls {!module-GetVocabulary}, waiting between 10 s and 120 s \
+     in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

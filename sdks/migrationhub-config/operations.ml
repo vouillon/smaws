@@ -134,6 +134,23 @@ module DescribeHomeRegionControls = struct
 
   let request_with_metadata context (request : describe_home_region_controls_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_home_region_controls_request)
+          (output : describe_home_region_controls_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_home_region_controls_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module GetHomeRegion = struct

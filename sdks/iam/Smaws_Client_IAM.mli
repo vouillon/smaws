@@ -5454,6 +5454,27 @@ module GetAccountAuthorizationDetails : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_account_authorization_details_request,
+      get_account_authorization_details_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_account_authorization_details_request ->
+    ( get_account_authorization_details_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves information about all IAM users, groups, roles, and policies in your Amazon Web \
@@ -5776,6 +5797,32 @@ module GetGroup : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_group_request,
+      get_group_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_group_request ->
+    ( get_group_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_group_response -> user_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of IAM users that are in the specified IAM group. You can paginate the results \
@@ -6793,6 +6840,32 @@ module ListAccessKeys : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_access_keys_request,
+      list_access_keys_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_access_keys_request ->
+    ( list_access_keys_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_access_keys_response -> access_key_metadata_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about the access key IDs associated with the specified IAM user. If there \
@@ -6839,6 +6912,30 @@ module ListAccountAliases : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_account_aliases_request,
+      list_account_aliases_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_account_aliases_request ->
+    ( list_account_aliases_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_account_aliases_response -> account_alias_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the account alias associated with the Amazon Web Services account (Note: you can have \
@@ -6885,6 +6982,34 @@ module ListAttachedGroupPolicies : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_attached_group_policies_request,
+      list_attached_group_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_attached_group_policies_request ->
+    ( list_attached_group_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_attached_group_policies_response -> attached_policies_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all managed policies that are attached to the specified IAM group.\n\n\
@@ -6939,6 +7064,34 @@ module ListAttachedRolePolicies : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_attached_role_policies_request,
+      list_attached_role_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_attached_role_policies_request ->
+    ( list_attached_role_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_attached_role_policies_response -> attached_policies_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all managed policies that are attached to the specified IAM role.\n\n\
@@ -6993,6 +7146,34 @@ module ListAttachedUserPolicies : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_attached_user_policies_request,
+      list_attached_user_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_attached_user_policies_request ->
+    ( list_attached_user_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_attached_user_policies_response -> attached_policies_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all managed policies that are attached to the specified IAM user.\n\n\
@@ -7094,6 +7275,31 @@ module ListEntitiesForPolicy : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_entities_for_policy_request,
+      list_entities_for_policy_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_entities_for_policy_request ->
+    ( list_entities_for_policy_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all IAM users, groups, and roles that the specified managed policy is attached to.\n\n\
@@ -7139,6 +7345,32 @@ module ListGroupPolicies : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_group_policies_request,
+      list_group_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_group_policies_request ->
+    ( list_group_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_group_policies_response -> policy_name_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the names of the inline policies that are embedded in the specified IAM group.\n\n\
@@ -7180,6 +7412,30 @@ module ListGroups : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_groups_request,
+      list_groups_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_groups_request ->
+    ( list_groups_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_groups_response -> group_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the IAM groups that have the specified path prefix.\n\n\
@@ -7220,6 +7476,32 @@ module ListGroupsForUser : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_groups_for_user_request,
+      list_groups_for_user_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_groups_for_user_request ->
+    ( list_groups_for_user_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_groups_for_user_response -> group_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the IAM groups that the specified IAM user belongs to.\n\n\
@@ -7260,6 +7542,32 @@ module ListInstanceProfileTags : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_instance_profile_tags_request,
+      list_instance_profile_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_instance_profile_tags_request ->
+    ( list_instance_profile_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_instance_profile_tags_response -> tag_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tags that are attached to the specified IAM instance profile. The returned list of \
@@ -7295,6 +7603,30 @@ module ListInstanceProfiles : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_instance_profiles_request,
+      list_instance_profiles_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_instance_profiles_request ->
+    ( list_instance_profiles_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_instance_profiles_response -> instance_profile_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the instance profiles that have the specified path prefix. If there are none, the \
@@ -7343,6 +7675,32 @@ module ListInstanceProfilesForRole : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_instance_profiles_for_role_request,
+      list_instance_profiles_for_role_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_instance_profiles_for_role_request ->
+    ( list_instance_profiles_for_role_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_instance_profiles_for_role_response -> instance_profile_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the instance profiles that have the specified associated IAM role. If there are none, the \
@@ -7391,6 +7749,34 @@ module ListMFADeviceTags : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_mfa_device_tags_request,
+      list_mfa_device_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_mfa_device_tags_request ->
+    ( list_mfa_device_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_mfa_device_tags_response -> tag_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tags that are attached to the specified IAM virtual multi-factor authentication (MFA) \
@@ -7432,6 +7818,32 @@ module ListMFADevices : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_mfa_devices_request,
+      list_mfa_devices_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_mfa_devices_request ->
+    ( list_mfa_devices_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_mfa_devices_response -> mfa_device_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the MFA devices for an IAM user. If the request includes a IAM user name, then this \
@@ -7479,6 +7891,34 @@ module ListOpenIDConnectProviderTags : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_open_id_connect_provider_tags_request,
+      list_open_id_connect_provider_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_open_id_connect_provider_tags_request ->
+    ( list_open_id_connect_provider_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_open_id_connect_provider_tags_response -> tag_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tags that are attached to the specified OpenID Connect (OIDC)-compatible identity \
@@ -7611,6 +8051,30 @@ module ListPolicies : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_policies_request,
+      list_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_policies_request ->
+    ( list_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_policies_response -> policy_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all the managed policies that are available in your Amazon Web Services account, \
@@ -7734,6 +8198,34 @@ module ListPolicyTags : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_policy_tags_request,
+      list_policy_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_policy_tags_request ->
+    ( list_policy_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_policy_tags_response -> tag_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tags that are attached to the specified IAM customer managed policy. The returned \
@@ -7779,6 +8271,34 @@ module ListPolicyVersions : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_policy_versions_request,
+      list_policy_versions_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_policy_versions_request ->
+    ( list_policy_versions_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_policy_versions_response -> policy_document_version_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists information about the versions of the specified managed policy, including the version \
@@ -7821,6 +8341,32 @@ module ListRolePolicies : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_role_policies_request,
+      list_role_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_role_policies_request ->
+    ( list_role_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_role_policies_response -> policy_name_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the names of the inline policies that are embedded in the specified IAM role.\n\n\
@@ -7868,6 +8414,32 @@ module ListRoleTags : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_role_tags_request,
+      list_role_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_role_tags_request ->
+    ( list_role_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_role_tags_response -> tag_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tags that are attached to the specified role. The returned list of tags is sorted by \
@@ -7903,6 +8475,30 @@ module ListRoles : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_roles_request,
+      list_roles_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_roles_request ->
+    ( list_roles_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_roles_response -> role_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the IAM roles that have the specified path prefix. If there are none, the operation \
@@ -7957,6 +8553,34 @@ module ListSAMLProviderTags : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_saml_provider_tags_request,
+      list_saml_provider_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_saml_provider_tags_request ->
+    ( list_saml_provider_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_saml_provider_tags_response -> tag_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tags that are attached to the specified Security Assertion Markup Language (SAML) \
@@ -8034,6 +8658,30 @@ module ListSSHPublicKeys : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_ssh_public_keys_request,
+      list_ssh_public_keys_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_ssh_public_keys_request ->
+    ( list_ssh_public_keys_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `NoSuchEntityException of no_such_entity_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_ssh_public_keys_response -> ssh_public_key_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about the SSH public keys associated with the specified IAM user. If none \
@@ -8081,6 +8729,32 @@ module ListServerCertificateTags : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_server_certificate_tags_request,
+      list_server_certificate_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_server_certificate_tags_request ->
+    ( list_server_certificate_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_server_certificate_tags_response -> tag_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tags that are attached to the specified IAM server certificate. The returned list of \
@@ -8121,6 +8795,30 @@ module ListServerCertificates : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_server_certificates_request,
+      list_server_certificates_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_server_certificates_request ->
+    ( list_server_certificates_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_server_certificates_response -> server_certificate_metadata_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the server certificates stored in IAM that have the specified path prefix. If none exist, \
@@ -8224,6 +8922,32 @@ module ListSigningCertificates : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_signing_certificates_request,
+      list_signing_certificates_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_signing_certificates_request ->
+    ( list_signing_certificates_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_signing_certificates_response -> certificate_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about the signing certificates associated with the specified IAM user. If \
@@ -8271,6 +8995,32 @@ module ListUserPolicies : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_user_policies_request,
+      list_user_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_user_policies_request ->
+    ( list_user_policies_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_user_policies_response -> policy_name_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the names of the inline policies embedded in the specified IAM user.\n\n\
@@ -8318,6 +9068,32 @@ module ListUserTags : sig
       | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_user_tags_request,
+      list_user_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_user_tags_request ->
+    ( list_user_tags_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_user_tags_response -> tag_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tags that are attached to the specified IAM user. The returned list of tags is sorted \
@@ -8353,6 +9129,30 @@ module ListUsers : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_users_request,
+      list_users_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_users_request ->
+    ( list_users_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `ServiceFailureException of service_failure_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_users_response -> user_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the IAM users that have the specified path prefix. If no path prefix is specified, the \
@@ -8389,6 +9189,25 @@ module ListVirtualMFADevices : sig
     ( list_virtual_mfa_devices_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_virtual_mfa_devices_request,
+      list_virtual_mfa_devices_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_virtual_mfa_devices_request ->
+    (list_virtual_mfa_devices_response, [> Smaws_Lib.Protocols.AwsQuery.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_virtual_mfa_devices_response -> virtual_mfa_device_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the virtual MFA devices defined in the Amazon Web Services account by assignment status. \
@@ -9187,6 +10006,32 @@ module SimulateCustomPolicy : sig
       | `PolicyEvaluationException of policy_evaluation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( simulate_custom_policy_request,
+      simulate_policy_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `PolicyEvaluationException of policy_evaluation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    simulate_custom_policy_request ->
+    ( simulate_policy_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `PolicyEvaluationException of policy_evaluation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : simulate_policy_response -> evaluation_results_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Simulate how a set of IAM policies and optionally a resource-based policy works with a list of \
@@ -9252,6 +10097,34 @@ module SimulatePrincipalPolicy : sig
       | `PolicyEvaluationException of policy_evaluation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( simulate_principal_policy_request,
+      simulate_policy_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `PolicyEvaluationException of policy_evaluation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    simulate_principal_policy_request ->
+    ( simulate_policy_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `PolicyEvaluationException of policy_evaluation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : simulate_policy_response -> evaluation_results_list_type
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Simulate how a set of IAM policies attached to an IAM entity works with a list of API \
@@ -11176,7 +12049,6 @@ end
    https://docs.aws.amazon.com/IAM/latest/UserGuide/programming.html }Calling the API by making \
    HTTP query requests} in the {i IAM User Guide}."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UploadSigningCertificate : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -11256,6 +12128,116 @@ end
    information about using the Query API with IAM, see {{: \
    https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html }Making query requests} \
    in the {i IAM User Guide}."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val instance_profile_exists :
+    ( get_instance_profile_request,
+      get_instance_profile_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_instance_profile_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_instance_profile_request ->
+    ( ( get_instance_profile_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `NoSuchEntityException of no_such_entity_exception
+         | `ServiceFailureException of service_failure_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_instance_profile_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [InstanceProfileExists] waiter: polls {!module-GetInstanceProfile}, waiting between 1 s \
+     and 120 s in between."]
+
+  val policy_exists :
+    ( get_policy_request,
+      get_policy_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidInputException of invalid_input_exception
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_policy_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_policy_request ->
+    ( ( get_policy_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `InvalidInputException of invalid_input_exception
+         | `NoSuchEntityException of no_such_entity_exception
+         | `ServiceFailureException of service_failure_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_policy_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [PolicyExists] waiter: polls {!module-GetPolicy}, waiting between 1 s and 120 s in \
+     between."]
+
+  val role_exists :
+    ( get_role_request,
+      get_role_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_role_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_role_request ->
+    ( ( get_role_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `NoSuchEntityException of no_such_entity_exception
+         | `ServiceFailureException of service_failure_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_role_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [RoleExists] waiter: polls {!module-GetRole}, waiting between 1 s and 120 s in between."]
+
+  val user_exists :
+    ( get_user_request,
+      get_user_response,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `NoSuchEntityException of no_such_entity_exception
+      | `ServiceFailureException of service_failure_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_user_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_user_request ->
+    ( ( get_user_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `NoSuchEntityException of no_such_entity_exception
+         | `ServiceFailureException of service_failure_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_user_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [UserExists] waiter: polls {!module-GetUser}, waiting between 1 s and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

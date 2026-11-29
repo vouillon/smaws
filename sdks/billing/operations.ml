@@ -334,6 +334,24 @@ module ListBillingViews = struct
 
   let request_with_metadata context (request : list_billing_views_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_billing_views_request) (output : list_billing_views_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_billing_views_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_billing_views_response) =
+    match Some output.billing_views with Some items -> items | None -> []
 end
 
 module ListSourceViewsForBillingView = struct
@@ -378,6 +396,26 @@ module ListSourceViewsForBillingView = struct
 
   let request_with_metadata context (request : list_source_views_for_billing_view_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_source_views_for_billing_view_request)
+          (output : list_source_views_for_billing_view_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_source_views_for_billing_view_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_source_views_for_billing_view_response) =
+    match Some output.source_views with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct

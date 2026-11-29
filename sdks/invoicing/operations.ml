@@ -406,6 +406,24 @@ module ListInvoiceSummaries = struct
 
   let request_with_metadata context (request : list_invoice_summaries_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_invoice_summaries_request) (output : list_invoice_summaries_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_invoice_summaries_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_invoice_summaries_response) =
+    match Some output.invoice_summaries with Some items -> items | None -> []
 end
 
 module ListInvoiceUnits = struct
@@ -446,6 +464,24 @@ module ListInvoiceUnits = struct
 
   let request_with_metadata context (request : list_invoice_units_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_invoice_units_request) (output : list_invoice_units_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_invoice_units_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_invoice_units_response) =
+    match output.invoice_units with Some items -> items | None -> []
 end
 
 module ListProcurementPortalPreferences = struct
@@ -493,6 +529,26 @@ module ListProcurementPortalPreferences = struct
 
   let request_with_metadata context (request : list_procurement_portal_preferences_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_procurement_portal_preferences_request)
+          (output : list_procurement_portal_preferences_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_procurement_portal_preferences_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_procurement_portal_preferences_response) =
+    match output.procurement_portal_preferences with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct

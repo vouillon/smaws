@@ -2172,6 +2172,34 @@ module DescribeCustomKeyStores : sig
       | `KMSInternalException of kms_internal_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_custom_key_stores_request,
+      describe_custom_key_stores_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_custom_key_stores_request ->
+    ( describe_custom_key_stores_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `CustomKeyStoreNotFoundException of custom_key_store_not_found_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_custom_key_stores_response -> custom_key_stores_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about {{: \
@@ -4248,6 +4276,38 @@ module ListAliases : sig
       | `NotFoundException of not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_aliases_request,
+      list_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DependencyTimeoutException of dependency_timeout_exception
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_aliases_request ->
+    ( list_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DependencyTimeoutException of dependency_timeout_exception
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception
+      | `NotFoundException of not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_aliases_response -> alias_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of aliases in the caller's Amazon Web Services account and region. For more \
@@ -4334,6 +4394,42 @@ module ListGrants : sig
       | `NotFoundException of not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_grants_request,
+      list_grants_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DependencyTimeoutException of dependency_timeout_exception
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidGrantIdException of invalid_grant_id_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception
+      | `KMSInvalidStateException of kms_invalid_state_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_grants_request ->
+    ( list_grants_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DependencyTimeoutException of dependency_timeout_exception
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidGrantIdException of invalid_grant_id_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception
+      | `KMSInvalidStateException of kms_invalid_state_exception
+      | `NotFoundException of not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_grants_response -> grant_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of all grants for the specified KMS key. \n\n\
@@ -4420,6 +4516,38 @@ module ListKeyPolicies : sig
       | `NotFoundException of not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_key_policies_request,
+      list_key_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DependencyTimeoutException of dependency_timeout_exception
+      | `InvalidArnException of invalid_arn_exception
+      | `KMSInternalException of kms_internal_exception
+      | `KMSInvalidStateException of kms_invalid_state_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_key_policies_request ->
+    ( list_key_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DependencyTimeoutException of dependency_timeout_exception
+      | `InvalidArnException of invalid_arn_exception
+      | `KMSInternalException of kms_internal_exception
+      | `KMSInvalidStateException of kms_invalid_state_exception
+      | `NotFoundException of not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_key_policies_response -> policy_name_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets the names of the key policies that are attached to a KMS key. This operation is designed \
@@ -4489,6 +4617,40 @@ module ListKeyRotations : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_key_rotations_request,
+      list_key_rotations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception
+      | `KMSInvalidStateException of kms_invalid_state_exception
+      | `NotFoundException of not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_key_rotations_request ->
+    ( list_key_rotations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception
+      | `KMSInvalidStateException of kms_invalid_state_exception
+      | `NotFoundException of not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_key_rotations_response -> rotations_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about the key materials associated with the specified KMS key. You can use \
@@ -4552,6 +4714,34 @@ module ListKeys : sig
       | `KMSInternalException of kms_internal_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_keys_request,
+      list_keys_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DependencyTimeoutException of dependency_timeout_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_keys_request ->
+    ( list_keys_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DependencyTimeoutException of dependency_timeout_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_keys_response -> key_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of all KMS keys in the caller's Amazon Web Services account and Region.\n\n\
@@ -4611,6 +4801,36 @@ module ListResourceTags : sig
       | `NotFoundException of not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resource_tags_request,
+      list_resource_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resource_tags_request ->
+    ( list_resource_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception
+      | `NotFoundException of not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_resource_tags_response -> tag_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns all tags on the specified KMS key.\n\n\
@@ -4679,6 +4899,38 @@ module ListRetirableGrants : sig
       | `NotFoundException of not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_retirable_grants_request,
+      list_grants_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DependencyTimeoutException of dependency_timeout_exception
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception
+      | `NotFoundException of not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_retirable_grants_request ->
+    ( list_grants_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DependencyTimeoutException of dependency_timeout_exception
+      | `InvalidArnException of invalid_arn_exception
+      | `InvalidMarkerException of invalid_marker_exception
+      | `KMSInternalException of kms_internal_exception
+      | `NotFoundException of not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_grants_response -> grant_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about all grants in the Amazon Web Services account and Region that have \

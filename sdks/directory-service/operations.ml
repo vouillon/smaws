@@ -1296,6 +1296,26 @@ module DescribeClientAuthenticationSettings = struct
 
   let request_with_metadata context (request : describe_client_authentication_settings_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_client_authentication_settings_request)
+          (output : describe_client_authentication_settings_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_client_authentication_settings_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_client_authentication_settings_result) =
+    match output.client_authentication_settings_info with Some items -> items | None -> []
 end
 
 module DescribeConditionalForwarders = struct
@@ -1392,6 +1412,24 @@ module DescribeDirectories = struct
 
   let request_with_metadata context (request : describe_directories_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_directories_request) (output : describe_directories_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_directories_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_directories_result) =
+    match output.directory_descriptions with Some items -> items | None -> []
 end
 
 module DescribeDirectoryDataAccess = struct
@@ -1488,6 +1526,23 @@ module DescribeDomainControllers = struct
 
   let request_with_metadata context (request : describe_domain_controllers_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_domain_controllers_request)
+          (output : describe_domain_controllers_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_domain_controllers_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeEventTopics = struct
@@ -1631,6 +1686,24 @@ module DescribeLDAPSSettings = struct
 
   let request_with_metadata context (request : describe_ldaps_settings_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_ldaps_settings_request) (output : describe_ldaps_settings_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_ldaps_settings_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_ldaps_settings_result) =
+    match output.ldaps_settings_info with Some items -> items | None -> []
 end
 
 module DescribeRegions = struct
@@ -1684,6 +1757,24 @@ module DescribeRegions = struct
 
   let request_with_metadata context (request : describe_regions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_regions_request) (output : describe_regions_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_regions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_regions_result) =
+    match output.regions_description with Some items -> items | None -> []
 end
 
 module DescribeSettings = struct
@@ -1784,6 +1875,26 @@ module DescribeSharedDirectories = struct
 
   let request_with_metadata context (request : describe_shared_directories_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_shared_directories_request)
+          (output : describe_shared_directories_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_shared_directories_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_shared_directories_result) =
+    match output.shared_directories with Some items -> items | None -> []
 end
 
 module DescribeSnapshots = struct
@@ -1829,6 +1940,24 @@ module DescribeSnapshots = struct
 
   let request_with_metadata context (request : describe_snapshots_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_snapshots_request) (output : describe_snapshots_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_snapshots_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_snapshots_result) =
+    match output.snapshots with Some items -> items | None -> []
 end
 
 module DescribeTrusts = struct
@@ -1878,6 +2007,24 @@ module DescribeTrusts = struct
 
   let request_with_metadata context (request : describe_trusts_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_trusts_request) (output : describe_trusts_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_trusts_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_trusts_result) =
+    match output.trusts with Some items -> items | None -> []
 end
 
 module DescribeUpdateDirectory = struct
@@ -1927,6 +2074,26 @@ module DescribeUpdateDirectory = struct
 
   let request_with_metadata context (request : describe_update_directory_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_update_directory_request)
+          (output : describe_update_directory_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_update_directory_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_update_directory_result) =
+    match output.update_activities with Some items -> items | None -> []
 end
 
 module DisableCAEnrollmentPolicy = struct
@@ -2678,6 +2845,24 @@ module ListADAssessments = struct
 
   let request_with_metadata context (request : list_ad_assessments_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_ad_assessments_request) (output : list_ad_assessments_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_ad_assessments_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_ad_assessments_result) =
+    match output.assessments with Some items -> items | None -> []
 end
 
 module ListCertificates = struct
@@ -2728,6 +2913,24 @@ module ListCertificates = struct
 
   let request_with_metadata context (request : list_certificates_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_certificates_request) (output : list_certificates_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_certificates_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_certificates_result) =
+    match output.certificates_info with Some items -> items | None -> []
 end
 
 module ListIpRoutes = struct
@@ -2772,6 +2975,24 @@ module ListIpRoutes = struct
 
   let request_with_metadata context (request : list_ip_routes_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_ip_routes_request) (output : list_ip_routes_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_ip_routes_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_ip_routes_result) =
+    match output.ip_routes_info with Some items -> items | None -> []
 end
 
 module ListLogSubscriptions = struct
@@ -2813,6 +3034,24 @@ module ListLogSubscriptions = struct
 
   let request_with_metadata context (request : list_log_subscriptions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_log_subscriptions_request) (output : list_log_subscriptions_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_log_subscriptions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_log_subscriptions_result) =
+    match output.log_subscriptions with Some items -> items | None -> []
 end
 
 module ListSchemaExtensions = struct
@@ -2854,6 +3093,24 @@ module ListSchemaExtensions = struct
 
   let request_with_metadata context (request : list_schema_extensions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_schema_extensions_request) (output : list_schema_extensions_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_schema_extensions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_schema_extensions_result) =
+    match output.schema_extensions_info with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -2899,6 +3156,24 @@ module ListTagsForResource = struct
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_tags_for_resource_request) (output : list_tags_for_resource_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_tags_for_resource_result) =
+    match output.tags with Some items -> items | None -> []
 end
 
 module RegisterCertificate = struct
@@ -3902,4 +4177,125 @@ module VerifyTrust = struct
 
   let request_with_metadata context (request : verify_trust_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module Waiters = struct
+  let rec jmespath_of_describe_hybrid_ad_update_result (x : describe_hybrid_ad_update_result) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "NextToken",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
+        ( "UpdateActivities",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_hybrid_update_activities v)
+            x.update_activities );
+      ]
+
+  and jmespath_of_hybrid_update_activities (x : hybrid_update_activities) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "HybridAdministratorAccount",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_hybrid_update_info_entries v)
+            x.hybrid_administrator_account );
+        ( "SelfManagedInstances",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_hybrid_update_info_entries v)
+            x.self_managed_instances );
+      ]
+
+  and jmespath_of_hybrid_update_info_entries (x : hybrid_update_info_entries) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_hybrid_update_info_entry v) x)
+
+  and jmespath_of_hybrid_update_info_entry (x : hybrid_update_info_entry) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "AssessmentId",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.assessment_id
+        );
+        ( "LastUpdatedDateTime",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.last_updated_date_time );
+        ( "StartTime",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+            x.start_time );
+        ( "PreviousValue",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_hybrid_update_value v)
+            x.previous_value );
+        ( "NewValue",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_hybrid_update_value v)
+            x.new_value );
+        ( "InitiatedBy",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.initiated_by
+        );
+        ( "StatusReason",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_reason
+        );
+        ( "Status",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_update_status v) x.status );
+      ]
+
+  and jmespath_of_hybrid_update_value (x : hybrid_update_value) =
+    Smaws_Lib.Jmespath.Object
+      [
+        ( "DnsIps",
+          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_customer_dns_ips v) x.dns_ips );
+        ( "InstanceIds",
+          Smaws_Lib.Waiter.Convert.of_option
+            (fun v -> jmespath_of_assessment_instance_ids v)
+            x.instance_ids );
+      ]
+
+  and jmespath_of_customer_dns_ips (x : customer_dns_ips) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_assessment_instance_ids (x : assessment_instance_ids) =
+    Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
+
+  and jmespath_of_update_status (x : update_status) =
+    Smaws_Lib.Jmespath.String
+      (match x with
+      | UPDATE_FAILED -> "UpdateFailed"
+      | UPDATING -> "Updating"
+      | UPDATED -> "Updated"
+      | Unknown_value v -> v)
+
+  let hybrid_ad_updated =
+    {
+      Smaws_Lib.Waiter.name = "HybridADUpdated";
+      operation = DescribeHybridADUpdate.operation;
+      to_jmespath = jmespath_of_describe_hybrid_ad_update_result;
+      acceptors =
+        [
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Success;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "UpdateActivities.SelfManagedInstances[].Status";
+                  expected = "Updated";
+                  comparator = Smaws_Lib.Waiter.All_string_equals;
+                };
+          };
+          {
+            Smaws_Lib.Waiter.state = Smaws_Lib.Waiter.Failure;
+            matcher =
+              Smaws_Lib.Waiter.Output
+                {
+                  path = "UpdateActivities.SelfManagedInstances[].Status";
+                  expected = "UpdateFailed";
+                  comparator = Smaws_Lib.Waiter.Any_string_equals;
+                };
+          };
+        ];
+      min_delay = 120.;
+      max_delay = 120.;
+    }
+
+  let wait_until_hybrid_ad_updated context ~max_wait input =
+    Smaws_Lib.Direct.wait context ~max_wait hybrid_ad_updated input
 end

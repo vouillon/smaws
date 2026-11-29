@@ -753,6 +753,32 @@ module GetWorkflowExecutionHistory : sig
       | `UnknownResourceFault of unknown_resource_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_workflow_execution_history_input,
+      history,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_workflow_execution_history_input ->
+    ( history,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : history -> history_event_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the history of the specified workflow execution. The results may be split into multiple \
@@ -807,6 +833,32 @@ module ListActivityTypes : sig
       | `UnknownResourceFault of unknown_resource_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_activity_types_input,
+      activity_type_infos,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_activity_types_input ->
+    ( activity_type_infos,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : activity_type_infos -> activity_type_info_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about all activities registered in the specified domain that match the \
@@ -860,6 +912,32 @@ module ListClosedWorkflowExecutions : sig
       | `UnknownResourceFault of unknown_resource_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_closed_workflow_executions_input,
+      workflow_execution_infos,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_closed_workflow_executions_input ->
+    ( workflow_execution_infos,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : workflow_execution_infos -> workflow_execution_info_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of closed workflow executions in the specified domain that meet the filtering \
@@ -913,6 +991,30 @@ module ListDomains : sig
       | `OperationNotPermittedFault of operation_not_permitted_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_domains_input,
+      domain_infos,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_domains_input ->
+    ( domain_infos,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : domain_infos -> domain_info_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the list of domains registered in the account. The results may be split into multiple \
@@ -967,6 +1069,32 @@ module ListOpenWorkflowExecutions : sig
       | `UnknownResourceFault of unknown_resource_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_open_workflow_executions_input,
+      workflow_execution_infos,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_open_workflow_executions_input ->
+    ( workflow_execution_infos,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : workflow_execution_infos -> workflow_execution_info_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of open workflow executions in the specified domain that meet the filtering \
@@ -1065,6 +1193,32 @@ module ListWorkflowTypes : sig
       | `UnknownResourceFault of unknown_resource_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_workflow_types_input,
+      workflow_type_infos,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_workflow_types_input ->
+    ( workflow_type_infos,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : workflow_type_infos -> workflow_type_info_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about workflow types in the specified domain. The results may be split into \
@@ -1182,6 +1336,34 @@ module PollForDecisionTask : sig
       | `UnknownResourceFault of unknown_resource_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( poll_for_decision_task_input,
+      decision_task,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededFault of limit_exceeded_fault
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    poll_for_decision_task_input ->
+    ( decision_task,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `LimitExceededFault of limit_exceeded_fault
+      | `OperationNotPermittedFault of operation_not_permitted_fault
+      | `UnknownResourceFault of unknown_resource_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : decision_task -> history_event_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Used by deciders to get a {!Types.type-decision_task} from the specified decision \

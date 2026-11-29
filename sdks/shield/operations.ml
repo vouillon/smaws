@@ -1096,6 +1096,23 @@ module ListAttacks = struct
 
   let request_with_metadata context (request : list_attacks_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_attacks_request) (output : list_attacks_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_attacks_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_attacks_response) =
+    match output.attack_summaries with Some items -> items | None -> []
 end
 
 module ListProtectionGroups = struct
@@ -1134,6 +1151,21 @@ module ListProtectionGroups = struct
 
   let request_with_metadata context (request : list_protection_groups_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_protection_groups_request) (output : list_protection_groups_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_protection_groups_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListProtections = struct
@@ -1172,6 +1204,24 @@ module ListProtections = struct
 
   let request_with_metadata context (request : list_protections_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_protections_request) (output : list_protections_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_protections_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_protections_response) =
+    match output.protections with Some items -> items | None -> []
 end
 
 module ListResourcesInProtectionGroup = struct
@@ -1210,6 +1260,23 @@ module ListResourcesInProtectionGroup = struct
 
   let request_with_metadata context (request : list_resources_in_protection_group_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_resources_in_protection_group_request)
+          (output : list_resources_in_protection_group_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_resources_in_protection_group_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListTagsForResource = struct

@@ -1937,6 +1937,47 @@ module GetQueryResults : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_query_results_request,
+      get_query_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `QueryIdNotFoundException of query_id_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_query_results_request ->
+    ( get_query_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InsufficientEncryptionPolicyException of insufficient_encryption_policy_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `QueryIdNotFoundException of query_id_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Gets event data results of a query. You must specify the [QueryID] value returned by the \
@@ -2137,6 +2178,31 @@ module ListChannels : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_channels_request,
+      list_channels_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_channels_request ->
+    ( list_channels_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Lists the channels in the current account, and their source names."]
 
@@ -2219,6 +2285,35 @@ module ListEventDataStores : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_event_data_stores_request,
+      list_event_data_stores_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_event_data_stores_request ->
+    ( list_event_data_stores_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns information about all event data stores in the account, in the current Region."]
@@ -2265,6 +2360,36 @@ module ListImportFailures : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_import_failures_request,
+      list_import_failures_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_import_failures_request ->
+    ( list_import_failures_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_import_failures_response -> import_failure_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of failures for the specified import."]
 
@@ -2314,6 +2439,38 @@ module ListImports : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_imports_request,
+      list_imports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_imports_request ->
+    ( list_imports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_imports_response -> imports_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information on all imports, or a select set of imports by \
@@ -2358,6 +2515,34 @@ module ListInsightsData : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_insights_data_request,
+      list_insights_data_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_insights_data_request ->
+    ( list_insights_data_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_insights_data_response -> events_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns Insights events generated on a trail that logs data events. You can list Insights \
@@ -2412,6 +2597,33 @@ module ListInsightsMetricData : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_insights_metric_data_request,
+      list_insights_metric_data_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_insights_metric_data_request ->
+    ( list_insights_metric_data_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns Insights metrics data for trails that have enabled Insights. The request must include \
@@ -2482,6 +2694,36 @@ module ListPublicKeys : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_public_keys_request,
+      list_public_keys_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidTimeRangeException of invalid_time_range_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_public_keys_request ->
+    ( list_public_keys_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidTimeRangeException of invalid_time_range_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_public_keys_response -> public_key_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns all public keys whose private keys were used to sign the digest files within the \
@@ -2561,6 +2803,47 @@ module ListQueries : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_queries_request,
+      list_queries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidDateRangeException of invalid_date_range_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidQueryStatusException of invalid_query_status_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_queries_request ->
+    ( list_queries_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidDateRangeException of invalid_date_range_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidParameterException of invalid_parameter_exception
+      | `InvalidQueryStatusException of invalid_query_status_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of queries and query statuses for the past seven days. You must specify an ARN \
@@ -2645,6 +2928,52 @@ module ListTags : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_request,
+      list_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ChannelARNInvalidException of channel_arn_invalid_exception
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_request ->
+    ( list_tags_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ChannelARNInvalidException of channel_arn_invalid_exception
+      | `CloudTrailARNInvalidException of cloud_trail_arn_invalid_exception
+      | `EventDataStoreARNInvalidException of event_data_store_arn_invalid_exception
+      | `EventDataStoreNotFoundException of event_data_store_not_found_exception
+      | `InactiveEventDataStoreException of inactive_event_data_store_exception
+      | `InvalidTokenException of invalid_token_exception
+      | `InvalidTrailNameException of invalid_trail_name_exception
+      | `NoManagementAccountSLRExistsException of no_management_account_slr_exists_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceTypeNotSupportedException of resource_type_not_supported_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_response -> resource_tag_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tags for the specified trails, event data stores, dashboards, or channels in the \
@@ -2684,6 +3013,32 @@ module ListTrails : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_trails_request,
+      list_trails_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_trails_request ->
+    ( list_trails_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_trails_response -> trails
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists trails that are in the current account."]
 
@@ -2741,6 +3096,42 @@ module LookupEvents : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( lookup_events_request,
+      lookup_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidEventCategoryException of invalid_event_category_exception
+      | `InvalidLookupAttributesException of invalid_lookup_attributes_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidTimeRangeException of invalid_time_range_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    lookup_events_request ->
+    ( lookup_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidEventCategoryException of invalid_event_category_exception
+      | `InvalidLookupAttributesException of invalid_lookup_attributes_exception
+      | `InvalidMaxResultsException of invalid_max_results_exception
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidTimeRangeException of invalid_time_range_exception
+      | `OperationNotPermittedException of operation_not_permitted_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : lookup_events_response -> events_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Looks up {{: \

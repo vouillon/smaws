@@ -1280,6 +1280,32 @@ module DescribeLoadBalancers : sig
       | `DependencyThrottleException of dependency_throttle_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_access_points_input,
+      describe_access_points_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AccessPointNotFoundException of access_point_not_found_exception
+      | `DependencyThrottleException of dependency_throttle_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_access_points_input ->
+    ( describe_access_points_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AccessPointNotFoundException of access_point_not_found_exception
+      | `DependencyThrottleException of dependency_throttle_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_access_points_output -> load_balancer_descriptions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified the load balancers. If no load balancers are specified, the call \
@@ -1701,7 +1727,6 @@ end
    https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-proxy-protocol.html \
    }Configure Proxy Protocol Support} in the {i Classic Load Balancers Guide}."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module SetLoadBalancerPoliciesOfListener : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -1757,6 +1782,90 @@ end
    }Duration-Based Session Stickiness}, and {{: \
    https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-application \
    }Application-Controlled Session Stickiness} in the {i Classic Load Balancers Guide}."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val any_instance_in_service :
+    ( describe_end_point_state_input,
+      describe_end_point_state_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AccessPointNotFoundException of access_point_not_found_exception
+      | `InvalidEndPointException of invalid_end_point_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_any_instance_in_service :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_end_point_state_input ->
+    ( ( describe_end_point_state_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `AccessPointNotFoundException of access_point_not_found_exception
+         | `InvalidEndPointException of invalid_end_point_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_end_point_state_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [AnyInstanceInService] waiter: polls {!module-DescribeInstanceHealth}, waiting between 15 \
+     s and 120 s in between."]
+
+  val instance_deregistered :
+    ( describe_end_point_state_input,
+      describe_end_point_state_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AccessPointNotFoundException of access_point_not_found_exception
+      | `InvalidEndPointException of invalid_end_point_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_instance_deregistered :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_end_point_state_input ->
+    ( ( describe_end_point_state_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `AccessPointNotFoundException of access_point_not_found_exception
+         | `InvalidEndPointException of invalid_end_point_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_end_point_state_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [InstanceDeregistered] waiter: polls {!module-DescribeInstanceHealth}, waiting between 15 \
+     s and 120 s in between."]
+
+  val instance_in_service :
+    ( describe_end_point_state_input,
+      describe_end_point_state_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `AccessPointNotFoundException of access_point_not_found_exception
+      | `InvalidEndPointException of invalid_end_point_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_instance_in_service :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_end_point_state_input ->
+    ( ( describe_end_point_state_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `AccessPointNotFoundException of access_point_not_found_exception
+         | `InvalidEndPointException of invalid_end_point_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_end_point_state_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [InstanceInService] waiter: polls {!module-DescribeInstanceHealth}, waiting between 15 s \
+     and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

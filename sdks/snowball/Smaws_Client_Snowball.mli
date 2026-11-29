@@ -815,6 +815,32 @@ module DescribeAddresses : sig
       | `InvalidResourceException of invalid_resource_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_addresses_request,
+      describe_addresses_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_addresses_request ->
+    ( describe_addresses_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_addresses_result -> address_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a specified number of [ADDRESS] objects. Calling this API in one of the US regions will \
@@ -1134,6 +1160,32 @@ module ListClusterJobs : sig
       | `InvalidResourceException of invalid_resource_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cluster_jobs_request,
+      list_cluster_jobs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cluster_jobs_request ->
+    ( list_cluster_jobs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_cluster_jobs_result -> job_list_entry_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns an array of {!Types.type-job_list_entry} objects of the specified length. Each \
@@ -1170,6 +1222,30 @@ module ListClusters : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_clusters_request,
+      list_clusters_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_clusters_request ->
+    ( list_clusters_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_clusters_result -> cluster_list_entry_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns an array of {!Types.type-cluster_list_entry} objects of the specified length. Each \
@@ -1210,6 +1286,32 @@ module ListCompatibleImages : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_compatible_images_request,
+      list_compatible_images_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `Ec2RequestFailedException of ec2_request_failed_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_compatible_images_request ->
+    ( list_compatible_images_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `Ec2RequestFailedException of ec2_request_failed_exception
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_compatible_images_result -> compatible_image_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "This action returns a list of the different Amazon EC2-compatible Amazon Machine Images (AMIs) \
@@ -1249,6 +1351,30 @@ module ListJobs : sig
       | `InvalidNextTokenException of invalid_next_token_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_jobs_request,
+      list_jobs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_jobs_request ->
+    ( list_jobs_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_jobs_result -> job_list_entry_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns an array of {!Types.type-job_list_entry} objects of the specified length. Each \
@@ -1291,6 +1417,32 @@ module ListLongTermPricing : sig
       | `InvalidResourceException of invalid_resource_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_long_term_pricing_request,
+      list_long_term_pricing_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_long_term_pricing_request ->
+    ( list_long_term_pricing_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidResourceException of invalid_resource_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_long_term_pricing_result -> long_term_pricing_entry_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all long-term pricing types."]
 
@@ -1323,6 +1475,27 @@ module ListPickupLocations : sig
       | `InvalidResourceException of invalid_resource_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_pickup_locations_request,
+      list_pickup_locations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceException of invalid_resource_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_pickup_locations_request ->
+    ( list_pickup_locations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceException of invalid_resource_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "A list of locations from which the customer can choose to pickup a device."]
 

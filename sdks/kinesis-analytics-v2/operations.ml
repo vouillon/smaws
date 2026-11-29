@@ -1053,6 +1053,26 @@ module ListApplicationOperations = struct
 
   let request_with_metadata context (request : list_application_operations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_application_operations_request)
+          (output : list_application_operations_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_application_operations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_application_operations_response) =
+    match output.application_operation_info_list with Some items -> items | None -> []
 end
 
 module ListApplicationSnapshots = struct
@@ -1089,6 +1109,26 @@ module ListApplicationSnapshots = struct
 
   let request_with_metadata context (request : list_application_snapshots_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_application_snapshots_request)
+          (output : list_application_snapshots_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_application_snapshots_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_application_snapshots_response) =
+    match output.snapshot_summaries with Some items -> items | None -> []
 end
 
 module ListApplicationVersions = struct
@@ -1129,6 +1169,26 @@ module ListApplicationVersions = struct
 
   let request_with_metadata context (request : list_application_versions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_application_versions_request)
+          (output : list_application_versions_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_application_versions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_application_versions_response) =
+    match output.application_version_summaries with Some items -> items | None -> []
 end
 
 module ListApplications = struct
@@ -1160,6 +1220,24 @@ module ListApplications = struct
 
   let request_with_metadata context (request : list_applications_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_applications_request) (output : list_applications_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_applications_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_applications_response) =
+    match Some output.application_summaries with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct

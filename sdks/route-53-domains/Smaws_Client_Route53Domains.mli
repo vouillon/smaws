@@ -1220,6 +1220,28 @@ module ListDomains : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_domains_request,
+      list_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_domains_request ->
+    ( list_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_domains_response -> domain_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "This operation returns all the domain names registered with Amazon Route 53 for the current \
@@ -1250,6 +1272,28 @@ module ListOperations : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_operations_request,
+      list_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_operations_request ->
+    ( list_operations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_operations_response -> operation_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns information about all of the operations that return an operation ID and that have ever \
@@ -1290,6 +1334,32 @@ module ListPrices : sig
       | `UnsupportedTLD of unsupported_tl_d ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_prices_request,
+      list_prices_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_prices_request ->
+    ( list_prices_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidInput of invalid_input
+      | `UnsupportedTLD of unsupported_tl_d ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_prices_response -> domain_price_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the following prices for either all the TLDs supported by Route\194\16053, or the \
@@ -2106,6 +2176,28 @@ module ViewBilling : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( view_billing_request,
+      view_billing_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    view_billing_request ->
+    ( view_billing_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InvalidInput of invalid_input ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : view_billing_response -> billing_records
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns all the domain-related billing records for the current Amazon Web Services account for \

@@ -224,6 +224,38 @@ module DescribeTable : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_table_request,
+      describe_table_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_table_request ->
+    ( describe_table_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_table_response -> column_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the detailed information about a table from metadata in the cluster. The information \
@@ -368,6 +400,34 @@ module GetStatementResult : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_statement_result_request,
+      get_statement_result_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_statement_result_request ->
+    ( get_statement_result_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_statement_result_response -> sql_records
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Fetches the temporarily cached result of an SQL statement in JSON format. The \
@@ -416,6 +476,34 @@ module GetStatementResultV2 : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_statement_result_v2_request,
+      get_statement_result_v2_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_statement_result_v2_request ->
+    ( get_statement_result_v2_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_statement_result_v2_response -> formatted_sql_records
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Fetches the temporarily cached result of an SQL statement in CSV format. The \
@@ -472,6 +560,38 @@ module ListDatabases : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_databases_request,
+      list_databases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_databases_request ->
+    ( list_databases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_databases_response -> database_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List the databases in a cluster. A token is returned to page through the database list. \
@@ -546,6 +666,38 @@ module ListSchemas : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_schemas_request,
+      list_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_schemas_request ->
+    ( list_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_schemas_response -> schema_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the schemas in a database. A token is returned to page through the schema list. Depending \
@@ -611,6 +763,34 @@ module ListStatements : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_statements_request,
+      list_statements_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_statements_request ->
+    ( list_statements_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_statements_response -> statement_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List of SQL statements. By default, only finished statements are shown. A token is returned to \
@@ -670,6 +850,38 @@ module ListTables : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tables_request,
+      list_tables_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tables_request ->
+    ( list_tables_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DatabaseConnectionException of database_connection_exception
+      | `InternalServerException of internal_server_exception
+      | `QueryTimeoutException of query_timeout_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tables_response -> table_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "List the tables in a database. If neither {!Types.type-list_tables_request.schema_pattern} nor \

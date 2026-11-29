@@ -249,6 +249,23 @@ module DescribeEnvironmentMemberships = struct
 
   let request_with_metadata context (request : describe_environment_memberships_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_environment_memberships_request)
+          (output : describe_environment_memberships_result)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_environment_memberships_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module DescribeEnvironmentStatus = struct
@@ -398,6 +415,21 @@ module ListEnvironments = struct
 
   let request_with_metadata context (request : list_environments_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_environments_request) (output : list_environments_result) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_environments_request) =
+    Smaws_Lib.Direct.pages context paginator input
 end
 
 module ListTagsForResource = struct

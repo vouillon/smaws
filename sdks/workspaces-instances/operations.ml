@@ -383,6 +383,24 @@ module ListInstanceTypes = struct
 
   let request_with_metadata context (request : list_instance_types_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_instance_types_request) (output : list_instance_types_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_instance_types_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_instance_types_response) =
+    match Some output.instance_types with Some items -> items | None -> []
 end
 
 module ListRegions = struct
@@ -424,6 +442,23 @@ module ListRegions = struct
 
   let request_with_metadata context (request : list_regions_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_regions_request) (output : list_regions_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_regions_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_regions_response) =
+    match Some output.regions with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct
@@ -512,6 +547,26 @@ module ListWorkspaceInstances = struct
 
   let request_with_metadata context (request : list_workspace_instances_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workspace_instances_request)
+          (output : list_workspace_instances_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_workspace_instances_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_workspace_instances_response) =
+    match Some output.workspace_instances with Some items -> items | None -> []
 end
 
 module TagResource = struct

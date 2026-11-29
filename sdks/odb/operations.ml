@@ -1343,6 +1343,26 @@ module ListAutonomousDatabaseBackups = struct
 
   let request_with_metadata context (request : list_autonomous_database_backups_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_autonomous_database_backups_input)
+          (output : list_autonomous_database_backups_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_autonomous_database_backups_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_autonomous_database_backups_output) =
+    match Some output.autonomous_database_backups with Some items -> items | None -> []
 end
 
 module ListAutonomousDatabaseClones = struct
@@ -1389,6 +1409,26 @@ module ListAutonomousDatabaseClones = struct
 
   let request_with_metadata context (request : list_autonomous_database_clones_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_autonomous_database_clones_input)
+          (output : list_autonomous_database_clones_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_autonomous_database_clones_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_autonomous_database_clones_output) =
+    match Some output.autonomous_database_clones with Some items -> items | None -> []
 end
 
 module ListAutonomousDatabasePeers = struct
@@ -1435,6 +1475,26 @@ module ListAutonomousDatabasePeers = struct
 
   let request_with_metadata context (request : list_autonomous_database_peers_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_autonomous_database_peers_input)
+          (output : list_autonomous_database_peers_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_autonomous_database_peers_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_autonomous_database_peers_output) =
+    match Some output.autonomous_database_peers with Some items -> items | None -> []
 end
 
 module ListAutonomousDatabases = struct
@@ -1477,6 +1537,26 @@ module ListAutonomousDatabases = struct
 
   let request_with_metadata context (request : list_autonomous_databases_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_autonomous_databases_input)
+          (output : list_autonomous_databases_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_autonomous_databases_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_autonomous_databases_output) =
+    match Some output.autonomous_databases with Some items -> items | None -> []
 end
 
 module ListAutonomousVirtualMachines = struct
@@ -1523,6 +1603,26 @@ module ListAutonomousVirtualMachines = struct
 
   let request_with_metadata context (request : list_autonomous_virtual_machines_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_autonomous_virtual_machines_input)
+          (output : list_autonomous_virtual_machines_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_autonomous_virtual_machines_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_autonomous_virtual_machines_output) =
+    match Some output.autonomous_virtual_machines with Some items -> items | None -> []
 end
 
 module ListCloudAutonomousVmClusters = struct
@@ -1569,6 +1669,26 @@ module ListCloudAutonomousVmClusters = struct
 
   let request_with_metadata context (request : list_cloud_autonomous_vm_clusters_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_cloud_autonomous_vm_clusters_input)
+          (output : list_cloud_autonomous_vm_clusters_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_cloud_autonomous_vm_clusters_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_cloud_autonomous_vm_clusters_output) =
+    match Some output.cloud_autonomous_vm_clusters with Some items -> items | None -> []
 end
 
 module ListCloudExadataInfrastructures = struct
@@ -1611,6 +1731,26 @@ module ListCloudExadataInfrastructures = struct
 
   let request_with_metadata context (request : list_cloud_exadata_infrastructures_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_cloud_exadata_infrastructures_input)
+          (output : list_cloud_exadata_infrastructures_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_cloud_exadata_infrastructures_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_cloud_exadata_infrastructures_output) =
+    match Some output.cloud_exadata_infrastructures with Some items -> items | None -> []
 end
 
 module ListCloudVmClusters = struct
@@ -1657,6 +1797,24 @@ module ListCloudVmClusters = struct
 
   let request_with_metadata context (request : list_cloud_vm_clusters_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_cloud_vm_clusters_input) (output : list_cloud_vm_clusters_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_cloud_vm_clusters_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_cloud_vm_clusters_output) =
+    match Some output.cloud_vm_clusters with Some items -> items | None -> []
 end
 
 module ListDbNodes = struct
@@ -1702,6 +1860,23 @@ module ListDbNodes = struct
 
   let request_with_metadata context (request : list_db_nodes_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_db_nodes_input) (output : list_db_nodes_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_db_nodes_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_db_nodes_output) =
+    match Some output.db_nodes with Some items -> items | None -> []
 end
 
 module ListDbServers = struct
@@ -1748,6 +1923,23 @@ module ListDbServers = struct
 
   let request_with_metadata context (request : list_db_servers_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_db_servers_input) (output : list_db_servers_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_db_servers_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_db_servers_output) =
+    match Some output.db_servers with Some items -> items | None -> []
 end
 
 module ListOdbNetworks = struct
@@ -1790,6 +1982,24 @@ module ListOdbNetworks = struct
 
   let request_with_metadata context (request : list_odb_networks_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_odb_networks_input) (output : list_odb_networks_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_odb_networks_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_odb_networks_output) =
+    match Some output.odb_networks with Some items -> items | None -> []
 end
 
 module ListOdbPeeringConnections = struct
@@ -1836,6 +2046,26 @@ module ListOdbPeeringConnections = struct
 
   let request_with_metadata context (request : list_odb_peering_connections_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_odb_peering_connections_input)
+          (output : list_odb_peering_connections_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_odb_peering_connections_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_odb_peering_connections_output) =
+    match Some output.odb_peering_connections with Some items -> items | None -> []
 end
 
 module AcceptMarketplaceRegistration = struct
@@ -2107,6 +2337,26 @@ module ListAutonomousDatabaseCharacterSets = struct
 
   let request_with_metadata context (request : list_autonomous_database_character_sets_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_autonomous_database_character_sets_input)
+          (output : list_autonomous_database_character_sets_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_autonomous_database_character_sets_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_autonomous_database_character_sets_output) =
+    match Some output.autonomous_database_character_sets with Some items -> items | None -> []
 end
 
 module ListAutonomousDatabaseVersions = struct
@@ -2149,6 +2399,26 @@ module ListAutonomousDatabaseVersions = struct
 
   let request_with_metadata context (request : list_autonomous_database_versions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_autonomous_database_versions_input)
+          (output : list_autonomous_database_versions_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_autonomous_database_versions_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_autonomous_database_versions_output) =
+    match Some output.autonomous_database_versions with Some items -> items | None -> []
 end
 
 module ListDbSystemShapes = struct
@@ -2191,6 +2461,24 @@ module ListDbSystemShapes = struct
 
   let request_with_metadata context (request : list_db_system_shapes_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_db_system_shapes_input) (output : list_db_system_shapes_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_db_system_shapes_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_db_system_shapes_output) =
+    match Some output.db_system_shapes with Some items -> items | None -> []
 end
 
 module ListGiVersions = struct
@@ -2233,6 +2521,24 @@ module ListGiVersions = struct
 
   let request_with_metadata context (request : list_gi_versions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_gi_versions_input) (output : list_gi_versions_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_gi_versions_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_gi_versions_output) =
+    match Some output.gi_versions with Some items -> items | None -> []
 end
 
 module ListSystemVersions = struct
@@ -2279,6 +2585,24 @@ module ListSystemVersions = struct
 
   let request_with_metadata context (request : list_system_versions_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_system_versions_input) (output : list_system_versions_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_system_versions_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_system_versions_output) =
+    match Some output.system_versions with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct

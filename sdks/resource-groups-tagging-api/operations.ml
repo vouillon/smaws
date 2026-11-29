@@ -89,6 +89,24 @@ module GetComplianceSummary = struct
 
   let request_with_metadata context (request : get_compliance_summary_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_compliance_summary_input) (output : get_compliance_summary_output) ->
+          match output.pagination_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.pagination_token = Some token -> None
+          | Some token -> Some { input with pagination_token = Some token });
+    }
+
+  let pages context (input : get_compliance_summary_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_compliance_summary_output) =
+    match output.summary_list with Some items -> items | None -> []
 end
 
 module GetResources = struct
@@ -133,6 +151,23 @@ module GetResources = struct
 
   let request_with_metadata context (request : get_resources_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_resources_input) (output : get_resources_output) ->
+          match output.pagination_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.pagination_token = Some token -> None
+          | Some token -> Some { input with pagination_token = Some token });
+    }
+
+  let pages context (input : get_resources_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_resources_output) =
+    match output.resource_tag_mapping_list with Some items -> items | None -> []
 end
 
 module GetTagKeys = struct
@@ -177,6 +212,23 @@ module GetTagKeys = struct
 
   let request_with_metadata context (request : get_tag_keys_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_tag_keys_input) (output : get_tag_keys_output) ->
+          match output.pagination_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.pagination_token = Some token -> None
+          | Some token -> Some { pagination_token = Some token });
+    }
+
+  let pages context (input : get_tag_keys_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_tag_keys_output) =
+    match output.tag_keys with Some items -> items | None -> []
 end
 
 module GetTagValues = struct
@@ -221,6 +273,23 @@ module GetTagValues = struct
 
   let request_with_metadata context (request : get_tag_values_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_tag_values_input) (output : get_tag_values_output) ->
+          match output.pagination_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.pagination_token = Some token -> None
+          | Some token -> Some { input with pagination_token = Some token });
+    }
+
+  let pages context (input : get_tag_values_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_tag_values_output) =
+    match output.tag_values with Some items -> items | None -> []
 end
 
 module ListRequiredTags = struct
@@ -266,6 +335,24 @@ module ListRequiredTags = struct
 
   let request_with_metadata context (request : list_required_tags_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_required_tags_input) (output : list_required_tags_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_required_tags_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_required_tags_output) =
+    match output.required_tags with Some items -> items | None -> []
 end
 
 module StartReportCreation = struct

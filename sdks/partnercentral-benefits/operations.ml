@@ -423,6 +423,24 @@ module ListBenefitAllocations = struct
 
   let request_with_metadata context (request : list_benefit_allocations_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_benefit_allocations_input) (output : list_benefit_allocations_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_benefit_allocations_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_benefit_allocations_output) =
+    match output.benefit_allocation_summaries with Some items -> items | None -> []
 end
 
 module ListBenefitApplications = struct
@@ -468,6 +486,26 @@ module ListBenefitApplications = struct
 
   let request_with_metadata context (request : list_benefit_applications_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_benefit_applications_input)
+          (output : list_benefit_applications_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_benefit_applications_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_benefit_applications_output) =
+    match output.benefit_application_summaries with Some items -> items | None -> []
 end
 
 module ListBenefits = struct
@@ -512,6 +550,23 @@ module ListBenefits = struct
 
   let request_with_metadata context (request : list_benefits_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_benefits_input) (output : list_benefits_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_benefits_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_benefits_output) =
+    match output.benefit_summaries with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct

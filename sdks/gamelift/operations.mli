@@ -3140,6 +3140,36 @@ module DescribeFleetAttributes : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fleet_attributes_input,
+      describe_fleet_attributes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fleet_attributes_input ->
+    ( describe_fleet_attributes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_fleet_attributes_output -> fleet_attributes_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere\n\n\
@@ -3206,6 +3236,38 @@ module DescribeFleetCapacity : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fleet_capacity_input,
+      describe_fleet_capacity_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fleet_capacity_input ->
+    ( describe_fleet_capacity_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_fleet_capacity_output -> fleet_capacity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Container\n\n\
@@ -3341,6 +3403,38 @@ module DescribeFleetEvents : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fleet_events_input,
+      describe_fleet_events_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fleet_events_input ->
+    ( describe_fleet_events_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_fleet_events_output -> event_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -3401,6 +3495,35 @@ module DescribeFleetLocationAttributes : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fleet_location_attributes_input,
+      describe_fleet_location_attributes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fleet_location_attributes_input ->
+    ( describe_fleet_location_attributes_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Container\n\n\
@@ -3662,6 +3785,36 @@ module DescribeFleetUtilization : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fleet_utilization_input,
+      describe_fleet_utilization_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fleet_utilization_input ->
+    ( describe_fleet_utilization_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_fleet_utilization_output -> fleet_utilization_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Container\n\n\
@@ -3841,6 +3994,36 @@ module DescribeGameServerInstances : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_game_server_instances_input,
+      describe_game_server_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_game_server_instances_input ->
+    ( describe_game_server_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_game_server_instances_output -> game_server_instances
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2 (FleetIQ)\n\n\
@@ -3908,6 +4091,40 @@ module DescribeGameSessionDetails : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_game_session_details_input,
+      describe_game_session_details_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_game_session_details_input ->
+    ( describe_game_session_details_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_game_session_details_output -> game_session_detail_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -4033,6 +4250,36 @@ module DescribeGameSessionQueues : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_game_session_queues_input,
+      describe_game_session_queues_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_game_session_queues_input ->
+    ( describe_game_session_queues_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_game_session_queues_output -> game_session_queue_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -4093,6 +4340,40 @@ module DescribeGameSessions : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_game_sessions_input,
+      describe_game_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_game_sessions_input ->
+    ( describe_game_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_game_sessions_output -> game_session_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -4171,6 +4452,38 @@ module DescribeInstances : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instances_input,
+      describe_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instances_input ->
+    ( describe_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instances_output -> instance_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:}EC2, Container\n\n\
@@ -4297,6 +4610,34 @@ module DescribeMatchmakingConfigurations : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_matchmaking_configurations_input,
+      describe_matchmaking_configurations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_matchmaking_configurations_input ->
+    ( describe_matchmaking_configurations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_matchmaking_configurations_output -> matchmaking_configuration_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -4353,6 +4694,36 @@ module DescribeMatchmakingRuleSets : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_matchmaking_rule_sets_input,
+      describe_matchmaking_rule_sets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_matchmaking_rule_sets_input ->
+    ( describe_matchmaking_rule_sets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_matchmaking_rule_sets_output -> matchmaking_rule_set_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -4407,6 +4778,36 @@ module DescribePlayerSessions : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_player_sessions_input,
+      describe_player_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_player_sessions_input ->
+    ( describe_player_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_player_sessions_output -> player_session_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -4536,6 +4937,38 @@ module DescribeScalingPolicies : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_scaling_policies_input,
+      describe_scaling_policies_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_scaling_policies_input ->
+    ( describe_scaling_policies_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_scaling_policies_output -> scaling_policy_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2\n\n\
@@ -5092,6 +5525,34 @@ module ListAliases : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_aliases_input,
+      list_aliases_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_aliases_input ->
+    ( list_aliases_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_aliases_output -> alias_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -5142,6 +5603,34 @@ module ListBuilds : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_builds_input,
+      list_builds_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_builds_input ->
+    ( list_builds_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_builds_output -> build_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2\n\n\
@@ -5199,6 +5688,36 @@ module ListCompute : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_compute_input,
+      list_compute_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_compute_input ->
+    ( list_compute_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_compute_output -> compute_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -5260,6 +5779,36 @@ module ListContainerFleets : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_container_fleets_input,
+      list_container_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_container_fleets_input ->
+    ( list_container_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_container_fleets_output -> container_fleet_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} Container\n\n\
@@ -5323,6 +5872,38 @@ module ListContainerGroupDefinitionVersions : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_container_group_definition_versions_input,
+      list_container_group_definition_versions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_container_group_definition_versions_input ->
+    ( list_container_group_definition_versions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_container_group_definition_versions_output -> container_group_definition_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} Container\n\n\
@@ -5385,6 +5966,36 @@ module ListContainerGroupDefinitions : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_container_group_definitions_input,
+      list_container_group_definitions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_container_group_definitions_input ->
+    ( list_container_group_definitions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_container_group_definitions_output -> container_group_definition_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} Container\n\n\
@@ -5451,6 +6062,38 @@ module ListFleetDeployments : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_fleet_deployments_input,
+      list_fleet_deployments_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_fleet_deployments_input ->
+    ( list_fleet_deployments_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_fleet_deployments_output -> fleet_deployments
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} Container\n\n\
@@ -5507,6 +6150,36 @@ module ListFleets : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_fleets_input,
+      list_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_fleets_input ->
+    ( list_fleets_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_fleets_output -> fleet_id_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -5563,6 +6236,34 @@ module ListGameServerGroups : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_game_server_groups_input,
+      list_game_server_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_game_server_groups_input ->
+    ( list_game_server_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_game_server_groups_output -> game_server_groups
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2 (FleetIQ)\n\n Lists a game server groups."]
@@ -5605,6 +6306,34 @@ module ListGameServers : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_game_servers_input,
+      list_game_servers_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_game_servers_input ->
+    ( list_game_servers_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_game_servers_output -> game_servers
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2 (FleetIQ)\n\n\
@@ -5653,6 +6382,34 @@ module ListLocations : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_locations_input,
+      list_locations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_locations_input ->
+    ( list_locations_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_locations_output -> location_model_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\
@@ -5701,6 +6458,34 @@ module ListScripts : sig
       | `UnauthorizedException of unauthorized_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_scripts_input,
+      list_scripts_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_scripts_input ->
+    ( list_scripts_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `UnauthorizedException of unauthorized_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_scripts_output -> script_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2\n\n\
@@ -6248,6 +7033,40 @@ module SearchGameSessions : sig
       | `UnsupportedRegionException of unsupported_region_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_game_sessions_input,
+      search_game_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_game_sessions_input ->
+    ( search_game_sessions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceException of internal_service_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `NotFoundException of not_found_exception
+      | `TerminalRoutingStrategyException of terminal_routing_strategy_exception
+      | `UnauthorizedException of unauthorized_exception
+      | `UnsupportedRegionException of unsupported_region_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_game_sessions_output -> game_session_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "{b This API works with the following fleet types:} EC2, Anywhere, Container\n\n\

@@ -710,6 +710,24 @@ module ListIdentitySources = struct
 
   let request_with_metadata context (request : list_identity_sources_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_identity_sources_input) (output : list_identity_sources_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_identity_sources_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_identity_sources_output) =
+    match Some output.identity_sources with Some items -> items | None -> []
 end
 
 module ListPolicies = struct
@@ -740,6 +758,23 @@ module ListPolicies = struct
 
   let request_with_metadata context (request : list_policies_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_policies_input) (output : list_policies_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_policies_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_policies_output) =
+    match Some output.policies with Some items -> items | None -> []
 end
 
 module ListPolicyStoreAliases = struct
@@ -764,6 +799,26 @@ module ListPolicyStoreAliases = struct
 
   let request_with_metadata context (request : list_policy_store_aliases_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_policy_store_aliases_input)
+          (output : list_policy_store_aliases_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_policy_store_aliases_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_policy_store_aliases_output) =
+    match Some output.policy_store_aliases with Some items -> items | None -> []
 end
 
 module ListPolicyStores = struct
@@ -788,6 +843,24 @@ module ListPolicyStores = struct
 
   let request_with_metadata context (request : list_policy_stores_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_policy_stores_input) (output : list_policy_stores_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_policy_stores_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_policy_stores_output) =
+    match Some output.policy_stores with Some items -> items | None -> []
 end
 
 module ListPolicyTemplates = struct
@@ -819,6 +892,24 @@ module ListPolicyTemplates = struct
 
   let request_with_metadata context (request : list_policy_templates_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_policy_templates_input) (output : list_policy_templates_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_policy_templates_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_policy_templates_output) =
+    match Some output.policy_templates with Some items -> items | None -> []
 end
 
 module PutSchema = struct

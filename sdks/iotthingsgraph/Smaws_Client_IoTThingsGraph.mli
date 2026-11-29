@@ -1213,6 +1213,36 @@ module GetFlowTemplateRevisions : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_flow_template_revisions_request,
+      get_flow_template_revisions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_flow_template_revisions_request ->
+    ( get_flow_template_revisions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_flow_template_revisions_response -> flow_template_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets revisions of the specified workflow. Only the last 100 revisions are stored. If the \
@@ -1392,6 +1422,36 @@ module GetSystemTemplateRevisions : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_system_template_revisions_request,
+      get_system_template_revisions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_system_template_revisions_request ->
+    ( get_system_template_revisions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_system_template_revisions_response -> system_template_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets revisions made to the specified system template. Only the previous 100 revisions are \
@@ -1485,6 +1545,36 @@ module ListFlowExecutionMessages : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_flow_execution_messages_request,
+      list_flow_execution_messages_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_flow_execution_messages_request ->
+    ( list_flow_execution_messages_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_flow_execution_messages_response -> flow_execution_messages
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of objects that contain information about events in a flow execution."]
 
@@ -1530,6 +1620,36 @@ module ListTagsForResource : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_for_resource_request,
+      list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_request ->
+    ( list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceAlreadyExistsException of resource_already_exists_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_for_resource_response -> tag_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all tags on an AWS IoT Things Graph resource."]
 
@@ -1571,6 +1691,34 @@ module SearchEntities : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_entities_request,
+      search_entities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_entities_request ->
+    ( search_entities_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_entities_response -> entity_descriptions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Searches for entities of the specified type. You can search for entities in your namespace and \
@@ -1618,6 +1766,36 @@ module SearchFlowExecutions : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_flow_executions_request,
+      search_flow_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_flow_executions_request ->
+    ( search_flow_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_flow_executions_response -> flow_execution_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Searches for AWS IoT Things Graph workflow execution instances."]
 
@@ -1659,6 +1837,34 @@ module SearchFlowTemplates : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_flow_templates_request,
+      search_flow_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_flow_templates_request ->
+    ( search_flow_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_flow_templates_response -> flow_template_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Searches for summary information about workflows."]
 
@@ -1700,6 +1906,34 @@ module SearchSystemInstances : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_system_instances_request,
+      search_system_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_system_instances_request ->
+    ( search_system_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_system_instances_response -> system_instance_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Searches for system instances in the user's account."]
 
@@ -1741,6 +1975,34 @@ module SearchSystemTemplates : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_system_templates_request,
+      search_system_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_system_templates_request ->
+    ( search_system_templates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_system_templates_response -> system_template_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Searches for summary information about systems in the user's account. You can filter by the ID \
@@ -1788,6 +2050,36 @@ module SearchThings : sig
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_things_request,
+      search_things_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_things_request ->
+    ( search_things_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalFailureException of internal_failure_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_things_response -> things
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Searches for things associated with the specified entity. You can search by both device and \

@@ -1069,6 +1069,38 @@ module ListAcmeAccounts : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_acme_accounts_request,
+      list_acme_accounts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_acme_accounts_request ->
+    ( list_acme_accounts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_acme_accounts_response -> acme_account_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves a list of ACME accounts registered with the specified ACME endpoint. ACME accounts \
@@ -1120,6 +1152,38 @@ module ListAcmeDomainValidations : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_acme_domain_validations_request,
+      list_acme_domain_validations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_acme_domain_validations_request ->
+    ( list_acme_domain_validations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_acme_domain_validations_response -> acme_domain_validation_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves a list of domain validations for the specified ACME endpoint."]
 
@@ -1165,6 +1229,36 @@ module ListAcmeEndpoints : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_acme_endpoints_request,
+      list_acme_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_acme_endpoints_request ->
+    ( list_acme_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_acme_endpoints_response -> acme_endpoint_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves a list of ACME endpoints in your account. Use this operation to view all configured \
@@ -1216,6 +1310,38 @@ module ListAcmeExternalAccountBindings : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_acme_external_account_bindings_request,
+      list_acme_external_account_bindings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_acme_external_account_bindings_request ->
+    ( list_acme_external_account_bindings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_acme_external_account_bindings_response -> acme_external_account_binding_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves a list of external account bindings for the specified ACME endpoint."]
 
@@ -1253,6 +1379,32 @@ module ListCertificates : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_certificates_request,
+      list_certificates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArgsException of invalid_args_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_certificates_request ->
+    ( list_certificates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArgsException of invalid_args_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_certificates_response -> certificate_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves a list of certificate ARNs and domain names. You can request that only certificates \
@@ -1862,6 +2014,34 @@ module SearchCertificates : sig
       | `ValidationException of validation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_certificates_request,
+      search_certificates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_certificates_request ->
+    ( search_certificates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_certificates_response -> certificate_search_result_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves a list of certificates matching search criteria. You can filter certificates by X.509 \
@@ -2121,3 +2301,168 @@ end
    }Certificate Transparency Logging} and {{: \
    https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html }Certificate \
    Manager Exportable Managed Certificates}."]
+
+module Waiters : sig
+  val acme_domain_validation_validated :
+    ( describe_acme_domain_validation_request,
+      describe_acme_domain_validation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_acme_domain_validation_validated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_acme_domain_validation_request ->
+    ( ( describe_acme_domain_validation_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_acme_domain_validation_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until an ACME domain validation reaches a terminal validation state.\n\n\
+     The [AcmeDomainValidationValidated] waiter: polls {!module-DescribeAcmeDomainValidation}, \
+     waiting between 5 s and 300 s in between."]
+
+  val acme_domain_validation_deleted :
+    ( describe_acme_domain_validation_request,
+      describe_acme_domain_validation_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_acme_domain_validation_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_acme_domain_validation_request ->
+    ( ( describe_acme_domain_validation_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_acme_domain_validation_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until an ACME domain validation has been deleted.\n\n\
+     The [AcmeDomainValidationDeleted] waiter: polls {!module-DescribeAcmeDomainValidation}, \
+     waiting between 5 s and 300 s in between."]
+
+  val acme_endpoint_active :
+    ( describe_acme_endpoint_request,
+      describe_acme_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_acme_endpoint_active :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_acme_endpoint_request ->
+    ( ( describe_acme_endpoint_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_acme_endpoint_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until an ACME endpoint has finished provisioning and is ACTIVE.\n\n\
+     The [AcmeEndpointActive] waiter: polls {!module-DescribeAcmeEndpoint}, waiting between 5 s \
+     and 300 s in between."]
+
+  val acme_endpoint_deleted :
+    ( describe_acme_endpoint_request,
+      describe_acme_endpoint_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_acme_endpoint_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_acme_endpoint_request ->
+    ( ( describe_acme_endpoint_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedException of access_denied_exception
+         | `InternalServerException of internal_server_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ThrottlingException of throttling_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_acme_endpoint_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until an ACME endpoint has been deleted.\n\n\
+     The [AcmeEndpointDeleted] waiter: polls {!module-DescribeAcmeEndpoint}, waiting between 5 s \
+     and 300 s in between."]
+
+  val certificate_validated :
+    ( describe_certificate_request,
+      describe_certificate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidArnException of invalid_arn_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ValidationException of validation_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_certificate_validated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_certificate_request ->
+    ( ( describe_certificate_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InvalidArnException of invalid_arn_exception
+         | `ResourceNotFoundException of resource_not_found_exception
+         | `ValidationException of validation_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_certificate_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [CertificateValidated] waiter: polls {!module-DescribeCertificate}, waiting between 60 s \
+     and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]

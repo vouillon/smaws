@@ -113,6 +113,26 @@ module DescribeRecommendationExportJobs = struct
 
   let request_with_metadata context (request : describe_recommendation_export_jobs_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : describe_recommendation_export_jobs_request)
+          (output : describe_recommendation_export_jobs_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : describe_recommendation_export_jobs_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : describe_recommendation_export_jobs_response) =
+    match output.recommendation_export_jobs with Some items -> items | None -> []
 end
 
 module ExportAutoScalingGroupRecommendations = struct
@@ -1068,6 +1088,26 @@ module GetEnrollmentStatusesForOrganization = struct
 
   let request_with_metadata context (request : get_enrollment_statuses_for_organization_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_enrollment_statuses_for_organization_request)
+          (output : get_enrollment_statuses_for_organization_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_enrollment_statuses_for_organization_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_enrollment_statuses_for_organization_response) =
+    match output.account_enrollment_statuses with Some items -> items | None -> []
 end
 
 module GetIdleRecommendations = struct
@@ -1181,6 +1221,26 @@ module GetLambdaFunctionRecommendations = struct
 
   let request_with_metadata context (request : get_lambda_function_recommendations_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_lambda_function_recommendations_request)
+          (output : get_lambda_function_recommendations_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_lambda_function_recommendations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_lambda_function_recommendations_response) =
+    match output.lambda_function_recommendations with Some items -> items | None -> []
 end
 
 module GetLicenseRecommendations = struct
@@ -1412,6 +1472,26 @@ module GetRecommendationPreferences = struct
 
   let request_with_metadata context (request : get_recommendation_preferences_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_recommendation_preferences_request)
+          (output : get_recommendation_preferences_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_recommendation_preferences_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_recommendation_preferences_response) =
+    match output.recommendation_preferences_details with Some items -> items | None -> []
 end
 
 module GetRecommendationSummaries = struct
@@ -1465,6 +1545,26 @@ module GetRecommendationSummaries = struct
 
   let request_with_metadata context (request : get_recommendation_summaries_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_recommendation_summaries_request)
+          (output : get_recommendation_summaries_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_recommendation_summaries_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_recommendation_summaries_response) =
+    match output.recommendation_summaries with Some items -> items | None -> []
 end
 
 module PutRecommendationPreferences = struct

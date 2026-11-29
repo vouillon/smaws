@@ -4391,6 +4391,34 @@ module DescribeActivations : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_activations_request,
+      describe_activations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_activations_request ->
+    ( describe_activations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_activations_result -> activation_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes details about the activation, such as the date and time the activation was created, \
@@ -4491,6 +4519,36 @@ module DescribeAssociationExecutionTargets : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_association_execution_targets_request,
+      describe_association_execution_targets_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AssociationDoesNotExist of association_does_not_exist
+      | `AssociationExecutionDoesNotExist of association_execution_does_not_exist
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_association_execution_targets_request ->
+    ( describe_association_execution_targets_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AssociationDoesNotExist of association_does_not_exist
+      | `AssociationExecutionDoesNotExist of association_execution_does_not_exist
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_association_execution_targets_result -> association_execution_targets_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Views information about a specific execution of a specific association."]
 
@@ -4532,6 +4590,34 @@ module DescribeAssociationExecutions : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_association_executions_request,
+      describe_association_executions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AssociationDoesNotExist of association_does_not_exist
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_association_executions_request ->
+    ( describe_association_executions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AssociationDoesNotExist of association_does_not_exist
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_association_executions_result -> association_executions_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Views all executions for a specific association ID."]
 
@@ -4577,6 +4663,36 @@ module DescribeAutomationExecutions : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_automation_executions_request,
+      describe_automation_executions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidFilterValue of invalid_filter_value
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_automation_executions_request ->
+    ( describe_automation_executions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidFilterValue of invalid_filter_value
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_automation_executions_result -> automation_execution_metadata_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Provides details about all active and terminated Automation executions."]
 
@@ -4626,6 +4742,38 @@ module DescribeAutomationStepExecutions : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_automation_step_executions_request,
+      describe_automation_step_executions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AutomationExecutionNotFoundException of automation_execution_not_found_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidFilterValue of invalid_filter_value
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_automation_step_executions_request ->
+    ( describe_automation_step_executions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AutomationExecutionNotFoundException of automation_execution_not_found_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidFilterValue of invalid_filter_value
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_automation_step_executions_result -> step_execution_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Information about all active and terminated step executions in an Automation workflow."]
@@ -4655,6 +4803,28 @@ module DescribeAvailablePatches : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_available_patches_request,
+      describe_available_patches_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_available_patches_request ->
+    ( describe_available_patches_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_available_patches_result -> patch_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all patches eligible to be included in a patch baseline.\n\n\
@@ -4792,6 +4962,34 @@ module DescribeEffectiveInstanceAssociations : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_effective_instance_associations_request,
+      describe_effective_instance_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_effective_instance_associations_request ->
+    ( describe_effective_instance_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_effective_instance_associations_result -> instance_association_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "All associations for the managed nodes."]
 
@@ -4837,6 +5035,36 @@ module DescribeEffectivePatchesForPatchBaseline : sig
       | `UnsupportedOperatingSystem of unsupported_operating_system ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_effective_patches_for_patch_baseline_request,
+      describe_effective_patches_for_patch_baseline_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidResourceId of invalid_resource_id
+      | `UnsupportedOperatingSystem of unsupported_operating_system ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_effective_patches_for_patch_baseline_request ->
+    ( describe_effective_patches_for_patch_baseline_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error
+      | `InvalidResourceId of invalid_resource_id
+      | `UnsupportedOperatingSystem of unsupported_operating_system ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_effective_patches_for_patch_baseline_result -> effective_patch_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the current effective patches (the patch and the approval state) for the specified \
@@ -4880,6 +5108,34 @@ module DescribeInstanceAssociationsStatus : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_associations_status_request,
+      describe_instance_associations_status_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_associations_status_request ->
+    ( describe_instance_associations_status_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_associations_status_result -> instance_association_status_infos
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "The status of the associations for the managed nodes."]
 
@@ -4929,6 +5185,38 @@ module DescribeInstanceInformation : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_information_request,
+      describe_instance_information_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidInstanceInformationFilterValue of invalid_instance_information_filter_value
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_information_request ->
+    ( describe_instance_information_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidInstanceInformationFilterValue of invalid_instance_information_filter_value
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_information_result -> instance_information_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Provides information about one or more of your managed nodes, including the operating system \
@@ -4975,6 +5263,32 @@ module DescribeInstancePatchStates : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_patch_states_request,
+      describe_instance_patch_states_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_patch_states_request ->
+    ( describe_instance_patch_states_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_patch_states_result -> instance_patch_state_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves the high-level patch state of one or more managed nodes."]
 
@@ -5016,6 +5330,34 @@ module DescribeInstancePatchStatesForPatchGroup : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_patch_states_for_patch_group_request,
+      describe_instance_patch_states_for_patch_group_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_patch_states_for_patch_group_request ->
+    ( describe_instance_patch_states_for_patch_group_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_patch_states_for_patch_group_result -> instance_patch_states_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the high-level patch state for the managed nodes in the specified patch group."]
@@ -5062,6 +5404,36 @@ module DescribeInstancePatches : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_patches_request,
+      describe_instance_patches_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_patches_request ->
+    ( describe_instance_patches_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_patches_result -> patch_compliance_data_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves information about the patches on the specified managed node and their state relative \
@@ -5121,6 +5493,42 @@ module DescribeInstanceProperties : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_properties_request,
+      describe_instance_properties_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidActivationId of invalid_activation_id
+      | `InvalidDocument of invalid_document
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidInstancePropertyFilterValue of invalid_instance_property_filter_value
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_properties_request ->
+    ( describe_instance_properties_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidActivationId of invalid_activation_id
+      | `InvalidDocument of invalid_document
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidInstancePropertyFilterValue of invalid_instance_property_filter_value
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_properties_result -> instance_properties
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "An API operation used by the Systems Manager console to display information about Systems \
@@ -5164,6 +5572,34 @@ module DescribeInventoryDeletions : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_inventory_deletions_request,
+      describe_inventory_deletions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidDeletionIdException of invalid_deletion_id_exception
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_inventory_deletions_request ->
+    ( describe_inventory_deletions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidDeletionIdException of invalid_deletion_id_exception
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_inventory_deletions_result -> inventory_deletions_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes a specific delete inventory operation."]
 
@@ -5201,6 +5637,34 @@ module DescribeMaintenanceWindowExecutionTaskInvocations : sig
       | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_maintenance_window_execution_task_invocations_request,
+      describe_maintenance_window_execution_task_invocations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_maintenance_window_execution_task_invocations_request ->
+    ( describe_maintenance_window_execution_task_invocations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_maintenance_window_execution_task_invocations_result ->
+    maintenance_window_execution_task_invocation_identity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the individual task executions (one per target) for a particular task run as part of \
@@ -5240,6 +5704,34 @@ module DescribeMaintenanceWindowExecutionTasks : sig
       | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_maintenance_window_execution_tasks_request,
+      describe_maintenance_window_execution_tasks_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_maintenance_window_execution_tasks_request ->
+    ( describe_maintenance_window_execution_tasks_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_maintenance_window_execution_tasks_result ->
+    maintenance_window_execution_task_identity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "For a given maintenance window execution, lists the tasks that were run."]
 
@@ -5268,6 +5760,28 @@ module DescribeMaintenanceWindowExecutions : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_maintenance_window_executions_request,
+      describe_maintenance_window_executions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_maintenance_window_executions_request ->
+    ( describe_maintenance_window_executions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_maintenance_window_executions_result -> maintenance_window_execution_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the executions of a maintenance window. This includes information about when the \
@@ -5308,6 +5822,32 @@ module DescribeMaintenanceWindowSchedule : sig
       | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_maintenance_window_schedule_request,
+      describe_maintenance_window_schedule_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_maintenance_window_schedule_request ->
+    ( describe_maintenance_window_schedule_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_maintenance_window_schedule_result -> scheduled_window_execution_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves information about upcoming executions of a maintenance window."]
 
@@ -5345,6 +5885,32 @@ module DescribeMaintenanceWindowTargets : sig
       | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_maintenance_window_targets_request,
+      describe_maintenance_window_targets_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_maintenance_window_targets_request ->
+    ( describe_maintenance_window_targets_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_maintenance_window_targets_result -> maintenance_window_target_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the targets registered with the maintenance window."]
 
@@ -5382,6 +5948,32 @@ module DescribeMaintenanceWindowTasks : sig
       | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_maintenance_window_tasks_request,
+      describe_maintenance_window_tasks_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_maintenance_window_tasks_request ->
+    ( describe_maintenance_window_tasks_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `DoesNotExistException of does_not_exist_exception
+      | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_maintenance_window_tasks_result -> maintenance_window_task_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the tasks in a maintenance window.\n\n\
@@ -5415,6 +6007,28 @@ module DescribeMaintenanceWindows : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_maintenance_windows_request,
+      describe_maintenance_windows_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_maintenance_windows_request ->
+    ( describe_maintenance_windows_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_maintenance_windows_result -> maintenance_window_identity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves the maintenance windows in an Amazon Web Services account."]
 
@@ -5443,6 +6057,28 @@ module DescribeMaintenanceWindowsForTarget : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_maintenance_windows_for_target_request,
+      describe_maintenance_windows_for_target_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_maintenance_windows_for_target_request ->
+    ( describe_maintenance_windows_for_target_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_maintenance_windows_for_target_result -> maintenance_windows_for_target_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves information about the maintenance window targets or tasks that a managed node is \
@@ -5473,6 +6109,28 @@ module DescribeOpsItems : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ops_items_request,
+      describe_ops_items_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ops_items_request ->
+    ( describe_ops_items_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_ops_items_response -> ops_item_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Query a set of OpsItems. You must have permission in Identity and Access Management (IAM) to \
@@ -5531,6 +6189,35 @@ module DescribeParameters : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_parameters_request,
+      describe_parameters_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidFilterOption of invalid_filter_option
+      | `InvalidFilterValue of invalid_filter_value
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_parameters_request ->
+    ( describe_parameters_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidFilterOption of invalid_filter_option
+      | `InvalidFilterValue of invalid_filter_value
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists the parameters in your Amazon Web Services account or the parameters shared with you when \
@@ -5577,6 +6264,28 @@ module DescribePatchBaselines : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_patch_baselines_request,
+      describe_patch_baselines_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_patch_baselines_request ->
+    ( describe_patch_baselines_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_patch_baselines_result -> patch_baseline_identity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the patch baselines in your Amazon Web Services account."]
 
@@ -5642,6 +6351,28 @@ module DescribePatchGroups : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_patch_groups_request,
+      describe_patch_groups_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_patch_groups_request ->
+    ( describe_patch_groups_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_patch_groups_result -> patch_group_patch_baseline_mapping_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all patch groups that have been registered with patch baselines."]
 
@@ -5670,6 +6401,28 @@ module DescribePatchProperties : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_patch_properties_request,
+      describe_patch_properties_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_patch_properties_request ->
+    ( describe_patch_properties_result,
+      [> Smaws_Lib.Protocols.AwsJson.error | `InternalServerError of internal_server_error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_patch_properties_result -> patch_properties_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the properties of available patches organized by product, product family, classification, \
@@ -5729,6 +6482,34 @@ module DescribeSessions : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_sessions_request,
+      describe_sessions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_sessions_request ->
+    ( describe_sessions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_sessions_response -> session_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves a list of all active sessions (both connected and disconnected) or terminated \
@@ -6240,6 +7021,42 @@ module GetInventory : sig
       | `InvalidTypeNameException of invalid_type_name_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_inventory_request,
+      get_inventory_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidAggregatorException of invalid_aggregator_exception
+      | `InvalidFilter of invalid_filter
+      | `InvalidInventoryGroupException of invalid_inventory_group_exception
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidResultAttributeException of invalid_result_attribute_exception
+      | `InvalidTypeNameException of invalid_type_name_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_inventory_request ->
+    ( get_inventory_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidAggregatorException of invalid_aggregator_exception
+      | `InvalidFilter of invalid_filter
+      | `InvalidInventoryGroupException of invalid_inventory_group_exception
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidResultAttributeException of invalid_result_attribute_exception
+      | `InvalidTypeNameException of invalid_type_name_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_inventory_result -> inventory_result_entity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Query inventory information. This includes managed node status, such as [Stopped] or \
@@ -6283,6 +7100,34 @@ module GetInventorySchema : sig
       | `InvalidTypeNameException of invalid_type_name_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_inventory_schema_request,
+      get_inventory_schema_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidTypeNameException of invalid_type_name_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_inventory_schema_request ->
+    ( get_inventory_schema_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidTypeNameException of invalid_type_name_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_inventory_schema_result -> inventory_item_schema_result_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Return a list of inventory type names for the account, or return a list of attribute names for \
@@ -6622,6 +7467,40 @@ module GetOpsSummary : sig
       | `ResourceDataSyncNotFoundException of resource_data_sync_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ops_summary_request,
+      get_ops_summary_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidAggregatorException of invalid_aggregator_exception
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidTypeNameException of invalid_type_name_exception
+      | `ResourceDataSyncNotFoundException of resource_data_sync_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ops_summary_request ->
+    ( get_ops_summary_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidAggregatorException of invalid_aggregator_exception
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidTypeNameException of invalid_type_name_exception
+      | `ResourceDataSyncNotFoundException of resource_data_sync_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_ops_summary_result -> ops_entity_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "View a summary of operations metadata (OpsData) based on specified filters and aggregators. \
@@ -6722,6 +7601,33 @@ module GetParameterHistory : sig
       | `ParameterNotFound of parameter_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_parameter_history_request,
+      get_parameter_history_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidKeyId of invalid_key_id
+      | `InvalidNextToken of invalid_next_token
+      | `ParameterNotFound of parameter_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_parameter_history_request ->
+    ( get_parameter_history_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidKeyId of invalid_key_id
+      | `InvalidNextToken of invalid_next_token
+      | `ParameterNotFound of parameter_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves the history of all changes to a parameter.\n\n\
@@ -6825,6 +7731,37 @@ module GetParametersByPath : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_parameters_by_path_request,
+      get_parameters_by_path_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidFilterOption of invalid_filter_option
+      | `InvalidFilterValue of invalid_filter_value
+      | `InvalidKeyId of invalid_key_id
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_parameters_by_path_request ->
+    ( get_parameters_by_path_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidFilterOption of invalid_filter_option
+      | `InvalidFilterValue of invalid_filter_value
+      | `InvalidKeyId of invalid_key_id
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieve information about one or more parameters under a specified level in a hierarchy. \n\n\
@@ -6949,6 +7886,36 @@ module GetResourcePolicies : sig
       | `ResourcePolicyInvalidParameterException of resource_policy_invalid_parameter_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_resource_policies_request,
+      get_resource_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourcePolicyInvalidParameterException of resource_policy_invalid_parameter_exception ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_resource_policies_request ->
+    ( get_resource_policies_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourcePolicyInvalidParameterException of resource_policy_invalid_parameter_exception ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_resource_policies_response -> get_resource_policies_response_entries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns an array of the {!Types.type-policy} object."]
 
@@ -7111,6 +8078,34 @@ module ListAssociationVersions : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_association_versions_request,
+      list_association_versions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AssociationDoesNotExist of association_does_not_exist
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_association_versions_request ->
+    ( list_association_versions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AssociationDoesNotExist of association_does_not_exist
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_association_versions_result -> association_version_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves all versions of an association for a specific association ID."]
 
@@ -7148,6 +8143,32 @@ module ListAssociations : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_associations_request,
+      list_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_associations_request ->
+    ( list_associations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_associations_result -> association_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns all State Manager associations in the current Amazon Web Services account and Amazon \
@@ -7201,6 +8222,38 @@ module ListCommandInvocations : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_command_invocations_request,
+      list_command_invocations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidCommandId of invalid_command_id
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_command_invocations_request ->
+    ( list_command_invocations_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidCommandId of invalid_command_id
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_command_invocations_result -> command_invocation_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "An invocation is copy of a command sent to a specific managed node. A command can apply to one \
@@ -7255,6 +8308,38 @@ module ListCommands : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_commands_request,
+      list_commands_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidCommandId of invalid_command_id
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_commands_request ->
+    ( list_commands_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidCommandId of invalid_command_id
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_commands_result -> command_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the commands requested by users of the Amazon Web Services account."]
 
@@ -7304,6 +8389,38 @@ module ListComplianceItems : sig
       | `InvalidResourceType of invalid_resource_type ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_compliance_items_request,
+      list_compliance_items_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidResourceId of invalid_resource_id
+      | `InvalidResourceType of invalid_resource_type ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_compliance_items_request ->
+    ( list_compliance_items_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidResourceId of invalid_resource_id
+      | `InvalidResourceType of invalid_resource_type ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_compliance_items_result -> compliance_item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "For a specified resource ID, this API operation returns a list of compliance statuses for \
@@ -7348,6 +8465,34 @@ module ListComplianceSummaries : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_compliance_summaries_request,
+      list_compliance_summaries_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_compliance_summaries_request ->
+    ( list_compliance_summaries_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_compliance_summaries_result -> compliance_summary_item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a summary count of compliant and non-compliant resources for a compliance type. For \
@@ -7442,6 +8587,34 @@ module ListDocumentVersions : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_document_versions_request,
+      list_document_versions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidDocument of invalid_document
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_document_versions_request ->
+    ( list_document_versions_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidDocument of invalid_document
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_document_versions_result -> document_version_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List all versions for a document."]
 
@@ -7483,6 +8656,34 @@ module ListDocuments : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_documents_request,
+      list_documents_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_documents_request ->
+    ( list_documents_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilterKey of invalid_filter_key
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_documents_result -> document_identifier_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns all Systems Manager (SSM) documents in the current Amazon Web Services account and \
@@ -7583,6 +8784,38 @@ module ListNodes : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_nodes_request,
+      list_nodes_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceDataSyncNotFoundException of resource_data_sync_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_nodes_request ->
+    ( list_nodes_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceDataSyncNotFoundException of resource_data_sync_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_nodes_result -> node_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Takes in filters and returns a list of managed nodes matching the filter criteria."]
 
@@ -7636,6 +8869,40 @@ module ListNodesSummary : sig
       | `UnsupportedOperationException of unsupported_operation_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_nodes_summary_request,
+      list_nodes_summary_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidAggregatorException of invalid_aggregator_exception
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceDataSyncNotFoundException of resource_data_sync_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_nodes_summary_request ->
+    ( list_nodes_summary_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidAggregatorException of invalid_aggregator_exception
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceDataSyncNotFoundException of resource_data_sync_not_found_exception
+      | `UnsupportedOperationException of unsupported_operation_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_nodes_summary_result -> node_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Generates a summary of managed instance/node metadata based on the filters and aggregators you \
@@ -7683,6 +8950,36 @@ module ListOpsItemEvents : sig
       | `OpsItemNotFoundException of ops_item_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_ops_item_events_request,
+      list_ops_item_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `OpsItemInvalidParameterException of ops_item_invalid_parameter_exception
+      | `OpsItemLimitExceededException of ops_item_limit_exceeded_exception
+      | `OpsItemNotFoundException of ops_item_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_ops_item_events_request ->
+    ( list_ops_item_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `OpsItemInvalidParameterException of ops_item_invalid_parameter_exception
+      | `OpsItemLimitExceededException of ops_item_limit_exceeded_exception
+      | `OpsItemNotFoundException of ops_item_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_ops_item_events_response -> ops_item_event_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of all OpsItem events in the current Amazon Web Services Region and Amazon Web \
@@ -7723,6 +9020,32 @@ module ListOpsItemRelatedItems : sig
       | `OpsItemInvalidParameterException of ops_item_invalid_parameter_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_ops_item_related_items_request,
+      list_ops_item_related_items_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `OpsItemInvalidParameterException of ops_item_invalid_parameter_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_ops_item_related_items_request ->
+    ( list_ops_item_related_items_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `OpsItemInvalidParameterException of ops_item_invalid_parameter_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_ops_item_related_items_response -> ops_item_related_item_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all related-item resources associated with a Systems Manager OpsCenter OpsItem. OpsCenter \
@@ -7762,6 +9085,32 @@ module ListOpsMetadata : sig
       | `OpsMetadataInvalidArgumentException of ops_metadata_invalid_argument_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_ops_metadata_request,
+      list_ops_metadata_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `OpsMetadataInvalidArgumentException of ops_metadata_invalid_argument_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_ops_metadata_request ->
+    ( list_ops_metadata_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `OpsMetadataInvalidArgumentException of ops_metadata_invalid_argument_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_ops_metadata_result -> ops_metadata_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Amazon Web Services Systems Manager calls this API operation when displaying all Application \
@@ -7805,6 +9154,34 @@ module ListResourceComplianceSummaries : sig
       | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resource_compliance_summaries_request,
+      list_resource_compliance_summaries_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resource_compliance_summaries_request ->
+    ( list_resource_compliance_summaries_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidFilter of invalid_filter
+      | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_resource_compliance_summaries_result -> resource_compliance_summary_item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a resource-level summary count. The summary includes information about compliant and \
@@ -7853,6 +9230,36 @@ module ListResourceDataSync : sig
         resource_data_sync_invalid_configuration_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resource_data_sync_request,
+      list_resource_data_sync_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceDataSyncInvalidConfigurationException of
+        resource_data_sync_invalid_configuration_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resource_data_sync_request ->
+    ( list_resource_data_sync_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceDataSyncInvalidConfigurationException of
+        resource_data_sync_invalid_configuration_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_resource_data_sync_result -> resource_data_sync_item_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists your resource data sync configurations. Includes information about the last time a sync \
@@ -9939,7 +11346,6 @@ end
   \  This API operation only supports a resource data sync that was created with a SyncFromSource \
    {!Types.type-update_resource_data_sync_request.sync_type}."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateServiceSetting : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -9995,6 +11401,44 @@ end
    {!module-ResetServiceSetting} to change the value back to the original value defined by the \
    Amazon Web Services service team.\n\n\
   \ Update the service setting for the account."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val command_executed :
+    ( get_command_invocation_request,
+      get_command_invocation_result,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerError of internal_server_error
+      | `InvalidCommandId of invalid_command_id
+      | `InvalidInstanceId of invalid_instance_id
+      | `InvalidPluginName of invalid_plugin_name
+      | `InvocationDoesNotExist of invocation_does_not_exist ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_command_executed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_command_invocation_request ->
+    ( ( get_command_invocation_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `InternalServerError of internal_server_error
+         | `InvalidCommandId of invalid_command_id
+         | `InvalidInstanceId of invalid_instance_id
+         | `InvalidPluginName of invalid_plugin_name
+         | `InvocationDoesNotExist of invocation_does_not_exist ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_command_invocation_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [CommandExecuted] waiter: polls {!module-GetCommandInvocation}, waiting between 5 s and \
+     120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

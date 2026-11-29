@@ -1297,6 +1297,28 @@ module DescribeAlarmHistory : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_alarm_history_input,
+      describe_alarm_history_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_alarm_history_input ->
+    ( describe_alarm_history_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_alarm_history_output -> alarm_history_items
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the history for the specified alarm. You can filter the results by date range or item \
@@ -1333,6 +1355,25 @@ module DescribeAlarms : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_alarms_input,
+      describe_alarms_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_alarms_input ->
+    ( describe_alarms_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Retrieves the specified alarms. You can filter the results by specifying a prefix for the alarm \
@@ -1413,6 +1454,36 @@ module DescribeAnomalyDetectors : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_anomaly_detectors_input,
+      describe_anomaly_detectors_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_anomaly_detectors_input ->
+    ( describe_anomaly_detectors_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidParameterCombinationException of invalid_parameter_combination_exception
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_anomaly_detectors_output -> anomaly_detectors
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the anomaly detection models that you have created in your account. For single metric \
@@ -1447,6 +1518,25 @@ module DescribeInsightRules : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_insight_rules_input,
+      describe_insight_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_insight_rules_input ->
+    ( describe_insight_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of all the Contributor Insights rules in your account.\n\n\
@@ -1861,6 +1951,25 @@ module GetMetricData : sig
       [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_metric_data_input,
+      get_metric_data_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_metric_data_input ->
+    ( get_metric_data_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "You can use the {!module-GetMetricData} API to retrieve CloudWatch metric values. The operation \
@@ -2133,6 +2242,32 @@ module ListAlarmMuteRules : sig
       | `ResourceNotFoundException of resource_not_found_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_alarm_mute_rules_input,
+      list_alarm_mute_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_alarm_mute_rules_input ->
+    ( list_alarm_mute_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_alarm_mute_rules_output -> alarm_mute_rule_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists alarm mute rules in your Amazon Web Services account and region.\n\n\
@@ -2179,6 +2314,32 @@ module ListDashboards : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_dashboards_input,
+      list_dashboards_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_dashboards_input ->
+    ( list_dashboards_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_dashboards_output -> dashboard_entries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the dashboards for your account. If you include \
@@ -2227,6 +2388,31 @@ module ListManagedInsightRules : sig
       | `MissingRequiredParameterException of missing_required_parameter_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_managed_insight_rules_input,
+      list_managed_insight_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_managed_insight_rules_input ->
+    ( list_managed_insight_rules_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list that contains the number of managed Contributor Insights rules in your account."]
@@ -2273,6 +2459,33 @@ module ListMetricStreams : sig
       | `MissingRequiredParameterException of missing_required_parameter_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_metric_streams_input,
+      list_metric_streams_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_metric_streams_input ->
+    ( list_metric_streams_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidNextToken of invalid_next_token
+      | `InvalidParameterValueException of invalid_parameter_value_exception
+      | `MissingRequiredParameterException of missing_required_parameter_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns a list of metric streams in this account."]
 
@@ -2310,6 +2523,29 @@ module ListMetrics : sig
       | `InvalidParameterValueException of invalid_parameter_value_exception ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_metrics_input,
+      list_metrics_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_metrics_input ->
+    ( list_metrics_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `InternalServiceFault of internal_service_fault
+      | `InvalidParameterValueException of invalid_parameter_value_exception ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "List the specified metrics. You can use the returned metrics with {{: \
@@ -3259,7 +3495,6 @@ end
    value that you specify replaces the previous value for that tag.\n\n\
   \ You can associate as many as 50 tags with a CloudWatch resource."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -3310,6 +3545,96 @@ end
 [@@ocaml.doc
   "Removes one or more tags from the specified resource. Currently, alarms, dashboards, metric \
    streams and Contributor Insights rules support tagging."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val alarm_exists :
+    ( describe_alarms_input,
+      describe_alarms_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_alarm_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_alarms_input ->
+    ( ( describe_alarms_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] as 'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_alarms_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [AlarmExists] waiter: polls {!module-DescribeAlarms}, waiting between 5 s and 120 s in \
+     between."]
+
+  val composite_alarm_exists :
+    ( describe_alarms_input,
+      describe_alarms_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_composite_alarm_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_alarms_input ->
+    ( ( describe_alarms_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] as 'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_alarms_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [CompositeAlarmExists] waiter: polls {!module-DescribeAlarms}, waiting between 5 s and \
+     120 s in between."]
+
+  val log_alarm_exists :
+    ( describe_alarms_input,
+      describe_alarms_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_log_alarm_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_alarms_input ->
+    ( ( describe_alarms_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error | `InvalidNextToken of invalid_next_token ] as 'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_alarms_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [LogAlarmExists] waiter: polls {!module-DescribeAlarms}, waiting between 5 s and 120 s in \
+     between."]
+
+  val alarm_mute_rule_exists :
+    ( get_alarm_mute_rule_input,
+      get_alarm_mute_rule_output,
+      [> Smaws_Lib.Protocols.AwsQuery.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_alarm_mute_rule_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_alarm_mute_rule_input ->
+    ( ( get_alarm_mute_rule_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsQuery.error
+         | `ResourceNotFoundException of resource_not_found_exception ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (get_alarm_mute_rule_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [AlarmMuteRuleExists] waiter: polls {!module-GetAlarmMuteRule}, waiting between 5 s and \
+     120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

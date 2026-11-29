@@ -22255,6 +22255,25 @@ module DescribeAddressTransfers : sig
     ( describe_address_transfers_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_address_transfers_request,
+      describe_address_transfers_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_address_transfers_request ->
+    (describe_address_transfers_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_address_transfers_result -> address_transfer_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes an Elastic IP address transfer. For more information, see {{: \
@@ -22313,6 +22332,25 @@ module DescribeAddressesAttribute : sig
     ( describe_addresses_attribute_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_addresses_attribute_request,
+      describe_addresses_attribute_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_addresses_attribute_request ->
+    (describe_addresses_attribute_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_addresses_attribute_result -> address_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the attributes of the specified Elastic IP addresses. For requirements, see {{: \
@@ -22408,6 +22446,28 @@ module DescribeAwsNetworkPerformanceMetricSubscriptions : sig
     ( describe_aws_network_performance_metric_subscriptions_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_aws_network_performance_metric_subscriptions_request,
+      describe_aws_network_performance_metric_subscriptions_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_aws_network_performance_metric_subscriptions_request ->
+    ( describe_aws_network_performance_metric_subscriptions_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_aws_network_performance_metric_subscriptions_result -> subscription_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the current Infrastructure Performance metric subscriptions."]
 
@@ -22462,6 +22522,25 @@ module DescribeByoipCidrs : sig
     ( describe_byoip_cidrs_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_byoip_cidrs_request,
+      describe_byoip_cidrs_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_byoip_cidrs_request ->
+    (describe_byoip_cidrs_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_byoip_cidrs_result -> byoip_cidr_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the IP address ranges that were provisioned for use with Amazon Web Services \
@@ -22490,6 +22569,28 @@ module DescribeCapacityBlockExtensionHistory : sig
     ( describe_capacity_block_extension_history_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_capacity_block_extension_history_request,
+      describe_capacity_block_extension_history_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_capacity_block_extension_history_request ->
+    ( describe_capacity_block_extension_history_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_capacity_block_extension_history_result -> capacity_block_extension_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the events for the specified Capacity Block extension during the specified time."]
@@ -22517,6 +22618,29 @@ module DescribeCapacityBlockExtensionOfferings : sig
     ( describe_capacity_block_extension_offerings_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_capacity_block_extension_offerings_request,
+      describe_capacity_block_extension_offerings_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_capacity_block_extension_offerings_request ->
+    ( describe_capacity_block_extension_offerings_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_capacity_block_extension_offerings_result -> capacity_block_extension_offering_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes Capacity Block extension offerings available for purchase in the Amazon Web Services \
@@ -22543,6 +22667,25 @@ module DescribeCapacityBlockOfferings : sig
     ( describe_capacity_block_offerings_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_capacity_block_offerings_request,
+      describe_capacity_block_offerings_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_capacity_block_offerings_request ->
+    (describe_capacity_block_offerings_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_capacity_block_offerings_result -> capacity_block_offering_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes Capacity Block offerings available for purchase in the Amazon Web Services Region \
@@ -22572,6 +22715,25 @@ module DescribeCapacityBlockStatus : sig
     ( describe_capacity_block_status_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_capacity_block_status_request,
+      describe_capacity_block_status_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_capacity_block_status_request ->
+    (describe_capacity_block_status_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_capacity_block_status_result -> capacity_block_status_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the availability of capacity for the specified Capacity blocks, or all of your \
@@ -22598,6 +22760,25 @@ module DescribeCapacityBlocks : sig
     ( describe_capacity_blocks_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_capacity_blocks_request,
+      describe_capacity_blocks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_capacity_blocks_request ->
+    (describe_capacity_blocks_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_capacity_blocks_result -> capacity_block_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes details about Capacity Blocks in the Amazon Web Services Region that you're currently \
@@ -22624,6 +22805,27 @@ module DescribeCapacityManagerDataExports : sig
     ( describe_capacity_manager_data_exports_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_capacity_manager_data_exports_request,
+      describe_capacity_manager_data_exports_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_capacity_manager_data_exports_request ->
+    (describe_capacity_manager_data_exports_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_capacity_manager_data_exports_result -> capacity_manager_data_export_response_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more Capacity Manager data export configurations. Returns information about \
@@ -22652,6 +22854,30 @@ module DescribeCapacityReservationBillingRequests : sig
     ( describe_capacity_reservation_billing_requests_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_capacity_reservation_billing_requests_request,
+      describe_capacity_reservation_billing_requests_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_capacity_reservation_billing_requests_request ->
+    ( describe_capacity_reservation_billing_requests_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_capacity_reservation_billing_requests_result ->
+    capacity_reservation_billing_request_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes a request to assign the billing of the unused capacity of a Capacity Reservation. For \
@@ -22709,6 +22935,26 @@ module DescribeCapacityReservationFleets : sig
     ( describe_capacity_reservation_fleets_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_capacity_reservation_fleets_request,
+      describe_capacity_reservation_fleets_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_capacity_reservation_fleets_request ->
+    (describe_capacity_reservation_fleets_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_capacity_reservation_fleets_result -> capacity_reservation_fleet_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more Capacity Reservation Fleets."]
 
@@ -22776,6 +23022,25 @@ module DescribeCapacityReservations : sig
     ( describe_capacity_reservations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_capacity_reservations_request,
+      describe_capacity_reservations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_capacity_reservations_request ->
+    (describe_capacity_reservations_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_capacity_reservations_result -> capacity_reservation_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more of your Capacity Reservations. The results describe only the Capacity \
@@ -22802,6 +23067,25 @@ module DescribeCarrierGateways : sig
     ( describe_carrier_gateways_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_carrier_gateways_request,
+      describe_carrier_gateways_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_carrier_gateways_request ->
+    (describe_carrier_gateways_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_carrier_gateways_result -> carrier_gateway_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more of your carrier gateways."]
 
@@ -22826,6 +23110,25 @@ module DescribeClassicLinkInstances : sig
     ( describe_classic_link_instances_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_classic_link_instances_request,
+      describe_classic_link_instances_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_classic_link_instances_request ->
+    (describe_classic_link_instances_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_classic_link_instances_result -> classic_link_instance_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "This action is deprecated.\n\n\
@@ -22854,6 +23157,26 @@ module DescribeClientVpnAuthorizationRules : sig
     ( describe_client_vpn_authorization_rules_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_client_vpn_authorization_rules_request,
+      describe_client_vpn_authorization_rules_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_client_vpn_authorization_rules_request ->
+    (describe_client_vpn_authorization_rules_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_client_vpn_authorization_rules_result -> authorization_rule_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the authorization rules for a specified Client VPN endpoint."]
 
@@ -22878,6 +23201,25 @@ module DescribeClientVpnConnections : sig
     ( describe_client_vpn_connections_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_client_vpn_connections_request,
+      describe_client_vpn_connections_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_client_vpn_connections_request ->
+    (describe_client_vpn_connections_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_client_vpn_connections_result -> client_vpn_connection_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes active client connections and connections that have been terminated within the last \
@@ -22904,6 +23246,25 @@ module DescribeClientVpnEndpoints : sig
     ( describe_client_vpn_endpoints_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_client_vpn_endpoints_request,
+      describe_client_vpn_endpoints_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_client_vpn_endpoints_request ->
+    (describe_client_vpn_endpoints_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_client_vpn_endpoints_result -> endpoint_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more Client VPN endpoints in the account."]
 
@@ -22928,6 +23289,25 @@ module DescribeClientVpnRoutes : sig
     ( describe_client_vpn_routes_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_client_vpn_routes_request,
+      describe_client_vpn_routes_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_client_vpn_routes_request ->
+    (describe_client_vpn_routes_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_client_vpn_routes_result -> client_vpn_route_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the routes for the specified Client VPN endpoint."]
 
@@ -22952,6 +23332,26 @@ module DescribeClientVpnTargetNetworks : sig
     ( describe_client_vpn_target_networks_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_client_vpn_target_networks_request,
+      describe_client_vpn_target_networks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_client_vpn_target_networks_request ->
+    (describe_client_vpn_target_networks_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_client_vpn_target_networks_result -> target_network_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the target networks associated with the specified Client VPN endpoint."]
 
@@ -22976,6 +23376,25 @@ module DescribeCoipPools : sig
     ( describe_coip_pools_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_coip_pools_request,
+      describe_coip_pools_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_coip_pools_request ->
+    (describe_coip_pools_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_coip_pools_result -> coip_pool_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified customer-owned address pools or all of your customer-owned address \
@@ -23094,6 +23513,25 @@ module DescribeDhcpOptions : sig
     ( describe_dhcp_options_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_dhcp_options_request,
+      describe_dhcp_options_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_dhcp_options_request ->
+    (describe_dhcp_options_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_dhcp_options_result -> dhcp_options_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your DHCP option sets. The default is to describe all your DHCP option sets. \
@@ -23124,6 +23562,26 @@ module DescribeEgressOnlyInternetGateways : sig
     ( describe_egress_only_internet_gateways_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_egress_only_internet_gateways_request,
+      describe_egress_only_internet_gateways_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_egress_only_internet_gateways_request ->
+    (describe_egress_only_internet_gateways_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_egress_only_internet_gateways_result -> egress_only_internet_gateway_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your egress-only internet gateways. The default is to describe all your egress-only \
@@ -23178,6 +23636,25 @@ module DescribeExportImageTasks : sig
     ( describe_export_image_tasks_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_export_image_tasks_request,
+      describe_export_image_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_export_image_tasks_request ->
+    (describe_export_image_tasks_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_export_image_tasks_result -> export_image_task_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified export image tasks or all of your export image tasks."]
 
@@ -23226,6 +23703,25 @@ module DescribeFastLaunchImages : sig
     ( describe_fast_launch_images_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fast_launch_images_request,
+      describe_fast_launch_images_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fast_launch_images_request ->
+    (describe_fast_launch_images_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_fast_launch_images_result -> describe_fast_launch_images_success_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describe details for Windows AMIs that are configured for Windows fast launch."]
 
@@ -23250,6 +23746,25 @@ module DescribeFastSnapshotRestores : sig
     ( describe_fast_snapshot_restores_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fast_snapshot_restores_request,
+      describe_fast_snapshot_restores_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fast_snapshot_restores_request ->
+    (describe_fast_snapshot_restores_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_fast_snapshot_restores_result -> describe_fast_snapshot_restore_success_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the state of fast snapshot restores for your snapshots."]
 
@@ -23335,6 +23850,25 @@ module DescribeFleets : sig
     ( describe_fleets_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fleets_request,
+      describe_fleets_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fleets_request ->
+    (describe_fleets_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_fleets_result -> fleet_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified EC2 Fleet or all of your EC2 Fleets.\n\n\
@@ -23365,6 +23899,25 @@ module DescribeFlowLogs : sig
     ( describe_flow_logs_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_flow_logs_request,
+      describe_flow_logs_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_flow_logs_request ->
+    (describe_flow_logs_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_flow_logs_result -> flow_log_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more flow logs.\n\n\
@@ -23416,6 +23969,25 @@ module DescribeFpgaImages : sig
     ( describe_fpga_images_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fpga_images_request,
+      describe_fpga_images_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fpga_images_request ->
+    (describe_fpga_images_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_fpga_images_result -> fpga_image_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the Amazon FPGA Images (AFIs) available to you. These include public AFIs, private \
@@ -23443,6 +24015,26 @@ module DescribeHostReservationOfferings : sig
     ( describe_host_reservation_offerings_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_host_reservation_offerings_request,
+      describe_host_reservation_offerings_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_host_reservation_offerings_request ->
+    (describe_host_reservation_offerings_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_host_reservation_offerings_result -> host_offering_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the Dedicated Host reservations that are available to purchase.\n\n\
@@ -23475,6 +24067,25 @@ module DescribeHostReservations : sig
     ( describe_host_reservations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_host_reservations_request,
+      describe_host_reservations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_host_reservations_request ->
+    (describe_host_reservations_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_host_reservations_result -> host_reservation_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes reservations that are associated with Dedicated Hosts in your account."]
 
@@ -23499,6 +24110,25 @@ module DescribeHosts : sig
     ( describe_hosts_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_hosts_request,
+      describe_hosts_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_hosts_request ->
+    (describe_hosts_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_hosts_result -> host_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified Dedicated Hosts or all your Dedicated Hosts.\n\n\
@@ -23529,6 +24159,29 @@ module DescribeIamInstanceProfileAssociations : sig
     ( describe_iam_instance_profile_associations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_iam_instance_profile_associations_request,
+      describe_iam_instance_profile_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_iam_instance_profile_associations_request ->
+    ( describe_iam_instance_profile_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_iam_instance_profile_associations_result -> iam_instance_profile_association_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes your IAM instance profile associations."]
 
@@ -23663,6 +24316,25 @@ module DescribeImageReferences : sig
     ( describe_image_references_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_image_references_request,
+      describe_image_references_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_image_references_request ->
+    (describe_image_references_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_image_references_result -> image_reference_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your Amazon Web Services resources that are referencing the specified images.\n\n\
@@ -23691,6 +24363,26 @@ module DescribeImageUsageReportEntries : sig
     ( describe_image_usage_report_entries_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_image_usage_report_entries_request,
+      describe_image_usage_report_entries_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_image_usage_report_entries_request ->
+    (describe_image_usage_report_entries_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_image_usage_report_entries_result -> image_usage_report_entry_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the entries in image usage reports, showing how your images are used across other \
@@ -23720,6 +24412,25 @@ module DescribeImageUsageReports : sig
     ( describe_image_usage_reports_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_image_usage_reports_request,
+      describe_image_usage_reports_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_image_usage_reports_request ->
+    (describe_image_usage_reports_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_image_usage_reports_result -> image_usage_report_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the configuration and status of image usage reports, filtered by report IDs or image \
@@ -23749,6 +24460,25 @@ module DescribeImages : sig
     ( describe_images_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_images_request,
+      describe_images_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_images_request ->
+    (describe_images_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_images_result -> image_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified images (AMIs, AKIs, and ARIs) available to you or all of the images \
@@ -23796,6 +24526,25 @@ module DescribeImportImageTasks : sig
     ( describe_import_image_tasks_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_import_image_tasks_request,
+      describe_import_image_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_import_image_tasks_request ->
+    (describe_import_image_tasks_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_import_image_tasks_result -> import_image_task_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Displays details about an import virtual machine or import snapshot tasks that are already \
@@ -23822,6 +24571,25 @@ module DescribeImportSnapshotTasks : sig
     ( describe_import_snapshot_tasks_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_import_snapshot_tasks_request,
+      describe_import_snapshot_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_import_snapshot_tasks_request ->
+    (describe_import_snapshot_tasks_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_import_snapshot_tasks_result -> import_snapshot_task_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes your import snapshot tasks."]
 
@@ -23873,6 +24641,26 @@ module DescribeInstanceConnectEndpoints : sig
     ( describe_instance_connect_endpoints_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_connect_endpoints_request,
+      describe_instance_connect_endpoints_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_connect_endpoints_request ->
+    (describe_instance_connect_endpoints_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_connect_endpoints_result -> instance_connect_endpoint_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified EC2 Instance Connect Endpoints or all EC2 Instance Connect Endpoints."]
@@ -23898,6 +24686,26 @@ module DescribeInstanceCreditSpecifications : sig
     ( describe_instance_credit_specifications_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_credit_specifications_request,
+      describe_instance_credit_specifications_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_credit_specifications_request ->
+    (describe_instance_credit_specifications_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_credit_specifications_result -> instance_credit_specification_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the credit option for CPU usage of the specified burstable performance instances. The \
@@ -23967,6 +24775,25 @@ module DescribeInstanceEventWindows : sig
     ( describe_instance_event_windows_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_event_windows_request,
+      describe_instance_event_windows_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_event_windows_request ->
+    (describe_instance_event_windows_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_event_windows_result -> instance_event_window_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified event windows or all event windows.\n\n\
@@ -24000,6 +24827,25 @@ module DescribeInstanceImageMetadata : sig
     ( describe_instance_image_metadata_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_image_metadata_request,
+      describe_instance_image_metadata_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_image_metadata_request ->
+    (describe_instance_image_metadata_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_image_metadata_result -> instance_image_metadata_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the AMI that was used to launch an instance, even if the AMI is deprecated, \
@@ -24092,6 +24938,25 @@ module DescribeInstanceStatus : sig
     ( describe_instance_status_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_status_request,
+      describe_instance_status_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_status_request ->
+    (describe_instance_status_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_status_result -> instance_status_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the status of the specified instances or all of your instances. By default, only \
@@ -24143,6 +25008,25 @@ module DescribeInstanceTopology : sig
     ( describe_instance_topology_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_topology_request,
+      describe_instance_topology_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_topology_request ->
+    (describe_instance_topology_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_topology_result -> instance_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes a tree-based hierarchy that represents the physical host placement of your EC2 \
@@ -24184,6 +25068,25 @@ module DescribeInstanceTypeOfferings : sig
     ( describe_instance_type_offerings_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_type_offerings_request,
+      describe_instance_type_offerings_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_type_offerings_request ->
+    (describe_instance_type_offerings_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_type_offerings_result -> instance_type_offerings_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the instance types that are offered for the specified location. If no location is \
@@ -24210,6 +25113,25 @@ module DescribeInstanceTypes : sig
     ( describe_instance_types_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_types_request,
+      describe_instance_types_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_types_request ->
+    (describe_instance_types_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instance_types_result -> instance_type_info_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified instance types. By default, all instance types for the current Region \
@@ -24238,6 +25160,25 @@ module DescribeInstances : sig
     ( describe_instances_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instances_request,
+      describe_instances_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instances_request ->
+    (describe_instances_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_instances_result -> reservation_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified instances or all instances.\n\n\
@@ -24287,6 +25228,25 @@ module DescribeInternetGateways : sig
     ( describe_internet_gateways_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_internet_gateways_request,
+      describe_internet_gateways_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_internet_gateways_request ->
+    (describe_internet_gateways_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_internet_gateways_result -> internet_gateway_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your internet gateways. The default is to describe all your internet gateways. \
@@ -24405,6 +25365,25 @@ module DescribeIpamPoolAllocations : sig
     ( describe_ipam_pool_allocations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ipam_pool_allocations_request,
+      describe_ipam_pool_allocations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ipam_pool_allocations_request ->
+    (describe_ipam_pool_allocations_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_ipam_pool_allocations_result -> ipam_pool_allocation_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes IPAM pool allocations. You can describe all allocations owned by you across all \
@@ -24440,6 +25419,25 @@ module DescribeIpamPools : sig
     ( describe_ipam_pools_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ipam_pools_request,
+      describe_ipam_pools_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ipam_pools_request ->
+    (describe_ipam_pools_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_ipam_pools_result -> ipam_pool_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Get information about your IPAM pools."]
 
@@ -24466,6 +25464,29 @@ module DescribeIpamPrefixListResolverTargets : sig
     ( describe_ipam_prefix_list_resolver_targets_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ipam_prefix_list_resolver_targets_request,
+      describe_ipam_prefix_list_resolver_targets_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ipam_prefix_list_resolver_targets_request ->
+    ( describe_ipam_prefix_list_resolver_targets_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_ipam_prefix_list_resolver_targets_result -> ipam_prefix_list_resolver_target_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more IPAM prefix list resolver Targets. Use this operation to view the \
@@ -24492,6 +25513,26 @@ module DescribeIpamPrefixListResolvers : sig
     ( describe_ipam_prefix_list_resolvers_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ipam_prefix_list_resolvers_request,
+      describe_ipam_prefix_list_resolvers_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ipam_prefix_list_resolvers_request ->
+    (describe_ipam_prefix_list_resolvers_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_ipam_prefix_list_resolvers_result -> ipam_prefix_list_resolver_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more IPAM prefix list resolvers. Use this operation to view the configuration, \
@@ -24518,6 +25559,26 @@ module DescribeIpamResourceDiscoveries : sig
     ( describe_ipam_resource_discoveries_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ipam_resource_discoveries_request,
+      describe_ipam_resource_discoveries_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ipam_resource_discoveries_request ->
+    (describe_ipam_resource_discoveries_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_ipam_resource_discoveries_result -> ipam_resource_discovery_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes IPAM resource discoveries. A resource discovery is an IPAM component that enables \
@@ -24546,6 +25607,29 @@ module DescribeIpamResourceDiscoveryAssociations : sig
     ( describe_ipam_resource_discovery_associations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ipam_resource_discovery_associations_request,
+      describe_ipam_resource_discovery_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ipam_resource_discovery_associations_request ->
+    ( describe_ipam_resource_discovery_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_ipam_resource_discovery_associations_result -> ipam_resource_discovery_association_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes resource discovery association with an Amazon VPC IPAM. An associated resource \
@@ -24572,6 +25656,25 @@ module DescribeIpamScopes : sig
     ( describe_ipam_scopes_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ipam_scopes_request,
+      describe_ipam_scopes_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ipam_scopes_request ->
+    (describe_ipam_scopes_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_ipam_scopes_result -> ipam_scope_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Get information about your IPAM scopes."]
 
@@ -24596,6 +25699,25 @@ module DescribeIpams : sig
     ( describe_ipams_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ipams_request,
+      describe_ipams_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ipams_request ->
+    (describe_ipams_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_ipams_result -> ipam_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Get information about your IPAM pools.\n\n\
@@ -24623,6 +25745,25 @@ module DescribeIpv6Pools : sig
     ( describe_ipv6_pools_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_ipv6_pools_request,
+      describe_ipv6_pools_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_ipv6_pools_request ->
+    (describe_ipv6_pools_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_ipv6_pools_result -> ipv6_pool_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes your IPv6 address pools."]
 
@@ -24675,6 +25816,25 @@ module DescribeLaunchTemplateVersions : sig
     ( describe_launch_template_versions_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_launch_template_versions_request,
+      describe_launch_template_versions_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_launch_template_versions_request ->
+    (describe_launch_template_versions_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_launch_template_versions_result -> launch_template_version_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more versions of a specified launch template. You can describe all versions, \
@@ -24702,6 +25862,25 @@ module DescribeLaunchTemplates : sig
     ( describe_launch_templates_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_launch_templates_request,
+      describe_launch_templates_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_launch_templates_request ->
+    (describe_launch_templates_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_launch_templates_result -> launch_template_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more launch templates."]
 
@@ -24729,6 +25908,30 @@ module DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations : sig
       Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_local_gateway_route_table_virtual_interface_group_associations_request,
+      describe_local_gateway_route_table_virtual_interface_group_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_local_gateway_route_table_virtual_interface_group_associations_request ->
+    ( describe_local_gateway_route_table_virtual_interface_group_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_local_gateway_route_table_virtual_interface_group_associations_result ->
+    local_gateway_route_table_virtual_interface_group_association_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the associations between virtual interface groups and local gateway route tables."]
@@ -24756,6 +25959,30 @@ module DescribeLocalGatewayRouteTableVpcAssociations : sig
     ( describe_local_gateway_route_table_vpc_associations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_local_gateway_route_table_vpc_associations_request,
+      describe_local_gateway_route_table_vpc_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_local_gateway_route_table_vpc_associations_request ->
+    ( describe_local_gateway_route_table_vpc_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_local_gateway_route_table_vpc_associations_result ->
+    local_gateway_route_table_vpc_association_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified associations between VPCs and local gateway route tables."]
 
@@ -24780,6 +26007,26 @@ module DescribeLocalGatewayRouteTables : sig
     ( describe_local_gateway_route_tables_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_local_gateway_route_tables_request,
+      describe_local_gateway_route_tables_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_local_gateway_route_tables_request ->
+    (describe_local_gateway_route_tables_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_local_gateway_route_tables_result -> local_gateway_route_table_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more local gateway route tables. By default, all local gateway route tables \
@@ -24808,6 +26055,30 @@ module DescribeLocalGatewayVirtualInterfaceGroups : sig
     ( describe_local_gateway_virtual_interface_groups_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_local_gateway_virtual_interface_groups_request,
+      describe_local_gateway_virtual_interface_groups_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_local_gateway_virtual_interface_groups_request ->
+    ( describe_local_gateway_virtual_interface_groups_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_local_gateway_virtual_interface_groups_result ->
+    local_gateway_virtual_interface_group_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified local gateway virtual interface groups."]
 
@@ -24834,6 +26105,29 @@ module DescribeLocalGatewayVirtualInterfaces : sig
     ( describe_local_gateway_virtual_interfaces_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_local_gateway_virtual_interfaces_request,
+      describe_local_gateway_virtual_interfaces_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_local_gateway_virtual_interfaces_request ->
+    ( describe_local_gateway_virtual_interfaces_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_local_gateway_virtual_interfaces_result -> local_gateway_virtual_interface_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified local gateway virtual interfaces."]
 
@@ -24858,6 +26152,25 @@ module DescribeLocalGateways : sig
     ( describe_local_gateways_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_local_gateways_request,
+      describe_local_gateways_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_local_gateways_request ->
+    (describe_local_gateways_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_local_gateways_result -> local_gateway_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more local gateways. By default, all local gateways are described. \
@@ -24908,6 +26221,25 @@ module DescribeMacHosts : sig
     ( describe_mac_hosts_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_mac_hosts_request,
+      describe_mac_hosts_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_mac_hosts_request ->
+    (describe_mac_hosts_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_mac_hosts_result -> mac_host_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified EC2 Mac Dedicated Host or all of your EC2 Mac Dedicated Hosts."]
@@ -24933,6 +26265,25 @@ module DescribeMacModificationTasks : sig
     ( describe_mac_modification_tasks_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_mac_modification_tasks_request,
+      describe_mac_modification_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_mac_modification_tasks_request ->
+    (describe_mac_modification_tasks_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_mac_modification_tasks_result -> mac_modification_task_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes a System Integrity Protection (SIP) modification task or volume ownership delegation \
@@ -24961,6 +26312,25 @@ module DescribeManagedPrefixLists : sig
     ( describe_managed_prefix_lists_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_managed_prefix_lists_request,
+      describe_managed_prefix_lists_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_managed_prefix_lists_request ->
+    (describe_managed_prefix_lists_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_managed_prefix_lists_result -> managed_prefix_list_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your managed prefix lists and any Amazon Web Services-managed prefix lists."]
@@ -24986,6 +26356,25 @@ module DescribeMovingAddresses : sig
     ( describe_moving_addresses_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_moving_addresses_request,
+      describe_moving_addresses_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_moving_addresses_request ->
+    (describe_moving_addresses_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_moving_addresses_result -> moving_address_status_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "This action is deprecated.\n\n\
@@ -25014,6 +26403,25 @@ module DescribeNatGateways : sig
     ( describe_nat_gateways_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_nat_gateways_request,
+      describe_nat_gateways_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_nat_gateways_request ->
+    (describe_nat_gateways_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_nat_gateways_result -> nat_gateway_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your NAT gateways. The default is to describe all your NAT gateways. Alternatively, \
@@ -25041,6 +26449,25 @@ module DescribeNetworkAcls : sig
     ( describe_network_acls_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_network_acls_request,
+      describe_network_acls_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_network_acls_request ->
+    (describe_network_acls_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_network_acls_result -> network_acl_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your network ACLs. The default is to describe all your network ACLs. Alternatively, \
@@ -25073,6 +26500,30 @@ module DescribeNetworkInsightsAccessScopeAnalyses : sig
     ( describe_network_insights_access_scope_analyses_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_network_insights_access_scope_analyses_request,
+      describe_network_insights_access_scope_analyses_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_network_insights_access_scope_analyses_request ->
+    ( describe_network_insights_access_scope_analyses_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_network_insights_access_scope_analyses_result ->
+    network_insights_access_scope_analysis_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified Network Access Scope analyses."]
 
@@ -25097,6 +26548,26 @@ module DescribeNetworkInsightsAccessScopes : sig
     ( describe_network_insights_access_scopes_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_network_insights_access_scopes_request,
+      describe_network_insights_access_scopes_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_network_insights_access_scopes_request ->
+    (describe_network_insights_access_scopes_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_network_insights_access_scopes_result -> network_insights_access_scope_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified Network Access Scopes."]
 
@@ -25121,6 +26592,26 @@ module DescribeNetworkInsightsAnalyses : sig
     ( describe_network_insights_analyses_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_network_insights_analyses_request,
+      describe_network_insights_analyses_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_network_insights_analyses_request ->
+    (describe_network_insights_analyses_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_network_insights_analyses_result -> network_insights_analysis_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more of your network insights analyses."]
 
@@ -25145,6 +26636,25 @@ module DescribeNetworkInsightsPaths : sig
     ( describe_network_insights_paths_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_network_insights_paths_request,
+      describe_network_insights_paths_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_network_insights_paths_request ->
+    (describe_network_insights_paths_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_network_insights_paths_result -> network_insights_path_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more of your paths."]
 
@@ -25194,6 +26704,26 @@ module DescribeNetworkInterfacePermissions : sig
     ( describe_network_interface_permissions_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_network_interface_permissions_request,
+      describe_network_interface_permissions_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_network_interface_permissions_request ->
+    (describe_network_interface_permissions_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_network_interface_permissions_result -> network_interface_permission_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the permissions for your network interfaces."]
 
@@ -25218,6 +26748,25 @@ module DescribeNetworkInterfaces : sig
     ( describe_network_interfaces_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_network_interfaces_request,
+      describe_network_interfaces_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_network_interfaces_request ->
+    (describe_network_interfaces_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_network_interfaces_result -> network_interface_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified network interfaces or all your network interfaces.\n\n\
@@ -25306,6 +26855,25 @@ module DescribePrefixLists : sig
     ( describe_prefix_lists_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_prefix_lists_request,
+      describe_prefix_lists_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_prefix_lists_request ->
+    (describe_prefix_lists_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_prefix_lists_result -> prefix_list_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes available Amazon Web Services services in a prefix list format, which includes the \
@@ -25332,6 +26900,25 @@ module DescribePrincipalIdFormat : sig
     ( describe_principal_id_format_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_principal_id_format_request,
+      describe_principal_id_format_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_principal_id_format_request ->
+    (describe_principal_id_format_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_principal_id_format_result -> principal_id_format_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the ID format settings for the root user and all IAM roles and IAM users that have \
@@ -25369,6 +26956,25 @@ module DescribePublicIpv4Pools : sig
     ( describe_public_ipv4_pools_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_public_ipv4_pools_request,
+      describe_public_ipv4_pools_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_public_ipv4_pools_request ->
+    (describe_public_ipv4_pools_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_public_ipv4_pools_result -> public_ipv4_pool_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified IPv4 address pools."]
 
@@ -25427,6 +27033,26 @@ module DescribeReplaceRootVolumeTasks : sig
     ( describe_replace_root_volume_tasks_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replace_root_volume_tasks_request,
+      describe_replace_root_volume_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replace_root_volume_tasks_request ->
+    (describe_replace_root_volume_tasks_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_replace_root_volume_tasks_result -> replace_root_volume_tasks
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes a root volume replacement task. For more information, see {{: \
@@ -25528,6 +27154,29 @@ module DescribeReservedInstancesModifications : sig
     ( describe_reserved_instances_modifications_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_reserved_instances_modifications_request,
+      describe_reserved_instances_modifications_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_reserved_instances_modifications_request ->
+    ( describe_reserved_instances_modifications_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_reserved_instances_modifications_result -> reserved_instances_modification_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the modifications made to your Reserved Instances. If no parameter is specified, \
@@ -25560,6 +27209,26 @@ module DescribeReservedInstancesOfferings : sig
     ( describe_reserved_instances_offerings_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_reserved_instances_offerings_request,
+      describe_reserved_instances_offerings_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_reserved_instances_offerings_request ->
+    (describe_reserved_instances_offerings_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_reserved_instances_offerings_result -> reserved_instances_offering_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes Reserved Instance offerings that are available for purchase. With Reserved Instances, \
@@ -25596,6 +27265,25 @@ module DescribeRouteServerEndpoints : sig
     ( describe_route_server_endpoints_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_route_server_endpoints_request,
+      describe_route_server_endpoints_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_route_server_endpoints_request ->
+    (describe_route_server_endpoints_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_route_server_endpoints_result -> route_server_endpoints_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more route server endpoints.\n\n\
@@ -25627,6 +27315,25 @@ module DescribeRouteServerPeers : sig
     ( describe_route_server_peers_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_route_server_peers_request,
+      describe_route_server_peers_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_route_server_peers_request ->
+    (describe_route_server_peers_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_route_server_peers_result -> route_server_peers_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more route server peers.\n\n\
@@ -25661,6 +27368,25 @@ module DescribeRouteServers : sig
     ( describe_route_servers_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_route_servers_request,
+      describe_route_servers_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_route_servers_request ->
+    (describe_route_servers_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_route_servers_result -> route_servers_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more route servers.\n\n\
@@ -25702,6 +27428,25 @@ module DescribeRouteTables : sig
     ( describe_route_tables_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_route_tables_request,
+      describe_route_tables_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_route_tables_request ->
+    (describe_route_tables_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_route_tables_result -> route_table_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your route tables. The default is to describe all your route tables. Alternatively, \
@@ -25737,6 +27482,28 @@ module DescribeScheduledInstanceAvailability : sig
     ( describe_scheduled_instance_availability_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_scheduled_instance_availability_request,
+      describe_scheduled_instance_availability_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_scheduled_instance_availability_request ->
+    ( describe_scheduled_instance_availability_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_scheduled_instance_availability_result -> scheduled_instance_availability_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Finds available schedules that meet the specified criteria.\n\n\
@@ -25767,6 +27534,25 @@ module DescribeScheduledInstances : sig
     ( describe_scheduled_instances_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_scheduled_instances_request,
+      describe_scheduled_instances_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_scheduled_instances_request ->
+    (describe_scheduled_instances_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_scheduled_instances_result -> scheduled_instance_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified Scheduled Instances or all your Scheduled Instances."]
 
@@ -25791,6 +27577,25 @@ module DescribeSecondaryInterfaces : sig
     ( describe_secondary_interfaces_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_secondary_interfaces_request,
+      describe_secondary_interfaces_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_secondary_interfaces_request ->
+    (describe_secondary_interfaces_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_secondary_interfaces_result -> secondary_interface_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more of your secondary interfaces."]
 
@@ -25815,6 +27620,25 @@ module DescribeSecondaryNetworks : sig
     ( describe_secondary_networks_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_secondary_networks_request,
+      describe_secondary_networks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_secondary_networks_request ->
+    (describe_secondary_networks_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_secondary_networks_result -> secondary_network_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more secondary networks."]
 
@@ -25839,6 +27663,25 @@ module DescribeSecondarySubnets : sig
     ( describe_secondary_subnets_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_secondary_subnets_request,
+      describe_secondary_subnets_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_secondary_subnets_request ->
+    (describe_secondary_subnets_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_secondary_subnets_result -> secondary_subnet_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more of your secondary subnets."]
 
@@ -25889,6 +27732,25 @@ module DescribeSecurityGroupRules : sig
     ( describe_security_group_rules_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_security_group_rules_request,
+      describe_security_group_rules_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_security_group_rules_request ->
+    (describe_security_group_rules_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_security_group_rules_result -> security_group_rule_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more of your security group rules."]
 
@@ -25915,6 +27777,28 @@ module DescribeSecurityGroupVpcAssociations : sig
     ( describe_security_group_vpc_associations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_security_group_vpc_associations_request,
+      describe_security_group_vpc_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_security_group_vpc_associations_request ->
+    ( describe_security_group_vpc_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_security_group_vpc_associations_result -> security_group_vpc_association_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes security group VPC associations made with {{: \
@@ -25942,6 +27826,25 @@ module DescribeSecurityGroups : sig
     ( describe_security_groups_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_security_groups_request,
+      describe_security_groups_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_security_groups_request ->
+    (describe_security_groups_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_security_groups_result -> security_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified security groups or all of your security groups."]
 
@@ -26021,6 +27924,25 @@ module DescribeSnapshotTierStatus : sig
     ( describe_snapshot_tier_status_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_snapshot_tier_status_request,
+      describe_snapshot_tier_status_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_snapshot_tier_status_request ->
+    (describe_snapshot_tier_status_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_snapshot_tier_status_result -> snapshot_tier_status_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the storage tier status of one or more Amazon EBS snapshots."]
 
@@ -26045,6 +27967,25 @@ module DescribeSnapshots : sig
     ( describe_snapshots_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_snapshots_request,
+      describe_snapshots_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_snapshots_request ->
+    (describe_snapshots_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_snapshots_result -> snapshot_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified EBS snapshots available to you or all of the EBS snapshots available to \
@@ -26187,6 +28128,25 @@ module DescribeSpotFleetRequests : sig
     ( describe_spot_fleet_requests_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_spot_fleet_requests_request,
+      describe_spot_fleet_requests_response,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_spot_fleet_requests_request ->
+    (describe_spot_fleet_requests_response, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_spot_fleet_requests_response -> spot_fleet_request_config_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your Spot Fleet requests.\n\n\
@@ -26214,6 +28174,25 @@ module DescribeSpotInstanceRequests : sig
     ( describe_spot_instance_requests_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_spot_instance_requests_request,
+      describe_spot_instance_requests_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_spot_instance_requests_request ->
+    (describe_spot_instance_requests_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_spot_instance_requests_result -> spot_instance_request_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified Spot Instance requests.\n\n\
@@ -26254,6 +28233,25 @@ module DescribeSpotPriceHistory : sig
     ( describe_spot_price_history_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_spot_price_history_request,
+      describe_spot_price_history_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_spot_price_history_request ->
+    (describe_spot_price_history_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_spot_price_history_result -> spot_price_history_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the Spot price history. For more information, see {{: \
@@ -26284,6 +28282,25 @@ module DescribeStaleSecurityGroups : sig
     ( describe_stale_security_groups_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_stale_security_groups_request,
+      describe_stale_security_groups_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_stale_security_groups_request ->
+    (describe_stale_security_groups_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_stale_security_groups_result -> stale_security_group_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the stale security group rules for security groups referenced across a VPC peering \
@@ -26316,6 +28333,25 @@ module DescribeStoreImageTasks : sig
     ( describe_store_image_tasks_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_store_image_tasks_request,
+      describe_store_image_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_store_image_tasks_request ->
+    (describe_store_image_tasks_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_store_image_tasks_result -> store_image_task_result_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the progress of the AMI store tasks. You can describe the store tasks for specified \
@@ -26353,6 +28389,25 @@ module DescribeSubnets : sig
     ( describe_subnets_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_subnets_request,
+      describe_subnets_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_subnets_request ->
+    (describe_subnets_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_subnets_result -> subnet_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your subnets. The default is to describe all your subnets. Alternatively, you can \
@@ -26383,6 +28438,25 @@ module DescribeTags : sig
     ( describe_tags_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_tags_request,
+      describe_tags_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_tags_request ->
+    (describe_tags_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_tags_result -> tag_description_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified tags for your EC2 resources.\n\n\
@@ -26439,6 +28513,25 @@ module DescribeTrafficMirrorFilters : sig
     ( describe_traffic_mirror_filters_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_traffic_mirror_filters_request,
+      describe_traffic_mirror_filters_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_traffic_mirror_filters_request ->
+    (describe_traffic_mirror_filters_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_traffic_mirror_filters_result -> traffic_mirror_filter_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more Traffic Mirror filters."]
 
@@ -26463,6 +28556,25 @@ module DescribeTrafficMirrorSessions : sig
     ( describe_traffic_mirror_sessions_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_traffic_mirror_sessions_request,
+      describe_traffic_mirror_sessions_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_traffic_mirror_sessions_request ->
+    (describe_traffic_mirror_sessions_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_traffic_mirror_sessions_result -> traffic_mirror_session_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more Traffic Mirror sessions. By default, all Traffic Mirror sessions are \
@@ -26489,6 +28601,25 @@ module DescribeTrafficMirrorTargets : sig
     ( describe_traffic_mirror_targets_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_traffic_mirror_targets_request,
+      describe_traffic_mirror_targets_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_traffic_mirror_targets_request ->
+    (describe_traffic_mirror_targets_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_traffic_mirror_targets_result -> traffic_mirror_target_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Information about one or more Traffic Mirror targets."]
 
@@ -26513,6 +28644,26 @@ module DescribeTransitGatewayAttachments : sig
     ( describe_transit_gateway_attachments_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_transit_gateway_attachments_request,
+      describe_transit_gateway_attachments_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_transit_gateway_attachments_request ->
+    (describe_transit_gateway_attachments_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_transit_gateway_attachments_result -> transit_gateway_attachment_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more attachments between resources and transit gateways. By default, all \
@@ -26540,6 +28691,26 @@ module DescribeTransitGatewayConnectPeers : sig
     ( describe_transit_gateway_connect_peers_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_transit_gateway_connect_peers_request,
+      describe_transit_gateway_connect_peers_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_transit_gateway_connect_peers_request ->
+    (describe_transit_gateway_connect_peers_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_transit_gateway_connect_peers_result -> transit_gateway_connect_peer_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more Connect peers."]
 
@@ -26564,6 +28735,25 @@ module DescribeTransitGatewayConnects : sig
     ( describe_transit_gateway_connects_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_transit_gateway_connects_request,
+      describe_transit_gateway_connects_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_transit_gateway_connects_request ->
+    (describe_transit_gateway_connects_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_transit_gateway_connects_result -> transit_gateway_connect_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more Connect attachments."]
 
@@ -26616,6 +28806,29 @@ module DescribeTransitGatewayMulticastDomains : sig
     ( describe_transit_gateway_multicast_domains_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_transit_gateway_multicast_domains_request,
+      describe_transit_gateway_multicast_domains_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_transit_gateway_multicast_domains_request ->
+    ( describe_transit_gateway_multicast_domains_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_transit_gateway_multicast_domains_result -> transit_gateway_multicast_domain_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more transit gateway multicast domains."]
 
@@ -26642,6 +28855,29 @@ module DescribeTransitGatewayPeeringAttachments : sig
     ( describe_transit_gateway_peering_attachments_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_transit_gateway_peering_attachments_request,
+      describe_transit_gateway_peering_attachments_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_transit_gateway_peering_attachments_request ->
+    ( describe_transit_gateway_peering_attachments_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_transit_gateway_peering_attachments_result -> transit_gateway_peering_attachment_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes your transit gateway peering attachments."]
 
@@ -26666,6 +28902,26 @@ module DescribeTransitGatewayPolicyTables : sig
     ( describe_transit_gateway_policy_tables_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_transit_gateway_policy_tables_request,
+      describe_transit_gateway_policy_tables_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_transit_gateway_policy_tables_request ->
+    (describe_transit_gateway_policy_tables_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_transit_gateway_policy_tables_result -> transit_gateway_policy_table_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more transit gateway route policy tables."]
 
@@ -26692,6 +28948,30 @@ module DescribeTransitGatewayRouteTableAnnouncements : sig
     ( describe_transit_gateway_route_table_announcements_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_transit_gateway_route_table_announcements_request,
+      describe_transit_gateway_route_table_announcements_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_transit_gateway_route_table_announcements_request ->
+    ( describe_transit_gateway_route_table_announcements_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_transit_gateway_route_table_announcements_result ->
+    transit_gateway_route_table_announcement_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more transit gateway route table advertisements."]
 
@@ -26716,6 +28996,26 @@ module DescribeTransitGatewayRouteTables : sig
     ( describe_transit_gateway_route_tables_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_transit_gateway_route_tables_request,
+      describe_transit_gateway_route_tables_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_transit_gateway_route_tables_request ->
+    (describe_transit_gateway_route_tables_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_transit_gateway_route_tables_result -> transit_gateway_route_table_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more transit gateway route tables. By default, all transit gateway route \
@@ -26744,6 +29044,28 @@ module DescribeTransitGatewayVpcAttachments : sig
     ( describe_transit_gateway_vpc_attachments_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_transit_gateway_vpc_attachments_request,
+      describe_transit_gateway_vpc_attachments_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_transit_gateway_vpc_attachments_request ->
+    ( describe_transit_gateway_vpc_attachments_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_transit_gateway_vpc_attachments_result -> transit_gateway_vpc_attachment_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more VPC attachments. By default, all VPC attachments are described. \
@@ -26770,6 +29092,25 @@ module DescribeTransitGateways : sig
     ( describe_transit_gateways_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_transit_gateways_request,
+      describe_transit_gateways_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_transit_gateways_request ->
+    (describe_transit_gateways_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_transit_gateways_result -> transit_gateway_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes one or more transit gateways. By default, all transit gateways are described. \
@@ -26796,6 +29137,26 @@ module DescribeTrunkInterfaceAssociations : sig
     ( describe_trunk_interface_associations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_trunk_interface_associations_request,
+      describe_trunk_interface_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_trunk_interface_associations_request ->
+    (describe_trunk_interface_associations_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_trunk_interface_associations_result -> trunk_interface_association_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more network interface trunk associations."]
 
@@ -26820,6 +29181,26 @@ module DescribeVerifiedAccessEndpoints : sig
     ( describe_verified_access_endpoints_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_verified_access_endpoints_request,
+      describe_verified_access_endpoints_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_verified_access_endpoints_request ->
+    (describe_verified_access_endpoints_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_verified_access_endpoints_result -> verified_access_endpoint_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified Amazon Web Services Verified Access endpoints."]
 
@@ -26844,6 +29225,25 @@ module DescribeVerifiedAccessGroups : sig
     ( describe_verified_access_groups_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_verified_access_groups_request,
+      describe_verified_access_groups_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_verified_access_groups_request ->
+    (describe_verified_access_groups_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_verified_access_groups_result -> verified_access_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified Verified Access groups."]
 
@@ -26870,6 +29270,30 @@ module DescribeVerifiedAccessInstanceLoggingConfigurations : sig
     ( describe_verified_access_instance_logging_configurations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_verified_access_instance_logging_configurations_request,
+      describe_verified_access_instance_logging_configurations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_verified_access_instance_logging_configurations_request ->
+    ( describe_verified_access_instance_logging_configurations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    describe_verified_access_instance_logging_configurations_result ->
+    verified_access_instance_logging_configuration_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified Amazon Web Services Verified Access instances."]
 
@@ -26894,6 +29318,26 @@ module DescribeVerifiedAccessInstances : sig
     ( describe_verified_access_instances_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_verified_access_instances_request,
+      describe_verified_access_instances_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_verified_access_instances_request ->
+    (describe_verified_access_instances_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_verified_access_instances_result -> verified_access_instance_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified Amazon Web Services Verified Access instances."]
 
@@ -26920,6 +29364,28 @@ module DescribeVerifiedAccessTrustProviders : sig
     ( describe_verified_access_trust_providers_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_verified_access_trust_providers_request,
+      describe_verified_access_trust_providers_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_verified_access_trust_providers_request ->
+    ( describe_verified_access_trust_providers_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_verified_access_trust_providers_result -> verified_access_trust_provider_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the specified Amazon Web Services Verified Access trust providers."]
 
@@ -26973,6 +29439,25 @@ module DescribeVolumeStatus : sig
     ( describe_volume_status_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_volume_status_request,
+      describe_volume_status_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_volume_status_request ->
+    (describe_volume_status_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_volume_status_result -> volume_status_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the status of the specified volumes. Volume status provides the result of the checks \
@@ -27028,6 +29513,25 @@ module DescribeVolumes : sig
     ( describe_volumes_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_volumes_request,
+      describe_volumes_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_volumes_request ->
+    (describe_volumes_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_volumes_result -> volume_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the specified EBS volumes or all of your EBS volumes.\n\n\
@@ -27064,6 +29568,25 @@ module DescribeVolumesModifications : sig
     ( describe_volumes_modifications_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_volumes_modifications_request,
+      describe_volumes_modifications_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_volumes_modifications_request ->
+    (describe_volumes_modifications_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_volumes_modifications_result -> volume_modification_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the most recent volume modification request for the specified EBS volumes.\n\n\
@@ -27207,6 +29730,26 @@ module DescribeVpcClassicLinkDnsSupport : sig
     ( describe_vpc_classic_link_dns_support_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_vpc_classic_link_dns_support_request,
+      describe_vpc_classic_link_dns_support_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_vpc_classic_link_dns_support_request ->
+    (describe_vpc_classic_link_dns_support_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_vpc_classic_link_dns_support_result -> classic_link_dns_support_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "This action is deprecated.\n\n\
@@ -27295,6 +29838,28 @@ module DescribeVpcEndpointConnectionNotifications : sig
     ( describe_vpc_endpoint_connection_notifications_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_vpc_endpoint_connection_notifications_request,
+      describe_vpc_endpoint_connection_notifications_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_vpc_endpoint_connection_notifications_request ->
+    ( describe_vpc_endpoint_connection_notifications_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_vpc_endpoint_connection_notifications_result -> connection_notification_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the connection notifications for VPC endpoints and VPC endpoint services."]
 
@@ -27319,6 +29884,25 @@ module DescribeVpcEndpointConnections : sig
     ( describe_vpc_endpoint_connections_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_vpc_endpoint_connections_request,
+      describe_vpc_endpoint_connections_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_vpc_endpoint_connections_request ->
+    (describe_vpc_endpoint_connections_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_vpc_endpoint_connections_result -> vpc_endpoint_connection_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the VPC endpoint connections to your VPC endpoint services, including any endpoints \
@@ -27347,6 +29931,28 @@ module DescribeVpcEndpointServiceConfigurations : sig
     ( describe_vpc_endpoint_service_configurations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_vpc_endpoint_service_configurations_request,
+      describe_vpc_endpoint_service_configurations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_vpc_endpoint_service_configurations_request ->
+    ( describe_vpc_endpoint_service_configurations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_vpc_endpoint_service_configurations_result -> service_configuration_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes the VPC endpoint service configurations in your account (your services)."]
 
@@ -27373,6 +29979,28 @@ module DescribeVpcEndpointServicePermissions : sig
     ( describe_vpc_endpoint_service_permissions_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_vpc_endpoint_service_permissions_request,
+      describe_vpc_endpoint_service_permissions_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_vpc_endpoint_service_permissions_request ->
+    ( describe_vpc_endpoint_service_permissions_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_vpc_endpoint_service_permissions_result -> allowed_principal_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes the principals (service consumers) that are permitted to discover your VPC endpoint \
@@ -27429,6 +30057,25 @@ module DescribeVpcEndpoints : sig
     ( describe_vpc_endpoints_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_vpc_endpoints_request,
+      describe_vpc_endpoints_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_vpc_endpoints_request ->
+    (describe_vpc_endpoints_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_vpc_endpoints_result -> vpc_endpoint_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your VPC endpoints. The default is to describe all your VPC endpoints. Alternatively, \
@@ -27456,6 +30103,25 @@ module DescribeVpcPeeringConnections : sig
     ( describe_vpc_peering_connections_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_vpc_peering_connections_request,
+      describe_vpc_peering_connections_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_vpc_peering_connections_request ->
+    (describe_vpc_peering_connections_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_vpc_peering_connections_result -> vpc_peering_connection_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your VPC peering connections. The default is to describe all your VPC peering \
@@ -27483,6 +30149,25 @@ module DescribeVpcs : sig
     ( describe_vpcs_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_vpcs_request,
+      describe_vpcs_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_vpcs_request ->
+    (describe_vpcs_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_vpcs_result -> vpc_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Describes your VPCs. The default is to describe all your VPCs. Alternatively, you can specify \
@@ -27509,6 +30194,25 @@ module DescribeVpnConcentrators : sig
     ( describe_vpn_concentrators_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_vpn_concentrators_request,
+      describe_vpn_concentrators_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_vpn_concentrators_request ->
+    (describe_vpn_concentrators_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_vpn_concentrators_result -> vpn_concentrator_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Describes one or more of your VPN concentrators."]
 
@@ -29876,6 +32580,25 @@ module GetAssociatedIpv6PoolCidrs : sig
     ( get_associated_ipv6_pool_cidrs_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_associated_ipv6_pool_cidrs_request,
+      get_associated_ipv6_pool_cidrs_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_associated_ipv6_pool_cidrs_request ->
+    (get_associated_ipv6_pool_cidrs_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_associated_ipv6_pool_cidrs_result -> ipv6_cidr_association_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about the IPv6 CIDR block associations for a specified IPv6 address pool."]
@@ -29901,6 +32624,25 @@ module GetAwsNetworkPerformanceData : sig
     ( get_aws_network_performance_data_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_aws_network_performance_data_request,
+      get_aws_network_performance_data_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_aws_network_performance_data_request ->
+    (get_aws_network_performance_data_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_aws_network_performance_data_result -> data_responses
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets network performance data."]
 
@@ -29951,6 +32693,25 @@ module GetCapacityManagerMetricData : sig
     ( get_capacity_manager_metric_data_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_capacity_manager_metric_data_request,
+      get_capacity_manager_metric_data_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_capacity_manager_metric_data_request ->
+    (get_capacity_manager_metric_data_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_capacity_manager_metric_data_result -> metric_data_result_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves capacity usage metrics for your EC2 resources. Returns time-series data for metrics \
@@ -29979,6 +32740,26 @@ module GetCapacityManagerMetricDimensions : sig
     ( get_capacity_manager_metric_dimensions_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_capacity_manager_metric_dimensions_request,
+      get_capacity_manager_metric_dimensions_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_capacity_manager_metric_dimensions_request ->
+    (get_capacity_manager_metric_dimensions_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_capacity_manager_metric_dimensions_result -> metric_dimension_result_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the available dimension values for capacity metrics within a specified time range. \
@@ -30006,6 +32787,27 @@ module GetCapacityManagerMonitoredTagKeys : sig
     ( get_capacity_manager_monitored_tag_keys_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_capacity_manager_monitored_tag_keys_request,
+      get_capacity_manager_monitored_tag_keys_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_capacity_manager_monitored_tag_keys_request ->
+    (get_capacity_manager_monitored_tag_keys_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_capacity_manager_monitored_tag_keys_result -> capacity_manager_monitored_tag_key_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the tag keys that are currently being monitored by EC2 Capacity Manager. Monitored \
@@ -30331,6 +33133,26 @@ module GetGroupsForCapacityReservation : sig
     ( get_groups_for_capacity_reservation_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_groups_for_capacity_reservation_request,
+      get_groups_for_capacity_reservation_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_groups_for_capacity_reservation_request ->
+    (get_groups_for_capacity_reservation_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_groups_for_capacity_reservation_result -> capacity_reservation_group_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the resource groups to which a Capacity Reservation has been added."]
 
@@ -30497,6 +33319,30 @@ module GetInstanceTypesFromInstanceRequirements : sig
     ( get_instance_types_from_instance_requirements_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_instance_types_from_instance_requirements_request,
+      get_instance_types_from_instance_requirements_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_instance_types_from_instance_requirements_request ->
+    ( get_instance_types_from_instance_requirements_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_instance_types_from_instance_requirements_result ->
+    instance_type_info_from_instance_requirements_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of instance types with the specified instance attributes. You can use the \
@@ -30573,6 +33419,25 @@ module GetIpamAddressHistory : sig
     ( get_ipam_address_history_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ipam_address_history_request,
+      get_ipam_address_history_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ipam_address_history_request ->
+    (get_ipam_address_history_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_ipam_address_history_result -> ipam_address_history_record_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieve historical information about a CIDR within an IPAM scope. For more information, see \
@@ -30600,6 +33465,25 @@ module GetIpamDiscoveredAccounts : sig
     ( get_ipam_discovered_accounts_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ipam_discovered_accounts_request,
+      get_ipam_discovered_accounts_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ipam_discovered_accounts_request ->
+    (get_ipam_discovered_accounts_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_ipam_discovered_accounts_result -> ipam_discovered_account_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets IPAM discovered accounts. A discovered account is an Amazon Web Services account that is \
@@ -30652,6 +33536,26 @@ module GetIpamDiscoveredResourceCidrs : sig
     ( get_ipam_discovered_resource_cidrs_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ipam_discovered_resource_cidrs_request,
+      get_ipam_discovered_resource_cidrs_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ipam_discovered_resource_cidrs_request ->
+    (get_ipam_discovered_resource_cidrs_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_ipam_discovered_resource_cidrs_result -> ipam_discovered_resource_cidr_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns the resource CIDRs that are monitored as part of a resource discovery. A discovered \
@@ -30748,6 +33652,25 @@ module GetIpamPoolAllocations : sig
     ( get_ipam_pool_allocations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ipam_pool_allocations_request,
+      get_ipam_pool_allocations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ipam_pool_allocations_request ->
+    (get_ipam_pool_allocations_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_ipam_pool_allocations_result -> ipam_pool_allocation_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Get a list of all the CIDR allocations in an IPAM pool. The Region you use should be the IPAM \
@@ -30782,6 +33705,25 @@ module GetIpamPoolCidrs : sig
     ( get_ipam_pool_cidrs_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ipam_pool_cidrs_request,
+      get_ipam_pool_cidrs_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ipam_pool_cidrs_request ->
+    (get_ipam_pool_cidrs_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_ipam_pool_cidrs_result -> ipam_pool_cidr_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Get the CIDRs provisioned to an IPAM pool."]
 
@@ -30806,6 +33748,26 @@ module GetIpamPrefixListResolverRules : sig
     ( get_ipam_prefix_list_resolver_rules_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ipam_prefix_list_resolver_rules_request,
+      get_ipam_prefix_list_resolver_rules_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ipam_prefix_list_resolver_rules_request ->
+    (get_ipam_prefix_list_resolver_rules_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_ipam_prefix_list_resolver_rules_result -> ipam_prefix_list_resolver_rule_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the CIDR selection rules for an IPAM prefix list resolver. Use this operation to view \
@@ -30835,6 +33797,30 @@ module GetIpamPrefixListResolverVersionEntries : sig
     ( get_ipam_prefix_list_resolver_version_entries_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ipam_prefix_list_resolver_version_entries_request,
+      get_ipam_prefix_list_resolver_version_entries_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ipam_prefix_list_resolver_version_entries_request ->
+    ( get_ipam_prefix_list_resolver_version_entries_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_ipam_prefix_list_resolver_version_entries_result ->
+    ipam_prefix_list_resolver_version_entry_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the CIDR entries for a specific version of an IPAM prefix list resolver. This shows \
@@ -30861,6 +33847,26 @@ module GetIpamPrefixListResolverVersions : sig
     ( get_ipam_prefix_list_resolver_versions_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ipam_prefix_list_resolver_versions_request,
+      get_ipam_prefix_list_resolver_versions_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ipam_prefix_list_resolver_versions_request ->
+    (get_ipam_prefix_list_resolver_versions_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_ipam_prefix_list_resolver_versions_result -> ipam_prefix_list_resolver_version_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves version information for an IPAM prefix list resolver.\n\n\
@@ -30902,6 +33908,25 @@ module GetIpamResourceCidrs : sig
     ( get_ipam_resource_cidrs_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_ipam_resource_cidrs_request,
+      get_ipam_resource_cidrs_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_ipam_resource_cidrs_request ->
+    (get_ipam_resource_cidrs_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_ipam_resource_cidrs_result -> ipam_resource_cidr_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns resource CIDRs managed by IPAM in a given scope. If an IPAM is associated with more \
@@ -30961,6 +33986,26 @@ module GetManagedPrefixListAssociations : sig
     ( get_managed_prefix_list_associations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_managed_prefix_list_associations_request,
+      get_managed_prefix_list_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_managed_prefix_list_associations_request ->
+    (get_managed_prefix_list_associations_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_managed_prefix_list_associations_result -> prefix_list_association_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about the resources that are associated with the specified managed prefix list."]
@@ -30986,6 +34031,25 @@ module GetManagedPrefixListEntries : sig
     ( get_managed_prefix_list_entries_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_managed_prefix_list_entries_request,
+      get_managed_prefix_list_entries_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_managed_prefix_list_entries_request ->
+    (get_managed_prefix_list_entries_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_managed_prefix_list_entries_result -> prefix_list_entry_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about the entries for a specified managed prefix list."]
 
@@ -31038,6 +34102,29 @@ module GetNetworkInsightsAccessScopeAnalysisFindings : sig
     ( get_network_insights_access_scope_analysis_findings_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_network_insights_access_scope_analysis_findings_request,
+      get_network_insights_access_scope_analysis_findings_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_network_insights_access_scope_analysis_findings_request ->
+    ( get_network_insights_access_scope_analysis_findings_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_network_insights_access_scope_analysis_findings_result -> access_scope_analysis_finding_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets the findings for the specified Network Access Scope analysis."]
 
@@ -31268,6 +34355,25 @@ module GetSecurityGroupsForVpc : sig
     ( get_security_groups_for_vpc_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_security_groups_for_vpc_request,
+      get_security_groups_for_vpc_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_security_groups_for_vpc_request ->
+    (get_security_groups_for_vpc_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_security_groups_for_vpc_result -> security_group_for_vpc_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets security groups that can be associated by the Amazon Web Services account making the \
@@ -31352,6 +34458,25 @@ module GetSpotPlacementScores : sig
     ( get_spot_placement_scores_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_spot_placement_scores_request,
+      get_spot_placement_scores_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_spot_placement_scores_request ->
+    (get_spot_placement_scores_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_spot_placement_scores_result -> spot_placement_scores
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Calculates the Spot placement score for a Region or Availability Zone based on the specified \
@@ -31411,6 +34536,30 @@ module GetTransitGatewayAttachmentPropagations : sig
     ( get_transit_gateway_attachment_propagations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_transit_gateway_attachment_propagations_request,
+      get_transit_gateway_attachment_propagations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_transit_gateway_attachment_propagations_request ->
+    ( get_transit_gateway_attachment_propagations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_transit_gateway_attachment_propagations_result ->
+    transit_gateway_attachment_propagation_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the route tables to which the specified resource attachment propagates routes."]
 
@@ -31463,6 +34612,30 @@ module GetTransitGatewayMulticastDomainAssociations : sig
     ( get_transit_gateway_multicast_domain_associations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_transit_gateway_multicast_domain_associations_request,
+      get_transit_gateway_multicast_domain_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_transit_gateway_multicast_domain_associations_request ->
+    ( get_transit_gateway_multicast_domain_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_transit_gateway_multicast_domain_associations_result ->
+    transit_gateway_multicast_domain_association_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets information about the associations for the transit gateway multicast domain."]
 
@@ -31489,6 +34662,30 @@ module GetTransitGatewayPolicyTableAssociations : sig
     ( get_transit_gateway_policy_table_associations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_transit_gateway_policy_table_associations_request,
+      get_transit_gateway_policy_table_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_transit_gateway_policy_table_associations_request ->
+    ( get_transit_gateway_policy_table_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_transit_gateway_policy_table_associations_result ->
+    transit_gateway_policy_table_association_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of the transit gateway policy table associations."]
 
@@ -31541,6 +34738,29 @@ module GetTransitGatewayPrefixListReferences : sig
     ( get_transit_gateway_prefix_list_references_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_transit_gateway_prefix_list_references_request,
+      get_transit_gateway_prefix_list_references_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_transit_gateway_prefix_list_references_request ->
+    ( get_transit_gateway_prefix_list_references_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_transit_gateway_prefix_list_references_result -> transit_gateway_prefix_list_reference_set
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about the prefix list references in a specified transit gateway route table."]
@@ -31568,6 +34788,30 @@ module GetTransitGatewayRouteTableAssociations : sig
     ( get_transit_gateway_route_table_associations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_transit_gateway_route_table_associations_request,
+      get_transit_gateway_route_table_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_transit_gateway_route_table_associations_request ->
+    ( get_transit_gateway_route_table_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_transit_gateway_route_table_associations_result ->
+    transit_gateway_route_table_association_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about the associations for the specified transit gateway route table."]
@@ -31595,6 +34839,30 @@ module GetTransitGatewayRouteTablePropagations : sig
     ( get_transit_gateway_route_table_propagations_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_transit_gateway_route_table_propagations_request,
+      get_transit_gateway_route_table_propagations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_transit_gateway_route_table_propagations_request ->
+    ( get_transit_gateway_route_table_propagations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    get_transit_gateway_route_table_propagations_result ->
+    transit_gateway_route_table_propagation_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets information about the route table propagations for the specified transit gateway route \
@@ -31751,6 +35019,25 @@ module GetVpnConnectionDeviceTypes : sig
     ( get_vpn_connection_device_types_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( get_vpn_connection_device_types_request,
+      get_vpn_connection_device_types_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    get_vpn_connection_device_types_request ->
+    (get_vpn_connection_device_types_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : get_vpn_connection_device_types_result -> vpn_connection_device_type_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Obtain a list of customer gateway devices for which sample configuration files can be provided. \
@@ -31995,6 +35282,25 @@ module ListImagesInRecycleBin : sig
     ( list_images_in_recycle_bin_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_images_in_recycle_bin_request,
+      list_images_in_recycle_bin_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_images_in_recycle_bin_request ->
+    (list_images_in_recycle_bin_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_images_in_recycle_bin_result -> image_recycle_bin_info_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists one or more AMIs that are currently in the Recycle Bin. For more information, see {{: \
@@ -32022,6 +35328,25 @@ module ListSnapshotsInRecycleBin : sig
     ( list_snapshots_in_recycle_bin_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_snapshots_in_recycle_bin_request,
+      list_snapshots_in_recycle_bin_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_snapshots_in_recycle_bin_request ->
+    (list_snapshots_in_recycle_bin_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_snapshots_in_recycle_bin_result -> snapshot_recycle_bin_info_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists one or more snapshots that are currently in the Recycle Bin."]
 
@@ -36328,6 +39653,25 @@ module SearchLocalGatewayRoutes : sig
     ( search_local_gateway_routes_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_local_gateway_routes_request,
+      search_local_gateway_routes_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_local_gateway_routes_request ->
+    (search_local_gateway_routes_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_local_gateway_routes_result -> local_gateway_route_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Searches for routes in the specified local gateway route table."]
 
@@ -36352,6 +39696,26 @@ module SearchTransitGatewayMulticastGroups : sig
     ( search_transit_gateway_multicast_groups_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_transit_gateway_multicast_groups_request,
+      search_transit_gateway_multicast_groups_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_transit_gateway_multicast_groups_request ->
+    (search_transit_gateway_multicast_groups_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_transit_gateway_multicast_groups_result -> transit_gateway_multicast_group_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Searches one or more transit gateway multicast groups and returns the group membership \
@@ -36378,6 +39742,25 @@ module SearchTransitGatewayRoutes : sig
     ( search_transit_gateway_routes_result Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.Ec2Query.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( search_transit_gateway_routes_request,
+      search_transit_gateway_routes_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_transit_gateway_routes_request ->
+    (search_transit_gateway_routes_result, [> Smaws_Lib.Protocols.Ec2Query.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_transit_gateway_routes_result -> transit_gateway_route_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Searches for routes in the specified transit gateway route table."]
 
@@ -37044,7 +40427,6 @@ end
    remove a description for a security group rule by omitting the description parameter in the \
    request."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module WithdrawByoipCidr : sig
   val error_to_string : [ | Smaws_Lib.Protocols.Ec2Query.error ] -> string
 
@@ -37073,6 +40455,829 @@ end
    address ranges each time.\n\n\
   \ It can take a few minutes before traffic to the specified addresses stops routing to Amazon \
    Web Services because of BGP propagation delays."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val bundle_task_complete :
+    ( describe_bundle_tasks_request,
+      describe_bundle_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_bundle_task_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_bundle_tasks_request ->
+    ( ( describe_bundle_tasks_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_bundle_tasks_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [BundleTaskComplete] waiter: polls {!module-DescribeBundleTasks}, waiting between 15 s \
+     and 120 s in between."]
+
+  val conversion_task_cancelled :
+    ( describe_conversion_tasks_request,
+      describe_conversion_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_conversion_task_cancelled :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_conversion_tasks_request ->
+    ( ( describe_conversion_tasks_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_conversion_tasks_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ConversionTaskCancelled] waiter: polls {!module-DescribeConversionTasks}, waiting \
+     between 15 s and 120 s in between."]
+
+  val conversion_task_completed :
+    ( describe_conversion_tasks_request,
+      describe_conversion_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_conversion_task_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_conversion_tasks_request ->
+    ( ( describe_conversion_tasks_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_conversion_tasks_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ConversionTaskCompleted] waiter: polls {!module-DescribeConversionTasks}, waiting \
+     between 15 s and 120 s in between."]
+
+  val conversion_task_deleted :
+    ( describe_conversion_tasks_request,
+      describe_conversion_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_conversion_task_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_conversion_tasks_request ->
+    ( ( describe_conversion_tasks_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_conversion_tasks_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ConversionTaskDeleted] waiter: polls {!module-DescribeConversionTasks}, waiting between \
+     15 s and 120 s in between."]
+
+  val customer_gateway_available :
+    ( describe_customer_gateways_request,
+      describe_customer_gateways_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_customer_gateway_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_customer_gateways_request ->
+    ( ( describe_customer_gateways_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_customer_gateways_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [CustomerGatewayAvailable] waiter: polls {!module-DescribeCustomerGateways}, waiting \
+     between 15 s and 120 s in between."]
+
+  val export_task_cancelled :
+    ( describe_export_tasks_request,
+      describe_export_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_export_task_cancelled :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_export_tasks_request ->
+    ( ( describe_export_tasks_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_export_tasks_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ExportTaskCancelled] waiter: polls {!module-DescribeExportTasks}, waiting between 15 s \
+     and 120 s in between."]
+
+  val export_task_completed :
+    ( describe_export_tasks_request,
+      describe_export_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_export_task_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_export_tasks_request ->
+    ( ( describe_export_tasks_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_export_tasks_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ExportTaskCompleted] waiter: polls {!module-DescribeExportTasks}, waiting between 15 s \
+     and 120 s in between."]
+
+  val image_usage_report_available :
+    ( describe_image_usage_reports_request,
+      describe_image_usage_reports_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_image_usage_report_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_image_usage_reports_request ->
+    ( ( describe_image_usage_reports_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_image_usage_reports_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ImageUsageReportAvailable] waiter: polls {!module-DescribeImageUsageReports}, waiting \
+     between 15 s and 120 s in between."]
+
+  val image_available :
+    ( describe_images_request,
+      describe_images_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_image_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_images_request ->
+    ( ( describe_images_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_images_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ImageAvailable] waiter: polls {!module-DescribeImages}, waiting between 15 s and 120 s \
+     in between."]
+
+  val image_exists :
+    ( describe_images_request,
+      describe_images_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_image_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_images_request ->
+    ( ( describe_images_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_images_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ImageExists] waiter: polls {!module-DescribeImages}, waiting between 15 s and 120 s in \
+     between."]
+
+  val snapshot_imported :
+    ( describe_import_snapshot_tasks_request,
+      describe_import_snapshot_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_snapshot_imported :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_import_snapshot_tasks_request ->
+    ( ( describe_import_snapshot_tasks_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_import_snapshot_tasks_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SnapshotImported] waiter: polls {!module-DescribeImportSnapshotTasks}, waiting between \
+     15 s and 120 s in between."]
+
+  val instance_status_ok :
+    ( describe_instance_status_request,
+      describe_instance_status_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_instance_status_ok :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_instance_status_request ->
+    ( ( describe_instance_status_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_instance_status_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [InstanceStatusOk] waiter: polls {!module-DescribeInstanceStatus}, waiting between 15 s \
+     and 120 s in between."]
+
+  val system_status_ok :
+    ( describe_instance_status_request,
+      describe_instance_status_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_system_status_ok :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_instance_status_request ->
+    ( ( describe_instance_status_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_instance_status_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SystemStatusOk] waiter: polls {!module-DescribeInstanceStatus}, waiting between 15 s and \
+     120 s in between."]
+
+  val instance_exists :
+    ( describe_instances_request,
+      describe_instances_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_instance_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_instances_request ->
+    ( ( describe_instances_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_instances_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [InstanceExists] waiter: polls {!module-DescribeInstances}, waiting between 5 s and 120 s \
+     in between."]
+
+  val instance_running :
+    ( describe_instances_request,
+      describe_instances_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_instance_running :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_instances_request ->
+    ( ( describe_instances_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_instances_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [InstanceRunning] waiter: polls {!module-DescribeInstances}, waiting between 15 s and 120 \
+     s in between."]
+
+  val instance_stopped :
+    ( describe_instances_request,
+      describe_instances_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_instance_stopped :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_instances_request ->
+    ( ( describe_instances_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_instances_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [InstanceStopped] waiter: polls {!module-DescribeInstances}, waiting between 15 s and 120 \
+     s in between."]
+
+  val instance_terminated :
+    ( describe_instances_request,
+      describe_instances_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_instance_terminated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_instances_request ->
+    ( ( describe_instances_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_instances_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [InstanceTerminated] waiter: polls {!module-DescribeInstances}, waiting between 15 s and \
+     120 s in between."]
+
+  val internet_gateway_exists :
+    ( describe_internet_gateways_request,
+      describe_internet_gateways_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_internet_gateway_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_internet_gateways_request ->
+    ( ( describe_internet_gateways_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_internet_gateways_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [InternetGatewayExists] waiter: polls {!module-DescribeInternetGateways}, waiting between \
+     5 s and 120 s in between."]
+
+  val key_pair_exists :
+    ( describe_key_pairs_request,
+      describe_key_pairs_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_key_pair_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_key_pairs_request ->
+    ( ( describe_key_pairs_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_key_pairs_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [KeyPairExists] waiter: polls {!module-DescribeKeyPairs}, waiting between 5 s and 120 s \
+     in between."]
+
+  val nat_gateway_available :
+    ( describe_nat_gateways_request,
+      describe_nat_gateways_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_nat_gateway_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_nat_gateways_request ->
+    ( ( describe_nat_gateways_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_nat_gateways_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [NatGatewayAvailable] waiter: polls {!module-DescribeNatGateways}, waiting between 15 s \
+     and 120 s in between."]
+
+  val nat_gateway_deleted :
+    ( describe_nat_gateways_request,
+      describe_nat_gateways_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_nat_gateway_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_nat_gateways_request ->
+    ( ( describe_nat_gateways_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_nat_gateways_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [NatGatewayDeleted] waiter: polls {!module-DescribeNatGateways}, waiting between 15 s and \
+     120 s in between."]
+
+  val network_interface_available :
+    ( describe_network_interfaces_request,
+      describe_network_interfaces_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_network_interface_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_network_interfaces_request ->
+    ( ( describe_network_interfaces_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_network_interfaces_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [NetworkInterfaceAvailable] waiter: polls {!module-DescribeNetworkInterfaces}, waiting \
+     between 20 s and 120 s in between."]
+
+  val secondary_network_create_complete :
+    ( describe_secondary_networks_request,
+      describe_secondary_networks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_secondary_network_create_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_secondary_networks_request ->
+    ( ( describe_secondary_networks_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_secondary_networks_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SecondaryNetworkCreateComplete] waiter: polls {!module-DescribeSecondaryNetworks}, \
+     waiting between 10 s and 120 s in between."]
+
+  val secondary_network_delete_complete :
+    ( describe_secondary_networks_request,
+      describe_secondary_networks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_secondary_network_delete_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_secondary_networks_request ->
+    ( ( describe_secondary_networks_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_secondary_networks_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SecondaryNetworkDeleteComplete] waiter: polls {!module-DescribeSecondaryNetworks}, \
+     waiting between 10 s and 120 s in between."]
+
+  val secondary_subnet_create_complete :
+    ( describe_secondary_subnets_request,
+      describe_secondary_subnets_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_secondary_subnet_create_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_secondary_subnets_request ->
+    ( ( describe_secondary_subnets_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_secondary_subnets_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SecondarySubnetCreateComplete] waiter: polls {!module-DescribeSecondarySubnets}, waiting \
+     between 10 s and 120 s in between."]
+
+  val secondary_subnet_delete_complete :
+    ( describe_secondary_subnets_request,
+      describe_secondary_subnets_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_secondary_subnet_delete_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_secondary_subnets_request ->
+    ( ( describe_secondary_subnets_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_secondary_subnets_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SecondarySubnetDeleteComplete] waiter: polls {!module-DescribeSecondarySubnets}, waiting \
+     between 10 s and 120 s in between."]
+
+  val security_group_vpc_association_associated :
+    ( describe_security_group_vpc_associations_request,
+      describe_security_group_vpc_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_security_group_vpc_association_associated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_security_group_vpc_associations_request ->
+    ( ( describe_security_group_vpc_associations_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_security_group_vpc_associations_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SecurityGroupVpcAssociationAssociated] waiter: polls \
+     {!module-DescribeSecurityGroupVpcAssociations}, waiting between 10 s and 120 s in between."]
+
+  val security_group_vpc_association_disassociated :
+    ( describe_security_group_vpc_associations_request,
+      describe_security_group_vpc_associations_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_security_group_vpc_association_disassociated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_security_group_vpc_associations_request ->
+    ( ( describe_security_group_vpc_associations_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_security_group_vpc_associations_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SecurityGroupVpcAssociationDisassociated] waiter: polls \
+     {!module-DescribeSecurityGroupVpcAssociations}, waiting between 10 s and 120 s in between."]
+
+  val security_group_exists :
+    ( describe_security_groups_request,
+      describe_security_groups_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_security_group_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_security_groups_request ->
+    ( ( describe_security_groups_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_security_groups_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SecurityGroupExists] waiter: polls {!module-DescribeSecurityGroups}, waiting between 5 s \
+     and 120 s in between."]
+
+  val snapshot_completed :
+    ( describe_snapshots_request,
+      describe_snapshots_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_snapshot_completed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_snapshots_request ->
+    ( ( describe_snapshots_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_snapshots_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SnapshotCompleted] waiter: polls {!module-DescribeSnapshots}, waiting between 15 s and \
+     120 s in between."]
+
+  val spot_instance_request_fulfilled :
+    ( describe_spot_instance_requests_request,
+      describe_spot_instance_requests_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_spot_instance_request_fulfilled :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_spot_instance_requests_request ->
+    ( ( describe_spot_instance_requests_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_spot_instance_requests_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SpotInstanceRequestFulfilled] waiter: polls {!module-DescribeSpotInstanceRequests}, \
+     waiting between 15 s and 120 s in between."]
+
+  val store_image_task_complete :
+    ( describe_store_image_tasks_request,
+      describe_store_image_tasks_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_store_image_task_complete :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_store_image_tasks_request ->
+    ( ( describe_store_image_tasks_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_store_image_tasks_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [StoreImageTaskComplete] waiter: polls {!module-DescribeStoreImageTasks}, waiting between \
+     5 s and 120 s in between."]
+
+  val subnet_available :
+    ( describe_subnets_request,
+      describe_subnets_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_subnet_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_subnets_request ->
+    ( ( describe_subnets_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_subnets_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [SubnetAvailable] waiter: polls {!module-DescribeSubnets}, waiting between 15 s and 120 s \
+     in between."]
+
+  val volume_available :
+    ( describe_volumes_request,
+      describe_volumes_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_volume_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_volumes_request ->
+    ( ( describe_volumes_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_volumes_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [VolumeAvailable] waiter: polls {!module-DescribeVolumes}, waiting between 15 s and 120 s \
+     in between."]
+
+  val volume_deleted :
+    ( describe_volumes_request,
+      describe_volumes_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_volume_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_volumes_request ->
+    ( ( describe_volumes_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_volumes_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [VolumeDeleted] waiter: polls {!module-DescribeVolumes}, waiting between 15 s and 120 s \
+     in between."]
+
+  val volume_in_use :
+    ( describe_volumes_request,
+      describe_volumes_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_volume_in_use :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_volumes_request ->
+    ( ( describe_volumes_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_volumes_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [VolumeInUse] waiter: polls {!module-DescribeVolumes}, waiting between 15 s and 120 s in \
+     between."]
+
+  val vpc_peering_connection_deleted :
+    ( describe_vpc_peering_connections_request,
+      describe_vpc_peering_connections_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_vpc_peering_connection_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_vpc_peering_connections_request ->
+    ( ( describe_vpc_peering_connections_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_vpc_peering_connections_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [VpcPeeringConnectionDeleted] waiter: polls {!module-DescribeVpcPeeringConnections}, \
+     waiting between 15 s and 120 s in between."]
+
+  val vpc_peering_connection_exists :
+    ( describe_vpc_peering_connections_request,
+      describe_vpc_peering_connections_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_vpc_peering_connection_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_vpc_peering_connections_request ->
+    ( ( describe_vpc_peering_connections_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_vpc_peering_connections_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [VpcPeeringConnectionExists] waiter: polls {!module-DescribeVpcPeeringConnections}, \
+     waiting between 15 s and 120 s in between."]
+
+  val vpc_available :
+    ( describe_vpcs_request,
+      describe_vpcs_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_vpc_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_vpcs_request ->
+    ( ( describe_vpcs_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_vpcs_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [VpcAvailable] waiter: polls {!module-DescribeVpcs}, waiting between 15 s and 120 s in \
+     between."]
+
+  val vpc_exists :
+    ( describe_vpcs_request,
+      describe_vpcs_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_vpc_exists :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_vpcs_request ->
+    ( ( describe_vpcs_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_vpcs_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [VpcExists] waiter: polls {!module-DescribeVpcs}, waiting between 1 s and 120 s in \
+     between."]
+
+  val vpn_connection_available :
+    ( describe_vpn_connections_request,
+      describe_vpn_connections_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_vpn_connection_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_vpn_connections_request ->
+    ( ( describe_vpn_connections_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_vpn_connections_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [VpnConnectionAvailable] waiter: polls {!module-DescribeVpnConnections}, waiting between \
+     15 s and 120 s in between."]
+
+  val vpn_connection_deleted :
+    ( describe_vpn_connections_request,
+      describe_vpn_connections_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_vpn_connection_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_vpn_connections_request ->
+    ( ( describe_vpn_connections_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_vpn_connections_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [VpnConnectionDeleted] waiter: polls {!module-DescribeVpnConnections}, waiting between 15 \
+     s and 120 s in between."]
+
+  val password_data_available :
+    ( get_password_data_request,
+      get_password_data_result,
+      [> Smaws_Lib.Protocols.Ec2Query.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_password_data_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_password_data_request ->
+    ( ( get_password_data_result Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.Ec2Query.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (get_password_data_result, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [PasswordDataAvailable] waiter: polls {!module-GetPasswordData}, waiting between 15 s and \
+     120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

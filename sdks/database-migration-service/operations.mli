@@ -1679,6 +1679,31 @@ module DescribeApplicableIndividualAssessments : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_applicable_individual_assessments_message,
+      describe_applicable_individual_assessments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_applicable_individual_assessments_message ->
+    ( describe_applicable_individual_assessments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides a list of individual assessments that you can specify for a new premigration \
@@ -1725,6 +1750,27 @@ module DescribeCertificates : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_certificates_message,
+      describe_certificates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_certificates_message ->
+    ( describe_certificates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Provides a description of the certificate."]
 
@@ -1756,6 +1802,27 @@ module DescribeConnections : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_connections_message,
+      describe_connections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_connections_message ->
+    ( describe_connections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Describes the status of the connections that have been made between the replication instance \
@@ -1830,6 +1897,34 @@ module DescribeDataMigrations : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_data_migrations_message,
+      describe_data_migrations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_data_migrations_message ->
+    ( describe_data_migrations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `FailedDependencyFault of failed_dependency_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_data_migrations_response -> data_migrations
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns information about data migrations."]
 
@@ -1871,6 +1966,31 @@ module DescribeDataProviders : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_data_providers_message,
+      describe_data_providers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_data_providers_message ->
+    ( describe_data_providers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns a paginated list of data providers for your account in the current region."]
 
@@ -1895,6 +2015,22 @@ module DescribeEndpointSettings : sig
     ( describe_endpoint_settings_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_endpoint_settings_message,
+      describe_endpoint_settings_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_endpoint_settings_message ->
+    (describe_endpoint_settings_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns information about the possible endpoint settings available when you create an endpoint \
@@ -1921,6 +2057,22 @@ module DescribeEndpointTypes : sig
     ( describe_endpoint_types_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_endpoint_types_message,
+      describe_endpoint_types_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_endpoint_types_message ->
+    (describe_endpoint_types_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns information about the type of endpoints available."]
 
@@ -1952,6 +2104,27 @@ module DescribeEndpoints : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_endpoints_message,
+      describe_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_endpoints_message ->
+    ( describe_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns information about the endpoints for your account in the current region."]
 
@@ -1976,6 +2149,22 @@ module DescribeEngineVersions : sig
     ( describe_engine_versions_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_engine_versions_message,
+      describe_engine_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_engine_versions_message ->
+    (describe_engine_versions_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns information about the replication instance versions used in the project."]
 
@@ -2035,6 +2224,27 @@ module DescribeEventSubscriptions : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_event_subscriptions_message,
+      describe_event_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_event_subscriptions_message ->
+    ( describe_event_subscriptions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists all the event subscriptions for a customer account. The description of a subscription \
@@ -2064,6 +2274,22 @@ module DescribeEvents : sig
     ( describe_events_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_events_message,
+      describe_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_events_message ->
+    (describe_events_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Lists events for a given source identifier and source type. You can also specify a start and \
@@ -2092,6 +2318,23 @@ module DescribeExtensionPackAssociations : sig
     ( describe_extension_pack_associations_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_extension_pack_associations_message,
+      describe_extension_pack_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_extension_pack_associations_message ->
+    (describe_extension_pack_associations_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a paginated list of extension pack associations for the specified migration project. An \
@@ -2128,6 +2371,27 @@ module DescribeFleetAdvisorCollectors : sig
       | `InvalidResourceStateFault of invalid_resource_state_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fleet_advisor_collectors_request,
+      describe_fleet_advisor_collectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fleet_advisor_collectors_request ->
+    ( describe_fleet_advisor_collectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "End of support notice: On May 20, 2026, Amazon Web Services will end support for Amazon Web \
@@ -2168,6 +2432,27 @@ module DescribeFleetAdvisorDatabases : sig
       | `InvalidResourceStateFault of invalid_resource_state_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fleet_advisor_databases_request,
+      describe_fleet_advisor_databases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fleet_advisor_databases_request ->
+    ( describe_fleet_advisor_databases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "End of support notice: On May 20, 2026, Amazon Web Services will end support for Amazon Web \
@@ -2208,6 +2493,27 @@ module DescribeFleetAdvisorLsaAnalysis : sig
       | `InvalidResourceStateFault of invalid_resource_state_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fleet_advisor_lsa_analysis_request,
+      describe_fleet_advisor_lsa_analysis_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fleet_advisor_lsa_analysis_request ->
+    ( describe_fleet_advisor_lsa_analysis_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "End of support notice: On May 20, 2026, Amazon Web Services will end support for Amazon Web \
@@ -2249,6 +2555,27 @@ module DescribeFleetAdvisorSchemaObjectSummary : sig
       | `InvalidResourceStateFault of invalid_resource_state_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fleet_advisor_schema_object_summary_request,
+      describe_fleet_advisor_schema_object_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fleet_advisor_schema_object_summary_request ->
+    ( describe_fleet_advisor_schema_object_summary_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "End of support notice: On May 20, 2026, Amazon Web Services will end support for Amazon Web \
@@ -2289,6 +2616,27 @@ module DescribeFleetAdvisorSchemas : sig
       | `InvalidResourceStateFault of invalid_resource_state_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_fleet_advisor_schemas_request,
+      describe_fleet_advisor_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_fleet_advisor_schemas_request ->
+    ( describe_fleet_advisor_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "End of support notice: On May 20, 2026, Amazon Web Services will end support for Amazon Web \
@@ -2337,6 +2685,31 @@ module DescribeInstanceProfiles : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_instance_profiles_message,
+      describe_instance_profiles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_instance_profiles_message ->
+    ( describe_instance_profiles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a paginated list of instance profiles for your account in the current region."]
@@ -2408,6 +2781,27 @@ module DescribeMetadataModelAssessments : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_metadata_model_assessments_message,
+      describe_metadata_model_assessments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_metadata_model_assessments_message ->
+    ( describe_metadata_model_assessments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a paginated list of metadata model assessments for your account in the current region."]
@@ -2446,6 +2840,32 @@ module DescribeMetadataModelChildren : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_metadata_model_children_message,
+      describe_metadata_model_children_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_metadata_model_children_message ->
+    ( describe_metadata_model_children_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_metadata_model_children_response -> metadata_model_reference_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of child metadata models for the specified metadata model in the database hierarchy."]
@@ -2478,6 +2898,27 @@ module DescribeMetadataModelConversions : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_metadata_model_conversions_message,
+      describe_metadata_model_conversions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_metadata_model_conversions_message ->
+    ( describe_metadata_model_conversions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns a paginated list of metadata model conversions for a migration project."]
 
@@ -2515,6 +2956,32 @@ module DescribeMetadataModelCreations : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_metadata_model_creations_message,
+      describe_metadata_model_creations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_metadata_model_creations_message ->
+    ( describe_metadata_model_creations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_metadata_model_creations_response -> schema_conversion_request_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a paginated list of metadata model creation requests for a migration project."]
@@ -2547,6 +3014,27 @@ module DescribeMetadataModelExportsAsScript : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_metadata_model_exports_as_script_message,
+      describe_metadata_model_exports_as_script_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_metadata_model_exports_as_script_message ->
+    ( describe_metadata_model_exports_as_script_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns a paginated list of metadata model exports."]
 
@@ -2578,6 +3066,27 @@ module DescribeMetadataModelExportsToTarget : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_metadata_model_exports_to_target_message,
+      describe_metadata_model_exports_to_target_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_metadata_model_exports_to_target_message ->
+    ( describe_metadata_model_exports_to_target_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns a paginated list of metadata model exports."]
 
@@ -2609,6 +3118,27 @@ module DescribeMetadataModelImports : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_metadata_model_imports_message,
+      describe_metadata_model_imports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_metadata_model_imports_message ->
+    ( describe_metadata_model_imports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns a paginated list of metadata model imports."]
 
@@ -2650,6 +3180,31 @@ module DescribeMigrationProjects : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_migration_projects_message,
+      describe_migration_projects_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_migration_projects_message ->
+    ( describe_migration_projects_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `FailedDependencyFault of failed_dependency_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a paginated list of migration projects for your account in the current region."]
@@ -2677,6 +3232,25 @@ module DescribeOrderableReplicationInstances : sig
     ( describe_orderable_replication_instances_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_orderable_replication_instances_message,
+      describe_orderable_replication_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_orderable_replication_instances_message ->
+    ( describe_orderable_replication_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns information about the replication instance types that can be created in the specified \
@@ -2710,6 +3284,27 @@ module DescribePendingMaintenanceActions : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_pending_maintenance_actions_message,
+      describe_pending_maintenance_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_pending_maintenance_actions_message ->
+    ( describe_pending_maintenance_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a list of upcoming maintenance events for replication instances in your account in the \
@@ -2749,6 +3344,29 @@ module DescribeRecommendationLimitations : sig
       | `InvalidResourceStateFault of invalid_resource_state_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_recommendation_limitations_request,
+      describe_recommendation_limitations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_recommendation_limitations_request ->
+    ( describe_recommendation_limitations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "End of support notice: On May 20, 2026, Amazon Web Services will end support for Amazon Web \
@@ -2794,6 +3412,29 @@ module DescribeRecommendations : sig
       | `InvalidResourceStateFault of invalid_resource_state_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_recommendations_request,
+      describe_recommendations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_recommendations_request ->
+    ( describe_recommendations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "End of support notice: On May 20, 2026, Amazon Web Services will end support for Amazon Web \
@@ -2869,6 +3510,27 @@ module DescribeReplicationConfigs : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replication_configs_message,
+      describe_replication_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replication_configs_message ->
+    ( describe_replication_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns one or more existing DMS Serverless replication configurations as a list of structures."]
@@ -2907,6 +3569,29 @@ module DescribeReplicationInstanceTaskLogs : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replication_instance_task_logs_message,
+      describe_replication_instance_task_logs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replication_instance_task_logs_message ->
+    ( describe_replication_instance_task_logs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns information about the task logs for the specified task."]
 
@@ -2938,6 +3623,27 @@ module DescribeReplicationInstances : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replication_instances_message,
+      describe_replication_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replication_instances_message ->
+    ( describe_replication_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns information about replication instances for your account in the current region."]
@@ -2970,6 +3676,27 @@ module DescribeReplicationSubnetGroups : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replication_subnet_groups_message,
+      describe_replication_subnet_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replication_subnet_groups_message ->
+    ( describe_replication_subnet_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns information about the replication subnet groups."]
 
@@ -3007,6 +3734,29 @@ module DescribeReplicationTableStatistics : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replication_table_statistics_message,
+      describe_replication_table_statistics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replication_table_statistics_message ->
+    ( describe_replication_table_statistics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns table and schema statistics for one or more provisioned replications that use a given \
@@ -3040,6 +3790,27 @@ module DescribeReplicationTaskAssessmentResults : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replication_task_assessment_results_message,
+      describe_replication_task_assessment_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replication_task_assessment_results_message ->
+    ( describe_replication_task_assessment_results_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns the task assessment results from the Amazon S3 bucket that DMS creates in your Amazon \
@@ -3076,6 +3847,27 @@ module DescribeReplicationTaskAssessmentRuns : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replication_task_assessment_runs_message,
+      describe_replication_task_assessment_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replication_task_assessment_runs_message ->
+    ( describe_replication_task_assessment_runs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a paginated list of premigration assessment runs based on filter settings.\n\n\
@@ -3112,6 +3904,27 @@ module DescribeReplicationTaskIndividualAssessments : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replication_task_individual_assessments_message,
+      describe_replication_task_individual_assessments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replication_task_individual_assessments_message ->
+    ( describe_replication_task_individual_assessments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns a paginated list of individual assessments based on filter settings.\n\n\
@@ -3146,6 +3959,27 @@ module DescribeReplicationTasks : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replication_tasks_message,
+      describe_replication_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replication_tasks_message ->
+    ( describe_replication_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns information about replication tasks for your account in the current region."]
 
@@ -3177,6 +4011,27 @@ module DescribeReplications : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_replications_message,
+      describe_replications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_replications_message ->
+    ( describe_replications_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Provides details on replication progress by returning status information for one or more \
@@ -3216,6 +4071,29 @@ module DescribeSchemas : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_schemas_message,
+      describe_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_schemas_message ->
+    ( describe_schemas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Returns information about the schema for the specified endpoint."]
 
@@ -3257,6 +4135,31 @@ module DescribeTableStatistics : sig
       | `ResourceNotFoundFault of resource_not_found_fault ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_table_statistics_message,
+      describe_table_statistics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_table_statistics_message ->
+    ( describe_table_statistics_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `InvalidResourceStateFault of invalid_resource_state_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Returns table statistics on the database migration task, including table name, rows inserted, \
@@ -5295,3 +6198,418 @@ end
    https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Events.html#CHAP_Events-migrate-to-eventbridge \
    }Migrating event subscriptions to Amazon EventBridge} in the {i Amazon Web Services Database \
    Migration Service User Guide}."]
+
+module Waiters : sig
+  val test_connection_succeeds :
+    ( describe_connections_message,
+      describe_connections_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_test_connection_succeeds :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_connections_message ->
+    ( ( describe_connections_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_connections_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until testing connection succeeds.\n\n\
+     The [TestConnectionSucceeds] waiter: polls {!module-DescribeConnections}, waiting between 5 s \
+     and 120 s in between."]
+
+  val endpoint_deleted :
+    ( describe_endpoints_message,
+      describe_endpoints_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_endpoint_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_endpoints_message ->
+    ( ( describe_endpoints_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_endpoints_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until testing endpoint is deleted.\n\n\
+     The [EndpointDeleted] waiter: polls {!module-DescribeEndpoints}, waiting between 5 s and 120 \
+     s in between."]
+
+  val extension_pack_associated :
+    ( describe_extension_pack_associations_message,
+      describe_extension_pack_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_extension_pack_associated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_extension_pack_associations_message ->
+    ( ( describe_extension_pack_associations_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_extension_pack_associations_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS extension pack is associated.\n\n\
+     The [ExtensionPackAssociated] waiter: polls {!module-DescribeExtensionPackAssociations}, \
+     waiting between 10 s and 120 s in between."]
+
+  val metadata_model_assessed :
+    ( describe_metadata_model_assessments_message,
+      describe_metadata_model_assessments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_metadata_model_assessed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_metadata_model_assessments_message ->
+    ( ( describe_metadata_model_assessments_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_metadata_model_assessments_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS metadata model is assessed.\n\n\
+     The [MetadataModelAssessed] waiter: polls {!module-DescribeMetadataModelAssessments}, waiting \
+     between 30 s and 120 s in between."]
+
+  val metadata_model_conversion_cancelled :
+    ( describe_metadata_model_conversions_message,
+      describe_metadata_model_conversions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_metadata_model_conversion_cancelled :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_metadata_model_conversions_message ->
+    ( ( describe_metadata_model_conversions_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_metadata_model_conversions_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS metadata model conversion is cancelled.\n\n\
+     The [MetadataModelConversionCancelled] waiter: polls \
+     {!module-DescribeMetadataModelConversions}, waiting between 10 s and 120 s in between."]
+
+  val metadata_model_converted :
+    ( describe_metadata_model_conversions_message,
+      describe_metadata_model_conversions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_metadata_model_converted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_metadata_model_conversions_message ->
+    ( ( describe_metadata_model_conversions_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_metadata_model_conversions_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS metadata model is converted.\n\n\
+     The [MetadataModelConverted] waiter: polls {!module-DescribeMetadataModelConversions}, \
+     waiting between 30 s and 120 s in between."]
+
+  val metadata_model_created :
+    ( describe_metadata_model_creations_message,
+      describe_metadata_model_creations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_metadata_model_created :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_metadata_model_creations_message ->
+    ( ( describe_metadata_model_creations_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedFault of access_denied_fault
+         | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_metadata_model_creations_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS metadata model is created.\n\n\
+     The [MetadataModelCreated] waiter: polls {!module-DescribeMetadataModelCreations}, waiting \
+     between 15 s and 120 s in between."]
+
+  val metadata_model_creation_cancelled :
+    ( describe_metadata_model_creations_message,
+      describe_metadata_model_creations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedFault of access_denied_fault
+      | `ResourceNotFoundFault of resource_not_found_fault ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_metadata_model_creation_cancelled :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_metadata_model_creations_message ->
+    ( ( describe_metadata_model_creations_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error
+         | `AccessDeniedFault of access_denied_fault
+         | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_metadata_model_creations_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS metadata model creation is cancelled.\n\n\
+     The [MetadataModelCreationCancelled] waiter: polls {!module-DescribeMetadataModelCreations}, \
+     waiting between 10 s and 120 s in between."]
+
+  val metadata_model_exported_as_script :
+    ( describe_metadata_model_exports_as_script_message,
+      describe_metadata_model_exports_as_script_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_metadata_model_exported_as_script :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_metadata_model_exports_as_script_message ->
+    ( ( describe_metadata_model_exports_as_script_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_metadata_model_exports_as_script_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS metadata model is exported as script.\n\n\
+     The [MetadataModelExportedAsScript] waiter: polls \
+     {!module-DescribeMetadataModelExportsAsScript}, waiting between 20 s and 120 s in between."]
+
+  val metadata_model_exported_to_target :
+    ( describe_metadata_model_exports_to_target_message,
+      describe_metadata_model_exports_to_target_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_metadata_model_exported_to_target :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_metadata_model_exports_to_target_message ->
+    ( ( describe_metadata_model_exports_to_target_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_metadata_model_exports_to_target_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS metadata model is exported to target.\n\n\
+     The [MetadataModelExportedToTarget] waiter: polls \
+     {!module-DescribeMetadataModelExportsToTarget}, waiting between 20 s and 120 s in between."]
+
+  val metadata_model_imported :
+    ( describe_metadata_model_imports_message,
+      describe_metadata_model_imports_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_metadata_model_imported :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_metadata_model_imports_message ->
+    ( ( describe_metadata_model_imports_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_metadata_model_imports_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS metadata model is imported.\n\n\
+     The [MetadataModelImported] waiter: polls {!module-DescribeMetadataModelImports}, waiting \
+     between 60 s and 120 s in between."]
+
+  val replication_instance_available :
+    ( describe_replication_instances_message,
+      describe_replication_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_replication_instance_available :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_replication_instances_message ->
+    ( ( describe_replication_instances_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_replication_instances_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS replication instance is available.\n\n\
+     The [ReplicationInstanceAvailable] waiter: polls {!module-DescribeReplicationInstances}, \
+     waiting between 60 s and 120 s in between."]
+
+  val replication_instance_deleted :
+    ( describe_replication_instances_message,
+      describe_replication_instances_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_replication_instance_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_replication_instances_message ->
+    ( ( describe_replication_instances_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_replication_instances_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS replication instance is deleted.\n\n\
+     The [ReplicationInstanceDeleted] waiter: polls {!module-DescribeReplicationInstances}, \
+     waiting between 15 s and 120 s in between."]
+
+  val replication_task_deleted :
+    ( describe_replication_tasks_message,
+      describe_replication_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_replication_task_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_replication_tasks_message ->
+    ( ( describe_replication_tasks_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_replication_tasks_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS replication task is deleted.\n\n\
+     The [ReplicationTaskDeleted] waiter: polls {!module-DescribeReplicationTasks}, waiting \
+     between 15 s and 120 s in between."]
+
+  val replication_task_ready :
+    ( describe_replication_tasks_message,
+      describe_replication_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_replication_task_ready :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_replication_tasks_message ->
+    ( ( describe_replication_tasks_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_replication_tasks_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS replication task is ready.\n\n\
+     The [ReplicationTaskReady] waiter: polls {!module-DescribeReplicationTasks}, waiting between \
+     15 s and 120 s in between."]
+
+  val replication_task_running :
+    ( describe_replication_tasks_message,
+      describe_replication_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_replication_task_running :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_replication_tasks_message ->
+    ( ( describe_replication_tasks_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_replication_tasks_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS replication task is running.\n\n\
+     The [ReplicationTaskRunning] waiter: polls {!module-DescribeReplicationTasks}, waiting \
+     between 15 s and 120 s in between."]
+
+  val replication_task_stopped :
+    ( describe_replication_tasks_message,
+      describe_replication_tasks_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+    )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_replication_task_stopped :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_replication_tasks_message ->
+    ( ( describe_replication_tasks_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFoundFault of resource_not_found_fault ]
+         as
+         'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_replication_tasks_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until DMS replication task is stopped.\n\n\
+     The [ReplicationTaskStopped] waiter: polls {!module-DescribeReplicationTasks}, waiting \
+     between 15 s and 120 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]

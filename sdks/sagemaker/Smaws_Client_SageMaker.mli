@@ -12650,6 +12650,26 @@ module CreateHubContentPresignedUrls : sig
     ( create_hub_content_presigned_urls_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( create_hub_content_presigned_urls_request,
+      create_hub_content_presigned_urls_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    create_hub_content_presigned_urls_request ->
+    (create_hub_content_presigned_urls_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : create_hub_content_presigned_urls_response -> authorized_url_configs
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Creates presigned URLs for accessing hub content artifacts. This operation generates \
@@ -18540,6 +18560,28 @@ module DescribeTrainingPlanExtensionHistory : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( describe_training_plan_extension_history_request,
+      describe_training_plan_extension_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    describe_training_plan_extension_history_request ->
+    ( describe_training_plan_extension_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : describe_training_plan_extension_history_response -> training_plan_extensions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the extension history for a specified training plan. The response includes details \
@@ -19114,6 +19156,28 @@ module ListActions : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_actions_request,
+      list_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_actions_request ->
+    ( list_actions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_actions_response -> action_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the actions in your account and their properties."]
 
@@ -19138,6 +19202,25 @@ module ListAIBenchmarkJobs : sig
     ( list_ai_benchmark_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_ai_benchmark_jobs_request,
+      list_ai_benchmark_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_ai_benchmark_jobs_request ->
+    (list_ai_benchmark_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_ai_benchmark_jobs_response -> ai_benchmark_job_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of AI benchmark jobs in your account. You can filter the results by name, \
@@ -19164,6 +19247,25 @@ module ListAIRecommendationJobs : sig
     ( list_ai_recommendation_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_ai_recommendation_jobs_request,
+      list_ai_recommendation_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_ai_recommendation_jobs_request ->
+    (list_ai_recommendation_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_ai_recommendation_jobs_response -> ai_recommendation_job_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of AI recommendation jobs in your account. You can filter the results by name, \
@@ -19190,6 +19292,25 @@ module ListAIWorkloadConfigs : sig
     ( list_ai_workload_configs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_ai_workload_configs_request,
+      list_ai_workload_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_ai_workload_configs_request ->
+    (list_ai_workload_configs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_ai_workload_configs_response -> ai_workload_config_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of AI workload configurations in your account. You can filter the results by \
@@ -19216,6 +19337,25 @@ module ListAlgorithms : sig
     ( list_algorithms_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_algorithms_input,
+      list_algorithms_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_algorithms_input ->
+    (list_algorithms_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_algorithms_output -> algorithm_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the machine learning algorithms that have been created."]
 
@@ -19244,6 +19384,28 @@ module ListAliases : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_aliases_request,
+      list_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_aliases_request ->
+    ( list_aliases_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_aliases_response -> sage_maker_image_version_aliases
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the aliases of a specified image or image version."]
 
@@ -19268,6 +19430,25 @@ module ListAppImageConfigs : sig
     ( list_app_image_configs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_app_image_configs_request,
+      list_app_image_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_app_image_configs_request ->
+    (list_app_image_configs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_app_image_configs_response -> app_image_config_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the AppImageConfigs in your account and their properties. The list can be filtered by \
@@ -19295,6 +19476,25 @@ module ListApps : sig
     ( list_apps_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_apps_request,
+      list_apps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_apps_request ->
+    (list_apps_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_apps_response -> app_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists apps."]
 
@@ -19323,6 +19523,28 @@ module ListArtifacts : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_artifacts_request,
+      list_artifacts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_artifacts_request ->
+    ( list_artifacts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_artifacts_response -> artifact_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the artifacts in your account and their properties."]
 
@@ -19351,6 +19573,28 @@ module ListAssociations : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_associations_request,
+      list_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_associations_request ->
+    ( list_associations_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_associations_response -> association_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the associations in your account and their properties."]
 
@@ -19375,6 +19619,25 @@ module ListAutoMLJobs : sig
     ( list_auto_ml_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_auto_ml_jobs_request,
+      list_auto_ml_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_auto_ml_jobs_request ->
+    (list_auto_ml_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_auto_ml_jobs_response -> auto_ml_job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Request a list of jobs."]
 
@@ -19403,6 +19666,28 @@ module ListCandidatesForAutoMLJob : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_candidates_for_auto_ml_job_request,
+      list_candidates_for_auto_ml_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_candidates_for_auto_ml_job_request ->
+    ( list_candidates_for_auto_ml_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_candidates_for_auto_ml_job_response -> auto_ml_candidates
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the candidates created for the job."]
 
@@ -19431,6 +19716,28 @@ module ListClusterEvents : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cluster_events_request,
+      list_cluster_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cluster_events_request ->
+    ( list_cluster_events_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_cluster_events_response -> cluster_event_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves a list of event summaries for a specified HyperPod cluster. The operation supports \
@@ -19462,6 +19769,28 @@ module ListClusterNodes : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cluster_nodes_request,
+      list_cluster_nodes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cluster_nodes_request ->
+    ( list_cluster_nodes_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_cluster_nodes_response -> cluster_node_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Retrieves the list of instances (also called {i nodes} interchangeably) in a SageMaker HyperPod \
@@ -19488,6 +19817,25 @@ module ListClusters : sig
     ( list_clusters_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_clusters_request,
+      list_clusters_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_clusters_request ->
+    (list_clusters_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_clusters_response -> cluster_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves the list of SageMaker HyperPod clusters."]
 
@@ -19512,6 +19860,25 @@ module ListClusterSchedulerConfigs : sig
     ( list_cluster_scheduler_configs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cluster_scheduler_configs_request,
+      list_cluster_scheduler_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cluster_scheduler_configs_request ->
+    (list_cluster_scheduler_configs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_cluster_scheduler_configs_response -> cluster_scheduler_config_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the cluster policy configurations."]
 
@@ -19536,6 +19903,25 @@ module ListCodeRepositories : sig
     ( list_code_repositories_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_code_repositories_input,
+      list_code_repositories_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_code_repositories_input ->
+    (list_code_repositories_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_code_repositories_output -> code_repository_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of the Git repositories in your account."]
 
@@ -19560,6 +19946,25 @@ module ListCompilationJobs : sig
     ( list_compilation_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_compilation_jobs_request,
+      list_compilation_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_compilation_jobs_request ->
+    (list_compilation_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_compilation_jobs_response -> compilation_job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists model compilation jobs that satisfy various filters.\n\n\
@@ -19591,6 +19996,25 @@ module ListComputeQuotas : sig
     ( list_compute_quotas_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_compute_quotas_request,
+      list_compute_quotas_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_compute_quotas_request ->
+    (list_compute_quotas_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_compute_quotas_response -> compute_quota_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the resource allocation definitions."]
 
@@ -19619,6 +20043,28 @@ module ListContexts : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_contexts_request,
+      list_contexts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_contexts_request ->
+    ( list_contexts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_contexts_response -> context_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the contexts in your account and their properties."]
 
@@ -19643,6 +20089,26 @@ module ListDataQualityJobDefinitions : sig
     ( list_data_quality_job_definitions_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_data_quality_job_definitions_request,
+      list_data_quality_job_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_data_quality_job_definitions_request ->
+    (list_data_quality_job_definitions_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_data_quality_job_definitions_response -> monitoring_job_definition_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the data quality job definitions in your account."]
 
@@ -19667,6 +20133,25 @@ module ListDeviceFleets : sig
     ( list_device_fleets_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_device_fleets_request,
+      list_device_fleets_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_device_fleets_request ->
+    (list_device_fleets_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_device_fleets_response -> device_fleet_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of devices in the fleet."]
 
@@ -19691,6 +20176,25 @@ module ListDevices : sig
     ( list_devices_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_devices_request,
+      list_devices_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_devices_request ->
+    (list_devices_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_devices_response -> device_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "A list of devices."]
 
@@ -19715,6 +20219,25 @@ module ListDomains : sig
     ( list_domains_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_domains_request,
+      list_domains_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_domains_request ->
+    (list_domains_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_domains_response -> domain_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the domains."]
 
@@ -19739,6 +20262,25 @@ module ListEdgeDeploymentPlans : sig
     ( list_edge_deployment_plans_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_edge_deployment_plans_request,
+      list_edge_deployment_plans_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_edge_deployment_plans_request ->
+    (list_edge_deployment_plans_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_edge_deployment_plans_response -> edge_deployment_plan_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all edge deployment plans."]
 
@@ -19763,6 +20305,25 @@ module ListEdgePackagingJobs : sig
     ( list_edge_packaging_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_edge_packaging_jobs_request,
+      list_edge_packaging_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_edge_packaging_jobs_request ->
+    (list_edge_packaging_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_edge_packaging_jobs_response -> edge_packaging_job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a list of edge packaging jobs."]
 
@@ -19787,6 +20348,25 @@ module ListEndpointConfigs : sig
     ( list_endpoint_configs_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_endpoint_configs_input,
+      list_endpoint_configs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_endpoint_configs_input ->
+    (list_endpoint_configs_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_endpoint_configs_output -> endpoint_config_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists endpoint configurations."]
 
@@ -19811,6 +20391,25 @@ module ListEndpoints : sig
     ( list_endpoints_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_endpoints_input,
+      list_endpoints_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_endpoints_input ->
+    (list_endpoints_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_endpoints_output -> endpoint_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists endpoints."]
 
@@ -19835,6 +20434,25 @@ module ListExperiments : sig
     ( list_experiments_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_experiments_request,
+      list_experiments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_experiments_request ->
+    (list_experiments_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_experiments_response -> experiment_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists all the experiments in your account. The list can be filtered to show only experiments \
@@ -19862,6 +20480,25 @@ module ListFeatureGroups : sig
     ( list_feature_groups_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_feature_groups_request,
+      list_feature_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_feature_groups_request ->
+    (list_feature_groups_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_feature_groups_response -> feature_group_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List {!Types.type-feature_group}s based on given filter and order."]
 
@@ -19886,6 +20523,25 @@ module ListFlowDefinitions : sig
     ( list_flow_definitions_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_flow_definitions_request,
+      list_flow_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_flow_definitions_request ->
+    (list_flow_definitions_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_flow_definitions_response -> flow_definition_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns information about the flow definitions in your account."]
 
@@ -19990,6 +20646,25 @@ module ListHumanTaskUis : sig
     ( list_human_task_uis_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_human_task_uis_request,
+      list_human_task_uis_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_human_task_uis_request ->
+    (list_human_task_uis_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_human_task_uis_response -> human_task_ui_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns information about the human task user interfaces in your account."]
 
@@ -20014,6 +20689,25 @@ module ListHyperParameterTuningJobs : sig
     ( list_hyper_parameter_tuning_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_hyper_parameter_tuning_jobs_request,
+      list_hyper_parameter_tuning_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_hyper_parameter_tuning_jobs_request ->
+    (list_hyper_parameter_tuning_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_hyper_parameter_tuning_jobs_response -> hyper_parameter_tuning_job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of {{: \
@@ -20042,6 +20736,25 @@ module ListImages : sig
     ( list_images_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_images_request,
+      list_images_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_images_request ->
+    (list_images_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_images_response -> images
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the images in your account and their properties. The list can be filtered by creation \
@@ -20072,6 +20785,28 @@ module ListImageVersions : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_image_versions_request,
+      list_image_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_image_versions_request ->
+    ( list_image_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_image_versions_response -> image_versions
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the versions of a specified image and their properties. The list can be filtered by \
@@ -20098,6 +20833,25 @@ module ListInferenceComponents : sig
     ( list_inference_components_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_inference_components_input,
+      list_inference_components_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_inference_components_input ->
+    (list_inference_components_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_inference_components_output -> inference_component_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the inference components in your account and their properties."]
 
@@ -20122,6 +20876,25 @@ module ListInferenceExperiments : sig
     ( list_inference_experiments_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_inference_experiments_request,
+      list_inference_experiments_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_inference_experiments_request ->
+    (list_inference_experiments_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_inference_experiments_response -> inference_experiment_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns the list of all inference experiments."]
 
@@ -20146,6 +20919,26 @@ module ListInferenceRecommendationsJobs : sig
     ( list_inference_recommendations_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_inference_recommendations_jobs_request,
+      list_inference_recommendations_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_inference_recommendations_jobs_request ->
+    (list_inference_recommendations_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_inference_recommendations_jobs_response -> inference_recommendations_jobs
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists recommendation jobs that satisfy various filters."]
 
@@ -20174,6 +20967,29 @@ module ListInferenceRecommendationsJobSteps : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_inference_recommendations_job_steps_request,
+      list_inference_recommendations_job_steps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_inference_recommendations_job_steps_request ->
+    ( list_inference_recommendations_job_steps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_inference_recommendations_job_steps_response -> inference_recommendations_job_steps
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the subtasks for an Inference Recommender job.\n\n\
@@ -20201,6 +21017,25 @@ module ListJobs : sig
     ( list_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_jobs_request,
+      list_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_jobs_request ->
+    (list_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_jobs_response -> job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists jobs in a specified category. You can filter results by creation time, last modified \
@@ -20236,6 +21071,28 @@ module ListJobSchemaVersions : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_job_schema_versions_request,
+      list_job_schema_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_job_schema_versions_request ->
+    ( list_job_schema_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_job_schema_versions_response -> job_config_schemas
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists available configuration schema versions for a specified job category. Use the schema \
@@ -20265,6 +21122,25 @@ module ListLabelingJobs : sig
     ( list_labeling_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_labeling_jobs_request,
+      list_labeling_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_labeling_jobs_request ->
+    (list_labeling_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_labeling_jobs_response -> labeling_job_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of labeling jobs."]
 
@@ -20293,6 +21169,28 @@ module ListLabelingJobsForWorkteam : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_labeling_jobs_for_workteam_request,
+      list_labeling_jobs_for_workteam_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_labeling_jobs_for_workteam_request ->
+    ( list_labeling_jobs_for_workteam_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_labeling_jobs_for_workteam_response -> labeling_job_for_workteam_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of labeling jobs assigned to a specified work team."]
 
@@ -20317,6 +21215,25 @@ module ListLineageGroups : sig
     ( list_lineage_groups_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_lineage_groups_request,
+      list_lineage_groups_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_lineage_groups_request ->
+    (list_lineage_groups_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_lineage_groups_response -> lineage_group_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "A list of lineage groups shared with your Amazon Web Services account. For more information, \
@@ -20344,6 +21261,25 @@ module ListMlflowApps : sig
     ( list_mlflow_apps_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_mlflow_apps_request,
+      list_mlflow_apps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_mlflow_apps_request ->
+    (list_mlflow_apps_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_mlflow_apps_response -> mlflow_app_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all MLflow Apps"]
 
@@ -20368,6 +21304,25 @@ module ListMlflowTrackingServers : sig
     ( list_mlflow_tracking_servers_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_mlflow_tracking_servers_request,
+      list_mlflow_tracking_servers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_mlflow_tracking_servers_request ->
+    (list_mlflow_tracking_servers_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_mlflow_tracking_servers_response -> tracking_server_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all MLflow Tracking Servers."]
 
@@ -20392,6 +21347,25 @@ module ListModelBiasJobDefinitions : sig
     ( list_model_bias_job_definitions_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_model_bias_job_definitions_request,
+      list_model_bias_job_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_model_bias_job_definitions_request ->
+    (list_model_bias_job_definitions_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_model_bias_job_definitions_response -> monitoring_job_definition_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists model bias jobs definitions that satisfy various filters."]
 
@@ -20416,6 +21390,25 @@ module ListModelCardExportJobs : sig
     ( list_model_card_export_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_model_card_export_jobs_request,
+      list_model_card_export_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_model_card_export_jobs_request ->
+    (list_model_card_export_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_model_card_export_jobs_response -> model_card_export_job_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List the export jobs for the Amazon SageMaker Model Card."]
 
@@ -20440,6 +21433,25 @@ module ListModelCards : sig
     ( list_model_cards_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_model_cards_request,
+      list_model_cards_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_model_cards_request ->
+    (list_model_cards_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_model_cards_response -> model_card_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List existing model cards."]
 
@@ -20468,6 +21480,28 @@ module ListModelCardVersions : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_model_card_versions_request,
+      list_model_card_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_model_card_versions_request ->
+    ( list_model_card_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_model_card_versions_response -> model_card_version_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "List existing versions of an Amazon SageMaker Model Card."]
 
@@ -20494,6 +21528,29 @@ module ListModelExplainabilityJobDefinitions : sig
     ( list_model_explainability_job_definitions_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_model_explainability_job_definitions_request,
+      list_model_explainability_job_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_model_explainability_job_definitions_request ->
+    ( list_model_explainability_job_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_model_explainability_job_definitions_response -> monitoring_job_definition_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists model explainability job definitions that satisfy various filters."]
 
@@ -20518,6 +21575,25 @@ module ListModelMetadata : sig
     ( list_model_metadata_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_model_metadata_request,
+      list_model_metadata_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_model_metadata_request ->
+    (list_model_metadata_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_model_metadata_response -> model_metadata_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the domain, framework, task, and model name of standard machine learning models found in \
@@ -20544,6 +21620,25 @@ module ListModelPackageGroups : sig
     ( list_model_package_groups_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_model_package_groups_input,
+      list_model_package_groups_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_model_package_groups_input ->
+    (list_model_package_groups_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_model_package_groups_output -> model_package_group_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of the model groups in your Amazon Web Services account."]
 
@@ -20568,6 +21663,25 @@ module ListModelPackages : sig
     ( list_model_packages_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_model_packages_input,
+      list_model_packages_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_model_packages_input ->
+    (list_model_packages_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_model_packages_output -> model_package_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the model packages that have been created."]
 
@@ -20592,6 +21706,26 @@ module ListModelQualityJobDefinitions : sig
     ( list_model_quality_job_definitions_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_model_quality_job_definitions_request,
+      list_model_quality_job_definitions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_model_quality_job_definitions_request ->
+    (list_model_quality_job_definitions_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_model_quality_job_definitions_response -> monitoring_job_definition_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of model quality monitoring job definitions in your account."]
 
@@ -20616,6 +21750,25 @@ module ListModels : sig
     ( list_models_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_models_input,
+      list_models_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_models_input ->
+    (list_models_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_models_output -> model_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists models created with the {!module-CreateModel} API."]
 
@@ -20644,6 +21797,28 @@ module ListMonitoringAlertHistory : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_monitoring_alert_history_request,
+      list_monitoring_alert_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_monitoring_alert_history_request ->
+    ( list_monitoring_alert_history_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_monitoring_alert_history_response -> monitoring_alert_history_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of past alerts in a model monitoring schedule."]
 
@@ -20672,6 +21847,28 @@ module ListMonitoringAlerts : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_monitoring_alerts_request,
+      list_monitoring_alerts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_monitoring_alerts_request ->
+    ( list_monitoring_alerts_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_monitoring_alerts_response -> monitoring_alert_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets the alerts for a single monitoring schedule."]
 
@@ -20696,6 +21893,25 @@ module ListMonitoringExecutions : sig
     ( list_monitoring_executions_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_monitoring_executions_request,
+      list_monitoring_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_monitoring_executions_request ->
+    (list_monitoring_executions_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_monitoring_executions_response -> monitoring_execution_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns list of all monitoring job executions."]
 
@@ -20720,6 +21936,25 @@ module ListMonitoringSchedules : sig
     ( list_monitoring_schedules_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_monitoring_schedules_request,
+      list_monitoring_schedules_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_monitoring_schedules_request ->
+    (list_monitoring_schedules_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_monitoring_schedules_response -> monitoring_schedule_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns list of all monitoring schedules."]
 
@@ -20744,6 +21979,28 @@ module ListNotebookInstanceLifecycleConfigs : sig
     ( list_notebook_instance_lifecycle_configs_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_notebook_instance_lifecycle_configs_input,
+      list_notebook_instance_lifecycle_configs_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_notebook_instance_lifecycle_configs_input ->
+    (list_notebook_instance_lifecycle_configs_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_notebook_instance_lifecycle_configs_output ->
+    notebook_instance_lifecycle_config_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists notebook instance lifestyle configurations created with the {{: \
@@ -20771,6 +22028,25 @@ module ListNotebookInstances : sig
     ( list_notebook_instances_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_notebook_instances_input,
+      list_notebook_instances_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_notebook_instances_input ->
+    (list_notebook_instances_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_notebook_instances_output -> notebook_instance_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Returns a list of the SageMaker AI notebook instances in the requester's account in an Amazon \
@@ -20797,6 +22073,25 @@ module ListOptimizationJobs : sig
     ( list_optimization_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_optimization_jobs_request,
+      list_optimization_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_optimization_jobs_request ->
+    (list_optimization_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_optimization_jobs_response -> optimization_job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the optimization jobs in your account and their properties."]
 
@@ -20821,6 +22116,25 @@ module ListPartnerApps : sig
     ( list_partner_apps_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_partner_apps_request,
+      list_partner_apps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_partner_apps_request ->
+    (list_partner_apps_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_partner_apps_response -> partner_app_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all of the SageMaker Partner AI Apps in an account."]
 
@@ -20849,6 +22163,28 @@ module ListPipelineExecutions : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_pipeline_executions_request,
+      list_pipeline_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_pipeline_executions_request ->
+    ( list_pipeline_executions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_pipeline_executions_response -> pipeline_execution_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of the pipeline executions."]
 
@@ -20877,6 +22213,28 @@ module ListPipelineExecutionSteps : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_pipeline_execution_steps_request,
+      list_pipeline_execution_steps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_pipeline_execution_steps_request ->
+    ( list_pipeline_execution_steps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_pipeline_execution_steps_response -> pipeline_execution_step_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of [PipeLineExecutionStep] objects."]
 
@@ -20905,6 +22263,28 @@ module ListPipelineParametersForExecution : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_pipeline_parameters_for_execution_request,
+      list_pipeline_parameters_for_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_pipeline_parameters_for_execution_request ->
+    ( list_pipeline_parameters_for_execution_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_pipeline_parameters_for_execution_response -> parameter_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of parameters for a pipeline execution."]
 
@@ -20929,6 +22309,25 @@ module ListPipelines : sig
     ( list_pipelines_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_pipelines_request,
+      list_pipelines_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_pipelines_request ->
+    (list_pipelines_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_pipelines_response -> pipeline_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of pipelines."]
 
@@ -20957,6 +22356,28 @@ module ListPipelineVersions : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_pipeline_versions_request,
+      list_pipeline_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_pipeline_versions_request ->
+    ( list_pipeline_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_pipeline_versions_response -> pipeline_version_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Gets a list of all versions of the pipeline."]
 
@@ -20981,6 +22402,25 @@ module ListProcessingJobs : sig
     ( list_processing_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_processing_jobs_request,
+      list_processing_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_processing_jobs_request ->
+    (list_processing_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_processing_jobs_response -> processing_job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists processing jobs that satisfy various filters."]
 
@@ -21005,6 +22445,22 @@ module ListProjects : sig
     ( list_projects_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_projects_input,
+      list_projects_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_projects_input ->
+    (list_projects_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc "Gets a list of the projects in an Amazon Web Services account."]
 
@@ -21029,6 +22485,25 @@ module ListResourceCatalogs : sig
     ( list_resource_catalogs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_resource_catalogs_request,
+      list_resource_catalogs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_resource_catalogs_request ->
+    (list_resource_catalogs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_resource_catalogs_response -> resource_catalog_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists Amazon SageMaker Catalogs based on given filters and orders. The maximum number of \
@@ -21055,6 +22530,25 @@ module ListSpaces : sig
     ( list_spaces_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_spaces_request,
+      list_spaces_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_spaces_request ->
+    (list_spaces_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_spaces_response -> space_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists spaces."]
 
@@ -21079,6 +22573,25 @@ module ListStageDevices : sig
     ( list_stage_devices_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_stage_devices_request,
+      list_stage_devices_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_stage_devices_request ->
+    (list_stage_devices_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_stage_devices_response -> device_deployment_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists devices allocated to the stage, containing detailed device information and deployment \
@@ -21109,6 +22622,28 @@ module ListStudioLifecycleConfigs : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_studio_lifecycle_configs_request,
+      list_studio_lifecycle_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_studio_lifecycle_configs_request ->
+    ( list_studio_lifecycle_configs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceInUse of resource_in_use ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_studio_lifecycle_configs_response -> studio_lifecycle_configs_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the Amazon SageMaker AI Studio Lifecycle Configurations in your Amazon Web Services \
@@ -21135,6 +22670,25 @@ module ListSubscribedWorkteams : sig
     ( list_subscribed_workteams_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_subscribed_workteams_request,
+      list_subscribed_workteams_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_subscribed_workteams_request ->
+    (list_subscribed_workteams_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_subscribed_workteams_response -> subscribed_workteams
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of the work teams that you are subscribed to in the Amazon Web Services \
@@ -21162,6 +22716,25 @@ module ListTags : sig
     ( list_tags_output Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_tags_input,
+      list_tags_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_input ->
+    (list_tags_output, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_tags_output -> tag_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns the tags for the specified SageMaker resource."]
 
@@ -21186,6 +22759,25 @@ module ListTrainingJobs : sig
     ( list_training_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_training_jobs_request,
+      list_training_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_training_jobs_request ->
+    (list_training_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_training_jobs_response -> training_job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists training jobs.\n\n\
@@ -21228,6 +22820,30 @@ module ListTrainingJobsForHyperParameterTuningJob : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_training_jobs_for_hyper_parameter_tuning_job_request,
+      list_training_jobs_for_hyper_parameter_tuning_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_training_jobs_for_hyper_parameter_tuning_job_request ->
+    ( list_training_jobs_for_hyper_parameter_tuning_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items :
+    list_training_jobs_for_hyper_parameter_tuning_job_response ->
+    hyper_parameter_training_job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of {{: \
@@ -21256,6 +22872,25 @@ module ListTrainingPlans : sig
     ( list_training_plans_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_training_plans_request,
+      list_training_plans_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_training_plans_request ->
+    (list_training_plans_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_training_plans_response -> training_plan_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Retrieves a list of training plans for the current account."]
 
@@ -21280,6 +22915,25 @@ module ListTransformJobs : sig
     ( list_transform_jobs_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_transform_jobs_request,
+      list_transform_jobs_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_transform_jobs_request ->
+    (list_transform_jobs_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_transform_jobs_response -> transform_job_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists transform jobs."]
 
@@ -21308,6 +22962,28 @@ module ListTrialComponents : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_trial_components_request,
+      list_trial_components_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_trial_components_request ->
+    ( list_trial_components_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_trial_components_response -> trial_component_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the trial components in your account. You can sort the list by trial component name or \
@@ -21343,6 +23019,28 @@ module ListTrials : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_trials_request,
+      list_trials_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_trials_request ->
+    ( list_trials_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_trials_response -> trial_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Lists the trials in your account. Specify an experiment name to limit the list to the trials \
@@ -21376,6 +23074,28 @@ module ListUltraServersByReservedCapacity : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_ultra_servers_by_reserved_capacity_request,
+      list_ultra_servers_by_reserved_capacity_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_ultra_servers_by_reserved_capacity_request ->
+    ( list_ultra_servers_by_reserved_capacity_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_ultra_servers_by_reserved_capacity_response -> ultra_servers
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists all UltraServers that are part of a specified reserved capacity."]
 
@@ -21400,6 +23120,25 @@ module ListUserProfiles : sig
     ( list_user_profiles_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_user_profiles_request,
+      list_user_profiles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_user_profiles_request ->
+    (list_user_profiles_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_user_profiles_response -> user_profile_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists user profiles."]
 
@@ -21424,6 +23163,25 @@ module ListWorkforces : sig
     ( list_workforces_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_workforces_request,
+      list_workforces_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_workforces_request ->
+    (list_workforces_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_workforces_response -> workforces
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Use this operation to list all private and vendor workforces in an Amazon Web Services Region. \
@@ -21450,6 +23208,25 @@ module ListWorkteams : sig
     ( list_workteams_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_workteams_request,
+      list_workteams_response,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_workteams_request ->
+    (list_workteams_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_workteams_response -> workteams
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Gets a list of private work teams that you have defined in a region. The list may be empty if \
@@ -21514,6 +23291,25 @@ module QueryLineage : sig
       [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ]
       * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( query_lineage_request,
+      query_lineage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    query_lineage_request ->
+    ( query_lineage_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    result
+    Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
 end
 [@@ocaml.doc
   "Use this action to inspect your lineage and discover relationships between entities. For more \
@@ -21637,6 +23433,22 @@ module Search : sig
     ( search_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    (search_request, search_response, [> Smaws_Lib.Protocols.AwsJson.error ]) Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    search_request ->
+    (search_response, [> Smaws_Lib.Protocols.AwsJson.error ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : search_response -> search_results_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
   "Finds SageMaker resources that match a search query. Matching resources are returned as a list \
@@ -24317,7 +26129,6 @@ end
    }DescribeWorkforce} operation.\n\n\
   \  This operation only applies to private workforces."]
 
-(** {1:service Service metadata and endpoint resolution} *)
 module UpdateWorkteam : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
@@ -24346,6 +26157,267 @@ module UpdateWorkteam : sig
     result
 end
 [@@ocaml.doc "Updates an existing work team with new member definitions or description."]
+
+(** {1:service Service metadata and endpoint resolution} *)
+module Waiters : sig
+  val endpoint_deleted :
+    ( describe_endpoint_input,
+      describe_endpoint_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_endpoint_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_endpoint_input ->
+    ( ( describe_endpoint_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_endpoint_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [EndpointDeleted] waiter: polls {!module-DescribeEndpoint}, waiting between 30 s and 1800 \
+     s in between."]
+
+  val endpoint_in_service :
+    ( describe_endpoint_input,
+      describe_endpoint_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_endpoint_in_service :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_endpoint_input ->
+    ( ( describe_endpoint_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_endpoint_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [EndpointInService] waiter: polls {!module-DescribeEndpoint}, waiting between 30 s and \
+     3600 s in between."]
+
+  val image_created :
+    ( describe_image_request,
+      describe_image_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_image_created :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_image_request ->
+    ( ( describe_image_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] as 'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_image_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ImageCreated] waiter: polls {!module-DescribeImage}, waiting between 60 s and 3600 s in \
+     between."]
+
+  val image_deleted :
+    ( describe_image_request,
+      describe_image_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_image_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_image_request ->
+    ( ( describe_image_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] as 'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_image_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ImageDeleted] waiter: polls {!module-DescribeImage}, waiting between 60 s and 3600 s in \
+     between."]
+
+  val image_updated :
+    ( describe_image_request,
+      describe_image_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_image_updated :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_image_request ->
+    ( ( describe_image_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] as 'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_image_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ImageUpdated] waiter: polls {!module-DescribeImage}, waiting between 60 s and 3600 s in \
+     between."]
+
+  val image_version_created :
+    ( describe_image_version_request,
+      describe_image_version_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_image_version_created :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_image_version_request ->
+    ( ( describe_image_version_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] as 'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_image_version_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ImageVersionCreated] waiter: polls {!module-DescribeImageVersion}, waiting between 60 s \
+     and 3600 s in between."]
+
+  val image_version_deleted :
+    ( describe_image_version_request,
+      describe_image_version_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_image_version_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_image_version_request ->
+    ( ( describe_image_version_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] as 'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_image_version_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ImageVersionDeleted] waiter: polls {!module-DescribeImageVersion}, waiting between 60 s \
+     and 3600 s in between."]
+
+  val notebook_instance_deleted :
+    ( describe_notebook_instance_input,
+      describe_notebook_instance_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_notebook_instance_deleted :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_notebook_instance_input ->
+    ( ( describe_notebook_instance_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_notebook_instance_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [NotebookInstanceDeleted] waiter: polls {!module-DescribeNotebookInstance}, waiting \
+     between 30 s and 1800 s in between."]
+
+  val notebook_instance_in_service :
+    ( describe_notebook_instance_input,
+      describe_notebook_instance_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_notebook_instance_in_service :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_notebook_instance_input ->
+    ( ( describe_notebook_instance_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_notebook_instance_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [NotebookInstanceInService] waiter: polls {!module-DescribeNotebookInstance}, waiting \
+     between 30 s and 1800 s in between."]
+
+  val notebook_instance_stopped :
+    ( describe_notebook_instance_input,
+      describe_notebook_instance_output,
+      [> Smaws_Lib.Protocols.AwsJson.error ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_notebook_instance_stopped :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_notebook_instance_input ->
+    ( ( describe_notebook_instance_output Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (describe_notebook_instance_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [NotebookInstanceStopped] waiter: polls {!module-DescribeNotebookInstance}, waiting \
+     between 30 s and 1800 s in between."]
+
+  val processing_job_completed_or_stopped :
+    ( describe_processing_job_request,
+      describe_processing_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_processing_job_completed_or_stopped :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_processing_job_request ->
+    ( ( describe_processing_job_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] as 'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_processing_job_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [ProcessingJobCompletedOrStopped] waiter: polls {!module-DescribeProcessingJob}, waiting \
+     between 60 s and 3600 s in between."]
+
+  val training_job_completed_or_stopped :
+    ( describe_training_job_request,
+      describe_training_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_training_job_completed_or_stopped :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_training_job_request ->
+    ( ( describe_training_job_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] as 'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_training_job_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [TrainingJobCompletedOrStopped] waiter: polls {!module-DescribeTrainingJob}, waiting \
+     between 120 s and 21600 s in between."]
+
+  val transform_job_completed_or_stopped :
+    ( describe_transform_job_request,
+      describe_transform_job_response,
+      [> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_transform_job_completed_or_stopped :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    describe_transform_job_request ->
+    ( ( describe_transform_job_response Smaws_Lib.Response.t,
+        ([> Smaws_Lib.Protocols.AwsJson.error | `ResourceNotFound of resource_not_found ] as 'error)
+        * Smaws_Lib.Response.metadata )
+      result,
+      (describe_transform_job_response, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "The [TransformJobCompletedOrStopped] waiter: polls {!module-DescribeTransformJob}, waiting \
+     between 60 s and 3600 s in between."]
+end
+[@@ocaml.doc
+  "Waiters: poll an operation until a resource reaches a state (see [Smaws_Lib.Waiter]). \
+   [max_wait] is in seconds."]
 
 module Service_metadata = Service_metadata
 

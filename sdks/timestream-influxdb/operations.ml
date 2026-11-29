@@ -442,6 +442,24 @@ module ListDbClusters = struct
 
   let request_with_metadata context (request : list_db_clusters_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_db_clusters_input) (output : list_db_clusters_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_db_clusters_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_db_clusters_output) =
+    match Some output.items with Some items -> items | None -> []
 end
 
 module ListDbInstances = struct
@@ -488,6 +506,24 @@ module ListDbInstances = struct
 
   let request_with_metadata context (request : list_db_instances_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_db_instances_input) (output : list_db_instances_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_db_instances_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_db_instances_output) =
+    match Some output.items with Some items -> items | None -> []
 end
 
 module ListDbInstancesForCluster = struct
@@ -534,6 +570,26 @@ module ListDbInstancesForCluster = struct
 
   let request_with_metadata context (request : list_db_instances_for_cluster_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_db_instances_for_cluster_input)
+          (output : list_db_instances_for_cluster_output)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_db_instances_for_cluster_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_db_instances_for_cluster_output) =
+    match Some output.items with Some items -> items | None -> []
 end
 
 module ListDbParameterGroups = struct
@@ -580,6 +636,24 @@ module ListDbParameterGroups = struct
 
   let request_with_metadata context (request : list_db_parameter_groups_input) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_db_parameter_groups_input) (output : list_db_parameter_groups_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_db_parameter_groups_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_db_parameter_groups_output) =
+    match Some output.items with Some items -> items | None -> []
 end
 
 module ListTagsForResource = struct

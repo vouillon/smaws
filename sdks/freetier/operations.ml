@@ -121,6 +121,24 @@ module GetFreeTierUsage = struct
 
   let request_with_metadata context (request : get_free_tier_usage_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : get_free_tier_usage_request) (output : get_free_tier_usage_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : get_free_tier_usage_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : get_free_tier_usage_response) =
+    match Some output.free_tier_usages with Some items -> items | None -> []
 end
 
 module ListAccountActivities = struct
@@ -158,6 +176,26 @@ module ListAccountActivities = struct
 
   let request_with_metadata context (request : list_account_activities_request) =
     Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_account_activities_request)
+          (output : list_account_activities_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_account_activities_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_account_activities_response) =
+    match Some output.activities with Some items -> items | None -> []
 end
 
 module UpgradeAccountPlan = struct
