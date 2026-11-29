@@ -132,33 +132,11 @@ let update_watchlist_response_of_yojson tree path =
   ({ watchlist = option_of_yojson (value_for_key watchlist_of_yojson "Watchlist") _list path }
     : update_watchlist_response)
 
-let update_watchlist_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     description =
-       option_of_yojson (value_for_key watchlist_description_of_yojson "Description") _list path;
-     name = option_of_yojson (value_for_key watchlist_name_of_yojson "Name") _list path;
-     watchlist_id = value_for_key_or ~default:"" watchlist_id_of_yojson "WatchlistId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : update_watchlist_request)
-
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let amazon_resource_name_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -175,15 +153,6 @@ let tag_of_yojson tree path =
     : tag)
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : tag_resource_request)
 
 let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -323,30 +292,6 @@ let start_speaker_enrollment_job_response_of_yojson tree path =
   ({ job = option_of_yojson (value_for_key speaker_enrollment_job_of_yojson "Job") _list path }
     : start_speaker_enrollment_job_response)
 
-let client_token_string_of_yojson = string_of_yojson
-
-let start_speaker_enrollment_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     output_data_config =
-       value_for_key_or
-         ~default:({ kms_key_id = None; s3_uri = "" } : output_data_config)
-         output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config =
-       value_for_key_or
-         ~default:({ s3_uri = "" } : input_data_config)
-         input_data_config_of_yojson "InputDataConfig" _list path;
-     enrollment_config =
-       option_of_yojson (value_for_key enrollment_config_of_yojson "EnrollmentConfig") _list path;
-     data_access_role_arn =
-       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-     job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     client_token =
-       option_of_yojson (value_for_key client_token_string_of_yojson "ClientToken") _list path;
-   }
-    : start_speaker_enrollment_job_request)
-
 let fraudster_registration_job_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "SUBMITTED" -> SUBMITTED
@@ -420,30 +365,6 @@ let start_fraudster_registration_job_response_of_yojson tree path =
   ({ job = option_of_yojson (value_for_key fraudster_registration_job_of_yojson "Job") _list path }
     : start_fraudster_registration_job_response)
 
-let start_fraudster_registration_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     output_data_config =
-       value_for_key_or
-         ~default:({ kms_key_id = None; s3_uri = "" } : output_data_config)
-         output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config =
-       value_for_key_or
-         ~default:({ s3_uri = "" } : input_data_config)
-         input_data_config_of_yojson "InputDataConfig" _list path;
-     registration_config =
-       option_of_yojson
-         (value_for_key registration_config_of_yojson "RegistrationConfig")
-         _list path;
-     data_access_role_arn =
-       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-     job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     client_token =
-       option_of_yojson (value_for_key client_token_string_of_yojson "ClientToken") _list path;
-   }
-    : start_fraudster_registration_job_request)
-
 let customer_speaker_id_of_yojson = string_of_yojson
 let generated_speaker_id_of_yojson = string_of_yojson
 
@@ -481,16 +402,6 @@ let opt_out_speaker_response_of_yojson tree path =
   ({ speaker = option_of_yojson (value_for_key speaker_of_yojson "Speaker") _list path }
     : opt_out_speaker_response)
 
-let speaker_id_of_yojson = string_of_yojson
-
-let opt_out_speaker_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     speaker_id = value_for_key_or ~default:"" speaker_id_of_yojson "SpeakerId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : opt_out_speaker_request)
-
 let list_watchlists_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -502,31 +413,10 @@ let list_watchlists_response_of_yojson tree path =
    }
     : list_watchlists_response)
 
-let max_results_for_list_of_yojson = int_of_yojson
-let next_token_of_yojson = string_of_yojson
-
-let list_watchlists_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_results_for_list_of_yojson "MaxResults") _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : list_watchlists_request)
-
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : list_tags_for_resource_request)
 
 let speaker_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -556,16 +446,6 @@ let list_speakers_response_of_yojson tree path =
        option_of_yojson (value_for_key speaker_summaries_of_yojson "SpeakerSummaries") _list path;
    }
     : list_speakers_response)
-
-let list_speakers_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_results_for_list_of_yojson "MaxResults") _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : list_speakers_request)
 
 let speaker_enrollment_job_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -599,20 +479,6 @@ let list_speaker_enrollment_jobs_response_of_yojson tree path =
    }
     : list_speaker_enrollment_jobs_response)
 
-let list_speaker_enrollment_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_results_for_list_of_yojson "MaxResults") _list path;
-     job_status =
-       option_of_yojson
-         (value_for_key speaker_enrollment_job_status_of_yojson "JobStatus")
-         _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : list_speaker_enrollment_jobs_request)
-
 let generated_fraudster_id_of_yojson = string_of_yojson
 let response_watchlist_ids_of_yojson tree path = list_of_yojson watchlist_id_of_yojson tree path
 
@@ -642,17 +508,6 @@ let list_fraudsters_response_of_yojson tree path =
          _list path;
    }
     : list_fraudsters_response)
-
-let list_fraudsters_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_results_for_list_of_yojson "MaxResults") _list path;
-     watchlist_id = option_of_yojson (value_for_key watchlist_id_of_yojson "WatchlistId") _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : list_fraudsters_request)
 
 let fraudster_registration_job_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -685,20 +540,6 @@ let list_fraudster_registration_jobs_response_of_yojson tree path =
          _list path;
    }
     : list_fraudster_registration_jobs_response)
-
-let list_fraudster_registration_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_results_for_list_of_yojson "MaxResults") _list path;
-     job_status =
-       option_of_yojson
-         (value_for_key fraudster_registration_job_status_of_yojson "JobStatus")
-         _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : list_fraudster_registration_jobs_request)
 
 let session_id_of_yojson = string_of_yojson
 let session_name_of_yojson = string_of_yojson
@@ -862,17 +703,6 @@ let evaluate_session_response_of_yojson tree path =
    }
     : evaluate_session_response)
 
-let session_name_or_id_of_yojson = string_of_yojson
-
-let evaluate_session_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     session_name_or_id =
-       value_for_key_or ~default:"" session_name_or_id_of_yojson "SessionNameOrId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : evaluate_session_request)
-
 let fraudster_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -892,136 +722,40 @@ let disassociate_fraudster_response_of_yojson tree path =
   ({ fraudster = option_of_yojson (value_for_key fraudster_of_yojson "Fraudster") _list path }
     : disassociate_fraudster_response)
 
-let fraudster_id_of_yojson = string_of_yojson
-
-let disassociate_fraudster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     fraudster_id = value_for_key_or ~default:"" fraudster_id_of_yojson "FraudsterId" _list path;
-     watchlist_id = value_for_key_or ~default:"" watchlist_id_of_yojson "WatchlistId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : disassociate_fraudster_request)
-
 let describe_watchlist_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ watchlist = option_of_yojson (value_for_key watchlist_of_yojson "Watchlist") _list path }
     : describe_watchlist_response)
-
-let describe_watchlist_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     watchlist_id = value_for_key_or ~default:"" watchlist_id_of_yojson "WatchlistId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : describe_watchlist_request)
 
 let describe_speaker_enrollment_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ job = option_of_yojson (value_for_key speaker_enrollment_job_of_yojson "Job") _list path }
     : describe_speaker_enrollment_job_response)
 
-let describe_speaker_enrollment_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : describe_speaker_enrollment_job_request)
-
 let describe_speaker_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ speaker = option_of_yojson (value_for_key speaker_of_yojson "Speaker") _list path }
     : describe_speaker_response)
-
-let describe_speaker_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     speaker_id = value_for_key_or ~default:"" speaker_id_of_yojson "SpeakerId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : describe_speaker_request)
 
 let describe_fraudster_registration_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ job = option_of_yojson (value_for_key fraudster_registration_job_of_yojson "Job") _list path }
     : describe_fraudster_registration_job_response)
 
-let describe_fraudster_registration_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : describe_fraudster_registration_job_request)
-
 let describe_fraudster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ fraudster = option_of_yojson (value_for_key fraudster_of_yojson "Fraudster") _list path }
     : describe_fraudster_response)
-
-let describe_fraudster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     fraudster_id = value_for_key_or ~default:"" fraudster_id_of_yojson "FraudsterId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : describe_fraudster_request)
-
-let delete_watchlist_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     watchlist_id = value_for_key_or ~default:"" watchlist_id_of_yojson "WatchlistId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : delete_watchlist_request)
-
-let delete_speaker_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     speaker_id = value_for_key_or ~default:"" speaker_id_of_yojson "SpeakerId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : delete_speaker_request)
-
-let delete_fraudster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     fraudster_id = value_for_key_or ~default:"" fraudster_id_of_yojson "FraudsterId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : delete_fraudster_request)
 
 let create_watchlist_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ watchlist = option_of_yojson (value_for_key watchlist_of_yojson "Watchlist") _list path }
     : create_watchlist_response)
 
-let create_watchlist_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson (value_for_key client_token_string_of_yojson "ClientToken") _list path;
-     description =
-       option_of_yojson (value_for_key watchlist_description_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" watchlist_name_of_yojson "Name" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : create_watchlist_request)
-
 let associate_fraudster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ fraudster = option_of_yojson (value_for_key fraudster_of_yojson "Fraudster") _list path }
     : associate_fraudster_response)
-
-let associate_fraudster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     fraudster_id = value_for_key_or ~default:"" fraudster_id_of_yojson "FraudsterId" _list path;
-     watchlist_id = value_for_key_or ~default:"" watchlist_id_of_yojson "WatchlistId" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : associate_fraudster_request)
 
 let arn_of_yojson = string_of_yojson
 let domain_name_of_yojson = string_of_yojson
@@ -1095,22 +829,6 @@ let update_domain_response_of_yojson tree path =
   ({ domain = option_of_yojson (value_for_key domain_of_yojson "Domain") _list path }
     : update_domain_response)
 
-let update_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     server_side_encryption_configuration =
-       value_for_key_or
-         ~default:({ kms_key_id = "" } : server_side_encryption_configuration)
-         server_side_encryption_configuration_of_yojson "ServerSideEncryptionConfiguration" _list
-         path;
-     description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" domain_name_of_yojson "Name" _list path;
-     domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path;
-   }
-    : update_domain_request)
-
-let max_results_for_list_domain_fe_of_yojson = int_of_yojson
-
 let domain_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1148,49 +866,12 @@ let list_domains_response_of_yojson tree path =
    }
     : list_domains_response)
 
-let list_domains_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key max_results_for_list_domain_fe_of_yojson "MaxResults")
-         _list path;
-   }
-    : list_domains_request)
-
 let describe_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ domain = option_of_yojson (value_for_key domain_of_yojson "Domain") _list path }
     : describe_domain_response)
 
-let describe_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path }
-    : describe_domain_request)
-
-let delete_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_id = value_for_key_or ~default:"" domain_id_of_yojson "DomainId" _list path }
-    : delete_domain_request)
-
 let create_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ domain = option_of_yojson (value_for_key domain_of_yojson "Domain") _list path }
     : create_domain_response)
-
-let create_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     client_token =
-       option_of_yojson (value_for_key client_token_string_of_yojson "ClientToken") _list path;
-     server_side_encryption_configuration =
-       value_for_key_or
-         ~default:({ kms_key_id = "" } : server_side_encryption_configuration)
-         server_side_encryption_configuration_of_yojson "ServerSideEncryptionConfiguration" _list
-         path;
-     description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" domain_name_of_yojson "Name" _list path;
-   }
-    : create_domain_request)

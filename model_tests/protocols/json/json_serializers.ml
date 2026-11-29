@@ -76,11 +76,6 @@ let put_and_get_inline_documents_input_output_to_yojson
     (x : put_and_get_inline_documents_input_output) =
   assoc_to_yojson [ ("inlineDocument", option_to_yojson document_to_yojson x.inline_document) ]
 
-let operation_with_optional_input_output_output_to_yojson
-    (x : operation_with_optional_input_output_output) =
-  assoc_to_yojson
-    [ ("Value", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.value) ]
-
 let operation_with_optional_input_output_input_to_yojson
     (x : operation_with_optional_input_output_input) =
   assoc_to_yojson
@@ -164,22 +159,6 @@ and list_of_kitchen_sinks_to_yojson tree = list_to_yojson kitchen_sink_to_yojson
 and map_of_kitchen_sinks_to_yojson tree =
   map_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson kitchen_sink_to_yojson tree
 
-let error_without_members_to_yojson = unit_to_yojson
-
-let error_with_members_to_yojson (x : error_with_members) =
-  assoc_to_yojson
-    [
-      ( "StringField",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.string_field );
-      ("Message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-      ("MapField", option_to_yojson map_of_strings_to_yojson x.map_field);
-      ("ListField", option_to_yojson list_of_strings_to_yojson x.list_field);
-      ( "IntegerField",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.integer_field );
-      ("ComplexData", option_to_yojson kitchen_sink_to_yojson x.complex_data);
-      ("Code", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.code);
-    ]
-
 let json_int_enums_input_output_to_yojson (x : json_int_enums_input_output) =
   assoc_to_yojson
     [
@@ -206,46 +185,9 @@ let json_enums_input_output_to_yojson (x : json_enums_input_output) =
       ("fooEnum1", option_to_yojson Shared.Json_serializers.foo_enum_to_yojson x.foo_enum1);
     ]
 
-let invalid_greeting_to_yojson (x : invalid_greeting) =
-  assoc_to_yojson
-    [
-      ("Message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-    ]
-
-let foo_error_to_yojson = unit_to_yojson
-
-let complex_nested_error_data_to_yojson (x : complex_nested_error_data) =
-  assoc_to_yojson
-    [ ("Foo", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.foo) ]
-
-let complex_error_to_yojson (x : complex_error) =
-  assoc_to_yojson
-    [
-      ("Nested", option_to_yojson complex_nested_error_data_to_yojson x.nested);
-      ( "TopLevel",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.top_level );
-    ]
-
-let greeting_with_errors_output_to_yojson (x : greeting_with_errors_output) =
-  assoc_to_yojson
-    [
-      ( "greeting",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.greeting );
-    ]
-
-let fractional_seconds_output_to_yojson (x : fractional_seconds_output) =
-  assoc_to_yojson
-    [ ("datetime", option_to_yojson Shared.Json_serializers.date_time_to_yojson x.datetime) ]
-
 let host_label_input_to_yojson (x : host_label_input) =
   assoc_to_yojson
     [ ("label", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.label)) ]
-
-let datetime_offsets_output_to_yojson (x : datetime_offsets_output) =
-  assoc_to_yojson
-    [ ("datetime", option_to_yojson Shared.Json_serializers.date_time_to_yojson x.datetime) ]
-
-let content_type_parameters_output_to_yojson = unit_to_yojson
 
 let content_type_parameters_input_to_yojson (x : content_type_parameters_input) =
   assoc_to_yojson

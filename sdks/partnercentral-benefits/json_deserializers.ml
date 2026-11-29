@@ -84,7 +84,6 @@ let update_benefit_application_output_of_yojson tree path =
 let catalog_name_of_yojson = string_of_yojson
 let benefit_application_name_of_yojson = string_of_yojson
 let benefit_application_description_of_yojson = string_of_yojson
-let benefit_application_identifier_of_yojson = string_of_yojson
 let contact_email_of_yojson = string_of_yojson
 let contact_first_name_of_yojson = string_of_yojson
 let contact_last_name_of_yojson = string_of_yojson
@@ -107,48 +106,6 @@ let contact_of_yojson tree path =
 
 let contacts_of_yojson tree path = list_of_yojson contact_of_yojson tree path
 let file_ur_i_of_yojson = string_of_yojson
-
-let file_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     business_use_case =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "BusinessUseCase")
-         _list path;
-     file_ur_i = value_for_key_or ~default:"" file_ur_i_of_yojson "FileURI" _list path;
-   }
-    : file_input)
-
-let file_input_details_of_yojson tree path = list_of_yojson file_input_of_yojson tree path
-
-let update_benefit_application_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     file_details =
-       option_of_yojson (value_for_key file_input_details_of_yojson "FileDetails") _list path;
-     partner_contacts =
-       option_of_yojson (value_for_key contacts_of_yojson "PartnerContacts") _list path;
-     benefit_application_details =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.document_of_yojson
-            "BenefitApplicationDetails")
-         _list path;
-     revision =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "Revision" _list path;
-     identifier =
-       value_for_key_or ~default:"" benefit_application_identifier_of_yojson "Identifier" _list path;
-     description =
-       option_of_yojson
-         (value_for_key benefit_application_description_of_yojson "Description")
-         _list path;
-     name = option_of_yojson (value_for_key benefit_application_name_of_yojson "Name") _list path;
-     client_token =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ClientToken" _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : update_benefit_application_input)
 
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -199,18 +156,7 @@ let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let taggable_resource_arn_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -247,27 +193,9 @@ let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tags_of_yojson "tags" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : tag_resource_request)
-
 let submit_benefit_application_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let submit_benefit_application_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier =
-       value_for_key_or ~default:"" benefit_application_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : submit_benefit_application_input)
 
 let benefit_application_status_of_yojson (tree : t) path =
   ((match tree with
@@ -282,40 +210,13 @@ let benefit_application_status_of_yojson (tree : t) path =
      : benefit_application_status)
     : benefit_application_status)
 
-let statuses_of_yojson tree path = list_of_yojson benefit_application_status_of_yojson tree path
 let status_reason_code_of_yojson = string_of_yojson
 let status_reason_codes_of_yojson tree path = list_of_yojson status_reason_code_of_yojson tree path
 let benefit_application_stage_of_yojson = string_of_yojson
-let stages_of_yojson tree path = list_of_yojson benefit_application_stage_of_yojson tree path
-
-let resource_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "BENEFIT_ALLOCATION" -> BENEFIT_ALLOCATION
-    | `String "OPPORTUNITY" -> OPPORTUNITY
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ResourceType")
-     : resource_type)
-    : resource_type)
 
 let recall_benefit_application_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let recall_benefit_application_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     reason =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "Reason" _list path;
-     identifier =
-       value_for_key_or ~default:"" benefit_application_identifier_of_yojson "Identifier" _list path;
-     client_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ClientToken")
-         _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : recall_benefit_application_input)
 
 let program_of_yojson = string_of_yojson
 let programs_of_yojson tree path = list_of_yojson program_of_yojson tree path
@@ -324,14 +225,6 @@ let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : list_tags_for_resource_request)
 
 let fulfillment_type_of_yojson (tree : t) path =
   ((match tree with
@@ -395,27 +288,6 @@ let list_benefits_output_of_yojson tree path =
    }
     : list_benefits_output)
 
-let benefit_statuses_of_yojson tree path = list_of_yojson benefit_status_of_yojson tree path
-
-let list_benefits_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "MaxResults")
-         _list path;
-     status = option_of_yojson (value_for_key benefit_statuses_of_yojson "Status") _list path;
-     fulfillment_types =
-       option_of_yojson (value_for_key fulfillment_types_of_yojson "FulfillmentTypes") _list path;
-     programs = option_of_yojson (value_for_key programs_of_yojson "Programs") _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : list_benefits_input)
-
 let benefit_id_of_yojson = string_of_yojson
 
 let attributes_of_yojson tree path =
@@ -469,54 +341,6 @@ let list_benefit_applications_output_of_yojson tree path =
     : list_benefit_applications_output)
 
 let benefit_identifiers_of_yojson tree path = list_of_yojson benefit_id_of_yojson tree path
-
-let associated_resource_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn = option_of_yojson (value_for_key arn_of_yojson "ResourceArn") _list path;
-     resource_identifier =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-            "ResourceIdentifier")
-         _list path;
-     resource_type =
-       option_of_yojson (value_for_key resource_type_of_yojson "ResourceType") _list path;
-   }
-    : associated_resource)
-
-let associated_resources_of_yojson tree path =
-  list_of_yojson associated_resource_of_yojson tree path
-
-let list_benefit_applications_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "MaxResults")
-         _list path;
-     associated_resource_arns =
-       option_of_yojson (value_for_key arns_of_yojson "AssociatedResourceArns") _list path;
-     associated_resources =
-       option_of_yojson
-         (value_for_key associated_resources_of_yojson "AssociatedResources")
-         _list path;
-     stages = option_of_yojson (value_for_key stages_of_yojson "Stages") _list path;
-     status = option_of_yojson (value_for_key statuses_of_yojson "Status") _list path;
-     benefit_identifiers =
-       option_of_yojson
-         (value_for_key benefit_identifiers_of_yojson "BenefitIdentifiers")
-         _list path;
-     fulfillment_types =
-       option_of_yojson (value_for_key fulfillment_types_of_yojson "FulfillmentTypes") _list path;
-     programs = option_of_yojson (value_for_key programs_of_yojson "Programs") _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : list_benefit_applications_input)
-
 let benefit_allocation_id_of_yojson = string_of_yojson
 
 let benefit_allocation_status_of_yojson (tree : t) path =
@@ -578,40 +402,6 @@ let list_benefit_allocations_output_of_yojson tree path =
          _list path;
    }
     : list_benefit_allocations_output)
-
-let benefit_application_identifier_list_of_yojson tree path =
-  list_of_yojson benefit_application_identifier_of_yojson tree path
-
-let benefit_allocation_status_list_of_yojson tree path =
-  list_of_yojson benefit_allocation_status_of_yojson tree path
-
-let list_benefit_allocations_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "MaxResults")
-         _list path;
-     status =
-       option_of_yojson (value_for_key benefit_allocation_status_list_of_yojson "Status") _list path;
-     benefit_application_identifiers =
-       option_of_yojson
-         (value_for_key benefit_application_identifier_list_of_yojson
-            "BenefitApplicationIdentifiers")
-         _list path;
-     benefit_identifiers =
-       option_of_yojson
-         (value_for_key benefit_identifiers_of_yojson "BenefitIdentifiers")
-         _list path;
-     fulfillment_types =
-       option_of_yojson (value_for_key fulfillment_types_of_yojson "FulfillmentTypes") _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : list_benefit_allocations_input)
 
 let file_type_of_yojson (tree : t) path =
   ((match tree with
@@ -704,15 +494,6 @@ let get_benefit_application_output_of_yojson tree path =
      id = option_of_yojson (value_for_key benefit_application_id_of_yojson "Id") _list path;
    }
     : get_benefit_application_output)
-
-let get_benefit_application_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier =
-       value_for_key_or ~default:"" benefit_application_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : get_benefit_application_input)
 
 let benefit_allocation_arn_of_yojson = string_of_yojson
 
@@ -976,17 +757,6 @@ let get_benefit_allocation_output_of_yojson tree path =
    }
     : get_benefit_allocation_output)
 
-let benefit_allocation_identifier_of_yojson = string_of_yojson
-
-let get_benefit_allocation_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier =
-       value_for_key_or ~default:"" benefit_allocation_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : get_benefit_allocation_input)
-
 let get_benefit_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1019,16 +789,6 @@ let get_benefit_output_of_yojson tree path =
    }
     : get_benefit_output)
 
-let get_benefit_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : get_benefit_input)
-
 let disassociate_benefit_application_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1043,17 +803,6 @@ let disassociate_benefit_application_resource_output_of_yojson tree path =
      id = option_of_yojson (value_for_key benefit_application_id_of_yojson "Id") _list path;
    }
     : disassociate_benefit_application_resource_output)
-
-let disassociate_benefit_application_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
-     benefit_application_identifier =
-       value_for_key_or ~default:"" benefit_application_identifier_of_yojson
-         "BenefitApplicationIdentifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : disassociate_benefit_application_resource_input)
 
 let create_benefit_application_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1070,57 +819,9 @@ let create_benefit_application_output_of_yojson tree path =
    }
     : create_benefit_application_output)
 
-let create_benefit_application_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     file_details =
-       option_of_yojson (value_for_key file_input_details_of_yojson "FileDetails") _list path;
-     partner_contacts =
-       option_of_yojson (value_for_key contacts_of_yojson "PartnerContacts") _list path;
-     associated_resources =
-       option_of_yojson (value_for_key arns_of_yojson "AssociatedResources") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     benefit_application_details =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.document_of_yojson
-            "BenefitApplicationDetails")
-         _list path;
-     fulfillment_types =
-       option_of_yojson (value_for_key fulfillment_types_of_yojson "FulfillmentTypes") _list path;
-     benefit_identifier =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "BenefitIdentifier" _list path;
-     description =
-       option_of_yojson
-         (value_for_key benefit_application_description_of_yojson "Description")
-         _list path;
-     name = option_of_yojson (value_for_key benefit_application_name_of_yojson "Name") _list path;
-     client_token =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ClientToken" _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : create_benefit_application_input)
-
 let cancel_benefit_application_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let cancel_benefit_application_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     reason =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Reason")
-         _list path;
-     identifier =
-       value_for_key_or ~default:"" benefit_application_identifier_of_yojson "Identifier" _list path;
-     client_token =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ClientToken" _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : cancel_benefit_application_input)
 
 let associate_benefit_application_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1137,50 +838,6 @@ let associate_benefit_application_resource_output_of_yojson tree path =
    }
     : associate_benefit_application_resource_output)
 
-let associate_benefit_application_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
-     benefit_application_identifier =
-       value_for_key_or ~default:"" benefit_application_identifier_of_yojson
-         "BenefitApplicationIdentifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : associate_benefit_application_resource_input)
-
 let amend_benefit_application_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let amendment_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_value =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "NewValue" _list path;
-     field_path =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "FieldPath" _list path;
-   }
-    : amendment)
-
-let amendment_list_of_yojson tree path = list_of_yojson amendment_of_yojson tree path
-
-let amend_benefit_application_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     amendments = value_for_key_or ~default:[] amendment_list_of_yojson "Amendments" _list path;
-     amendment_reason =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "AmendmentReason" _list path;
-     identifier =
-       value_for_key_or ~default:"" benefit_application_identifier_of_yojson "Identifier" _list path;
-     revision =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "Revision" _list path;
-     client_token =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ClientToken" _list path;
-     catalog = value_for_key_or ~default:"" catalog_name_of_yojson "Catalog" _list path;
-   }
-    : amend_benefit_application_input)

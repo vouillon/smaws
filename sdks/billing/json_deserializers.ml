@@ -126,18 +126,6 @@ let expression_of_yojson tree path =
    }
     : expression)
 
-let update_billing_view_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     data_filter_expression =
-       option_of_yojson (value_for_key expression_of_yojson "dataFilterExpression") _list path;
-     description =
-       option_of_yojson (value_for_key billing_view_description_of_yojson "description") _list path;
-     name = option_of_yojson (value_for_key billing_view_name_of_yojson "name") _list path;
-     arn = value_for_key_or ~default:"" billing_view_arn_of_yojson "arn" _list path;
-   }
-    : update_billing_view_request)
-
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = value_for_key_or ~default:"" error_message_of_yojson "message" _list path }
@@ -198,16 +186,6 @@ let untag_resource_response_of_yojson tree path =
 
 let resource_arn_of_yojson = string_of_yojson
 let resource_tag_key_of_yojson = string_of_yojson
-let resource_tag_key_list_of_yojson tree path = list_of_yojson resource_tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tag_keys =
-       value_for_key_or ~default:[] resource_tag_key_list_of_yojson "resourceTagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -224,38 +202,6 @@ let resource_tag_of_yojson tree path =
     : resource_tag)
 
 let resource_tag_list_of_yojson tree path = list_of_yojson resource_tag_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tags =
-       value_for_key_or ~default:[] resource_tag_list_of_yojson "resourceTags" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : tag_resource_request)
-
-let search_option_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "STARTS_WITH" -> STARTS_WITH
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SearchOption")
-     : search_option)
-    : search_option)
-
-let search_value_of_yojson = string_of_yojson
-
-let string_search_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     search_value = value_for_key_or ~default:"" search_value_of_yojson "searchValue" _list path;
-     search_option =
-       value_for_key_or
-         ~default:(Unknown_value "" : search_option)
-         search_option_of_yojson "searchOption" _list path;
-   }
-    : string_search)
-
-let string_searches_of_yojson tree path = list_of_yojson string_search_of_yojson tree path
 let policy_document_of_yojson = string_of_yojson
 let page_token_of_yojson = string_of_yojson
 
@@ -266,11 +212,6 @@ let list_tags_for_resource_response_of_yojson tree path =
        option_of_yojson (value_for_key resource_tag_list_of_yojson "resourceTags") _list path;
    }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path }
-    : list_tags_for_resource_request)
 
 let billing_view_source_views_list_of_yojson tree path =
   list_of_yojson billing_view_arn_of_yojson tree path
@@ -284,18 +225,6 @@ let list_source_views_for_billing_view_response_of_yojson tree path =
          path;
    }
     : list_source_views_for_billing_view_response)
-
-let billing_views_max_results_of_yojson = int_of_yojson
-
-let list_source_views_for_billing_view_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key billing_views_max_results_of_yojson "maxResults") _list path;
-     arn = value_for_key_or ~default:"" billing_view_arn_of_yojson "arn" _list path;
-   }
-    : list_source_views_for_billing_view_request)
 
 let account_id_of_yojson = string_of_yojson
 
@@ -384,48 +313,6 @@ let list_billing_views_response_of_yojson tree path =
    }
     : list_billing_views_response)
 
-let active_time_range_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     active_before_inclusive =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "activeBeforeInclusive" _list path;
-     active_after_inclusive =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "activeAfterInclusive" _list path;
-   }
-    : active_time_range)
-
-let billing_view_arn_list_of_yojson tree path = list_of_yojson billing_view_arn_of_yojson tree path
-
-let billing_view_type_list_of_yojson tree path =
-  list_of_yojson billing_view_type_of_yojson tree path
-
-let list_billing_views_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key billing_views_max_results_of_yojson "maxResults") _list path;
-     source_account_id =
-       option_of_yojson (value_for_key account_id_of_yojson "sourceAccountId") _list path;
-     owner_account_id =
-       option_of_yojson (value_for_key account_id_of_yojson "ownerAccountId") _list path;
-     names = option_of_yojson (value_for_key string_searches_of_yojson "names") _list path;
-     billing_view_types =
-       option_of_yojson
-         (value_for_key billing_view_type_list_of_yojson "billingViewTypes")
-         _list path;
-     arns = option_of_yojson (value_for_key billing_view_arn_list_of_yojson "arns") _list path;
-     active_time_range =
-       option_of_yojson (value_for_key active_time_range_of_yojson "activeTimeRange") _list path;
-   }
-    : list_billing_views_request)
-
 let get_resource_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -433,11 +320,6 @@ let get_resource_policy_response_of_yojson tree path =
      resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
    }
     : get_resource_policy_response)
-
-let get_resource_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path }
-    : get_resource_policy_request)
 
 let billing_view_element_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -510,41 +392,15 @@ let get_billing_view_response_of_yojson tree path =
    }
     : get_billing_view_response)
 
-let get_billing_view_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key_or ~default:"" billing_view_arn_of_yojson "arn" _list path }
-    : get_billing_view_request)
-
 let disassociate_source_views_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ arn = value_for_key_or ~default:"" billing_view_arn_of_yojson "arn" _list path }
     : disassociate_source_views_response)
 
-let disassociate_source_views_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     source_views =
-       value_for_key_or ~default:[] billing_view_source_views_list_of_yojson "sourceViews" _list
-         path;
-     arn = value_for_key_or ~default:"" billing_view_arn_of_yojson "arn" _list path;
-   }
-    : disassociate_source_views_request)
-
 let delete_billing_view_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ arn = value_for_key_or ~default:"" billing_view_arn_of_yojson "arn" _list path }
     : delete_billing_view_response)
-
-let delete_billing_view_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     force =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "force")
-         _list path;
-     arn = value_for_key_or ~default:"" billing_view_arn_of_yojson "arn" _list path;
-   }
-    : delete_billing_view_request)
 
 let create_billing_view_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -558,36 +414,7 @@ let create_billing_view_response_of_yojson tree path =
    }
     : create_billing_view_response)
 
-let client_token_of_yojson = string_of_yojson
-
-let create_billing_view_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tags =
-       option_of_yojson (value_for_key resource_tag_list_of_yojson "resourceTags") _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     data_filter_expression =
-       option_of_yojson (value_for_key expression_of_yojson "dataFilterExpression") _list path;
-     source_views =
-       value_for_key_or ~default:[] billing_view_source_views_list_of_yojson "sourceViews" _list
-         path;
-     description =
-       option_of_yojson (value_for_key billing_view_description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" billing_view_name_of_yojson "name" _list path;
-   }
-    : create_billing_view_request)
-
 let associate_source_views_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ arn = value_for_key_or ~default:"" billing_view_arn_of_yojson "arn" _list path }
     : associate_source_views_response)
-
-let associate_source_views_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     source_views =
-       value_for_key_or ~default:[] billing_view_source_views_list_of_yojson "sourceViews" _list
-         path;
-     arn = value_for_key_or ~default:"" billing_view_arn_of_yojson "arn" _list path;
-   }
-    : associate_source_views_request)

@@ -1,46 +1,9 @@
 open Smaws_Lib.Json.SerializeHelpers
 open Types
 
-let error_message_type_to_yojson = string_to_yojson
-
-let xks_proxy_vpc_endpoint_service_not_found_exception_to_yojson
-    (x : xks_proxy_vpc_endpoint_service_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
 let xks_proxy_vpc_endpoint_service_name_type_to_yojson = string_to_yojson
-
-let xks_proxy_vpc_endpoint_service_invalid_configuration_exception_to_yojson
-    (x : xks_proxy_vpc_endpoint_service_invalid_configuration_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let xks_proxy_vpc_endpoint_service_in_use_exception_to_yojson
-    (x : xks_proxy_vpc_endpoint_service_in_use_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let xks_proxy_uri_unreachable_exception_to_yojson (x : xks_proxy_uri_unreachable_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
 let xks_proxy_uri_path_type_to_yojson = string_to_yojson
-
-let xks_proxy_uri_in_use_exception_to_yojson (x : xks_proxy_uri_in_use_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
 let xks_proxy_uri_endpoint_type_to_yojson = string_to_yojson
-
-let xks_proxy_uri_endpoint_in_use_exception_to_yojson (x : xks_proxy_uri_endpoint_in_use_exception)
-    =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let xks_proxy_invalid_response_exception_to_yojson (x : xks_proxy_invalid_response_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let xks_proxy_invalid_configuration_exception_to_yojson
-    (x : xks_proxy_invalid_configuration_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let xks_proxy_incorrect_authentication_credential_exception_to_yojson
-    (x : xks_proxy_incorrect_authentication_credential_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
 
 let xks_proxy_connectivity_type_to_yojson (x : xks_proxy_connectivity_type) =
   match x with
@@ -50,22 +13,6 @@ let xks_proxy_connectivity_type_to_yojson (x : xks_proxy_connectivity_type) =
 
 let xks_proxy_authentication_access_key_id_type_to_yojson = string_to_yojson
 let account_id_type_to_yojson = string_to_yojson
-
-let xks_proxy_configuration_type_to_yojson (x : xks_proxy_configuration_type) =
-  assoc_to_yojson
-    [
-      ( "VpcEndpointServiceOwner",
-        option_to_yojson account_id_type_to_yojson x.vpc_endpoint_service_owner );
-      ( "VpcEndpointServiceName",
-        option_to_yojson xks_proxy_vpc_endpoint_service_name_type_to_yojson
-          x.vpc_endpoint_service_name );
-      ("UriPath", option_to_yojson xks_proxy_uri_path_type_to_yojson x.uri_path);
-      ("UriEndpoint", option_to_yojson xks_proxy_uri_endpoint_type_to_yojson x.uri_endpoint);
-      ( "AccessKeyId",
-        option_to_yojson xks_proxy_authentication_access_key_id_type_to_yojson x.access_key_id );
-      ("Connectivity", option_to_yojson xks_proxy_connectivity_type_to_yojson x.connectivity);
-    ]
-
 let xks_proxy_authentication_raw_secret_access_key_type_to_yojson = string_to_yojson
 
 let xks_proxy_authentication_credential_type_to_yojson
@@ -78,20 +25,7 @@ let xks_proxy_authentication_credential_type_to_yojson
       ("AccessKeyId", Some (xks_proxy_authentication_access_key_id_type_to_yojson x.access_key_id));
     ]
 
-let xks_key_not_found_exception_to_yojson (x : xks_key_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let xks_key_invalid_configuration_exception_to_yojson (x : xks_key_invalid_configuration_exception)
-    =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
 let xks_key_id_type_to_yojson = string_to_yojson
-
-let xks_key_configuration_type_to_yojson (x : xks_key_configuration_type) =
-  assoc_to_yojson [ ("Id", option_to_yojson xks_key_id_type_to_yojson x.id) ]
-
-let xks_key_already_in_use_exception_to_yojson (x : xks_key_already_in_use_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
 
 let wrapping_key_spec_to_yojson (x : wrapping_key_spec) =
   match x with
@@ -120,14 +54,6 @@ let signing_algorithm_spec_to_yojson (x : signing_algorithm_spec) =
   | RSASSA_PSS_SHA_384 -> `String "RSASSA_PSS_SHA_384"
   | RSASSA_PSS_SHA_256 -> `String "RSASSA_PSS_SHA_256"
   | Unknown_value v -> `String v
-
-let verify_response_to_yojson (x : verify_response) =
-  assoc_to_yojson
-    [
-      ("SigningAlgorithm", option_to_yojson signing_algorithm_spec_to_yojson x.signing_algorithm);
-      ("SignatureValid", option_to_yojson boolean_type_to_yojson x.signature_valid);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
 
 let plaintext_type_to_yojson = blob_to_yojson
 
@@ -163,14 +89,6 @@ let mac_algorithm_spec_to_yojson (x : mac_algorithm_spec) =
   | HMAC_SHA_224 -> `String "HMAC_SHA_224"
   | Unknown_value v -> `String v
 
-let verify_mac_response_to_yojson (x : verify_mac_response) =
-  assoc_to_yojson
-    [
-      ("MacAlgorithm", option_to_yojson mac_algorithm_spec_to_yojson x.mac_algorithm);
-      ("MacValid", option_to_yojson boolean_type_to_yojson x.mac_valid);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
-
 let verify_mac_request_to_yojson (x : verify_mac_request) =
   assoc_to_yojson
     [
@@ -182,39 +100,6 @@ let verify_mac_request_to_yojson (x : verify_mac_request) =
       ("Message", Some (plaintext_type_to_yojson x.message));
     ]
 
-let not_found_exception_to_yojson (x : not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let kms_invalid_state_exception_to_yojson (x : kms_invalid_state_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let kms_invalid_mac_exception_to_yojson (x : kms_invalid_mac_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let kms_internal_exception_to_yojson (x : kms_internal_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let key_unavailable_exception_to_yojson (x : key_unavailable_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let invalid_key_usage_exception_to_yojson (x : invalid_key_usage_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let invalid_grant_token_exception_to_yojson (x : invalid_grant_token_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let dry_run_operation_exception_to_yojson (x : dry_run_operation_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let disabled_exception_to_yojson (x : disabled_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let kms_invalid_signature_exception_to_yojson (x : kms_invalid_signature_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let dependency_timeout_exception_to_yojson (x : dependency_timeout_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
 let region_type_to_yojson = string_to_yojson
 
 let update_primary_region_request_to_yojson (x : update_primary_region_request) =
@@ -223,12 +108,6 @@ let update_primary_region_request_to_yojson (x : update_primary_region_request) 
       ("PrimaryRegion", Some (region_type_to_yojson x.primary_region));
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
     ]
-
-let unsupported_operation_exception_to_yojson (x : unsupported_operation_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let invalid_arn_exception_to_yojson (x : invalid_arn_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
 
 let description_type_to_yojson = string_to_yojson
 
@@ -239,7 +118,6 @@ let update_key_description_request_to_yojson (x : update_key_description_request
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
     ]
 
-let update_custom_key_store_response_to_yojson = unit_to_yojson
 let custom_key_store_id_type_to_yojson = string_to_yojson
 let custom_key_store_name_type_to_yojson = string_to_yojson
 let key_store_password_type_to_yojson = string_to_yojson
@@ -269,30 +147,6 @@ let update_custom_key_store_request_to_yojson (x : update_custom_key_store_reque
       ("CustomKeyStoreId", Some (custom_key_store_id_type_to_yojson x.custom_key_store_id));
     ]
 
-let custom_key_store_not_found_exception_to_yojson (x : custom_key_store_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let custom_key_store_name_in_use_exception_to_yojson (x : custom_key_store_name_in_use_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let custom_key_store_invalid_state_exception_to_yojson
-    (x : custom_key_store_invalid_state_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let cloud_hsm_cluster_not_related_exception_to_yojson (x : cloud_hsm_cluster_not_related_exception)
-    =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let cloud_hsm_cluster_not_found_exception_to_yojson (x : cloud_hsm_cluster_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let cloud_hsm_cluster_not_active_exception_to_yojson (x : cloud_hsm_cluster_not_active_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let cloud_hsm_cluster_invalid_configuration_exception_to_yojson
-    (x : cloud_hsm_cluster_invalid_configuration_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
 let alias_name_type_to_yojson = string_to_yojson
 
 let update_alias_request_to_yojson (x : update_alias_request) =
@@ -301,9 +155,6 @@ let update_alias_request_to_yojson (x : update_alias_request) =
       ("TargetKeyId", Some (key_id_type_to_yojson x.target_key_id));
       ("AliasName", Some (alias_name_type_to_yojson x.alias_name));
     ]
-
-let limit_exceeded_exception_to_yojson (x : limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
 
 let tag_key_type_to_yojson = string_to_yojson
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_type_to_yojson tree
@@ -314,9 +165,6 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ("TagKeys", Some (tag_key_list_to_yojson x.tag_keys));
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
     ]
-
-let tag_exception_to_yojson (x : tag_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
 
 let trust_anchor_certificate_type_to_yojson = string_to_yojson
 let tag_value_type_to_yojson = string_to_yojson
@@ -334,14 +182,6 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
   assoc_to_yojson
     [ ("Tags", Some (tag_list_to_yojson x.tags)); ("KeyId", Some (key_id_type_to_yojson x.key_id)) ]
 
-let sign_response_to_yojson (x : sign_response) =
-  assoc_to_yojson
-    [
-      ("SigningAlgorithm", option_to_yojson signing_algorithm_spec_to_yojson x.signing_algorithm);
-      ("Signature", option_to_yojson ciphertext_type_to_yojson x.signature);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
-
 let sign_request_to_yojson (x : sign_request) =
   assoc_to_yojson
     [
@@ -354,30 +194,7 @@ let sign_request_to_yojson (x : sign_request) =
     ]
 
 let date_type_to_yojson = timestamp_epoch_seconds_to_yojson
-
-let key_state_to_yojson (x : key_state) =
-  match x with
-  | Updating -> `String "Updating"
-  | Unavailable -> `String "Unavailable"
-  | PendingReplicaDeletion -> `String "PendingReplicaDeletion"
-  | PendingImport -> `String "PendingImport"
-  | PendingDeletion -> `String "PendingDeletion"
-  | Disabled -> `String "Disabled"
-  | Enabled -> `String "Enabled"
-  | Creating -> `String "Creating"
-  | Unknown_value v -> `String v
-
 let pending_window_in_days_type_to_yojson = int_to_yojson
-
-let schedule_key_deletion_response_to_yojson (x : schedule_key_deletion_response) =
-  assoc_to_yojson
-    [
-      ( "PendingWindowInDays",
-        option_to_yojson pending_window_in_days_type_to_yojson x.pending_window_in_days );
-      ("KeyState", option_to_yojson key_state_to_yojson x.key_state);
-      ("DeletionDate", option_to_yojson date_type_to_yojson x.deletion_date);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
 
 let schedule_key_deletion_request_to_yojson (x : schedule_key_deletion_request) =
   assoc_to_yojson
@@ -387,17 +204,8 @@ let schedule_key_deletion_request_to_yojson (x : schedule_key_deletion_request) 
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
     ]
 
-let conflict_exception_to_yojson (x : conflict_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let rotate_key_on_demand_response_to_yojson (x : rotate_key_on_demand_response) =
-  assoc_to_yojson [ ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id) ]
-
 let rotate_key_on_demand_request_to_yojson (x : rotate_key_on_demand_request) =
   assoc_to_yojson [ ("KeyId", Some (key_id_type_to_yojson x.key_id)) ]
-
-let invalid_grant_id_exception_to_yojson (x : invalid_grant_id_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
 
 let grant_id_type_to_yojson = string_to_yojson
 
@@ -417,15 +225,6 @@ let retire_grant_request_to_yojson (x : retire_grant_request) =
       ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
       ("GrantToken", option_to_yojson grant_token_type_to_yojson x.grant_token);
     ]
-
-let malformed_policy_document_exception_to_yojson (x : malformed_policy_document_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let already_exists_exception_to_yojson (x : already_exists_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let aws_account_id_type_to_yojson = string_to_yojson
-let arn_type_to_yojson = string_to_yojson
 
 let key_usage_type_to_yojson (x : key_usage_type) =
   match x with
@@ -447,12 +246,6 @@ let expiration_model_type_to_yojson (x : expiration_model_type) =
   match x with
   | KEY_MATERIAL_DOES_NOT_EXPIRE -> `String "KEY_MATERIAL_DOES_NOT_EXPIRE"
   | KEY_MATERIAL_EXPIRES -> `String "KEY_MATERIAL_EXPIRES"
-  | Unknown_value v -> `String v
-
-let key_manager_type_to_yojson (x : key_manager_type) =
-  match x with
-  | CUSTOMER -> `String "CUSTOMER"
-  | AWS -> `String "AWS"
   | Unknown_value v -> `String v
 
 let customer_master_key_spec_to_yojson (x : customer_master_key_spec) =
@@ -501,94 +294,11 @@ let encryption_algorithm_spec_to_yojson (x : encryption_algorithm_spec) =
   | SYMMETRIC_DEFAULT -> `String "SYMMETRIC_DEFAULT"
   | Unknown_value v -> `String v
 
-let encryption_algorithm_spec_list_to_yojson tree =
-  list_to_yojson encryption_algorithm_spec_to_yojson tree
-
-let signing_algorithm_spec_list_to_yojson tree =
-  list_to_yojson signing_algorithm_spec_to_yojson tree
-
 let key_agreement_algorithm_spec_to_yojson (x : key_agreement_algorithm_spec) =
   match x with ECDH -> `String "ECDH" | Unknown_value v -> `String v
 
-let key_agreement_algorithm_spec_list_to_yojson tree =
-  list_to_yojson key_agreement_algorithm_spec_to_yojson tree
-
-let multi_region_key_type_to_yojson (x : multi_region_key_type) =
-  match x with
-  | REPLICA -> `String "REPLICA"
-  | PRIMARY -> `String "PRIMARY"
-  | Unknown_value v -> `String v
-
-let multi_region_key_to_yojson (x : multi_region_key) =
-  assoc_to_yojson
-    [
-      ("Region", option_to_yojson region_type_to_yojson x.region);
-      ("Arn", option_to_yojson arn_type_to_yojson x.arn);
-    ]
-
-let multi_region_key_list_to_yojson tree = list_to_yojson multi_region_key_to_yojson tree
-
-let multi_region_configuration_to_yojson (x : multi_region_configuration) =
-  assoc_to_yojson
-    [
-      ("ReplicaKeys", option_to_yojson multi_region_key_list_to_yojson x.replica_keys);
-      ("PrimaryKey", option_to_yojson multi_region_key_to_yojson x.primary_key);
-      ( "MultiRegionKeyType",
-        option_to_yojson multi_region_key_type_to_yojson x.multi_region_key_type );
-    ]
-
-let mac_algorithm_spec_list_to_yojson tree = list_to_yojson mac_algorithm_spec_to_yojson tree
 let backing_key_id_type_to_yojson = string_to_yojson
-
-let key_metadata_to_yojson (x : key_metadata) =
-  assoc_to_yojson
-    [
-      ( "CurrentKeyMaterialId",
-        option_to_yojson backing_key_id_type_to_yojson x.current_key_material_id );
-      ( "XksKeyConfiguration",
-        option_to_yojson xks_key_configuration_type_to_yojson x.xks_key_configuration );
-      ("MacAlgorithms", option_to_yojson mac_algorithm_spec_list_to_yojson x.mac_algorithms);
-      ( "PendingDeletionWindowInDays",
-        option_to_yojson pending_window_in_days_type_to_yojson x.pending_deletion_window_in_days );
-      ( "MultiRegionConfiguration",
-        option_to_yojson multi_region_configuration_to_yojson x.multi_region_configuration );
-      ("MultiRegion", option_to_yojson nullable_boolean_type_to_yojson x.multi_region);
-      ( "KeyAgreementAlgorithms",
-        option_to_yojson key_agreement_algorithm_spec_list_to_yojson x.key_agreement_algorithms );
-      ( "SigningAlgorithms",
-        option_to_yojson signing_algorithm_spec_list_to_yojson x.signing_algorithms );
-      ( "EncryptionAlgorithms",
-        option_to_yojson encryption_algorithm_spec_list_to_yojson x.encryption_algorithms );
-      ("KeySpec", option_to_yojson key_spec_to_yojson x.key_spec);
-      ( "CustomerMasterKeySpec",
-        option_to_yojson customer_master_key_spec_to_yojson x.customer_master_key_spec );
-      ("KeyManager", option_to_yojson key_manager_type_to_yojson x.key_manager);
-      ("ExpirationModel", option_to_yojson expiration_model_type_to_yojson x.expiration_model);
-      ( "CloudHsmClusterId",
-        option_to_yojson cloud_hsm_cluster_id_type_to_yojson x.cloud_hsm_cluster_id );
-      ("CustomKeyStoreId", option_to_yojson custom_key_store_id_type_to_yojson x.custom_key_store_id);
-      ("Origin", option_to_yojson origin_type_to_yojson x.origin);
-      ("ValidTo", option_to_yojson date_type_to_yojson x.valid_to);
-      ("DeletionDate", option_to_yojson date_type_to_yojson x.deletion_date);
-      ("KeyState", option_to_yojson key_state_to_yojson x.key_state);
-      ("KeyUsage", option_to_yojson key_usage_type_to_yojson x.key_usage);
-      ("Description", option_to_yojson description_type_to_yojson x.description);
-      ("Enabled", option_to_yojson boolean_type_to_yojson x.enabled);
-      ("CreationDate", option_to_yojson date_type_to_yojson x.creation_date);
-      ("Arn", option_to_yojson arn_type_to_yojson x.arn);
-      ("KeyId", Some (key_id_type_to_yojson x.key_id));
-      ("AWSAccountId", option_to_yojson aws_account_id_type_to_yojson x.aws_account_id);
-    ]
-
 let policy_type_to_yojson = string_to_yojson
-
-let replicate_key_response_to_yojson (x : replicate_key_response) =
-  assoc_to_yojson
-    [
-      ("ReplicaTags", option_to_yojson tag_list_to_yojson x.replica_tags);
-      ("ReplicaPolicy", option_to_yojson policy_type_to_yojson x.replica_policy);
-      ("ReplicaKeyMetadata", option_to_yojson key_metadata_to_yojson x.replica_key_metadata);
-    ]
 
 let replicate_key_request_to_yojson (x : replicate_key_request) =
   assoc_to_yojson
@@ -600,28 +310,6 @@ let replicate_key_request_to_yojson (x : replicate_key_request) =
       ("Policy", option_to_yojson policy_type_to_yojson x.policy);
       ("ReplicaRegion", Some (region_type_to_yojson x.replica_region));
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
-    ]
-
-let invalid_ciphertext_exception_to_yojson (x : invalid_ciphertext_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let incorrect_key_exception_to_yojson (x : incorrect_key_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let re_encrypt_response_to_yojson (x : re_encrypt_response) =
-  assoc_to_yojson
-    [
-      ( "DestinationKeyMaterialId",
-        option_to_yojson backing_key_id_type_to_yojson x.destination_key_material_id );
-      ( "SourceKeyMaterialId",
-        option_to_yojson backing_key_id_type_to_yojson x.source_key_material_id );
-      ( "DestinationEncryptionAlgorithm",
-        option_to_yojson encryption_algorithm_spec_to_yojson x.destination_encryption_algorithm );
-      ( "SourceEncryptionAlgorithm",
-        option_to_yojson encryption_algorithm_spec_to_yojson x.source_encryption_algorithm );
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-      ("SourceKeyId", option_to_yojson key_id_type_to_yojson x.source_key_id);
-      ("CiphertextBlob", option_to_yojson ciphertext_type_to_yojson x.ciphertext_blob);
     ]
 
 let encryption_context_value_to_yojson = string_to_yojson
@@ -666,9 +354,6 @@ let put_key_policy_request_to_yojson (x : put_key_policy_request) =
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
     ]
 
-let invalid_marker_exception_to_yojson (x : invalid_marker_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
 let grant_name_type_to_yojson = string_to_yojson
 let principal_id_type_to_yojson = string_to_yojson
 
@@ -707,36 +392,7 @@ let grant_constraints_to_yojson (x : grant_constraints) =
     ]
 
 let service_principal_type_to_yojson = string_to_yojson
-
-let grant_list_entry_to_yojson (x : grant_list_entry) =
-  assoc_to_yojson
-    [
-      ( "RetiringServicePrincipal",
-        option_to_yojson service_principal_type_to_yojson x.retiring_service_principal );
-      ( "GranteeServicePrincipal",
-        option_to_yojson service_principal_type_to_yojson x.grantee_service_principal );
-      ("Constraints", option_to_yojson grant_constraints_to_yojson x.constraints);
-      ("Operations", option_to_yojson grant_operation_list_to_yojson x.operations);
-      ("IssuingAccount", option_to_yojson principal_id_type_to_yojson x.issuing_account);
-      ("RetiringPrincipal", option_to_yojson principal_id_type_to_yojson x.retiring_principal);
-      ("GranteePrincipal", option_to_yojson principal_id_type_to_yojson x.grantee_principal);
-      ("CreationDate", option_to_yojson date_type_to_yojson x.creation_date);
-      ("Name", option_to_yojson grant_name_type_to_yojson x.name);
-      ("GrantId", option_to_yojson grant_id_type_to_yojson x.grant_id);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
-
-let grant_list_to_yojson tree = list_to_yojson grant_list_entry_to_yojson tree
 let marker_type_to_yojson = string_to_yojson
-
-let list_grants_response_to_yojson (x : list_grants_response) =
-  assoc_to_yojson
-    [
-      ("Truncated", option_to_yojson boolean_type_to_yojson x.truncated);
-      ("NextMarker", option_to_yojson marker_type_to_yojson x.next_marker);
-      ("Grants", option_to_yojson grant_list_to_yojson x.grants);
-    ]
-
 let limit_type_to_yojson = int_to_yojson
 
 let list_retirable_grants_request_to_yojson (x : list_retirable_grants_request) =
@@ -749,37 +405,12 @@ let list_retirable_grants_request_to_yojson (x : list_retirable_grants_request) 
       ("Limit", option_to_yojson limit_type_to_yojson x.limit);
     ]
 
-let list_resource_tags_response_to_yojson (x : list_resource_tags_response) =
-  assoc_to_yojson
-    [
-      ("Truncated", option_to_yojson boolean_type_to_yojson x.truncated);
-      ("NextMarker", option_to_yojson marker_type_to_yojson x.next_marker);
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-    ]
-
 let list_resource_tags_request_to_yojson (x : list_resource_tags_request) =
   assoc_to_yojson
     [
       ("Marker", option_to_yojson marker_type_to_yojson x.marker);
       ("Limit", option_to_yojson limit_type_to_yojson x.limit);
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
-    ]
-
-let key_list_entry_to_yojson (x : key_list_entry) =
-  assoc_to_yojson
-    [
-      ("KeyArn", option_to_yojson arn_type_to_yojson x.key_arn);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
-
-let key_list_to_yojson tree = list_to_yojson key_list_entry_to_yojson tree
-
-let list_keys_response_to_yojson (x : list_keys_response) =
-  assoc_to_yojson
-    [
-      ("Truncated", option_to_yojson boolean_type_to_yojson x.truncated);
-      ("NextMarker", option_to_yojson marker_type_to_yojson x.next_marker);
-      ("Keys", option_to_yojson key_list_to_yojson x.keys);
     ]
 
 let list_keys_request_to_yojson (x : list_keys_request) =
@@ -790,51 +421,6 @@ let list_keys_request_to_yojson (x : list_keys_request) =
     ]
 
 let key_material_description_type_to_yojson = string_to_yojson
-
-let import_state_to_yojson (x : import_state) =
-  match x with
-  | PENDING_IMPORT -> `String "PENDING_IMPORT"
-  | IMPORTED -> `String "IMPORTED"
-  | Unknown_value v -> `String v
-
-let key_material_state_to_yojson (x : key_material_state) =
-  match x with
-  | PENDING_MULTI_REGION_IMPORT_AND_ROTATION -> `String "PENDING_MULTI_REGION_IMPORT_AND_ROTATION"
-  | PENDING_ROTATION -> `String "PENDING_ROTATION"
-  | CURRENT -> `String "CURRENT"
-  | NON_CURRENT -> `String "NON_CURRENT"
-  | Unknown_value v -> `String v
-
-let rotation_type_to_yojson (x : rotation_type) =
-  match x with
-  | ON_DEMAND -> `String "ON_DEMAND"
-  | AUTOMATIC -> `String "AUTOMATIC"
-  | Unknown_value v -> `String v
-
-let rotations_list_entry_to_yojson (x : rotations_list_entry) =
-  assoc_to_yojson
-    [
-      ("RotationType", option_to_yojson rotation_type_to_yojson x.rotation_type);
-      ("RotationDate", option_to_yojson date_type_to_yojson x.rotation_date);
-      ("ValidTo", option_to_yojson date_type_to_yojson x.valid_to);
-      ("ExpirationModel", option_to_yojson expiration_model_type_to_yojson x.expiration_model);
-      ("KeyMaterialState", option_to_yojson key_material_state_to_yojson x.key_material_state);
-      ("ImportState", option_to_yojson import_state_to_yojson x.import_state);
-      ( "KeyMaterialDescription",
-        option_to_yojson key_material_description_type_to_yojson x.key_material_description );
-      ("KeyMaterialId", option_to_yojson backing_key_id_type_to_yojson x.key_material_id);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
-
-let rotations_list_to_yojson tree = list_to_yojson rotations_list_entry_to_yojson tree
-
-let list_key_rotations_response_to_yojson (x : list_key_rotations_response) =
-  assoc_to_yojson
-    [
-      ("Truncated", option_to_yojson boolean_type_to_yojson x.truncated);
-      ("NextMarker", option_to_yojson marker_type_to_yojson x.next_marker);
-      ("Rotations", option_to_yojson rotations_list_to_yojson x.rotations);
-    ]
 
 let include_key_material_to_yojson (x : include_key_material) =
   match x with
@@ -849,16 +435,6 @@ let list_key_rotations_request_to_yojson (x : list_key_rotations_request) =
       ("Limit", option_to_yojson limit_type_to_yojson x.limit);
       ("IncludeKeyMaterial", option_to_yojson include_key_material_to_yojson x.include_key_material);
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
-    ]
-
-let policy_name_list_to_yojson tree = list_to_yojson policy_name_type_to_yojson tree
-
-let list_key_policies_response_to_yojson (x : list_key_policies_response) =
-  assoc_to_yojson
-    [
-      ("Truncated", option_to_yojson boolean_type_to_yojson x.truncated);
-      ("NextMarker", option_to_yojson marker_type_to_yojson x.next_marker);
-      ("PolicyNames", option_to_yojson policy_name_list_to_yojson x.policy_names);
     ]
 
 let list_key_policies_request_to_yojson (x : list_key_policies_request) =
@@ -881,47 +457,11 @@ let list_grants_request_to_yojson (x : list_grants_request) =
       ("Limit", option_to_yojson limit_type_to_yojson x.limit);
     ]
 
-let alias_list_entry_to_yojson (x : alias_list_entry) =
-  assoc_to_yojson
-    [
-      ("LastUpdatedDate", option_to_yojson date_type_to_yojson x.last_updated_date);
-      ("CreationDate", option_to_yojson date_type_to_yojson x.creation_date);
-      ("TargetKeyId", option_to_yojson key_id_type_to_yojson x.target_key_id);
-      ("AliasArn", option_to_yojson arn_type_to_yojson x.alias_arn);
-      ("AliasName", option_to_yojson alias_name_type_to_yojson x.alias_name);
-    ]
-
-let alias_list_to_yojson tree = list_to_yojson alias_list_entry_to_yojson tree
-
-let list_aliases_response_to_yojson (x : list_aliases_response) =
-  assoc_to_yojson
-    [
-      ("Truncated", option_to_yojson boolean_type_to_yojson x.truncated);
-      ("NextMarker", option_to_yojson marker_type_to_yojson x.next_marker);
-      ("Aliases", option_to_yojson alias_list_to_yojson x.aliases);
-    ]
-
 let list_aliases_request_to_yojson (x : list_aliases_request) =
   assoc_to_yojson
     [
       ("Marker", option_to_yojson marker_type_to_yojson x.marker);
       ("Limit", option_to_yojson limit_type_to_yojson x.limit);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
-
-let invalid_import_token_exception_to_yojson (x : invalid_import_token_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let incorrect_key_material_exception_to_yojson (x : incorrect_key_material_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let expired_import_token_exception_to_yojson (x : expired_import_token_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let import_key_material_response_to_yojson (x : import_key_material_response) =
-  assoc_to_yojson
-    [
-      ("KeyMaterialId", option_to_yojson backing_key_id_type_to_yojson x.key_material_id);
       ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
     ]
 
@@ -947,37 +487,11 @@ let import_key_material_request_to_yojson (x : import_key_material_request) =
 
 let public_key_type_to_yojson = blob_to_yojson
 
-let get_public_key_response_to_yojson (x : get_public_key_response) =
-  assoc_to_yojson
-    [
-      ( "KeyAgreementAlgorithms",
-        option_to_yojson key_agreement_algorithm_spec_list_to_yojson x.key_agreement_algorithms );
-      ( "SigningAlgorithms",
-        option_to_yojson signing_algorithm_spec_list_to_yojson x.signing_algorithms );
-      ( "EncryptionAlgorithms",
-        option_to_yojson encryption_algorithm_spec_list_to_yojson x.encryption_algorithms );
-      ("KeyUsage", option_to_yojson key_usage_type_to_yojson x.key_usage);
-      ("KeySpec", option_to_yojson key_spec_to_yojson x.key_spec);
-      ( "CustomerMasterKeySpec",
-        option_to_yojson customer_master_key_spec_to_yojson x.customer_master_key_spec );
-      ("PublicKey", option_to_yojson public_key_type_to_yojson x.public_key);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
-
 let get_public_key_request_to_yojson (x : get_public_key_request) =
   assoc_to_yojson
     [
       ("GrantTokens", option_to_yojson grant_token_list_to_yojson x.grant_tokens);
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
-    ]
-
-let get_parameters_for_import_response_to_yojson (x : get_parameters_for_import_response) =
-  assoc_to_yojson
-    [
-      ("ParametersValidTo", option_to_yojson date_type_to_yojson x.parameters_valid_to);
-      ("PublicKey", option_to_yojson plaintext_type_to_yojson x.public_key);
-      ("ImportToken", option_to_yojson ciphertext_type_to_yojson x.import_token);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
     ]
 
 let algorithm_spec_to_yojson (x : algorithm_spec) =
@@ -1000,27 +514,8 @@ let get_parameters_for_import_request_to_yojson (x : get_parameters_for_import_r
 
 let rotation_period_in_days_type_to_yojson = int_to_yojson
 
-let get_key_rotation_status_response_to_yojson (x : get_key_rotation_status_response) =
-  assoc_to_yojson
-    [
-      ( "OnDemandRotationStartDate",
-        option_to_yojson date_type_to_yojson x.on_demand_rotation_start_date );
-      ("NextRotationDate", option_to_yojson date_type_to_yojson x.next_rotation_date);
-      ( "RotationPeriodInDays",
-        option_to_yojson rotation_period_in_days_type_to_yojson x.rotation_period_in_days );
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-      ("KeyRotationEnabled", option_to_yojson boolean_type_to_yojson x.key_rotation_enabled);
-    ]
-
 let get_key_rotation_status_request_to_yojson (x : get_key_rotation_status_request) =
   assoc_to_yojson [ ("KeyId", Some (key_id_type_to_yojson x.key_id)) ]
-
-let get_key_policy_response_to_yojson (x : get_key_policy_response) =
-  assoc_to_yojson
-    [
-      ("PolicyName", option_to_yojson policy_name_type_to_yojson x.policy_name);
-      ("Policy", option_to_yojson policy_type_to_yojson x.policy);
-    ]
 
 let get_key_policy_request_to_yojson (x : get_key_policy_request) =
   assoc_to_yojson
@@ -1029,54 +524,8 @@ let get_key_policy_request_to_yojson (x : get_key_policy_request) =
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
     ]
 
-let key_last_usage_tracking_operation_to_yojson (x : key_last_usage_tracking_operation) =
-  match x with
-  | VerifyMac -> `String "VerifyMac"
-  | Verify -> `String "Verify"
-  | Sign -> `String "Sign"
-  | ReEncrypt -> `String "ReEncrypt"
-  | GenerateMac -> `String "GenerateMac"
-  | GenerateDataKeyWithoutPlaintext -> `String "GenerateDataKeyWithoutPlaintext"
-  | GenerateDataKeyPairWithoutPlaintext -> `String "GenerateDataKeyPairWithoutPlaintext"
-  | GenerateDataKeyPair -> `String "GenerateDataKeyPair"
-  | GenerateDataKey -> `String "GenerateDataKey"
-  | Encrypt -> `String "Encrypt"
-  | DeriveSharedSecret -> `String "DeriveSharedSecret"
-  | Decrypt -> `String "Decrypt"
-  | Unknown_value v -> `String v
-
-let cloud_trail_event_id_type_to_yojson = string_to_yojson
-let kms_request_id_type_to_yojson = string_to_yojson
-
-let key_last_usage_data_to_yojson (x : key_last_usage_data) =
-  assoc_to_yojson
-    [
-      ("KmsRequestId", option_to_yojson kms_request_id_type_to_yojson x.kms_request_id);
-      ( "CloudTrailEventId",
-        option_to_yojson cloud_trail_event_id_type_to_yojson x.cloud_trail_event_id );
-      ("Timestamp", option_to_yojson date_type_to_yojson x.timestamp);
-      ("Operation", option_to_yojson key_last_usage_tracking_operation_to_yojson x.operation);
-    ]
-
-let get_key_last_usage_response_to_yojson (x : get_key_last_usage_response) =
-  assoc_to_yojson
-    [
-      ("KeyCreationDate", option_to_yojson date_type_to_yojson x.key_creation_date);
-      ("TrackingStartDate", option_to_yojson date_type_to_yojson x.tracking_start_date);
-      ("KeyLastUsage", option_to_yojson key_last_usage_data_to_yojson x.key_last_usage);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
-
 let get_key_last_usage_request_to_yojson (x : get_key_last_usage_request) =
   assoc_to_yojson [ ("KeyId", Some (key_id_type_to_yojson x.key_id)) ]
-
-let generate_random_response_to_yojson (x : generate_random_response) =
-  assoc_to_yojson
-    [
-      ( "CiphertextForRecipient",
-        option_to_yojson ciphertext_type_to_yojson x.ciphertext_for_recipient );
-      ("Plaintext", option_to_yojson plaintext_type_to_yojson x.plaintext);
-    ]
 
 let number_of_bytes_type_to_yojson = int_to_yojson
 
@@ -1102,14 +551,6 @@ let generate_random_request_to_yojson (x : generate_random_request) =
       ("NumberOfBytes", option_to_yojson number_of_bytes_type_to_yojson x.number_of_bytes);
     ]
 
-let generate_mac_response_to_yojson (x : generate_mac_response) =
-  assoc_to_yojson
-    [
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-      ("MacAlgorithm", option_to_yojson mac_algorithm_spec_to_yojson x.mac_algorithm);
-      ("Mac", option_to_yojson ciphertext_type_to_yojson x.mac);
-    ]
-
 let generate_mac_request_to_yojson (x : generate_mac_request) =
   assoc_to_yojson
     [
@@ -1118,15 +559,6 @@ let generate_mac_request_to_yojson (x : generate_mac_request) =
       ("MacAlgorithm", Some (mac_algorithm_spec_to_yojson x.mac_algorithm));
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
       ("Message", Some (plaintext_type_to_yojson x.message));
-    ]
-
-let generate_data_key_without_plaintext_response_to_yojson
-    (x : generate_data_key_without_plaintext_response) =
-  assoc_to_yojson
-    [
-      ("KeyMaterialId", option_to_yojson backing_key_id_type_to_yojson x.key_material_id);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-      ("CiphertextBlob", option_to_yojson ciphertext_type_to_yojson x.ciphertext_blob);
     ]
 
 let data_key_spec_to_yojson (x : data_key_spec) =
@@ -1160,18 +592,6 @@ let data_key_pair_spec_to_yojson (x : data_key_pair_spec) =
   | RSA_2048 -> `String "RSA_2048"
   | Unknown_value v -> `String v
 
-let generate_data_key_pair_without_plaintext_response_to_yojson
-    (x : generate_data_key_pair_without_plaintext_response) =
-  assoc_to_yojson
-    [
-      ("KeyMaterialId", option_to_yojson backing_key_id_type_to_yojson x.key_material_id);
-      ("KeyPairSpec", option_to_yojson data_key_pair_spec_to_yojson x.key_pair_spec);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-      ("PublicKey", option_to_yojson public_key_type_to_yojson x.public_key);
-      ( "PrivateKeyCiphertextBlob",
-        option_to_yojson ciphertext_type_to_yojson x.private_key_ciphertext_blob );
-    ]
-
 let generate_data_key_pair_without_plaintext_request_to_yojson
     (x : generate_data_key_pair_without_plaintext_request) =
   assoc_to_yojson
@@ -1181,20 +601,6 @@ let generate_data_key_pair_without_plaintext_request_to_yojson
       ("KeyPairSpec", Some (data_key_pair_spec_to_yojson x.key_pair_spec));
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
       ("EncryptionContext", option_to_yojson encryption_context_type_to_yojson x.encryption_context);
-    ]
-
-let generate_data_key_pair_response_to_yojson (x : generate_data_key_pair_response) =
-  assoc_to_yojson
-    [
-      ("KeyMaterialId", option_to_yojson backing_key_id_type_to_yojson x.key_material_id);
-      ( "CiphertextForRecipient",
-        option_to_yojson ciphertext_type_to_yojson x.ciphertext_for_recipient );
-      ("KeyPairSpec", option_to_yojson data_key_pair_spec_to_yojson x.key_pair_spec);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-      ("PublicKey", option_to_yojson public_key_type_to_yojson x.public_key);
-      ("PrivateKeyPlaintext", option_to_yojson plaintext_type_to_yojson x.private_key_plaintext);
-      ( "PrivateKeyCiphertextBlob",
-        option_to_yojson ciphertext_type_to_yojson x.private_key_ciphertext_blob );
     ]
 
 let generate_data_key_pair_request_to_yojson (x : generate_data_key_pair_request) =
@@ -1208,17 +614,6 @@ let generate_data_key_pair_request_to_yojson (x : generate_data_key_pair_request
       ("EncryptionContext", option_to_yojson encryption_context_type_to_yojson x.encryption_context);
     ]
 
-let generate_data_key_response_to_yojson (x : generate_data_key_response) =
-  assoc_to_yojson
-    [
-      ("KeyMaterialId", option_to_yojson backing_key_id_type_to_yojson x.key_material_id);
-      ( "CiphertextForRecipient",
-        option_to_yojson ciphertext_type_to_yojson x.ciphertext_for_recipient );
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-      ("Plaintext", option_to_yojson plaintext_type_to_yojson x.plaintext);
-      ("CiphertextBlob", option_to_yojson ciphertext_type_to_yojson x.ciphertext_blob);
-    ]
-
 let generate_data_key_request_to_yojson (x : generate_data_key_request) =
   assoc_to_yojson
     [
@@ -1229,15 +624,6 @@ let generate_data_key_request_to_yojson (x : generate_data_key_request) =
       ("NumberOfBytes", option_to_yojson number_of_bytes_type_to_yojson x.number_of_bytes);
       ("EncryptionContext", option_to_yojson encryption_context_type_to_yojson x.encryption_context);
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
-    ]
-
-let encrypt_response_to_yojson (x : encrypt_response) =
-  assoc_to_yojson
-    [
-      ( "EncryptionAlgorithm",
-        option_to_yojson encryption_algorithm_spec_to_yojson x.encryption_algorithm );
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-      ("CiphertextBlob", option_to_yojson ciphertext_type_to_yojson x.ciphertext_blob);
     ]
 
 let encrypt_request_to_yojson (x : encrypt_request) =
@@ -1263,8 +649,6 @@ let enable_key_rotation_request_to_yojson (x : enable_key_rotation_request) =
 let enable_key_request_to_yojson (x : enable_key_request) =
   assoc_to_yojson [ ("KeyId", Some (key_id_type_to_yojson x.key_id)) ]
 
-let disconnect_custom_key_store_response_to_yojson = unit_to_yojson
-
 let disconnect_custom_key_store_request_to_yojson (x : disconnect_custom_key_store_request) =
   assoc_to_yojson
     [ ("CustomKeyStoreId", Some (custom_key_store_id_type_to_yojson x.custom_key_store_id)) ]
@@ -1275,9 +659,6 @@ let disable_key_rotation_request_to_yojson (x : disable_key_rotation_request) =
 let disable_key_request_to_yojson (x : disable_key_request) =
   assoc_to_yojson [ ("KeyId", Some (key_id_type_to_yojson x.key_id)) ]
 
-let describe_key_response_to_yojson (x : describe_key_response) =
-  assoc_to_yojson [ ("KeyMetadata", option_to_yojson key_metadata_to_yojson x.key_metadata) ]
-
 let describe_key_request_to_yojson (x : describe_key_request) =
   assoc_to_yojson
     [
@@ -1285,74 +666,11 @@ let describe_key_request_to_yojson (x : describe_key_request) =
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
     ]
 
-let connection_state_type_to_yojson (x : connection_state_type) =
-  match x with
-  | DISCONNECTING -> `String "DISCONNECTING"
-  | DISCONNECTED -> `String "DISCONNECTED"
-  | FAILED -> `String "FAILED"
-  | CONNECTING -> `String "CONNECTING"
-  | CONNECTED -> `String "CONNECTED"
-  | Unknown_value v -> `String v
-
-let connection_error_code_type_to_yojson (x : connection_error_code_type) =
-  match x with
-  | XKS_PROXY_INVALID_TLS_CONFIGURATION -> `String "XKS_PROXY_INVALID_TLS_CONFIGURATION"
-  | XKS_PROXY_TIMED_OUT -> `String "XKS_PROXY_TIMED_OUT"
-  | XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION ->
-      `String "XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION"
-  | XKS_PROXY_INVALID_CONFIGURATION -> `String "XKS_PROXY_INVALID_CONFIGURATION"
-  | XKS_PROXY_INVALID_RESPONSE -> `String "XKS_PROXY_INVALID_RESPONSE"
-  | XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND -> `String "XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND"
-  | XKS_PROXY_NOT_REACHABLE -> `String "XKS_PROXY_NOT_REACHABLE"
-  | XKS_PROXY_ACCESS_DENIED -> `String "XKS_PROXY_ACCESS_DENIED"
-  | INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET -> `String "INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET"
-  | SUBNET_NOT_FOUND -> `String "SUBNET_NOT_FOUND"
-  | USER_LOGGED_IN -> `String "USER_LOGGED_IN"
-  | USER_NOT_FOUND -> `String "USER_NOT_FOUND"
-  | USER_LOCKED_OUT -> `String "USER_LOCKED_OUT"
-  | INSUFFICIENT_CLOUDHSM_HSMS -> `String "INSUFFICIENT_CLOUDHSM_HSMS"
-  | INTERNAL_ERROR -> `String "INTERNAL_ERROR"
-  | NETWORK_ERRORS -> `String "NETWORK_ERRORS"
-  | CLUSTER_NOT_FOUND -> `String "CLUSTER_NOT_FOUND"
-  | INVALID_CREDENTIALS -> `String "INVALID_CREDENTIALS"
-  | Unknown_value v -> `String v
-
 let custom_key_store_type_to_yojson (x : custom_key_store_type) =
   match x with
   | EXTERNAL_KEY_STORE -> `String "EXTERNAL_KEY_STORE"
   | AWS_CLOUDHSM -> `String "AWS_CLOUDHSM"
   | Unknown_value v -> `String v
-
-let custom_key_stores_list_entry_to_yojson (x : custom_key_stores_list_entry) =
-  assoc_to_yojson
-    [
-      ( "XksProxyConfiguration",
-        option_to_yojson xks_proxy_configuration_type_to_yojson x.xks_proxy_configuration );
-      ( "CustomKeyStoreType",
-        option_to_yojson custom_key_store_type_to_yojson x.custom_key_store_type );
-      ("CreationDate", option_to_yojson date_type_to_yojson x.creation_date);
-      ( "ConnectionErrorCode",
-        option_to_yojson connection_error_code_type_to_yojson x.connection_error_code );
-      ("ConnectionState", option_to_yojson connection_state_type_to_yojson x.connection_state);
-      ( "TrustAnchorCertificate",
-        option_to_yojson trust_anchor_certificate_type_to_yojson x.trust_anchor_certificate );
-      ( "CloudHsmClusterId",
-        option_to_yojson cloud_hsm_cluster_id_type_to_yojson x.cloud_hsm_cluster_id );
-      ( "CustomKeyStoreName",
-        option_to_yojson custom_key_store_name_type_to_yojson x.custom_key_store_name );
-      ("CustomKeyStoreId", option_to_yojson custom_key_store_id_type_to_yojson x.custom_key_store_id);
-    ]
-
-let custom_key_stores_list_to_yojson tree =
-  list_to_yojson custom_key_stores_list_entry_to_yojson tree
-
-let describe_custom_key_stores_response_to_yojson (x : describe_custom_key_stores_response) =
-  assoc_to_yojson
-    [
-      ("Truncated", option_to_yojson boolean_type_to_yojson x.truncated);
-      ("NextMarker", option_to_yojson marker_type_to_yojson x.next_marker);
-      ("CustomKeyStores", option_to_yojson custom_key_stores_list_to_yojson x.custom_key_stores);
-    ]
 
 let describe_custom_key_stores_request_to_yojson (x : describe_custom_key_stores_request) =
   assoc_to_yojson
@@ -1362,18 +680,6 @@ let describe_custom_key_stores_request_to_yojson (x : describe_custom_key_stores
       ( "CustomKeyStoreName",
         option_to_yojson custom_key_store_name_type_to_yojson x.custom_key_store_name );
       ("CustomKeyStoreId", option_to_yojson custom_key_store_id_type_to_yojson x.custom_key_store_id);
-    ]
-
-let derive_shared_secret_response_to_yojson (x : derive_shared_secret_response) =
-  assoc_to_yojson
-    [
-      ("KeyOrigin", option_to_yojson origin_type_to_yojson x.key_origin);
-      ( "KeyAgreementAlgorithm",
-        option_to_yojson key_agreement_algorithm_spec_to_yojson x.key_agreement_algorithm );
-      ( "CiphertextForRecipient",
-        option_to_yojson ciphertext_type_to_yojson x.ciphertext_for_recipient );
-      ("SharedSecret", option_to_yojson plaintext_type_to_yojson x.shared_secret);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
     ]
 
 let derive_shared_secret_request_to_yojson (x : derive_shared_secret_request) =
@@ -1388,15 +694,6 @@ let derive_shared_secret_request_to_yojson (x : derive_shared_secret_request) =
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
     ]
 
-let backing_key_id_response_type_to_yojson = string_to_yojson
-
-let delete_imported_key_material_response_to_yojson (x : delete_imported_key_material_response) =
-  assoc_to_yojson
-    [
-      ("KeyMaterialId", option_to_yojson backing_key_id_response_type_to_yojson x.key_material_id);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
-
 let delete_imported_key_material_request_to_yojson (x : delete_imported_key_material_request) =
   assoc_to_yojson
     [
@@ -1404,29 +701,12 @@ let delete_imported_key_material_request_to_yojson (x : delete_imported_key_mate
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
     ]
 
-let custom_key_store_has_cm_ks_exception_to_yojson (x : custom_key_store_has_cm_ks_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let delete_custom_key_store_response_to_yojson = unit_to_yojson
-
 let delete_custom_key_store_request_to_yojson (x : delete_custom_key_store_request) =
   assoc_to_yojson
     [ ("CustomKeyStoreId", Some (custom_key_store_id_type_to_yojson x.custom_key_store_id)) ]
 
 let delete_alias_request_to_yojson (x : delete_alias_request) =
   assoc_to_yojson [ ("AliasName", Some (alias_name_type_to_yojson x.alias_name)) ]
-
-let decrypt_response_to_yojson (x : decrypt_response) =
-  assoc_to_yojson
-    [
-      ("KeyMaterialId", option_to_yojson backing_key_id_type_to_yojson x.key_material_id);
-      ( "CiphertextForRecipient",
-        option_to_yojson ciphertext_type_to_yojson x.ciphertext_for_recipient );
-      ( "EncryptionAlgorithm",
-        option_to_yojson encryption_algorithm_spec_to_yojson x.encryption_algorithm );
-      ("Plaintext", option_to_yojson plaintext_type_to_yojson x.plaintext);
-      ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id);
-    ]
 
 let decrypt_request_to_yojson (x : decrypt_request) =
   assoc_to_yojson
@@ -1441,9 +721,6 @@ let decrypt_request_to_yojson (x : decrypt_request) =
       ("EncryptionContext", option_to_yojson encryption_context_type_to_yojson x.encryption_context);
       ("CiphertextBlob", option_to_yojson ciphertext_type_to_yojson x.ciphertext_blob);
     ]
-
-let create_key_response_to_yojson (x : create_key_response) =
-  assoc_to_yojson [ ("KeyMetadata", option_to_yojson key_metadata_to_yojson x.key_metadata) ]
 
 let create_key_request_to_yojson (x : create_key_request) =
   assoc_to_yojson
@@ -1463,13 +740,6 @@ let create_key_request_to_yojson (x : create_key_request) =
       ("Policy", option_to_yojson policy_type_to_yojson x.policy);
     ]
 
-let create_grant_response_to_yojson (x : create_grant_response) =
-  assoc_to_yojson
-    [
-      ("GrantId", option_to_yojson grant_id_type_to_yojson x.grant_id);
-      ("GrantToken", option_to_yojson grant_token_type_to_yojson x.grant_token);
-    ]
-
 let create_grant_request_to_yojson (x : create_grant_request) =
   assoc_to_yojson
     [
@@ -1485,18 +755,6 @@ let create_grant_request_to_yojson (x : create_grant_request) =
       ("RetiringPrincipal", option_to_yojson principal_id_type_to_yojson x.retiring_principal);
       ("GranteePrincipal", option_to_yojson principal_id_type_to_yojson x.grantee_principal);
       ("KeyId", Some (key_id_type_to_yojson x.key_id));
-    ]
-
-let incorrect_trust_anchor_exception_to_yojson (x : incorrect_trust_anchor_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let cloud_hsm_cluster_in_use_exception_to_yojson (x : cloud_hsm_cluster_in_use_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
-let create_custom_key_store_response_to_yojson (x : create_custom_key_store_response) =
-  assoc_to_yojson
-    [
-      ("CustomKeyStoreId", option_to_yojson custom_key_store_id_type_to_yojson x.custom_key_store_id);
     ]
 
 let create_custom_key_store_request_to_yojson (x : create_custom_key_store_request) =
@@ -1525,9 +783,6 @@ let create_custom_key_store_request_to_yojson (x : create_custom_key_store_reque
       ("CustomKeyStoreName", Some (custom_key_store_name_type_to_yojson x.custom_key_store_name));
     ]
 
-let invalid_alias_name_exception_to_yojson (x : invalid_alias_name_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_type_to_yojson x.message) ]
-
 let create_alias_request_to_yojson (x : create_alias_request) =
   assoc_to_yojson
     [
@@ -1535,14 +790,9 @@ let create_alias_request_to_yojson (x : create_alias_request) =
       ("AliasName", Some (alias_name_type_to_yojson x.alias_name));
     ]
 
-let connect_custom_key_store_response_to_yojson = unit_to_yojson
-
 let connect_custom_key_store_request_to_yojson (x : connect_custom_key_store_request) =
   assoc_to_yojson
     [ ("CustomKeyStoreId", Some (custom_key_store_id_type_to_yojson x.custom_key_store_id)) ]
-
-let cancel_key_deletion_response_to_yojson (x : cancel_key_deletion_response) =
-  assoc_to_yojson [ ("KeyId", option_to_yojson key_id_type_to_yojson x.key_id) ]
 
 let cancel_key_deletion_request_to_yojson (x : cancel_key_deletion_request) =
   assoc_to_yojson [ ("KeyId", Some (key_id_type_to_yojson x.key_id)) ]

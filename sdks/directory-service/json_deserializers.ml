@@ -9,11 +9,6 @@ let verify_trust_result_of_yojson tree path =
   ({ trust_id = option_of_yojson (value_for_key trust_id_of_yojson "TrustId") _list path }
     : verify_trust_result)
 
-let verify_trust_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ trust_id = value_for_key_or ~default:"" trust_id_of_yojson "TrustId" _list path }
-    : verify_trust_request)
-
 let exception_message_of_yojson = string_of_yojson
 let request_id_of_yojson = string_of_yojson
 
@@ -57,7 +52,6 @@ let client_exception_of_yojson tree path =
    }
     : client_exception)
 
-let user_password_of_yojson = string_of_yojson
 let user_name_of_yojson = string_of_yojson
 
 let user_does_not_exist_exception_of_yojson tree path =
@@ -92,16 +86,6 @@ let update_value_of_yojson tree path =
    }
     : update_value)
 
-let update_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "SIZE" -> SIZE
-    | `String "NETWORK" -> NETWORK
-    | `String "OS" -> OS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "UpdateType")
-     : update_type)
-    : update_type)
-
 let update_trust_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -118,15 +102,6 @@ let selective_auth_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "SelectiveAuth")
      : selective_auth)
     : selective_auth)
-
-let update_trust_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     selective_auth =
-       option_of_yojson (value_for_key selective_auth_of_yojson "SelectiveAuth") _list path;
-     trust_id = value_for_key_or ~default:"" trust_id_of_yojson "TrustId" _list path;
-   }
-    : update_trust_request)
 
 let update_status_reason_of_yojson = string_of_yojson
 
@@ -151,27 +126,6 @@ let update_settings_result_of_yojson tree path =
 
 let directory_configuration_setting_name_of_yojson = string_of_yojson
 let directory_configuration_setting_value_of_yojson = string_of_yojson
-
-let setting_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     value =
-       value_for_key_or ~default:"" directory_configuration_setting_value_of_yojson "Value" _list
-         path;
-     name =
-       value_for_key_or ~default:"" directory_configuration_setting_name_of_yojson "Name" _list path;
-   }
-    : setting)
-
-let settings_of_yojson tree path = list_of_yojson setting_of_yojson tree path
-
-let update_settings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     settings = value_for_key_or ~default:[] settings_of_yojson "Settings" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : update_settings_request)
 
 let unsupported_settings_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -204,8 +158,6 @@ let directory_does_not_exist_exception_of_yojson tree path =
      message = option_of_yojson (value_for_key exception_message_of_yojson "Message") _list path;
    }
     : directory_does_not_exist_exception)
-
-let update_security_group_for_directory_controllers_of_yojson = bool_of_yojson
 
 let update_radius_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -256,44 +208,11 @@ let radius_settings_of_yojson tree path =
    }
     : radius_settings)
 
-let update_radius_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     radius_settings =
-       value_for_key_or
-         ~default:
-           ({
-              use_same_username = Some false;
-              display_label = None;
-              authentication_protocol = None;
-              shared_secret = None;
-              radius_retries = Some 0;
-              radius_timeout = None;
-              radius_port = None;
-              radius_servers_ipv6 = None;
-              radius_servers = None;
-            }
-             : radius_settings)
-         radius_settings_of_yojson "RadiusSettings" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : update_radius_request)
-
 let update_number_of_domain_controllers_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let desired_number_of_domain_controllers_of_yojson = int_of_yojson
-
-let update_number_of_domain_controllers_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     desired_number =
-       value_for_key_or ~default:0 desired_number_of_domain_controllers_of_yojson "DesiredNumber"
-         _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : update_number_of_domain_controllers_request)
 
 let domain_controller_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -338,45 +257,12 @@ let update_hybrid_ad_result_of_yojson tree path =
    }
     : update_hybrid_ad_result)
 
-let secret_arn_of_yojson = string_of_yojson
-
-let hybrid_administrator_account_update_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ secret_arn = value_for_key_or ~default:"" secret_arn_of_yojson "SecretArn" _list path }
-    : hybrid_administrator_account_update)
-
 let ip_addr_of_yojson = string_of_yojson
 let customer_dns_ips_of_yojson tree path = list_of_yojson ip_addr_of_yojson tree path
 let assessment_instance_id_of_yojson = string_of_yojson
 
 let assessment_instance_ids_of_yojson tree path =
   list_of_yojson assessment_instance_id_of_yojson tree path
-
-let hybrid_customer_instances_settings_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     instance_ids =
-       value_for_key_or ~default:[] assessment_instance_ids_of_yojson "InstanceIds" _list path;
-     customer_dns_ips =
-       value_for_key_or ~default:[] customer_dns_ips_of_yojson "CustomerDnsIps" _list path;
-   }
-    : hybrid_customer_instances_settings)
-
-let update_hybrid_ad_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     self_managed_instances_settings =
-       option_of_yojson
-         (value_for_key hybrid_customer_instances_settings_of_yojson "SelfManagedInstancesSettings")
-         _list path;
-     hybrid_administrator_account_update =
-       option_of_yojson
-         (value_for_key hybrid_administrator_account_update_of_yojson
-            "HybridAdministratorAccountUpdate")
-         _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : update_hybrid_ad_request)
 
 let ad_assessment_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -399,14 +285,6 @@ let directory_size_of_yojson (tree : t) path =
      : directory_size)
     : directory_size)
 
-let directory_size_update_settings_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     directory_size =
-       option_of_yojson (value_for_key directory_size_of_yojson "DirectorySize") _list path;
-   }
-    : directory_size_update_settings)
-
 let network_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "IPv6" -> IPV6_ONLY
@@ -419,42 +297,6 @@ let network_type_of_yojson (tree : t) path =
 
 let ipv6_addr_of_yojson = string_of_yojson
 let dns_ipv6_addrs_of_yojson tree path = list_of_yojson ipv6_addr_of_yojson tree path
-
-let network_update_settings_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     customer_dns_ips_v6 =
-       option_of_yojson (value_for_key dns_ipv6_addrs_of_yojson "CustomerDnsIpsV6") _list path;
-     network_type = option_of_yojson (value_for_key network_type_of_yojson "NetworkType") _list path;
-   }
-    : network_update_settings)
-
-let create_snapshot_before_update_of_yojson = bool_of_yojson
-
-let update_directory_setup_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     create_snapshot_before_update =
-       option_of_yojson
-         (value_for_key create_snapshot_before_update_of_yojson "CreateSnapshotBeforeUpdate")
-         _list path;
-     network_update_settings =
-       option_of_yojson
-         (value_for_key network_update_settings_of_yojson "NetworkUpdateSettings")
-         _list path;
-     directory_size_update_settings =
-       option_of_yojson
-         (value_for_key directory_size_update_settings_of_yojson "DirectorySizeUpdateSettings")
-         _list path;
-     os_update_settings =
-       option_of_yojson (value_for_key os_update_settings_of_yojson "OSUpdateSettings") _list path;
-     update_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : update_type)
-         update_type_of_yojson "UpdateType" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : update_directory_setup_request)
 
 let snapshot_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -486,40 +328,7 @@ let update_conditional_forwarder_result_of_yojson tree path =
 
 let remote_domain_name_of_yojson = string_of_yojson
 let dns_ip_addrs_of_yojson tree path = list_of_yojson ip_addr_of_yojson tree path
-
-let update_conditional_forwarder_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     dns_ipv6_addrs =
-       option_of_yojson (value_for_key dns_ipv6_addrs_of_yojson "DnsIpv6Addrs") _list path;
-     dns_ip_addrs = option_of_yojson (value_for_key dns_ip_addrs_of_yojson "DnsIpAddrs") _list path;
-     remote_domain_name =
-       value_for_key_or ~default:"" remote_domain_name_of_yojson "RemoteDomainName" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : update_conditional_forwarder_request)
-
 let update_activities_of_yojson tree path = list_of_yojson update_info_entry_of_yojson tree path
-let target_id_of_yojson = string_of_yojson
-
-let target_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "ACCOUNT" -> ACCOUNT
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "TargetType")
-     : target_type)
-    : target_type)
-
-let unshare_target_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : target_type)
-         target_type_of_yojson "Type" _list path;
-     id = value_for_key_or ~default:"" target_id_of_yojson "Id" _list path;
-   }
-    : unshare_target)
 
 let unshare_directory_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -528,17 +337,6 @@ let unshare_directory_result_of_yojson tree path =
        option_of_yojson (value_for_key directory_id_of_yojson "SharedDirectoryId") _list path;
    }
     : unshare_directory_result)
-
-let unshare_directory_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     unshare_target =
-       value_for_key_or
-         ~default:({ type_ = (Unknown_value "" : target_type); id = "" } : unshare_target)
-         unshare_target_of_yojson "UnshareTarget" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : unshare_directory_request)
 
 let invalid_target_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -626,8 +424,6 @@ let trust_of_yojson tree path =
     : trust)
 
 let trusts_of_yojson tree path = list_of_yojson trust_of_yojson tree path
-let trust_password_of_yojson = string_of_yojson
-let trust_ids_of_yojson tree path = list_of_yojson trust_id_of_yojson tree path
 
 let topic_status_of_yojson (tree : t) path =
   ((match tree with
@@ -641,7 +437,6 @@ let topic_status_of_yojson (tree : t) path =
     : topic_status)
 
 let topic_name_of_yojson = string_of_yojson
-let topic_names_of_yojson tree path = list_of_yojson topic_name_of_yojson tree path
 let topic_arn_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
 let tag_value_of_yojson = string_of_yojson
@@ -664,7 +459,6 @@ let tag_limit_exceeded_exception_of_yojson tree path =
    }
     : tag_limit_exceeded_exception)
 
-let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
 let subscription_created_date_time_of_yojson = timestamp_epoch_seconds_of_yojson
 let subnet_id_of_yojson = string_of_yojson
 let subnet_ids_of_yojson tree path = list_of_yojson subnet_id_of_yojson tree path
@@ -679,21 +473,7 @@ let start_schema_extension_result_of_yojson tree path =
    }
     : start_schema_extension_result)
 
-let create_snapshot_before_schema_extension_of_yojson = bool_of_yojson
-let ldif_content_of_yojson = string_of_yojson
 let description_of_yojson = string_of_yojson
-
-let start_schema_extension_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     description = value_for_key_or ~default:"" description_of_yojson "Description" _list path;
-     ldif_content = value_for_key_or ~default:"" ldif_content_of_yojson "LdifContent" _list path;
-     create_snapshot_before_schema_extension =
-       value_for_key_or ~default:false create_snapshot_before_schema_extension_of_yojson
-         "CreateSnapshotBeforeSchemaExtension" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : start_schema_extension_request)
 
 let start_ad_assessment_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -715,35 +495,6 @@ let directory_vpc_settings_of_yojson tree path =
 
 let security_group_id_of_yojson = string_of_yojson
 let security_group_ids_of_yojson tree path = list_of_yojson security_group_id_of_yojson tree path
-
-let assessment_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     security_group_ids =
-       option_of_yojson (value_for_key security_group_ids_of_yojson "SecurityGroupIds") _list path;
-     instance_ids =
-       value_for_key_or ~default:[] assessment_instance_ids_of_yojson "InstanceIds" _list path;
-     vpc_settings =
-       value_for_key_or
-         ~default:({ subnet_ids = []; vpc_id = "" } : directory_vpc_settings)
-         directory_vpc_settings_of_yojson "VpcSettings" _list path;
-     dns_name = value_for_key_or ~default:"" directory_name_of_yojson "DnsName" _list path;
-     customer_dns_ips =
-       value_for_key_or ~default:[] customer_dns_ips_of_yojson "CustomerDnsIps" _list path;
-   }
-    : assessment_configuration)
-
-let start_ad_assessment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     directory_id = option_of_yojson (value_for_key directory_id_of_yojson "DirectoryId") _list path;
-     assessment_configuration =
-       option_of_yojson
-         (value_for_key assessment_configuration_of_yojson "AssessmentConfiguration")
-         _list path;
-   }
-    : start_ad_assessment_request)
-
 let stage_reason_of_yojson = string_of_yojson
 let sso_enabled_of_yojson = bool_of_yojson
 let snapshot_id_of_yojson = string_of_yojson
@@ -799,7 +550,6 @@ let snapshot_limits_of_yojson tree path =
    }
     : snapshot_limits)
 
-let snapshot_ids_of_yojson tree path = list_of_yojson snapshot_id_of_yojson tree path
 let customer_id_of_yojson = string_of_yojson
 
 let share_method_of_yojson (tree : t) path =
@@ -854,17 +604,6 @@ let shared_directory_of_yojson tree path =
 
 let shared_directories_of_yojson tree path = list_of_yojson shared_directory_of_yojson tree path
 
-let share_target_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : target_type)
-         target_type_of_yojson "Type" _list path;
-     id = value_for_key_or ~default:"" target_id_of_yojson "Id" _list path;
-   }
-    : share_target)
-
 let share_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -880,22 +619,6 @@ let share_directory_result_of_yojson tree path =
        option_of_yojson (value_for_key directory_id_of_yojson "SharedDirectoryId") _list path;
    }
     : share_directory_result)
-
-let share_directory_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     share_method =
-       value_for_key_or
-         ~default:(Unknown_value "" : share_method)
-         share_method_of_yojson "ShareMethod" _list path;
-     share_target =
-       value_for_key_or
-         ~default:({ type_ = (Unknown_value "" : target_type); id = "" } : share_target)
-         share_target_of_yojson "ShareTarget" _list path;
-     share_notes = option_of_yojson (value_for_key notes_of_yojson "ShareNotes") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : share_directory_request)
 
 let organizations_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1047,27 +770,9 @@ let restore_from_snapshot_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let restore_from_snapshot_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ snapshot_id = value_for_key_or ~default:"" snapshot_id_of_yojson "SnapshotId" _list path }
-    : restore_from_snapshot_request)
-
-let resource_id_of_yojson = string_of_yojson
-
 let reset_user_password_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let customer_user_name_of_yojson = string_of_yojson
-
-let reset_user_password_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_password = value_for_key_or ~default:"" user_password_of_yojson "NewPassword" _list path;
-     user_name = value_for_key_or ~default:"" customer_user_name_of_yojson "UserName" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : reset_user_password_request)
 
 let invalid_password_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1089,42 +794,16 @@ let remove_tags_from_resource_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let remove_tags_from_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "TagKeys" _list path;
-     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
-   }
-    : remove_tags_from_resource_request)
-
 let remove_region_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let remove_region_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path }
-    : remove_region_request)
 
 let remove_ip_routes_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let cidr_ip_of_yojson = string_of_yojson
-let cidr_ips_of_yojson tree path = list_of_yojson cidr_ip_of_yojson tree path
 let cidr_ipv6_of_yojson = string_of_yojson
-let cidr_ipv6s_of_yojson tree path = list_of_yojson cidr_ipv6_of_yojson tree path
-
-let remove_ip_routes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cidr_ipv6s = option_of_yojson (value_for_key cidr_ipv6s_of_yojson "CidrIpv6s") _list path;
-     cidr_ips = option_of_yojson (value_for_key cidr_ips_of_yojson "CidrIps") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : remove_ip_routes_request)
-
-let remote_domain_names_of_yojson tree path = list_of_yojson remote_domain_name_of_yojson tree path
 
 let reject_shared_directory_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1134,25 +813,9 @@ let reject_shared_directory_result_of_yojson tree path =
    }
     : reject_shared_directory_result)
 
-let reject_shared_directory_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     shared_directory_id =
-       value_for_key_or ~default:"" directory_id_of_yojson "SharedDirectoryId" _list path;
-   }
-    : reject_shared_directory_request)
-
 let register_event_topic_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let register_event_topic_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     topic_name = value_for_key_or ~default:"" topic_name_of_yojson "TopicName" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : register_event_topic_request)
 
 let certificate_id_of_yojson = string_of_yojson
 
@@ -1163,8 +826,6 @@ let register_certificate_result_of_yojson tree path =
        option_of_yojson (value_for_key certificate_id_of_yojson "CertificateId") _list path;
    }
     : register_certificate_result)
-
-let certificate_data_of_yojson = string_of_yojson
 
 let certificate_type_of_yojson (tree : t) path =
   ((match tree with
@@ -1181,20 +842,6 @@ let client_cert_auth_settings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ ocsp_url = option_of_yojson (value_for_key ocsp_url_of_yojson "OCSPUrl") _list path }
     : client_cert_auth_settings)
-
-let register_certificate_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_cert_auth_settings =
-       option_of_yojson
-         (value_for_key client_cert_auth_settings_of_yojson "ClientCertAuthSettings")
-         _list path;
-     type_ = option_of_yojson (value_for_key certificate_type_of_yojson "Type") _list path;
-     certificate_data =
-       value_for_key_or ~default:"" certificate_data_of_yojson "CertificateData" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : register_certificate_request)
 
 let invalid_certificate_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1309,8 +956,6 @@ let radius_status_of_yojson (tree : t) path =
     : radius_status)
 
 let pca_connector_arn_of_yojson = string_of_yojson
-let password_of_yojson = string_of_yojson
-let page_limit_of_yojson = int_of_yojson
 let availability_zone_of_yojson = string_of_yojson
 let availability_zones_of_yojson tree path = list_of_yojson availability_zone_of_yojson tree path
 
@@ -1346,8 +991,6 @@ let owner_directory_description_of_yojson tree path =
    }
     : owner_directory_description)
 
-let organizational_unit_d_n_of_yojson = string_of_yojson
-
 let no_available_certificate_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1382,15 +1025,6 @@ let list_tags_for_resource_result_of_yojson tree path =
    }
     : list_tags_for_resource_result)
 
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
-   }
-    : list_tags_for_resource_request)
-
 let invalid_next_token_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1410,15 +1044,6 @@ let list_schema_extensions_result_of_yojson tree path =
    }
     : list_schema_extensions_result)
 
-let list_schema_extensions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : list_schema_extensions_request)
-
 let list_log_subscriptions_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1427,15 +1052,6 @@ let list_log_subscriptions_result_of_yojson tree path =
        option_of_yojson (value_for_key log_subscriptions_of_yojson "LogSubscriptions") _list path;
    }
     : list_log_subscriptions_result)
-
-let list_log_subscriptions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     directory_id = option_of_yojson (value_for_key directory_id_of_yojson "DirectoryId") _list path;
-   }
-    : list_log_subscriptions_request)
 
 let ip_route_status_msg_of_yojson (tree : t) path =
   ((match tree with
@@ -1482,15 +1098,6 @@ let list_ip_routes_result_of_yojson tree path =
    }
     : list_ip_routes_result)
 
-let list_ip_routes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : list_ip_routes_request)
-
 let certificate_c_n_of_yojson = string_of_yojson
 
 let certificate_state_of_yojson (tree : t) path =
@@ -1535,15 +1142,6 @@ let list_certificates_result_of_yojson tree path =
    }
     : list_certificates_result)
 
-let list_certificates_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key page_limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : list_certificates_request)
-
 let assessment_start_time_of_yojson = timestamp_epoch_seconds_of_yojson
 let last_update_date_time_of_yojson = timestamp_epoch_seconds_of_yojson
 let assessment_status_of_yojson = string_of_yojson
@@ -1580,25 +1178,6 @@ let list_ad_assessments_result_of_yojson tree path =
    }
     : list_ad_assessments_result)
 
-let assessment_limit_of_yojson = int_of_yojson
-
-let list_ad_assessments_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key assessment_limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     directory_id = option_of_yojson (value_for_key directory_id_of_yojson "DirectoryId") _list path;
-   }
-    : list_ad_assessments_request)
-
-let ldaps_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Client" -> CLIENT
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "LDAPSType")
-     : ldaps_type)
-    : ldaps_type)
-
 let ldaps_status_reason_of_yojson = string_of_yojson
 
 let ldaps_status_of_yojson (tree : t) path =
@@ -1627,17 +1206,6 @@ let ldaps_setting_info_of_yojson tree path =
 
 let ldaps_settings_info_of_yojson tree path = list_of_yojson ldaps_setting_info_of_yojson tree path
 let ip_v6_addrs_of_yojson tree path = list_of_yojson ipv6_addr_of_yojson tree path
-
-let ip_route_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     cidr_ipv6 = option_of_yojson (value_for_key cidr_ipv6_of_yojson "CidrIpv6") _list path;
-     cidr_ip = option_of_yojson (value_for_key cidr_ip_of_yojson "CidrIp") _list path;
-   }
-    : ip_route)
-
-let ip_routes_of_yojson tree path = list_of_yojson ip_route_of_yojson tree path
 
 let ip_route_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1681,15 +1249,6 @@ let hybrid_update_value_of_yojson tree path =
        option_of_yojson (value_for_key assessment_instance_ids_of_yojson "InstanceIds") _list path;
    }
     : hybrid_update_value)
-
-let hybrid_update_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "HybridAdministratorAccount" -> HYBRID_ADMINISTRATOR_ACCOUNT
-    | `String "SelfManagedInstances" -> SELF_MANAGED_INSTANCES
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "HybridUpdateType")
-     : hybrid_update_type)
-    : hybrid_update_type)
 
 let hybrid_update_info_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1749,11 +1308,6 @@ let get_snapshot_limits_result_of_yojson tree path =
    }
     : get_snapshot_limits_result)
 
-let get_snapshot_limits_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path }
-    : get_snapshot_limits_request)
-
 let cloud_only_directories_limit_reached_of_yojson = bool_of_yojson
 let connected_directories_limit_reached_of_yojson = bool_of_yojson
 
@@ -1801,10 +1355,6 @@ let get_directory_limits_result_of_yojson tree path =
    }
     : get_directory_limits_result)
 
-let get_directory_limits_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let event_topic_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1831,17 +1381,6 @@ let enable_sso_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let connect_password_of_yojson = string_of_yojson
-
-let enable_sso_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     password = option_of_yojson (value_for_key connect_password_of_yojson "Password") _list path;
-     user_name = option_of_yojson (value_for_key user_name_of_yojson "UserName") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : enable_sso_request)
-
 let authentication_failed_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1854,52 +1393,13 @@ let enable_radius_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let enable_radius_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     radius_settings =
-       value_for_key_or
-         ~default:
-           ({
-              use_same_username = Some false;
-              display_label = None;
-              authentication_protocol = None;
-              shared_secret = None;
-              radius_retries = Some 0;
-              radius_timeout = None;
-              radius_port = None;
-              radius_servers_ipv6 = None;
-              radius_servers = None;
-            }
-             : radius_settings)
-         radius_settings_of_yojson "RadiusSettings" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : enable_radius_request)
-
 let enable_ldaps_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let enable_ldaps_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : ldaps_type)
-         ldaps_type_of_yojson "Type" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : enable_ldaps_request)
-
 let enable_directory_data_access_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let enable_directory_data_access_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path }
-    : enable_directory_data_access_request)
 
 let enable_client_authentication_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1914,29 +1414,9 @@ let client_authentication_type_of_yojson (tree : t) path =
      : client_authentication_type)
     : client_authentication_type)
 
-let enable_client_authentication_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : client_authentication_type)
-         client_authentication_type_of_yojson "Type" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : enable_client_authentication_request)
-
 let enable_ca_enrollment_policy_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let enable_ca_enrollment_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     pca_connector_arn =
-       value_for_key_or ~default:"" pca_connector_arn_of_yojson "PcaConnectorArn" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : enable_ca_enrollment_policy_request)
 
 let enable_already_in_progress_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1995,78 +1475,29 @@ let domain_controller_of_yojson tree path =
 
 let domain_controllers_of_yojson tree path = list_of_yojson domain_controller_of_yojson tree path
 
-let domain_controller_ids_of_yojson tree path =
-  list_of_yojson domain_controller_id_of_yojson tree path
-
 let disable_sso_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let disable_sso_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     password = option_of_yojson (value_for_key connect_password_of_yojson "Password") _list path;
-     user_name = option_of_yojson (value_for_key user_name_of_yojson "UserName") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : disable_sso_request)
 
 let disable_radius_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let disable_radius_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path }
-    : disable_radius_request)
-
 let disable_ldaps_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let disable_ldaps_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : ldaps_type)
-         ldaps_type_of_yojson "Type" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : disable_ldaps_request)
 
 let disable_directory_data_access_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let disable_directory_data_access_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path }
-    : disable_directory_data_access_request)
-
 let disable_client_authentication_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let disable_client_authentication_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : client_authentication_type)
-         client_authentication_type_of_yojson "Type" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : disable_client_authentication_request)
-
 let disable_ca_enrollment_policy_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let disable_ca_enrollment_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path }
-    : disable_ca_enrollment_policy_request)
 
 let disable_already_in_progress_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2098,19 +1529,6 @@ let describe_update_directory_result_of_yojson tree path =
    }
     : describe_update_directory_result)
 
-let describe_update_directory_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     region_name = option_of_yojson (value_for_key region_name_of_yojson "RegionName") _list path;
-     update_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : update_type)
-         update_type_of_yojson "UpdateType" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : describe_update_directory_request)
-
 let describe_trusts_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2119,16 +1537,6 @@ let describe_trusts_result_of_yojson tree path =
    }
     : describe_trusts_result)
 
-let describe_trusts_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     trust_ids = option_of_yojson (value_for_key trust_ids_of_yojson "TrustIds") _list path;
-     directory_id = option_of_yojson (value_for_key directory_id_of_yojson "DirectoryId") _list path;
-   }
-    : describe_trusts_request)
-
 let describe_snapshots_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2136,16 +1544,6 @@ let describe_snapshots_result_of_yojson tree path =
      snapshots = option_of_yojson (value_for_key snapshots_of_yojson "Snapshots") _list path;
    }
     : describe_snapshots_result)
-
-let describe_snapshots_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     snapshot_ids = option_of_yojson (value_for_key snapshot_ids_of_yojson "SnapshotIds") _list path;
-     directory_id = option_of_yojson (value_for_key directory_id_of_yojson "DirectoryId") _list path;
-   }
-    : describe_snapshots_request)
 
 let describe_shared_directories_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2156,20 +1554,6 @@ let describe_shared_directories_result_of_yojson tree path =
    }
     : describe_shared_directories_result)
 
-let directory_ids_of_yojson tree path = list_of_yojson directory_id_of_yojson tree path
-
-let describe_shared_directories_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     shared_directory_ids =
-       option_of_yojson (value_for_key directory_ids_of_yojson "SharedDirectoryIds") _list path;
-     owner_directory_id =
-       value_for_key_or ~default:"" directory_id_of_yojson "OwnerDirectoryId" _list path;
-   }
-    : describe_shared_directories_request)
-
 let describe_settings_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2179,16 +1563,6 @@ let describe_settings_result_of_yojson tree path =
      directory_id = option_of_yojson (value_for_key directory_id_of_yojson "DirectoryId") _list path;
    }
     : describe_settings_result)
-
-let describe_settings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     status =
-       option_of_yojson (value_for_key directory_configuration_status_of_yojson "Status") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : describe_settings_request)
 
 let describe_regions_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2201,15 +1575,6 @@ let describe_regions_result_of_yojson tree path =
    }
     : describe_regions_result)
 
-let describe_regions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     region_name = option_of_yojson (value_for_key region_name_of_yojson "RegionName") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : describe_regions_request)
-
 let describe_ldaps_settings_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2218,16 +1583,6 @@ let describe_ldaps_settings_result_of_yojson tree path =
        option_of_yojson (value_for_key ldaps_settings_info_of_yojson "LDAPSSettingsInfo") _list path;
    }
     : describe_ldaps_settings_result)
-
-let describe_ldaps_settings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key page_limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     type_ = option_of_yojson (value_for_key ldaps_type_of_yojson "Type") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : describe_ldaps_settings_request)
 
 let describe_hybrid_ad_update_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2240,30 +1595,12 @@ let describe_hybrid_ad_update_result_of_yojson tree path =
    }
     : describe_hybrid_ad_update_result)
 
-let describe_hybrid_ad_update_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     update_type =
-       option_of_yojson (value_for_key hybrid_update_type_of_yojson "UpdateType") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : describe_hybrid_ad_update_request)
-
 let describe_event_topics_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      event_topics = option_of_yojson (value_for_key event_topics_of_yojson "EventTopics") _list path;
    }
     : describe_event_topics_result)
-
-let describe_event_topics_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     topic_names = option_of_yojson (value_for_key topic_names_of_yojson "TopicNames") _list path;
-     directory_id = option_of_yojson (value_for_key directory_id_of_yojson "DirectoryId") _list path;
-   }
-    : describe_event_topics_request)
 
 let describe_domain_controllers_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2273,19 +1610,6 @@ let describe_domain_controllers_result_of_yojson tree path =
        option_of_yojson (value_for_key domain_controllers_of_yojson "DomainControllers") _list path;
    }
     : describe_domain_controllers_result)
-
-let describe_domain_controllers_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     domain_controller_ids =
-       option_of_yojson
-         (value_for_key domain_controller_ids_of_yojson "DomainControllerIds")
-         _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : describe_domain_controllers_request)
 
 let data_access_status_of_yojson (tree : t) path =
   ((match tree with
@@ -2306,11 +1630,6 @@ let describe_directory_data_access_result_of_yojson tree path =
        option_of_yojson (value_for_key data_access_status_of_yojson "DataAccessStatus") _list path;
    }
     : describe_directory_data_access_result)
-
-let describe_directory_data_access_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path }
-    : describe_directory_data_access_request)
 
 let directory_edition_of_yojson (tree : t) path =
   ((match tree with
@@ -2415,16 +1734,6 @@ let describe_directories_result_of_yojson tree path =
    }
     : describe_directories_result)
 
-let describe_directories_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     directory_ids =
-       option_of_yojson (value_for_key directory_ids_of_yojson "DirectoryIds") _list path;
-   }
-    : describe_directories_request)
-
 let conditional_forwarder_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2450,15 +1759,6 @@ let describe_conditional_forwarders_result_of_yojson tree path =
          _list path;
    }
     : describe_conditional_forwarders_result)
-
-let describe_conditional_forwarders_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     remote_domain_names =
-       option_of_yojson (value_for_key remote_domain_names_of_yojson "RemoteDomainNames") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : describe_conditional_forwarders_request)
 
 let client_authentication_status_of_yojson (tree : t) path =
   ((match tree with
@@ -2496,16 +1796,6 @@ let describe_client_authentication_settings_result_of_yojson tree path =
          _list path;
    }
     : describe_client_authentication_settings_result)
-
-let describe_client_authentication_settings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key page_limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     type_ = option_of_yojson (value_for_key client_authentication_type_of_yojson "Type") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : describe_client_authentication_settings_request)
 
 let certificate_does_not_exist_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2549,15 +1839,6 @@ let describe_certificate_result_of_yojson tree path =
   ({ certificate = option_of_yojson (value_for_key certificate_of_yojson "Certificate") _list path }
     : describe_certificate_result)
 
-let describe_certificate_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     certificate_id =
-       value_for_key_or ~default:"" certificate_id_of_yojson "CertificateId" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : describe_certificate_request)
-
 let ca_enrollment_policy_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "Impaired" -> IMPAIRED
@@ -2594,11 +1875,6 @@ let describe_ca_enrollment_policy_result_of_yojson tree path =
      directory_id = option_of_yojson (value_for_key directory_id_of_yojson "DirectoryId") _list path;
    }
     : describe_ca_enrollment_policy_result)
-
-let describe_ca_enrollment_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path }
-    : describe_ca_enrollment_policy_request)
 
 let assessment_status_code_of_yojson = string_of_yojson
 let assessment_status_reason_of_yojson = string_of_yojson
@@ -2698,24 +1974,9 @@ let describe_ad_assessment_result_of_yojson tree path =
    }
     : describe_ad_assessment_result)
 
-let describe_ad_assessment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     assessment_id = value_for_key_or ~default:"" assessment_id_of_yojson "AssessmentId" _list path;
-   }
-    : describe_ad_assessment_request)
-
 let deregister_event_topic_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let deregister_event_topic_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     topic_name = value_for_key_or ~default:"" topic_name_of_yojson "TopicName" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : deregister_event_topic_request)
 
 let certificate_in_use_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2729,52 +1990,19 @@ let deregister_certificate_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let deregister_certificate_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     certificate_id =
-       value_for_key_or ~default:"" certificate_id_of_yojson "CertificateId" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : deregister_certificate_request)
-
 let delete_trust_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ trust_id = option_of_yojson (value_for_key trust_id_of_yojson "TrustId") _list path }
     : delete_trust_result)
-
-let delete_associated_conditional_forwarder_of_yojson = bool_of_yojson
-
-let delete_trust_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delete_associated_conditional_forwarder =
-       option_of_yojson
-         (value_for_key delete_associated_conditional_forwarder_of_yojson
-            "DeleteAssociatedConditionalForwarder")
-         _list path;
-     trust_id = value_for_key_or ~default:"" trust_id_of_yojson "TrustId" _list path;
-   }
-    : delete_trust_request)
 
 let delete_snapshot_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ snapshot_id = option_of_yojson (value_for_key snapshot_id_of_yojson "SnapshotId") _list path }
     : delete_snapshot_result)
 
-let delete_snapshot_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ snapshot_id = value_for_key_or ~default:"" snapshot_id_of_yojson "SnapshotId" _list path }
-    : delete_snapshot_request)
-
 let delete_log_subscription_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_log_subscription_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path }
-    : delete_log_subscription_request)
 
 let delete_directory_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2783,23 +2011,9 @@ let delete_directory_result_of_yojson tree path =
    }
     : delete_directory_result)
 
-let delete_directory_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path }
-    : delete_directory_request)
-
 let delete_conditional_forwarder_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_conditional_forwarder_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     remote_domain_name =
-       value_for_key_or ~default:"" remote_domain_name_of_yojson "RemoteDomainName" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : delete_conditional_forwarder_request)
 
 let delete_ad_assessment_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2809,56 +2023,15 @@ let delete_ad_assessment_result_of_yojson tree path =
    }
     : delete_ad_assessment_result)
 
-let delete_ad_assessment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     assessment_id = value_for_key_or ~default:"" assessment_id_of_yojson "AssessmentId" _list path;
-   }
-    : delete_ad_assessment_request)
-
 let create_trust_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ trust_id = option_of_yojson (value_for_key trust_id_of_yojson "TrustId") _list path }
     : create_trust_result)
 
-let create_trust_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     selective_auth =
-       option_of_yojson (value_for_key selective_auth_of_yojson "SelectiveAuth") _list path;
-     conditional_forwarder_ipv6_addrs =
-       option_of_yojson
-         (value_for_key dns_ipv6_addrs_of_yojson "ConditionalForwarderIpv6Addrs")
-         _list path;
-     conditional_forwarder_ip_addrs =
-       option_of_yojson
-         (value_for_key dns_ip_addrs_of_yojson "ConditionalForwarderIpAddrs")
-         _list path;
-     trust_type = option_of_yojson (value_for_key trust_type_of_yojson "TrustType") _list path;
-     trust_direction =
-       value_for_key_or
-         ~default:(Unknown_value "" : trust_direction)
-         trust_direction_of_yojson "TrustDirection" _list path;
-     trust_password =
-       value_for_key_or ~default:"" trust_password_of_yojson "TrustPassword" _list path;
-     remote_domain_name =
-       value_for_key_or ~default:"" remote_domain_name_of_yojson "RemoteDomainName" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : create_trust_request)
-
 let create_snapshot_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ snapshot_id = option_of_yojson (value_for_key snapshot_id_of_yojson "SnapshotId") _list path }
     : create_snapshot_result)
-
-let create_snapshot_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     name = option_of_yojson (value_for_key snapshot_name_of_yojson "Name") _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : create_snapshot_request)
 
 let directory_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2875,36 +2048,9 @@ let create_microsoft_ad_result_of_yojson tree path =
    }
     : create_microsoft_ad_result)
 
-let create_microsoft_ad_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     network_type = option_of_yojson (value_for_key network_type_of_yojson "NetworkType") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     edition = option_of_yojson (value_for_key directory_edition_of_yojson "Edition") _list path;
-     vpc_settings =
-       value_for_key_or
-         ~default:({ subnet_ids = []; vpc_id = "" } : directory_vpc_settings)
-         directory_vpc_settings_of_yojson "VpcSettings" _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     password = value_for_key_or ~default:"" password_of_yojson "Password" _list path;
-     short_name =
-       option_of_yojson (value_for_key directory_short_name_of_yojson "ShortName") _list path;
-     name = value_for_key_or ~default:"" directory_name_of_yojson "Name" _list path;
-   }
-    : create_microsoft_ad_request)
-
 let create_log_subscription_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let create_log_subscription_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     log_group_name =
-       value_for_key_or ~default:"" log_group_name_of_yojson "LogGroupName" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : create_log_subscription_request)
 
 let create_hybrid_ad_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2913,15 +2059,6 @@ let create_hybrid_ad_result_of_yojson tree path =
    }
     : create_hybrid_ad_result)
 
-let create_hybrid_ad_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     assessment_id = value_for_key_or ~default:"" assessment_id_of_yojson "AssessmentId" _list path;
-     secret_arn = value_for_key_or ~default:"" secret_arn_of_yojson "SecretArn" _list path;
-   }
-    : create_hybrid_ad_request)
-
 let create_directory_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2929,40 +2066,9 @@ let create_directory_result_of_yojson tree path =
    }
     : create_directory_result)
 
-let create_directory_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     network_type = option_of_yojson (value_for_key network_type_of_yojson "NetworkType") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     vpc_settings =
-       option_of_yojson (value_for_key directory_vpc_settings_of_yojson "VpcSettings") _list path;
-     size =
-       value_for_key_or
-         ~default:(Unknown_value "" : directory_size)
-         directory_size_of_yojson "Size" _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     password = value_for_key_or ~default:"" password_of_yojson "Password" _list path;
-     short_name =
-       option_of_yojson (value_for_key directory_short_name_of_yojson "ShortName") _list path;
-     name = value_for_key_or ~default:"" directory_name_of_yojson "Name" _list path;
-   }
-    : create_directory_request)
-
 let create_conditional_forwarder_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let create_conditional_forwarder_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     dns_ipv6_addrs =
-       option_of_yojson (value_for_key dns_ipv6_addrs_of_yojson "DnsIpv6Addrs") _list path;
-     dns_ip_addrs = option_of_yojson (value_for_key dns_ip_addrs_of_yojson "DnsIpAddrs") _list path;
-     remote_domain_name =
-       value_for_key_or ~default:"" remote_domain_name_of_yojson "RemoteDomainName" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : create_conditional_forwarder_request)
 
 let computer_name_of_yojson = string_of_yojson
 let attribute_name_of_yojson = string_of_yojson
@@ -2994,23 +2100,6 @@ let create_computer_result_of_yojson tree path =
   ({ computer = option_of_yojson (value_for_key computer_of_yojson "Computer") _list path }
     : create_computer_result)
 
-let computer_password_of_yojson = string_of_yojson
-
-let create_computer_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     computer_attributes =
-       option_of_yojson (value_for_key attributes_of_yojson "ComputerAttributes") _list path;
-     organizational_unit_distinguished_name =
-       option_of_yojson
-         (value_for_key organizational_unit_d_n_of_yojson "OrganizationalUnitDistinguishedName")
-         _list path;
-     password = value_for_key_or ~default:"" computer_password_of_yojson "Password" _list path;
-     computer_name = value_for_key_or ~default:"" computer_name_of_yojson "ComputerName" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : create_computer_request)
-
 let create_alias_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3019,14 +2108,6 @@ let create_alias_result_of_yojson tree path =
    }
     : create_alias_result)
 
-let create_alias_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     alias = value_for_key_or ~default:"" alias_name_of_yojson "Alias" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : create_alias_request)
-
 let connect_directory_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3034,73 +2115,13 @@ let connect_directory_result_of_yojson tree path =
    }
     : connect_directory_result)
 
-let directory_connect_settings_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     customer_user_name =
-       value_for_key_or ~default:"" user_name_of_yojson "CustomerUserName" _list path;
-     customer_dns_ips_v6 =
-       option_of_yojson (value_for_key dns_ipv6_addrs_of_yojson "CustomerDnsIpsV6") _list path;
-     customer_dns_ips =
-       option_of_yojson (value_for_key dns_ip_addrs_of_yojson "CustomerDnsIps") _list path;
-     subnet_ids = value_for_key_or ~default:[] subnet_ids_of_yojson "SubnetIds" _list path;
-     vpc_id = value_for_key_or ~default:"" vpc_id_of_yojson "VpcId" _list path;
-   }
-    : directory_connect_settings)
-
-let connect_directory_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     network_type = option_of_yojson (value_for_key network_type_of_yojson "NetworkType") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     connect_settings =
-       value_for_key_or
-         ~default:
-           ({
-              customer_user_name = "";
-              customer_dns_ips_v6 = None;
-              customer_dns_ips = None;
-              subnet_ids = [];
-              vpc_id = "";
-            }
-             : directory_connect_settings)
-         directory_connect_settings_of_yojson "ConnectSettings" _list path;
-     size =
-       value_for_key_or
-         ~default:(Unknown_value "" : directory_size)
-         directory_size_of_yojson "Size" _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     password = value_for_key_or ~default:"" connect_password_of_yojson "Password" _list path;
-     short_name =
-       option_of_yojson (value_for_key directory_short_name_of_yojson "ShortName") _list path;
-     name = value_for_key_or ~default:"" directory_name_of_yojson "Name" _list path;
-   }
-    : connect_directory_request)
-
 let cancel_schema_extension_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let cancel_schema_extension_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     schema_extension_id =
-       value_for_key_or ~default:"" schema_extension_id_of_yojson "SchemaExtensionId" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : cancel_schema_extension_request)
-
 let add_tags_to_resource_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let add_tags_to_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tags_of_yojson "Tags" _list path;
-     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
-   }
-    : add_tags_to_resource_request)
 
 let directory_already_in_region_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3114,34 +2135,9 @@ let add_region_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let add_region_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     vpc_settings =
-       value_for_key_or
-         ~default:({ subnet_ids = []; vpc_id = "" } : directory_vpc_settings)
-         directory_vpc_settings_of_yojson "VPCSettings" _list path;
-     region_name = value_for_key_or ~default:"" region_name_of_yojson "RegionName" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : add_region_request)
-
 let add_ip_routes_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let add_ip_routes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     update_security_group_for_directory_controllers =
-       option_of_yojson
-         (value_for_key update_security_group_for_directory_controllers_of_yojson
-            "UpdateSecurityGroupForDirectoryControllers")
-         _list path;
-     ip_routes = value_for_key_or ~default:[] ip_routes_of_yojson "IpRoutes" _list path;
-     directory_id = value_for_key_or ~default:"" directory_id_of_yojson "DirectoryId" _list path;
-   }
-    : add_ip_routes_request)
 
 let accept_shared_directory_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3150,11 +2146,3 @@ let accept_shared_directory_result_of_yojson tree path =
        option_of_yojson (value_for_key shared_directory_of_yojson "SharedDirectory") _list path;
    }
     : accept_shared_directory_result)
-
-let accept_shared_directory_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     shared_directory_id =
-       value_for_key_or ~default:"" directory_id_of_yojson "SharedDirectoryId" _list path;
-   }
-    : accept_shared_directory_request)

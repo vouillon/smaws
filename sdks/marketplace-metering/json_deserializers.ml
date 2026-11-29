@@ -2,7 +2,6 @@ open Smaws_Lib.Json.DeserializeHelpers
 open Types
 
 let error_message_of_yojson = string_of_yojson
-let version_integer_of_yojson = int_of_yojson
 
 let usage_record_result_status_of_yojson (tree : t) path =
   ((match tree with
@@ -117,14 +116,6 @@ let resolve_customer_result_of_yojson tree path =
 
 let non_empty_string_of_yojson = string_of_yojson
 
-let resolve_customer_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     registration_token =
-       value_for_key_or ~default:"" non_empty_string_of_yojson "RegistrationToken" _list path;
-   }
-    : resolve_customer_request)
-
 let invalid_token_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -153,18 +144,6 @@ let register_usage_result_of_yojson tree path =
        option_of_yojson (value_for_key timestamp_of_yojson "PublicKeyRotationTimestamp") _list path;
    }
     : register_usage_result)
-
-let nonce_of_yojson = string_of_yojson
-
-let register_usage_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     nonce = option_of_yojson (value_for_key nonce_of_yojson "Nonce") _list path;
-     public_key_version =
-       value_for_key_or ~default:0 version_integer_of_yojson "PublicKeyVersion" _list path;
-     product_code = value_for_key_or ~default:"" product_code_of_yojson "ProductCode" _list path;
-   }
-    : register_usage_request)
 
 let platform_not_supported_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -198,28 +177,6 @@ let meter_usage_result_of_yojson tree path =
        option_of_yojson (value_for_key string__of_yojson "MeteringRecordId") _list path;
    }
     : meter_usage_result)
-
-let boolean__of_yojson = bool_of_yojson
-let client_token_of_yojson = string_of_yojson
-
-let meter_usage_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     usage_allocations =
-       option_of_yojson (value_for_key usage_allocations_of_yojson "UsageAllocations") _list path;
-     dry_run = option_of_yojson (value_for_key boolean__of_yojson "DryRun") _list path;
-     usage_quantity =
-       option_of_yojson (value_for_key usage_quantity_of_yojson "UsageQuantity") _list path;
-     usage_dimension =
-       value_for_key_or ~default:"" usage_dimension_of_yojson "UsageDimension" _list path;
-     timestamp =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "Timestamp" _list path;
-     product_code = value_for_key_or ~default:"" product_code_of_yojson "ProductCode" _list path;
-   }
-    : meter_usage_request)
 
 let invalid_usage_dimension_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -270,12 +227,3 @@ let batch_meter_usage_result_of_yojson tree path =
        option_of_yojson (value_for_key usage_record_result_list_of_yojson "Results") _list path;
    }
     : batch_meter_usage_result)
-
-let batch_meter_usage_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     product_code = option_of_yojson (value_for_key product_code_of_yojson "ProductCode") _list path;
-     usage_records =
-       value_for_key_or ~default:[] usage_record_list_of_yojson "UsageRecords" _list path;
-   }
-    : batch_meter_usage_request)

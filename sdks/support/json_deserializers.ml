@@ -1,12 +1,9 @@
 open Smaws_Lib.Json.DeserializeHelpers
 open Types
 
-let validated_service_code_of_yojson = string_of_yojson
 let validated_language_availability_of_yojson = string_of_yojson
-let validated_issue_type_string_of_yojson = string_of_yojson
 let validated_date_time_of_yojson = string_of_yojson
 let validated_communication_body_of_yojson = string_of_yojson
-let validated_category_code_of_yojson = string_of_yojson
 let type__of_yojson = string_of_yojson
 let long_of_yojson = long_of_yojson
 
@@ -228,8 +225,6 @@ let service_of_yojson tree path =
     : service)
 
 let service_list_of_yojson tree path = list_of_yojson service_of_yojson tree path
-let service_code2_of_yojson = string_of_yojson
-let service_code_list_of_yojson tree path = list_of_yojson service_code2_of_yojson tree path
 let result__of_yojson = bool_of_yojson
 let case_status_of_yojson = string_of_yojson
 
@@ -244,12 +239,6 @@ let resolve_case_response_of_yojson tree path =
     : resolve_case_response)
 
 let case_id_of_yojson = string_of_yojson
-
-let resolve_case_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ case_id = option_of_yojson (value_for_key case_id_of_yojson "caseId") _list path }
-    : resolve_case_request)
-
 let error_message_of_yojson = string_of_yojson
 
 let internal_server_error_of_yojson tree path =
@@ -273,11 +262,6 @@ let refresh_trusted_advisor_check_response_of_yojson tree path =
          trusted_advisor_check_refresh_status_of_yojson "status" _list path;
    }
     : refresh_trusted_advisor_check_response)
-
-let refresh_trusted_advisor_check_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ check_id = value_for_key_or ~default:"" string__of_yojson "checkId" _list path }
-    : refresh_trusted_advisor_check_request)
 
 let attachment_id_of_yojson = string_of_yojson
 let file_name_of_yojson = string_of_yojson
@@ -318,10 +302,6 @@ let recent_case_communications_of_yojson tree path =
    }
     : recent_case_communications)
 
-let max_results_of_yojson = int_of_yojson
-let issue_type_of_yojson = string_of_yojson
-let include_resolved_cases_of_yojson = bool_of_yojson
-let include_communications_of_yojson = bool_of_yojson
 let expiry_time_of_yojson = string_of_yojson
 let display_id_of_yojson = string_of_yojson
 
@@ -332,11 +312,6 @@ let describe_trusted_advisor_checks_response_of_yojson tree path =
    }
     : describe_trusted_advisor_checks_response)
 
-let describe_trusted_advisor_checks_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ language = value_for_key_or ~default:"" string__of_yojson "language" _list path }
-    : describe_trusted_advisor_checks_request)
-
 let describe_trusted_advisor_check_summaries_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -346,11 +321,6 @@ let describe_trusted_advisor_check_summaries_response_of_yojson tree path =
    }
     : describe_trusted_advisor_check_summaries_response)
 
-let describe_trusted_advisor_check_summaries_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ check_ids = value_for_key_or ~default:[] string_list_of_yojson "checkIds" _list path }
-    : describe_trusted_advisor_check_summaries_request)
-
 let describe_trusted_advisor_check_result_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -358,14 +328,6 @@ let describe_trusted_advisor_check_result_response_of_yojson tree path =
        option_of_yojson (value_for_key trusted_advisor_check_result_of_yojson "result") _list path;
    }
     : describe_trusted_advisor_check_result_response)
-
-let describe_trusted_advisor_check_result_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     language = option_of_yojson (value_for_key string__of_yojson "language") _list path;
-     check_id = value_for_key_or ~default:"" string__of_yojson "checkId" _list path;
-   }
-    : describe_trusted_advisor_check_result_request)
 
 let describe_trusted_advisor_check_refresh_statuses_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -375,11 +337,6 @@ let describe_trusted_advisor_check_refresh_statuses_response_of_yojson tree path
          _list path;
    }
     : describe_trusted_advisor_check_refresh_statuses_response)
-
-let describe_trusted_advisor_check_refresh_statuses_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ check_ids = value_for_key_or ~default:[] string_list_of_yojson "checkIds" _list path }
-    : describe_trusted_advisor_check_refresh_statuses_request)
 
 let describe_supported_languages_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -391,18 +348,6 @@ let describe_supported_languages_response_of_yojson tree path =
    }
     : describe_supported_languages_response)
 
-let describe_supported_languages_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     category_code =
-       value_for_key_or ~default:"" validated_category_code_of_yojson "categoryCode" _list path;
-     service_code =
-       value_for_key_or ~default:"" validated_service_code_of_yojson "serviceCode" _list path;
-     issue_type =
-       value_for_key_or ~default:"" validated_issue_type_string_of_yojson "issueType" _list path;
-   }
-    : describe_supported_languages_request)
-
 let describe_severity_levels_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -411,24 +356,10 @@ let describe_severity_levels_response_of_yojson tree path =
    }
     : describe_severity_levels_response)
 
-let describe_severity_levels_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ language = option_of_yojson (value_for_key language_of_yojson "language") _list path }
-    : describe_severity_levels_request)
-
 let describe_services_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ services = option_of_yojson (value_for_key service_list_of_yojson "services") _list path }
     : describe_services_response)
-
-let describe_services_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     language = option_of_yojson (value_for_key language_of_yojson "language") _list path;
-     service_code_list =
-       option_of_yojson (value_for_key service_code_list_of_yojson "serviceCodeList") _list path;
-   }
-    : describe_services_request)
 
 let date_interval_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -473,16 +404,6 @@ let describe_create_case_options_response_of_yojson tree path =
    }
     : describe_create_case_options_response)
 
-let describe_create_case_options_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     category_code = value_for_key_or ~default:"" category_code_of_yojson "categoryCode" _list path;
-     language = value_for_key_or ~default:"" language_of_yojson "language" _list path;
-     service_code = value_for_key_or ~default:"" service_code2_of_yojson "serviceCode" _list path;
-     issue_type = value_for_key_or ~default:"" issue_type_of_yojson "issueType" _list path;
-   }
-    : describe_create_case_options_request)
-
 let describe_communications_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -491,20 +412,6 @@ let describe_communications_response_of_yojson tree path =
        option_of_yojson (value_for_key communication_list_of_yojson "communications") _list path;
    }
     : describe_communications_response)
-
-let before_time_of_yojson = string_of_yojson
-let after_time_of_yojson = string_of_yojson
-
-let describe_communications_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     after_time = option_of_yojson (value_for_key after_time_of_yojson "afterTime") _list path;
-     before_time = option_of_yojson (value_for_key before_time_of_yojson "beforeTime") _list path;
-     case_id = value_for_key_or ~default:"" case_id_of_yojson "caseId" _list path;
-   }
-    : describe_communications_request)
 
 let cc_email_address_of_yojson = string_of_yojson
 let cc_email_address_list_of_yojson tree path = list_of_yojson cc_email_address_of_yojson tree path
@@ -545,29 +452,6 @@ let describe_cases_response_of_yojson tree path =
    }
     : describe_cases_response)
 
-let case_id_list_of_yojson tree path = list_of_yojson case_id_of_yojson tree path
-
-let describe_cases_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_communications =
-       option_of_yojson
-         (value_for_key include_communications_of_yojson "includeCommunications")
-         _list path;
-     language = option_of_yojson (value_for_key language_of_yojson "language") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     include_resolved_cases =
-       option_of_yojson
-         (value_for_key include_resolved_cases_of_yojson "includeResolvedCases")
-         _list path;
-     before_time = option_of_yojson (value_for_key before_time_of_yojson "beforeTime") _list path;
-     after_time = option_of_yojson (value_for_key after_time_of_yojson "afterTime") _list path;
-     display_id = option_of_yojson (value_for_key display_id_of_yojson "displayId") _list path;
-     case_id_list = option_of_yojson (value_for_key case_id_list_of_yojson "caseIdList") _list path;
-   }
-    : describe_cases_request)
-
 let data_of_yojson = blob_of_yojson
 
 let attachment_of_yojson tree path =
@@ -582,13 +466,6 @@ let describe_attachment_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ attachment = option_of_yojson (value_for_key attachment_of_yojson "attachment") _list path }
     : describe_attachment_response)
-
-let describe_attachment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attachment_id = value_for_key_or ~default:"" attachment_id_of_yojson "attachmentId" _list path;
-   }
-    : describe_attachment_request)
 
 let describe_attachment_limit_exceeded_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -605,31 +482,7 @@ let create_case_response_of_yojson tree path =
   ({ case_id = option_of_yojson (value_for_key case_id_of_yojson "caseId") _list path }
     : create_case_response)
 
-let communication_body_of_yojson = string_of_yojson
 let attachment_set_id_of_yojson = string_of_yojson
-
-let create_case_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attachment_set_id =
-       option_of_yojson (value_for_key attachment_set_id_of_yojson "attachmentSetId") _list path;
-     issue_type = option_of_yojson (value_for_key issue_type_of_yojson "issueType") _list path;
-     language = option_of_yojson (value_for_key language_of_yojson "language") _list path;
-     cc_email_addresses =
-       option_of_yojson
-         (value_for_key cc_email_address_list_of_yojson "ccEmailAddresses")
-         _list path;
-     communication_body =
-       value_for_key_or ~default:"" communication_body_of_yojson "communicationBody" _list path;
-     category_code =
-       option_of_yojson (value_for_key category_code_of_yojson "categoryCode") _list path;
-     severity_code =
-       option_of_yojson (value_for_key severity_code_of_yojson "severityCode") _list path;
-     service_code =
-       option_of_yojson (value_for_key service_code2_of_yojson "serviceCode") _list path;
-     subject = value_for_key_or ~default:"" subject_of_yojson "subject" _list path;
-   }
-    : create_case_request)
 
 let case_creation_limit_exceeded_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -646,8 +499,6 @@ let attachment_set_expired_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
     : attachment_set_expired)
 
-let attachments_of_yojson tree path = list_of_yojson attachment_of_yojson tree path
-
 let attachment_set_size_limit_exceeded_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -663,21 +514,6 @@ let add_communication_to_case_response_of_yojson tree path =
   ({ result_ = Some (value_for_key_or ~default:false result__of_yojson "result" _list path) }
     : add_communication_to_case_response)
 
-let add_communication_to_case_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attachment_set_id =
-       option_of_yojson (value_for_key attachment_set_id_of_yojson "attachmentSetId") _list path;
-     cc_email_addresses =
-       option_of_yojson
-         (value_for_key cc_email_address_list_of_yojson "ccEmailAddresses")
-         _list path;
-     communication_body =
-       value_for_key_or ~default:"" communication_body_of_yojson "communicationBody" _list path;
-     case_id = option_of_yojson (value_for_key case_id_of_yojson "caseId") _list path;
-   }
-    : add_communication_to_case_request)
-
 let add_attachments_to_set_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -686,12 +522,3 @@ let add_attachments_to_set_response_of_yojson tree path =
        option_of_yojson (value_for_key attachment_set_id_of_yojson "attachmentSetId") _list path;
    }
     : add_attachments_to_set_response)
-
-let add_attachments_to_set_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attachments = value_for_key_or ~default:[] attachments_of_yojson "attachments" _list path;
-     attachment_set_id =
-       option_of_yojson (value_for_key attachment_set_id_of_yojson "attachmentSetId") _list path;
-   }
-    : add_attachments_to_set_request)

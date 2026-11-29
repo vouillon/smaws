@@ -142,30 +142,6 @@ let recurrence_settings_of_yojson tree path =
    }
     : recurrence_settings)
 
-let update_rotation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recurrence =
-       value_for_key_or
-         ~default:
-           ({
-              recurrence_multiplier = 0;
-              shift_coverages = None;
-              number_of_on_calls = 0;
-              daily_settings = None;
-              weekly_settings = None;
-              monthly_settings = None;
-            }
-             : recurrence_settings)
-         recurrence_settings_of_yojson "Recurrence" _list path;
-     time_zone_id = option_of_yojson (value_for_key time_zone_id_of_yojson "TimeZoneId") _list path;
-     start_time = option_of_yojson (value_for_key date_time_of_yojson "StartTime") _list path;
-     contact_ids =
-       option_of_yojson (value_for_key rotation_contacts_arn_list_of_yojson "ContactIds") _list path;
-     rotation_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "RotationId" _list path;
-   }
-    : update_rotation_request)
-
 let retry_after_seconds_of_yojson = int_of_yojson
 
 let throttling_exception_of_yojson tree path =
@@ -293,15 +269,6 @@ let plan_of_yojson tree path =
    }
     : plan)
 
-let update_contact_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     plan = option_of_yojson (value_for_key plan_of_yojson "Plan") _list path;
-     display_name = option_of_yojson (value_for_key contact_name_of_yojson "DisplayName") _list path;
-     contact_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactId" _list path;
-   }
-    : update_contact_request)
-
 let update_contact_channel_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
@@ -316,19 +283,6 @@ let contact_channel_address_of_yojson tree path =
        option_of_yojson (value_for_key simple_address_of_yojson "SimpleAddress") _list path;
    }
     : contact_channel_address)
-
-let update_contact_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delivery_address =
-       option_of_yojson
-         (value_for_key contact_channel_address_of_yojson "DeliveryAddress")
-         _list path;
-     name = option_of_yojson (value_for_key channel_name_of_yojson "Name") _list path;
-     contact_channel_id =
-       value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactChannelId" _list path;
-   }
-    : update_contact_channel_request)
 
 let data_encryption_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -350,27 +304,7 @@ let untag_resource_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let amazon_resource_name_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : untag_resource_request)
-
-let time_range_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     end_time = option_of_yojson (value_for_key date_time_of_yojson "EndTime") _list path;
-     start_time = option_of_yojson (value_for_key date_time_of_yojson "StartTime") _list path;
-   }
-    : time_range)
-
 let tag_value_of_yojson = string_of_yojson
 
 let tag_of_yojson tree path =
@@ -387,30 +321,11 @@ let tag_resource_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tags_list_of_yojson "Tags" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : tag_resource_request)
-
 let subject_of_yojson = string_of_yojson
-let stop_reason_of_yojson = string_of_yojson
 
 let stop_engagement_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let stop_engagement_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     reason = option_of_yojson (value_for_key stop_reason_of_yojson "Reason") _list path;
-     engagement_id =
-       value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "EngagementId" _list path;
-   }
-    : stop_engagement_request)
 
 let start_engagement_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -425,25 +340,6 @@ let content_of_yojson = string_of_yojson
 let public_subject_of_yojson = string_of_yojson
 let public_content_of_yojson = string_of_yojson
 let incident_id_of_yojson = string_of_yojson
-let idempotency_token_of_yojson = string_of_yojson
-
-let start_engagement_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     idempotency_token =
-       option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
-     incident_id = option_of_yojson (value_for_key incident_id_of_yojson "IncidentId") _list path;
-     public_content =
-       option_of_yojson (value_for_key public_content_of_yojson "PublicContent") _list path;
-     public_subject =
-       option_of_yojson (value_for_key public_subject_of_yojson "PublicSubject") _list path;
-     content = value_for_key_or ~default:"" content_of_yojson "Content" _list path;
-     subject = value_for_key_or ~default:"" subject_of_yojson "Subject" _list path;
-     sender = value_for_key_or ~default:"" sender_of_yojson "Sender" _list path;
-     contact_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactId" _list path;
-   }
-    : start_engagement_request)
-
 let stage_index_of_yojson = int_of_yojson
 
 let shift_type_of_yojson (tree : t) path =
@@ -468,40 +364,16 @@ let send_activation_code_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let send_activation_code_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     contact_channel_id =
-       value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactChannelId" _list path;
-   }
-    : send_activation_code_request)
-
 let put_contact_policy_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let policy_of_yojson = string_of_yojson
 
-let put_contact_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policy = value_for_key_or ~default:"" policy_of_yojson "Policy" _list path;
-     contact_arn = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactArn" _list path;
-   }
-    : put_contact_policy_request)
-
 let list_tags_for_resource_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path }
     : list_tags_for_resource_result)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : list_tags_for_resource_request)
 
 let rotation_shift_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -534,22 +406,6 @@ let list_rotation_shifts_result_of_yojson tree path =
    }
     : list_rotation_shifts_result)
 
-let max_results_of_yojson = int_of_yojson
-
-let list_rotation_shifts_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "EndTime" _list path;
-     start_time = option_of_yojson (value_for_key date_time_of_yojson "StartTime") _list path;
-     rotation_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "RotationId" _list path;
-   }
-    : list_rotation_shifts_request)
-
 let rotation_name_of_yojson = string_of_yojson
 
 let rotation_of_yojson tree path =
@@ -575,16 +431,6 @@ let list_rotations_result_of_yojson tree path =
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
    }
     : list_rotations_result)
-
-let list_rotations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     rotation_name_prefix =
-       option_of_yojson (value_for_key rotation_name_of_yojson "RotationNamePrefix") _list path;
-   }
-    : list_rotations_request)
 
 let rotation_override_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -619,23 +465,6 @@ let list_rotation_overrides_result_of_yojson tree path =
    }
     : list_rotation_overrides_result)
 
-let list_rotation_overrides_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "EndTime" _list path;
-     start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "StartTime" _list path;
-     rotation_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "RotationId" _list path;
-   }
-    : list_rotation_overrides_request)
-
 let list_preview_rotation_shifts_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -644,58 +473,6 @@ let list_preview_rotation_shifts_result_of_yojson tree path =
        option_of_yojson (value_for_key rotation_shifts_of_yojson "RotationShifts") _list path;
    }
     : list_preview_rotation_shifts_result)
-
-let member_of_yojson = string_of_yojson
-let rotation_preview_member_list_of_yojson tree path = list_of_yojson member_of_yojson tree path
-
-let rotation_override_preview_member_list_of_yojson tree path =
-  list_of_yojson member_of_yojson tree path
-
-let preview_override_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     end_time = option_of_yojson (value_for_key date_time_of_yojson "EndTime") _list path;
-     start_time = option_of_yojson (value_for_key date_time_of_yojson "StartTime") _list path;
-     new_members =
-       option_of_yojson
-         (value_for_key rotation_override_preview_member_list_of_yojson "NewMembers")
-         _list path;
-   }
-    : preview_override)
-
-let override_list_of_yojson tree path = list_of_yojson preview_override_of_yojson tree path
-
-let list_preview_rotation_shifts_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     overrides = option_of_yojson (value_for_key override_list_of_yojson "Overrides") _list path;
-     recurrence =
-       value_for_key_or
-         ~default:
-           ({
-              recurrence_multiplier = 0;
-              shift_coverages = None;
-              number_of_on_calls = 0;
-              daily_settings = None;
-              weekly_settings = None;
-              monthly_settings = None;
-            }
-             : recurrence_settings)
-         recurrence_settings_of_yojson "Recurrence" _list path;
-     time_zone_id = value_for_key_or ~default:"" time_zone_id_of_yojson "TimeZoneId" _list path;
-     members =
-       value_for_key_or ~default:[] rotation_preview_member_list_of_yojson "Members" _list path;
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "EndTime" _list path;
-     start_time = option_of_yojson (value_for_key date_time_of_yojson "StartTime") _list path;
-     rotation_start_time =
-       option_of_yojson (value_for_key date_time_of_yojson "RotationStartTime") _list path;
-   }
-    : list_preview_rotation_shifts_request)
 
 let page_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -722,16 +499,6 @@ let list_pages_by_engagement_result_of_yojson tree path =
    }
     : list_pages_by_engagement_result)
 
-let list_pages_by_engagement_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     engagement_id =
-       value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "EngagementId" _list path;
-   }
-    : list_pages_by_engagement_request)
-
 let list_pages_by_contact_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -739,15 +506,6 @@ let list_pages_by_contact_result_of_yojson tree path =
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
    }
     : list_pages_by_contact_result)
-
-let list_pages_by_contact_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     contact_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactId" _list path;
-   }
-    : list_pages_by_contact_request)
 
 let contact_type_of_yojson (tree : t) path =
   ((match tree with
@@ -781,14 +539,6 @@ let list_page_resolutions_result_of_yojson tree path =
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
    }
     : list_page_resolutions_result)
-
-let list_page_resolutions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     page_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "PageId" _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-   }
-    : list_page_resolutions_request)
 
 let receipt_type_of_yojson (tree : t) path =
   ((match tree with
@@ -831,15 +581,6 @@ let list_page_receipts_result_of_yojson tree path =
    }
     : list_page_receipts_result)
 
-let list_page_receipts_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     page_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "PageId" _list path;
-   }
-    : list_page_receipts_request)
-
 let engagement_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -862,17 +603,6 @@ let list_engagements_result_of_yojson tree path =
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
    }
     : list_engagements_result)
-
-let list_engagements_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     time_range_value =
-       option_of_yojson (value_for_key time_range_of_yojson "TimeRangeValue") _list path;
-     incident_id = option_of_yojson (value_for_key incident_id_of_yojson "IncidentId") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-   }
-    : list_engagements_request)
 
 let contact_alias_of_yojson = string_of_yojson
 
@@ -898,17 +628,6 @@ let list_contacts_result_of_yojson tree path =
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
    }
     : list_contacts_result)
-
-let list_contacts_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     type_ = option_of_yojson (value_for_key contact_type_of_yojson "Type") _list path;
-     alias_prefix =
-       option_of_yojson (value_for_key contact_alias_of_yojson "AliasPrefix") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-   }
-    : list_contacts_request)
 
 let channel_type_of_yojson (tree : t) path =
   ((match tree with
@@ -959,15 +678,6 @@ let list_contact_channels_result_of_yojson tree path =
    }
     : list_contact_channels_result)
 
-let list_contact_channels_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     contact_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactId" _list path;
-   }
-    : list_contact_channels_request)
-
 let get_rotation_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -982,15 +692,6 @@ let get_rotation_override_result_of_yojson tree path =
        option_of_yojson (value_for_key uuid_of_yojson "RotationOverrideId") _list path;
    }
     : get_rotation_override_result)
-
-let get_rotation_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rotation_override_id =
-       value_for_key_or ~default:"" uuid_of_yojson "RotationOverrideId" _list path;
-     rotation_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "RotationId" _list path;
-   }
-    : get_rotation_override_request)
 
 let get_rotation_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1020,11 +721,6 @@ let get_rotation_result_of_yojson tree path =
    }
     : get_rotation_result)
 
-let get_rotation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ rotation_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "RotationId" _list path }
-    : get_rotation_request)
-
 let get_contact_policy_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1033,11 +729,6 @@ let get_contact_policy_result_of_yojson tree path =
        option_of_yojson (value_for_key ssm_contacts_arn_of_yojson "ContactArn") _list path;
    }
     : get_contact_policy_result)
-
-let get_contact_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ contact_arn = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactArn" _list path }
-    : get_contact_policy_request)
 
 let get_contact_channel_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1059,14 +750,6 @@ let get_contact_channel_result_of_yojson tree path =
    }
     : get_contact_channel_result)
 
-let get_contact_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     contact_channel_id =
-       value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactChannelId" _list path;
-   }
-    : get_contact_channel_request)
-
 let get_contact_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1083,11 +766,6 @@ let get_contact_result_of_yojson tree path =
      contact_arn = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactArn" _list path;
    }
     : get_contact_result)
-
-let get_contact_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ contact_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactId" _list path }
-    : get_contact_request)
 
 let describe_page_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1110,11 +788,6 @@ let describe_page_result_of_yojson tree path =
    }
     : describe_page_result)
 
-let describe_page_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ page_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "PageId" _list path }
-    : describe_page_request)
-
 let describe_engagement_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1134,68 +807,25 @@ let describe_engagement_result_of_yojson tree path =
    }
     : describe_engagement_result)
 
-let describe_engagement_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     engagement_id =
-       value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "EngagementId" _list path;
-   }
-    : describe_engagement_request)
-
 let delete_rotation_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_rotation_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rotation_override_id =
-       value_for_key_or ~default:"" uuid_of_yojson "RotationOverrideId" _list path;
-     rotation_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "RotationId" _list path;
-   }
-    : delete_rotation_override_request)
 
 let delete_rotation_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_rotation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ rotation_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "RotationId" _list path }
-    : delete_rotation_request)
-
 let delete_contact_channel_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_contact_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     contact_channel_id =
-       value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactChannelId" _list path;
-   }
-    : delete_contact_channel_request)
 
 let delete_contact_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_contact_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ contact_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactId" _list path }
-    : delete_contact_request)
-
 let deactivate_contact_channel_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let deactivate_contact_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     contact_channel_id =
-       value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactChannelId" _list path;
-   }
-    : deactivate_contact_channel_request)
 
 let create_rotation_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1205,62 +835,12 @@ let create_rotation_override_result_of_yojson tree path =
    }
     : create_rotation_override_result)
 
-let rotation_override_contacts_arn_list_of_yojson tree path =
-  list_of_yojson ssm_contacts_arn_of_yojson tree path
-
-let create_rotation_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     idempotency_token =
-       option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "EndTime" _list path;
-     start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "StartTime" _list path;
-     new_contact_ids =
-       value_for_key_or ~default:[] rotation_override_contacts_arn_list_of_yojson "NewContactIds"
-         _list path;
-     rotation_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "RotationId" _list path;
-   }
-    : create_rotation_override_request)
-
 let create_rotation_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      rotation_arn = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "RotationArn" _list path;
    }
     : create_rotation_result)
-
-let create_rotation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     idempotency_token =
-       option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     recurrence =
-       value_for_key_or
-         ~default:
-           ({
-              recurrence_multiplier = 0;
-              shift_coverages = None;
-              number_of_on_calls = 0;
-              daily_settings = None;
-              weekly_settings = None;
-              monthly_settings = None;
-            }
-             : recurrence_settings)
-         recurrence_settings_of_yojson "Recurrence" _list path;
-     time_zone_id = value_for_key_or ~default:"" time_zone_id_of_yojson "TimeZoneId" _list path;
-     start_time = option_of_yojson (value_for_key date_time_of_yojson "StartTime") _list path;
-     contact_ids =
-       value_for_key_or ~default:[] rotation_contacts_arn_list_of_yojson "ContactIds" _list path;
-     name = value_for_key_or ~default:"" rotation_name_of_yojson "Name" _list path;
-   }
-    : create_rotation_request)
 
 let create_contact_channel_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1270,107 +850,15 @@ let create_contact_channel_result_of_yojson tree path =
    }
     : create_contact_channel_result)
 
-let defer_activation_of_yojson = bool_of_yojson
-
-let create_contact_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     idempotency_token =
-       option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
-     defer_activation =
-       option_of_yojson (value_for_key defer_activation_of_yojson "DeferActivation") _list path;
-     delivery_address =
-       value_for_key_or
-         ~default:({ simple_address = None } : contact_channel_address)
-         contact_channel_address_of_yojson "DeliveryAddress" _list path;
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : channel_type)
-         channel_type_of_yojson "Type" _list path;
-     name = value_for_key_or ~default:"" channel_name_of_yojson "Name" _list path;
-     contact_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactId" _list path;
-   }
-    : create_contact_channel_request)
-
 let create_contact_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ contact_arn = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactArn" _list path }
     : create_contact_result)
 
-let create_contact_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     idempotency_token =
-       option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     plan =
-       value_for_key_or
-         ~default:({ rotation_ids = None; stages = None } : plan)
-         plan_of_yojson "Plan" _list path;
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : contact_type)
-         contact_type_of_yojson "Type" _list path;
-     display_name = option_of_yojson (value_for_key contact_name_of_yojson "DisplayName") _list path;
-     alias = value_for_key_or ~default:"" contact_alias_of_yojson "Alias" _list path;
-   }
-    : create_contact_request)
-
 let activate_contact_channel_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let activation_code_of_yojson = string_of_yojson
-
-let activate_contact_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     activation_code =
-       value_for_key_or ~default:"" activation_code_of_yojson "ActivationCode" _list path;
-     contact_channel_id =
-       value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "ContactChannelId" _list path;
-   }
-    : activate_contact_channel_request)
-
 let accept_page_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let accept_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "READ" -> READ
-    | `String "DELIVERED" -> DELIVERED
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "AcceptType")
-     : accept_type)
-    : accept_type)
-
-let accept_code_of_yojson = string_of_yojson
-
-let accept_code_validation_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "ENFORCE" -> ENFORCE
-    | `String "IGNORE" -> IGNORE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "AcceptCodeValidation")
-     : accept_code_validation)
-    : accept_code_validation)
-
-let accept_page_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     accept_code_validation =
-       option_of_yojson
-         (value_for_key accept_code_validation_of_yojson "AcceptCodeValidation")
-         _list path;
-     accept_code = value_for_key_or ~default:"" accept_code_of_yojson "AcceptCode" _list path;
-     note = option_of_yojson (value_for_key receipt_info_of_yojson "Note") _list path;
-     accept_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : accept_type)
-         accept_type_of_yojson "AcceptType" _list path;
-     contact_channel_id =
-       option_of_yojson (value_for_key ssm_contacts_arn_of_yojson "ContactChannelId") _list path;
-     page_id = value_for_key_or ~default:"" ssm_contacts_arn_of_yojson "PageId" _list path;
-   }
-    : accept_page_request)

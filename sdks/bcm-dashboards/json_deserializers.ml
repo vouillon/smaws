@@ -446,37 +446,6 @@ let schedule_config_of_yojson tree path =
    }
     : schedule_config)
 
-let update_scheduled_report_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     clear_widget_date_range_override =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "clearWidgetDateRangeOverride")
-         _list path;
-     clear_widget_ids =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "clearWidgetIds")
-         _list path;
-     widget_date_range_override =
-       option_of_yojson
-         (value_for_key date_time_range_of_yojson "widgetDateRangeOverride")
-         _list path;
-     widget_ids = option_of_yojson (value_for_key widget_id_list_of_yojson "widgetIds") _list path;
-     schedule_config =
-       option_of_yojson (value_for_key schedule_config_of_yojson "scheduleConfig") _list path;
-     scheduled_report_execution_role_arn =
-       option_of_yojson
-         (value_for_key service_role_arn_of_yojson "scheduledReportExecutionRoleArn")
-         _list path;
-     dashboard_arn =
-       option_of_yojson (value_for_key dashboard_arn_of_yojson "dashboardArn") _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = option_of_yojson (value_for_key scheduled_report_name_of_yojson "name") _list path;
-     arn = value_for_key_or ~default:"" scheduled_report_arn_of_yojson "arn" _list path;
-   }
-    : update_scheduled_report_request)
-
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = value_for_key_or ~default:"" generic_string_of_yojson "message" _list path }
@@ -509,32 +478,11 @@ let update_dashboard_response_of_yojson tree path =
 
 let dashboard_name_of_yojson = string_of_yojson
 
-let update_dashboard_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     widgets = option_of_yojson (value_for_key widget_list_of_yojson "widgets") _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" dashboard_name_of_yojson "name" _list path;
-     arn = value_for_key_or ~default:"" dashboard_arn_of_yojson "arn" _list path;
-   }
-    : update_dashboard_request)
-
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let resource_arn_of_yojson = string_of_yojson
 let resource_tag_key_of_yojson = string_of_yojson
-let resource_tag_key_list_of_yojson tree path = list_of_yojson resource_tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tag_keys =
-       value_for_key_or ~default:[] resource_tag_key_list_of_yojson "resourceTagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -551,15 +499,6 @@ let resource_tag_of_yojson tree path =
     : resource_tag)
 
 let resource_tag_list_of_yojson tree path = list_of_yojson resource_tag_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tags =
-       value_for_key_or ~default:[] resource_tag_list_of_yojson "resourceTags" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : tag_resource_request)
 
 let status_reason_of_yojson (tree : t) path =
   ((match tree with
@@ -638,34 +577,6 @@ let scheduled_report_summary_of_yojson tree path =
 let scheduled_report_summary_list_of_yojson tree path =
   list_of_yojson scheduled_report_summary_of_yojson tree path
 
-let scheduled_report_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     widget_date_range_override =
-       option_of_yojson
-         (value_for_key date_time_range_of_yojson "widgetDateRangeOverride")
-         _list path;
-     widget_ids = option_of_yojson (value_for_key widget_id_list_of_yojson "widgetIds") _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     schedule_config =
-       value_for_key_or
-         ~default:
-           ({
-              state = None;
-              schedule_period = None;
-              schedule_expression_time_zone = None;
-              schedule_expression = None;
-            }
-             : schedule_config)
-         schedule_config_of_yojson "scheduleConfig" _list path;
-     scheduled_report_execution_role_arn =
-       value_for_key_or ~default:"" service_role_arn_of_yojson "scheduledReportExecutionRoleArn"
-         _list path;
-     dashboard_arn = value_for_key_or ~default:"" dashboard_arn_of_yojson "dashboardArn" _list path;
-     name = value_for_key_or ~default:"" scheduled_report_name_of_yojson "name" _list path;
-   }
-    : scheduled_report_input)
-
 let scheduled_report_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -704,7 +615,6 @@ let scheduled_report_of_yojson tree path =
     : scheduled_report)
 
 let next_page_token_of_yojson = string_of_yojson
-let max_results_of_yojson = int_of_yojson
 
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -713,11 +623,6 @@ let list_tags_for_resource_response_of_yojson tree path =
        option_of_yojson (value_for_key resource_tag_list_of_yojson "resourceTags") _list path;
    }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path }
-    : list_tags_for_resource_request)
 
 let list_scheduled_reports_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -728,14 +633,6 @@ let list_scheduled_reports_response_of_yojson tree path =
          path;
    }
     : list_scheduled_reports_response)
-
-let list_scheduled_reports_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
-   }
-    : list_scheduled_reports_request)
 
 let dashboard_type_of_yojson (tree : t) path =
   ((match tree with
@@ -778,14 +675,6 @@ let list_dashboards_response_of_yojson tree path =
    }
     : list_dashboards_response)
 
-let list_dashboards_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-   }
-    : list_dashboards_request)
-
 let get_scheduled_report_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -818,11 +707,6 @@ let get_scheduled_report_response_of_yojson tree path =
    }
     : get_scheduled_report_response)
 
-let get_scheduled_report_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key_or ~default:"" scheduled_report_arn_of_yojson "arn" _list path }
-    : get_scheduled_report_request)
-
 let get_resource_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -831,11 +715,6 @@ let get_resource_policy_response_of_yojson tree path =
      resource_arn = value_for_key_or ~default:"" dashboard_arn_of_yojson "resourceArn" _list path;
    }
     : get_resource_policy_response)
-
-let get_resource_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" dashboard_arn_of_yojson "resourceArn" _list path }
-    : get_resource_policy_request)
 
 let get_dashboard_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -859,11 +738,6 @@ let get_dashboard_response_of_yojson tree path =
    }
     : get_dashboard_response)
 
-let get_dashboard_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key_or ~default:"" dashboard_arn_of_yojson "arn" _list path }
-    : get_dashboard_request)
-
 let execute_scheduled_report_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -877,87 +751,22 @@ let execute_scheduled_report_response_of_yojson tree path =
    }
     : execute_scheduled_report_response)
 
-let client_token_of_yojson = string_of_yojson
-
-let execute_scheduled_report_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     dry_run =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "dryRun")
-         _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     arn = value_for_key_or ~default:"" scheduled_report_arn_of_yojson "arn" _list path;
-   }
-    : execute_scheduled_report_request)
-
 let delete_scheduled_report_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ arn = value_for_key_or ~default:"" scheduled_report_arn_of_yojson "arn" _list path }
     : delete_scheduled_report_response)
-
-let delete_scheduled_report_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key_or ~default:"" scheduled_report_arn_of_yojson "arn" _list path }
-    : delete_scheduled_report_request)
 
 let delete_dashboard_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ arn = value_for_key_or ~default:"" dashboard_arn_of_yojson "arn" _list path }
     : delete_dashboard_response)
 
-let delete_dashboard_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key_or ~default:"" dashboard_arn_of_yojson "arn" _list path }
-    : delete_dashboard_request)
-
 let create_scheduled_report_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ arn = value_for_key_or ~default:"" scheduled_report_arn_of_yojson "arn" _list path }
     : create_scheduled_report_response)
 
-let create_scheduled_report_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     resource_tags =
-       option_of_yojson (value_for_key resource_tag_list_of_yojson "resourceTags") _list path;
-     scheduled_report =
-       value_for_key_or
-         ~default:
-           ({
-              widget_date_range_override = None;
-              widget_ids = None;
-              description = None;
-              schedule_config =
-                ({
-                   state = None;
-                   schedule_period = None;
-                   schedule_expression_time_zone = None;
-                   schedule_expression = None;
-                 }
-                  : schedule_config);
-              scheduled_report_execution_role_arn = "";
-              dashboard_arn = "";
-              name = "";
-            }
-             : scheduled_report_input)
-         scheduled_report_input_of_yojson "scheduledReport" _list path;
-   }
-    : create_scheduled_report_request)
-
 let create_dashboard_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ arn = value_for_key_or ~default:"" dashboard_arn_of_yojson "arn" _list path }
     : create_dashboard_response)
-
-let create_dashboard_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tags =
-       option_of_yojson (value_for_key resource_tag_list_of_yojson "resourceTags") _list path;
-     widgets = value_for_key_or ~default:[] widget_list_of_yojson "widgets" _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" dashboard_name_of_yojson "name" _list path;
-   }
-    : create_dashboard_request)

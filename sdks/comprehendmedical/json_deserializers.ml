@@ -181,11 +181,6 @@ let stop_snomedct_inference_job_response_of_yojson tree path =
   ({ job_id = option_of_yojson (value_for_key job_id_of_yojson "JobId") _list path }
     : stop_snomedct_inference_job_response)
 
-let stop_snomedct_inference_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : stop_snomedct_inference_job_request)
-
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key string__of_yojson "Message") _list path }
@@ -206,40 +201,20 @@ let stop_rx_norm_inference_job_response_of_yojson tree path =
   ({ job_id = option_of_yojson (value_for_key job_id_of_yojson "JobId") _list path }
     : stop_rx_norm_inference_job_response)
 
-let stop_rx_norm_inference_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : stop_rx_norm_inference_job_request)
-
 let stop_phi_detection_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ job_id = option_of_yojson (value_for_key job_id_of_yojson "JobId") _list path }
     : stop_phi_detection_job_response)
-
-let stop_phi_detection_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : stop_phi_detection_job_request)
 
 let stop_icd10cm_inference_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ job_id = option_of_yojson (value_for_key job_id_of_yojson "JobId") _list path }
     : stop_icd10cm_inference_job_response)
 
-let stop_icd10cm_inference_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : stop_icd10cm_inference_job_request)
-
 let stop_entities_detection_v2_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ job_id = option_of_yojson (value_for_key job_id_of_yojson "JobId") _list path }
     : stop_entities_detection_v2_job_response)
-
-let stop_entities_detection_v2_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : stop_entities_detection_v2_job_request)
 
 let start_snomedct_inference_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -267,7 +242,6 @@ let output_data_config_of_yojson tree path =
 
 let iam_role_arn_of_yojson = string_of_yojson
 let job_name_of_yojson = string_of_yojson
-let client_request_token_string_of_yojson = string_of_yojson
 let kms_key_of_yojson = string_of_yojson
 
 let language_code_of_yojson (tree : t) path =
@@ -278,155 +252,25 @@ let language_code_of_yojson (tree : t) path =
      : language_code)
     : language_code)
 
-let start_snomedct_inference_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     language_code =
-       value_for_key_or
-         ~default:(Unknown_value "" : language_code)
-         language_code_of_yojson "LanguageCode" _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
-         _list path;
-     job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn =
-       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : output_data_config)
-         output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : input_data_config)
-         input_data_config_of_yojson "InputDataConfig" _list path;
-   }
-    : start_snomedct_inference_job_request)
-
 let start_rx_norm_inference_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ job_id = option_of_yojson (value_for_key job_id_of_yojson "JobId") _list path }
     : start_rx_norm_inference_job_response)
-
-let start_rx_norm_inference_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     language_code =
-       value_for_key_or
-         ~default:(Unknown_value "" : language_code)
-         language_code_of_yojson "LanguageCode" _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
-         _list path;
-     job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn =
-       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : output_data_config)
-         output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : input_data_config)
-         input_data_config_of_yojson "InputDataConfig" _list path;
-   }
-    : start_rx_norm_inference_job_request)
 
 let start_phi_detection_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ job_id = option_of_yojson (value_for_key job_id_of_yojson "JobId") _list path }
     : start_phi_detection_job_response)
 
-let start_phi_detection_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     language_code =
-       value_for_key_or
-         ~default:(Unknown_value "" : language_code)
-         language_code_of_yojson "LanguageCode" _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
-         _list path;
-     job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn =
-       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : output_data_config)
-         output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : input_data_config)
-         input_data_config_of_yojson "InputDataConfig" _list path;
-   }
-    : start_phi_detection_job_request)
-
 let start_icd10cm_inference_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ job_id = option_of_yojson (value_for_key job_id_of_yojson "JobId") _list path }
     : start_icd10cm_inference_job_response)
 
-let start_icd10cm_inference_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     language_code =
-       value_for_key_or
-         ~default:(Unknown_value "" : language_code)
-         language_code_of_yojson "LanguageCode" _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
-         _list path;
-     job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn =
-       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : output_data_config)
-         output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : input_data_config)
-         input_data_config_of_yojson "InputDataConfig" _list path;
-   }
-    : start_icd10cm_inference_job_request)
-
 let start_entities_detection_v2_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ job_id = option_of_yojson (value_for_key job_id_of_yojson "JobId") _list path }
     : start_entities_detection_v2_job_response)
-
-let start_entities_detection_v2_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     language_code =
-       value_for_key_or
-         ~default:(Unknown_value "" : language_code)
-         language_code_of_yojson "LanguageCode" _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
-         _list path;
-     job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn =
-       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : output_data_config)
-         output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : input_data_config)
-         input_data_config_of_yojson "InputDataConfig" _list path;
-   }
-    : start_entities_detection_v2_job_request)
 
 let service_unavailable_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -686,7 +530,6 @@ let rx_norm_entity_of_yojson tree path =
 
 let rx_norm_entity_list_of_yojson tree path = list_of_yojson rx_norm_entity_of_yojson tree path
 let model_version_of_yojson = string_of_yojson
-let max_results_integer_of_yojson = int_of_yojson
 let manifest_file_path_of_yojson = string_of_yojson
 
 let job_status_of_yojson (tree : t) path =
@@ -747,31 +590,6 @@ let list_snomedct_inference_jobs_response_of_yojson tree path =
    }
     : list_snomedct_inference_jobs_response)
 
-let comprehend_medical_async_job_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     submit_time_after =
-       option_of_yojson (value_for_key timestamp_of_yojson "SubmitTimeAfter") _list path;
-     submit_time_before =
-       option_of_yojson (value_for_key timestamp_of_yojson "SubmitTimeBefore") _list path;
-     job_status = option_of_yojson (value_for_key job_status_of_yojson "JobStatus") _list path;
-     job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-   }
-    : comprehend_medical_async_job_filter)
-
-let list_snomedct_inference_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key max_results_integer_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     filter =
-       option_of_yojson
-         (value_for_key comprehend_medical_async_job_filter_of_yojson "Filter")
-         _list path;
-   }
-    : list_snomedct_inference_jobs_request)
-
 let list_rx_norm_inference_jobs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -783,19 +601,6 @@ let list_rx_norm_inference_jobs_response_of_yojson tree path =
          _list path;
    }
     : list_rx_norm_inference_jobs_response)
-
-let list_rx_norm_inference_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key max_results_integer_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     filter =
-       option_of_yojson
-         (value_for_key comprehend_medical_async_job_filter_of_yojson "Filter")
-         _list path;
-   }
-    : list_rx_norm_inference_jobs_request)
 
 let list_phi_detection_jobs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -809,19 +614,6 @@ let list_phi_detection_jobs_response_of_yojson tree path =
    }
     : list_phi_detection_jobs_response)
 
-let list_phi_detection_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key max_results_integer_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     filter =
-       option_of_yojson
-         (value_for_key comprehend_medical_async_job_filter_of_yojson "Filter")
-         _list path;
-   }
-    : list_phi_detection_jobs_request)
-
 let list_icd10cm_inference_jobs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -834,19 +626,6 @@ let list_icd10cm_inference_jobs_response_of_yojson tree path =
    }
     : list_icd10cm_inference_jobs_response)
 
-let list_icd10cm_inference_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key max_results_integer_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     filter =
-       option_of_yojson
-         (value_for_key comprehend_medical_async_job_filter_of_yojson "Filter")
-         _list path;
-   }
-    : list_icd10cm_inference_jobs_request)
-
 let list_entities_detection_v2_jobs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -858,19 +637,6 @@ let list_entities_detection_v2_jobs_response_of_yojson tree path =
          _list path;
    }
     : list_entities_detection_v2_jobs_response)
-
-let list_entities_detection_v2_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key max_results_integer_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     filter =
-       option_of_yojson
-         (value_for_key comprehend_medical_async_job_filter_of_yojson "Filter")
-         _list path;
-   }
-    : list_entities_detection_v2_jobs_request)
 
 let invalid_encoding_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -898,15 +664,6 @@ let infer_snomedct_response_of_yojson tree path =
    }
     : infer_snomedct_response)
 
-let infer_snomedct_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     text =
-       value_for_key_or ~default:"" ontology_linking_bounded_length_string_of_yojson "Text" _list
-         path;
-   }
-    : infer_snomedct_request)
-
 let infer_rx_norm_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -916,15 +673,6 @@ let infer_rx_norm_response_of_yojson tree path =
      entities = value_for_key_or ~default:[] rx_norm_entity_list_of_yojson "Entities" _list path;
    }
     : infer_rx_norm_response)
-
-let infer_rx_norm_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     text =
-       value_for_key_or ~default:"" ontology_linking_bounded_length_string_of_yojson "Text" _list
-         path;
-   }
-    : infer_rx_norm_request)
 
 let icd10cm_entity_category_of_yojson (tree : t) path =
   ((match tree with
@@ -1059,15 +807,6 @@ let infer_icd10cm_response_of_yojson tree path =
    }
     : infer_icd10cm_response)
 
-let infer_icd10cm_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     text =
-       value_for_key_or ~default:"" ontology_linking_bounded_length_string_of_yojson "Text" _list
-         path;
-   }
-    : infer_icd10cm_request)
-
 let attribute_list_of_yojson tree path = list_of_yojson attribute_of_yojson tree path
 
 let entity_of_yojson tree path =
@@ -1097,13 +836,6 @@ let detect_phi_response_of_yojson tree path =
    }
     : detect_phi_response)
 
-let bounded_length_string_of_yojson = string_of_yojson
-
-let detect_phi_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ text = value_for_key_or ~default:"" bounded_length_string_of_yojson "Text" _list path }
-    : detect_phi_request)
-
 let detect_entities_v2_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1117,11 +849,6 @@ let detect_entities_v2_response_of_yojson tree path =
      entities = value_for_key_or ~default:[] entity_list_of_yojson "Entities" _list path;
    }
     : detect_entities_v2_response)
-
-let detect_entities_v2_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ text = value_for_key_or ~default:"" bounded_length_string_of_yojson "Text" _list path }
-    : detect_entities_v2_request)
 
 let detect_entities_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1137,11 +864,6 @@ let detect_entities_response_of_yojson tree path =
    }
     : detect_entities_response)
 
-let detect_entities_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ text = value_for_key_or ~default:"" bounded_length_string_of_yojson "Text" _list path }
-    : detect_entities_request)
-
 let describe_snomedct_inference_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1152,11 +874,6 @@ let describe_snomedct_inference_job_response_of_yojson tree path =
          _list path;
    }
     : describe_snomedct_inference_job_response)
-
-let describe_snomedct_inference_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : describe_snomedct_inference_job_request)
 
 let describe_rx_norm_inference_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1169,11 +886,6 @@ let describe_rx_norm_inference_job_response_of_yojson tree path =
    }
     : describe_rx_norm_inference_job_response)
 
-let describe_rx_norm_inference_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : describe_rx_norm_inference_job_request)
-
 let describe_phi_detection_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1184,11 +896,6 @@ let describe_phi_detection_job_response_of_yojson tree path =
          _list path;
    }
     : describe_phi_detection_job_response)
-
-let describe_phi_detection_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : describe_phi_detection_job_request)
 
 let describe_icd10cm_inference_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1201,11 +908,6 @@ let describe_icd10cm_inference_job_response_of_yojson tree path =
    }
     : describe_icd10cm_inference_job_response)
 
-let describe_icd10cm_inference_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : describe_icd10cm_inference_job_request)
-
 let describe_entities_detection_v2_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1216,8 +918,3 @@ let describe_entities_detection_v2_job_response_of_yojson tree path =
          _list path;
    }
     : describe_entities_detection_v2_job_response)
-
-let describe_entities_detection_v2_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : describe_entities_detection_v2_job_request)

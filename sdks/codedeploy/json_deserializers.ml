@@ -419,72 +419,6 @@ let on_premises_tag_set_of_yojson tree path =
    }
     : on_premises_tag_set)
 
-let nullable_boolean_of_yojson = bool_of_yojson
-
-let update_deployment_group_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     termination_hook_enabled =
-       option_of_yojson
-         (value_for_key nullable_boolean_of_yojson "terminationHookEnabled")
-         _list path;
-     on_premises_tag_set =
-       option_of_yojson (value_for_key on_premises_tag_set_of_yojson "onPremisesTagSet") _list path;
-     ecs_services =
-       option_of_yojson (value_for_key ecs_service_list_of_yojson "ecsServices") _list path;
-     ec2_tag_set = option_of_yojson (value_for_key ec2_tag_set_of_yojson "ec2TagSet") _list path;
-     load_balancer_info =
-       option_of_yojson (value_for_key load_balancer_info_of_yojson "loadBalancerInfo") _list path;
-     blue_green_deployment_configuration =
-       option_of_yojson
-         (value_for_key blue_green_deployment_configuration_of_yojson
-            "blueGreenDeploymentConfiguration")
-         _list path;
-     deployment_style =
-       option_of_yojson (value_for_key deployment_style_of_yojson "deploymentStyle") _list path;
-     outdated_instances_strategy =
-       option_of_yojson
-         (value_for_key outdated_instances_strategy_of_yojson "outdatedInstancesStrategy")
-         _list path;
-     auto_rollback_configuration =
-       option_of_yojson
-         (value_for_key auto_rollback_configuration_of_yojson "autoRollbackConfiguration")
-         _list path;
-     alarm_configuration =
-       option_of_yojson
-         (value_for_key alarm_configuration_of_yojson "alarmConfiguration")
-         _list path;
-     trigger_configurations =
-       option_of_yojson
-         (value_for_key trigger_config_list_of_yojson "triggerConfigurations")
-         _list path;
-     service_role_arn = option_of_yojson (value_for_key role_of_yojson "serviceRoleArn") _list path;
-     auto_scaling_groups =
-       option_of_yojson
-         (value_for_key auto_scaling_group_name_list_of_yojson "autoScalingGroups")
-         _list path;
-     on_premises_instance_tag_filters =
-       option_of_yojson
-         (value_for_key tag_filter_list_of_yojson "onPremisesInstanceTagFilters")
-         _list path;
-     ec2_tag_filters =
-       option_of_yojson (value_for_key ec2_tag_filter_list_of_yojson "ec2TagFilters") _list path;
-     deployment_config_name =
-       option_of_yojson
-         (value_for_key deployment_config_name_of_yojson "deploymentConfigName")
-         _list path;
-     new_deployment_group_name =
-       option_of_yojson
-         (value_for_key deployment_group_name_of_yojson "newDeploymentGroupName")
-         _list path;
-     current_deployment_group_name =
-       value_for_key_or ~default:"" deployment_group_name_of_yojson "currentDeploymentGroupName"
-         _list path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : update_deployment_group_input)
-
 let message_of_yojson = string_of_yojson
 
 let trigger_targets_limit_exceeded_exception_of_yojson tree path =
@@ -642,16 +576,6 @@ let alarms_limit_exceeded_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : alarms_limit_exceeded_exception)
 
-let update_application_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_application_name =
-       option_of_yojson (value_for_key application_name_of_yojson "newApplicationName") _list path;
-     application_name =
-       option_of_yojson (value_for_key application_name_of_yojson "applicationName") _list path;
-   }
-    : update_application_input)
-
 let application_already_exists_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -660,17 +584,6 @@ let application_already_exists_exception_of_yojson tree path =
 let untag_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let arn_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson key_of_yojson tree path
-
-let untag_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
-   }
-    : untag_resource_input)
 
 let tag_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -748,15 +661,6 @@ let traffic_routing_config_of_yojson tree path =
     : traffic_routing_config)
 
 let timestamp_of_yojson = timestamp_epoch_seconds_of_yojson
-
-let time_range_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     end_ = option_of_yojson (value_for_key timestamp_of_yojson "end") _list path;
-     start = option_of_yojson (value_for_key timestamp_of_yojson "start") _list path;
-   }
-    : time_range)
-
 let time_of_yojson = timestamp_epoch_seconds_of_yojson
 
 let target_status_of_yojson (tree : t) path =
@@ -797,21 +701,6 @@ let target_instances_of_yojson tree path =
 
 let target_id_of_yojson = string_of_yojson
 let target_id_list_of_yojson tree path = list_of_yojson target_id_of_yojson tree path
-let filter_value_of_yojson = string_of_yojson
-let filter_value_list_of_yojson tree path = list_of_yojson filter_value_of_yojson tree path
-
-let target_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "ServerInstanceLabel" -> SERVER_INSTANCE_LABEL
-    | `String "TargetStatus" -> TARGET_STATUS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "TargetFilterName")
-     : target_filter_name)
-    : target_filter_name)
-
-let target_filters_of_yojson tree path =
-  map_of_yojson target_filter_name_of_yojson filter_value_list_of_yojson tree path
-
 let target_arn_of_yojson = string_of_yojson
 
 let tag_resource_output_of_yojson tree path =
@@ -827,14 +716,6 @@ let tag_of_yojson tree path =
     : tag)
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
-
-let tag_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
-   }
-    : tag_resource_input)
 
 let tag_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -860,15 +741,6 @@ let stop_deployment_output_of_yojson tree path =
 
 let deployment_id_of_yojson = string_of_yojson
 
-let stop_deployment_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     auto_rollback_enabled =
-       option_of_yojson (value_for_key nullable_boolean_of_yojson "autoRollbackEnabled") _list path;
-     deployment_id = value_for_key_or ~default:"" deployment_id_of_yojson "deploymentId" _list path;
-   }
-    : stop_deployment_input)
-
 let invalid_deployment_id_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -888,23 +760,6 @@ let deployment_already_completed_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : deployment_already_completed_exception)
-
-let sort_order_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "descending" -> Descending
-    | `String "ascending" -> Ascending
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SortOrder")
-     : sort_order)
-    : sort_order)
-
-let skip_wait_time_for_instance_termination_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deployment_id =
-       option_of_yojson (value_for_key deployment_id_of_yojson "deploymentId") _list path;
-   }
-    : skip_wait_time_for_instance_termination_input)
 
 let deployment_not_started_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1069,15 +924,6 @@ let resource_validation_exception_of_yojson tree path =
 let instance_name_of_yojson = string_of_yojson
 let instance_name_list_of_yojson tree path = list_of_yojson instance_name_of_yojson tree path
 
-let remove_tags_from_on_premises_instances_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     instance_names =
-       value_for_key_or ~default:[] instance_name_list_of_yojson "instanceNames" _list path;
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
-   }
-    : remove_tags_from_on_premises_instances_input)
-
 let invalid_instance_name_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -1114,27 +960,8 @@ let related_deployments_of_yojson tree path =
    }
     : related_deployments)
 
-let registration_status_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Deregistered" -> Deregistered
-    | `String "Registered" -> Registered
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RegistrationStatus")
-     : registration_status)
-    : registration_status)
-
 let iam_session_arn_of_yojson = string_of_yojson
 let iam_user_arn_of_yojson = string_of_yojson
-
-let register_on_premises_instance_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     iam_user_arn = option_of_yojson (value_for_key iam_user_arn_of_yojson "iamUserArn") _list path;
-     iam_session_arn =
-       option_of_yojson (value_for_key iam_session_arn_of_yojson "iamSessionArn") _list path;
-     instance_name = value_for_key_or ~default:"" instance_name_of_yojson "instanceName" _list path;
-   }
-    : register_on_premises_instance_input)
 
 let multiple_iam_arns_provided_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1176,27 +1003,6 @@ let iam_arn_required_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : iam_arn_required_exception)
 
-let register_application_revision_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     revision =
-       value_for_key_or
-         ~default:
-           ({
-              app_spec_content = None;
-              string_ = None;
-              git_hub_location = None;
-              s3_location = None;
-              revision_type = None;
-            }
-             : revision_location)
-         revision_location_of_yojson "revision" _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : register_application_revision_input)
-
 let invalid_revision_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -1231,19 +1037,6 @@ let lifecycle_event_status_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "LifecycleEventStatus")
      : lifecycle_event_status)
     : lifecycle_event_status)
-
-let put_lifecycle_event_hook_execution_status_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status = option_of_yojson (value_for_key lifecycle_event_status_of_yojson "status") _list path;
-     lifecycle_event_hook_execution_id =
-       option_of_yojson
-         (value_for_key lifecycle_event_hook_execution_id_of_yojson "lifecycleEventHookExecutionId")
-         _list path;
-     deployment_id =
-       option_of_yojson (value_for_key deployment_id_of_yojson "deploymentId") _list path;
-   }
-    : put_lifecycle_event_hook_execution_status_input)
 
 let lifecycle_event_already_completed_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1296,24 +1089,6 @@ let list_tags_for_resource_output_of_yojson tree path =
    }
     : list_tags_for_resource_output)
 
-let list_tags_for_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
-   }
-    : list_tags_for_resource_input)
-
-let list_state_filter_action_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "ignore" -> Ignore
-    | `String "exclude" -> Exclude
-    | `String "include" -> Include
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ListStateFilterAction")
-     : list_state_filter_action)
-    : list_state_filter_action)
-
 let list_on_premises_instances_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1322,19 +1097,6 @@ let list_on_premises_instances_output_of_yojson tree path =
        option_of_yojson (value_for_key instance_name_list_of_yojson "instanceNames") _list path;
    }
     : list_on_premises_instances_output)
-
-let list_on_premises_instances_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     tag_filters =
-       option_of_yojson (value_for_key tag_filter_list_of_yojson "tagFilters") _list path;
-     registration_status =
-       option_of_yojson
-         (value_for_key registration_status_of_yojson "registrationStatus")
-         _list path;
-   }
-    : list_on_premises_instances_input)
 
 let invalid_tag_filter_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1367,11 +1129,6 @@ let list_git_hub_account_token_names_output_of_yojson tree path =
    }
     : list_git_hub_account_token_names_output)
 
-let list_git_hub_account_token_names_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path }
-    : list_git_hub_account_token_names_input)
-
 let list_deployments_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1398,29 +1155,6 @@ let deployment_status_of_yojson (tree : t) path =
      : deployment_status)
     : deployment_status)
 
-let deployment_status_list_of_yojson tree path =
-  list_of_yojson deployment_status_of_yojson tree path
-
-let list_deployments_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     create_time_range =
-       option_of_yojson (value_for_key time_range_of_yojson "createTimeRange") _list path;
-     include_only_statuses =
-       option_of_yojson
-         (value_for_key deployment_status_list_of_yojson "includeOnlyStatuses")
-         _list path;
-     external_id = option_of_yojson (value_for_key external_id_of_yojson "externalId") _list path;
-     deployment_group_name =
-       option_of_yojson
-         (value_for_key deployment_group_name_of_yojson "deploymentGroupName")
-         _list path;
-     application_name =
-       option_of_yojson (value_for_key application_name_of_yojson "applicationName") _list path;
-   }
-    : list_deployments_input)
-
 let invalid_time_range_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -1443,16 +1177,6 @@ let list_deployment_targets_output_of_yojson tree path =
      target_ids = option_of_yojson (value_for_key target_id_list_of_yojson "targetIds") _list path;
    }
     : list_deployment_targets_output)
-
-let list_deployment_targets_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     target_filters =
-       option_of_yojson (value_for_key target_filters_of_yojson "targetFilters") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     deployment_id = value_for_key_or ~default:"" deployment_id_of_yojson "deploymentId" _list path;
-   }
-    : list_deployment_targets_input)
 
 let invalid_target_filter_name_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1500,8 +1224,6 @@ let instance_status_of_yojson (tree : t) path =
      : instance_status)
     : instance_status)
 
-let instance_status_list_of_yojson tree path = list_of_yojson instance_status_of_yojson tree path
-
 let instance_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "Green" -> GREEN
@@ -1510,22 +1232,6 @@ let instance_type_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "InstanceType")
      : instance_type)
     : instance_type)
-
-let instance_type_list_of_yojson tree path = list_of_yojson instance_type_of_yojson tree path
-
-let list_deployment_instances_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     instance_type_filter =
-       option_of_yojson (value_for_key instance_type_list_of_yojson "instanceTypeFilter") _list path;
-     instance_status_filter =
-       option_of_yojson
-         (value_for_key instance_status_list_of_yojson "instanceStatusFilter")
-         _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     deployment_id = value_for_key_or ~default:"" deployment_id_of_yojson "deploymentId" _list path;
-   }
-    : list_deployment_instances_input)
 
 let invalid_compute_platform_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1545,15 +1251,6 @@ let list_deployment_groups_output_of_yojson tree path =
    }
     : list_deployment_groups_output)
 
-let list_deployment_groups_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : list_deployment_groups_input)
-
 let deployment_configs_list_of_yojson tree path =
   list_of_yojson deployment_config_name_of_yojson tree path
 
@@ -1568,11 +1265,6 @@ let list_deployment_configs_output_of_yojson tree path =
    }
     : list_deployment_configs_output)
 
-let list_deployment_configs_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path }
-    : list_deployment_configs_input)
-
 let applications_list_of_yojson tree path = list_of_yojson application_name_of_yojson tree path
 
 let list_applications_output_of_yojson tree path =
@@ -1584,11 +1276,6 @@ let list_applications_output_of_yojson tree path =
    }
     : list_applications_output)
 
-let list_applications_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path }
-    : list_applications_input)
-
 let list_application_revisions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1597,32 +1284,6 @@ let list_application_revisions_output_of_yojson tree path =
        option_of_yojson (value_for_key revision_location_list_of_yojson "revisions") _list path;
    }
     : list_application_revisions_output)
-
-let application_revision_sort_by_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "lastUsedTime" -> LastUsedTime
-    | `String "firstUsedTime" -> FirstUsedTime
-    | `String "registerTime" -> RegisterTime
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ApplicationRevisionSortBy")
-     : application_revision_sort_by)
-    : application_revision_sort_by)
-
-let list_application_revisions_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     deployed =
-       option_of_yojson (value_for_key list_state_filter_action_of_yojson "deployed") _list path;
-     s3_key_prefix = option_of_yojson (value_for_key s3_key_of_yojson "s3KeyPrefix") _list path;
-     s3_bucket = option_of_yojson (value_for_key s3_bucket_of_yojson "s3Bucket") _list path;
-     sort_order = option_of_yojson (value_for_key sort_order_of_yojson "sortOrder") _list path;
-     sort_by =
-       option_of_yojson (value_for_key application_revision_sort_by_of_yojson "sortBy") _list path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : list_application_revisions_input)
 
 let invalid_sort_order_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1882,13 +1543,6 @@ let get_on_premises_instance_output_of_yojson tree path =
    }
     : get_on_premises_instance_output)
 
-let get_on_premises_instance_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     instance_name = value_for_key_or ~default:"" instance_name_of_yojson "instanceName" _list path;
-   }
-    : get_on_premises_instance_input)
-
 let deployment_target_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "CloudFormationTarget" -> CLOUDFORMATION_TARGET
@@ -1990,14 +1644,6 @@ let get_deployment_target_output_of_yojson tree path =
        option_of_yojson (value_for_key deployment_target_of_yojson "deploymentTarget") _list path;
    }
     : get_deployment_target_output)
-
-let get_deployment_target_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     target_id = value_for_key_or ~default:"" target_id_of_yojson "targetId" _list path;
-     deployment_id = value_for_key_or ~default:"" deployment_id_of_yojson "deploymentId" _list path;
-   }
-    : get_deployment_target_input)
 
 let deployment_target_id_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2215,21 +1861,6 @@ let get_deployment_instance_output_of_yojson tree path =
    }
     : get_deployment_instance_output)
 
-let get_deployment_instance_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "instanceId" _list path;
-     deployment_id = value_for_key_or ~default:"" deployment_id_of_yojson "deploymentId" _list path;
-   }
-    : get_deployment_instance_input)
-
-let get_deployment_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deployment_id = value_for_key_or ~default:"" deployment_id_of_yojson "deploymentId" _list path;
-   }
-    : get_deployment_input)
-
 let deployment_group_id_of_yojson = string_of_yojson
 
 let deployment_group_info_of_yojson tree path =
@@ -2315,16 +1946,6 @@ let get_deployment_group_output_of_yojson tree path =
    }
     : get_deployment_group_output)
 
-let get_deployment_group_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deployment_group_name =
-       value_for_key_or ~default:"" deployment_group_name_of_yojson "deploymentGroupName" _list path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : get_deployment_group_input)
-
 let deployment_config_id_of_yojson = string_of_yojson
 
 let deployment_config_info_of_yojson tree path =
@@ -2363,15 +1984,6 @@ let get_deployment_config_output_of_yojson tree path =
    }
     : get_deployment_config_output)
 
-let get_deployment_config_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deployment_config_name =
-       value_for_key_or ~default:"" deployment_config_name_of_yojson "deploymentConfigName" _list
-         path;
-   }
-    : get_deployment_config_input)
-
 let deployment_config_name_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -2387,26 +1999,6 @@ let get_application_revision_output_of_yojson tree path =
        option_of_yojson (value_for_key application_name_of_yojson "applicationName") _list path;
    }
     : get_application_revision_output)
-
-let get_application_revision_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     revision =
-       value_for_key_or
-         ~default:
-           ({
-              app_spec_content = None;
-              string_ = None;
-              git_hub_location = None;
-              s3_location = None;
-              revision_type = None;
-            }
-             : revision_location)
-         revision_location_of_yojson "revision" _list path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : get_application_revision_input)
 
 let application_id_of_yojson = string_of_yojson
 
@@ -2437,31 +2029,7 @@ let get_application_output_of_yojson tree path =
    }
     : get_application_output)
 
-let get_application_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : get_application_input)
-
-let deregister_on_premises_instance_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     instance_name = value_for_key_or ~default:"" instance_name_of_yojson "instanceName" _list path;
-   }
-    : deregister_on_premises_instance_input)
-
 let deployments_info_list_of_yojson tree path = list_of_yojson deployment_info_of_yojson tree path
-
-let deployment_wait_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TERMINATION_WAIT" -> TERMINATION_WAIT
-    | `String "READY_WAIT" -> READY_WAIT
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "DeploymentWaitType")
-     : deployment_wait_type)
-    : deployment_wait_type)
 
 let deployment_target_list_size_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2508,11 +2076,6 @@ let delete_resources_by_external_id_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_resources_by_external_id_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ external_id = option_of_yojson (value_for_key external_id_of_yojson "externalId") _list path }
-    : delete_resources_by_external_id_input)
-
 let delete_git_hub_account_token_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2520,14 +2083,6 @@ let delete_git_hub_account_token_output_of_yojson tree path =
        option_of_yojson (value_for_key git_hub_account_token_name_of_yojson "tokenName") _list path;
    }
     : delete_git_hub_account_token_output)
-
-let delete_git_hub_account_token_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     token_name =
-       option_of_yojson (value_for_key git_hub_account_token_name_of_yojson "tokenName") _list path;
-   }
-    : delete_git_hub_account_token_input)
 
 let delete_deployment_group_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2539,33 +2094,6 @@ let delete_deployment_group_output_of_yojson tree path =
    }
     : delete_deployment_group_output)
 
-let delete_deployment_group_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deployment_group_name =
-       value_for_key_or ~default:"" deployment_group_name_of_yojson "deploymentGroupName" _list path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : delete_deployment_group_input)
-
-let delete_deployment_config_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deployment_config_name =
-       value_for_key_or ~default:"" deployment_config_name_of_yojson "deploymentConfigName" _list
-         path;
-   }
-    : delete_deployment_config_input)
-
-let delete_application_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : delete_application_input)
-
 let create_deployment_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2574,44 +2102,6 @@ let create_deployment_output_of_yojson tree path =
    }
     : create_deployment_output)
 
-let create_deployment_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     override_alarm_configuration =
-       option_of_yojson
-         (value_for_key alarm_configuration_of_yojson "overrideAlarmConfiguration")
-         _list path;
-     file_exists_behavior =
-       option_of_yojson
-         (value_for_key file_exists_behavior_of_yojson "fileExistsBehavior")
-         _list path;
-     update_outdated_instances_only =
-       option_of_yojson (value_for_key boolean__of_yojson "updateOutdatedInstancesOnly") _list path;
-     auto_rollback_configuration =
-       option_of_yojson
-         (value_for_key auto_rollback_configuration_of_yojson "autoRollbackConfiguration")
-         _list path;
-     target_instances =
-       option_of_yojson (value_for_key target_instances_of_yojson "targetInstances") _list path;
-     ignore_application_stop_failures =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "ignoreApplicationStopFailures")
-         _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     deployment_config_name =
-       option_of_yojson
-         (value_for_key deployment_config_name_of_yojson "deploymentConfigName")
-         _list path;
-     revision = option_of_yojson (value_for_key revision_location_of_yojson "revision") _list path;
-     deployment_group_name =
-       option_of_yojson
-         (value_for_key deployment_group_name_of_yojson "deploymentGroupName")
-         _list path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : create_deployment_input)
-
 let create_deployment_group_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2619,66 +2109,6 @@ let create_deployment_group_output_of_yojson tree path =
        option_of_yojson (value_for_key deployment_group_id_of_yojson "deploymentGroupId") _list path;
    }
     : create_deployment_group_output)
-
-let create_deployment_group_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     termination_hook_enabled =
-       option_of_yojson
-         (value_for_key nullable_boolean_of_yojson "terminationHookEnabled")
-         _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     on_premises_tag_set =
-       option_of_yojson (value_for_key on_premises_tag_set_of_yojson "onPremisesTagSet") _list path;
-     ecs_services =
-       option_of_yojson (value_for_key ecs_service_list_of_yojson "ecsServices") _list path;
-     ec2_tag_set = option_of_yojson (value_for_key ec2_tag_set_of_yojson "ec2TagSet") _list path;
-     load_balancer_info =
-       option_of_yojson (value_for_key load_balancer_info_of_yojson "loadBalancerInfo") _list path;
-     blue_green_deployment_configuration =
-       option_of_yojson
-         (value_for_key blue_green_deployment_configuration_of_yojson
-            "blueGreenDeploymentConfiguration")
-         _list path;
-     deployment_style =
-       option_of_yojson (value_for_key deployment_style_of_yojson "deploymentStyle") _list path;
-     outdated_instances_strategy =
-       option_of_yojson
-         (value_for_key outdated_instances_strategy_of_yojson "outdatedInstancesStrategy")
-         _list path;
-     auto_rollback_configuration =
-       option_of_yojson
-         (value_for_key auto_rollback_configuration_of_yojson "autoRollbackConfiguration")
-         _list path;
-     alarm_configuration =
-       option_of_yojson
-         (value_for_key alarm_configuration_of_yojson "alarmConfiguration")
-         _list path;
-     trigger_configurations =
-       option_of_yojson
-         (value_for_key trigger_config_list_of_yojson "triggerConfigurations")
-         _list path;
-     service_role_arn = value_for_key_or ~default:"" role_of_yojson "serviceRoleArn" _list path;
-     auto_scaling_groups =
-       option_of_yojson
-         (value_for_key auto_scaling_group_name_list_of_yojson "autoScalingGroups")
-         _list path;
-     on_premises_instance_tag_filters =
-       option_of_yojson
-         (value_for_key tag_filter_list_of_yojson "onPremisesInstanceTagFilters")
-         _list path;
-     ec2_tag_filters =
-       option_of_yojson (value_for_key ec2_tag_filter_list_of_yojson "ec2TagFilters") _list path;
-     deployment_config_name =
-       option_of_yojson
-         (value_for_key deployment_config_name_of_yojson "deploymentConfigName")
-         _list path;
-     deployment_group_name =
-       value_for_key_or ~default:"" deployment_group_name_of_yojson "deploymentGroupName" _list path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : create_deployment_group_input)
 
 let create_deployment_config_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2690,26 +2120,6 @@ let create_deployment_config_output_of_yojson tree path =
    }
     : create_deployment_config_output)
 
-let create_deployment_config_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     zonal_config = option_of_yojson (value_for_key zonal_config_of_yojson "zonalConfig") _list path;
-     compute_platform =
-       option_of_yojson (value_for_key compute_platform_of_yojson "computePlatform") _list path;
-     traffic_routing_config =
-       option_of_yojson
-         (value_for_key traffic_routing_config_of_yojson "trafficRoutingConfig")
-         _list path;
-     minimum_healthy_hosts =
-       option_of_yojson
-         (value_for_key minimum_healthy_hosts_of_yojson "minimumHealthyHosts")
-         _list path;
-     deployment_config_name =
-       value_for_key_or ~default:"" deployment_config_name_of_yojson "deploymentConfigName" _list
-         path;
-   }
-    : create_deployment_config_input)
-
 let create_application_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2718,33 +2128,10 @@ let create_application_output_of_yojson tree path =
    }
     : create_application_output)
 
-let create_application_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     compute_platform =
-       option_of_yojson (value_for_key compute_platform_of_yojson "computePlatform") _list path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : create_application_input)
-
 let application_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : application_limit_exceeded_exception)
-
-let continue_deployment_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deployment_wait_type =
-       option_of_yojson
-         (value_for_key deployment_wait_type_of_yojson "deploymentWaitType")
-         _list path;
-     deployment_id =
-       option_of_yojson (value_for_key deployment_id_of_yojson "deploymentId") _list path;
-   }
-    : continue_deployment_input)
 
 let batch_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2759,14 +2146,6 @@ let batch_get_on_premises_instances_output_of_yojson tree path =
    }
     : batch_get_on_premises_instances_output)
 
-let batch_get_on_premises_instances_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     instance_names =
-       value_for_key_or ~default:[] instance_name_list_of_yojson "instanceNames" _list path;
-   }
-    : batch_get_on_premises_instances_input)
-
 let batch_get_deployment_targets_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2777,14 +2156,6 @@ let batch_get_deployment_targets_output_of_yojson tree path =
    }
     : batch_get_deployment_targets_output)
 
-let batch_get_deployment_targets_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     target_ids = value_for_key_or ~default:[] target_id_list_of_yojson "targetIds" _list path;
-     deployment_id = value_for_key_or ~default:"" deployment_id_of_yojson "deploymentId" _list path;
-   }
-    : batch_get_deployment_targets_input)
-
 let batch_get_deployments_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2792,14 +2163,6 @@ let batch_get_deployments_output_of_yojson tree path =
        option_of_yojson (value_for_key deployments_info_list_of_yojson "deploymentsInfo") _list path;
    }
     : batch_get_deployments_output)
-
-let batch_get_deployments_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deployment_ids =
-       value_for_key_or ~default:[] deployments_list_of_yojson "deploymentIds" _list path;
-   }
-    : batch_get_deployments_input)
 
 let batch_get_deployment_instances_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2813,14 +2176,6 @@ let batch_get_deployment_instances_output_of_yojson tree path =
    }
     : batch_get_deployment_instances_output)
 
-let batch_get_deployment_instances_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     instance_ids = value_for_key_or ~default:[] instances_list_of_yojson "instanceIds" _list path;
-     deployment_id = value_for_key_or ~default:"" deployment_id_of_yojson "deploymentId" _list path;
-   }
-    : batch_get_deployment_instances_input)
-
 let batch_get_deployment_groups_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2832,17 +2187,6 @@ let batch_get_deployment_groups_output_of_yojson tree path =
          _list path;
    }
     : batch_get_deployment_groups_output)
-
-let batch_get_deployment_groups_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deployment_group_names =
-       value_for_key_or ~default:[] deployment_groups_list_of_yojson "deploymentGroupNames" _list
-         path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : batch_get_deployment_groups_input)
 
 let applications_info_list_of_yojson tree path = list_of_yojson application_info_of_yojson tree path
 
@@ -2856,14 +2200,6 @@ let batch_get_applications_output_of_yojson tree path =
    }
     : batch_get_applications_output)
 
-let batch_get_applications_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     application_names =
-       value_for_key_or ~default:[] applications_list_of_yojson "applicationNames" _list path;
-   }
-    : batch_get_applications_input)
-
 let batch_get_application_revisions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2875,22 +2211,3 @@ let batch_get_application_revisions_output_of_yojson tree path =
        option_of_yojson (value_for_key application_name_of_yojson "applicationName") _list path;
    }
     : batch_get_application_revisions_output)
-
-let batch_get_application_revisions_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     revisions =
-       value_for_key_or ~default:[] revision_location_list_of_yojson "revisions" _list path;
-     application_name =
-       value_for_key_or ~default:"" application_name_of_yojson "applicationName" _list path;
-   }
-    : batch_get_application_revisions_input)
-
-let add_tags_to_on_premises_instances_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     instance_names =
-       value_for_key_or ~default:[] instance_name_list_of_yojson "instanceNames" _list path;
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
-   }
-    : add_tags_to_on_premises_instances_input)

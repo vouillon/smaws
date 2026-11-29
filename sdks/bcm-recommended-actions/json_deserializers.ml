@@ -63,50 +63,6 @@ let severity_of_yojson (tree : t) path =
      : severity)
     : severity)
 
-let filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TYPE" -> TYPE
-    | `String "SEVERITY" -> SEVERITY
-    | `String "FEATURE" -> FEATURE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "FilterName")
-     : filter_name)
-    : filter_name)
-
-let match_option_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "NOT_EQUALS" -> NOT_EQUALS
-    | `String "EQUALS" -> EQUALS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "MatchOption")
-     : match_option)
-    : match_option)
-
-let filter_value_of_yojson = string_of_yojson
-let filter_values_of_yojson tree path = list_of_yojson filter_value_of_yojson tree path
-
-let action_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
-     match_option =
-       value_for_key_or
-         ~default:(Unknown_value "" : match_option)
-         match_option_of_yojson "matchOption" _list path;
-     key =
-       value_for_key_or
-         ~default:(Unknown_value "" : filter_name)
-         filter_name_of_yojson "key" _list path;
-   }
-    : action_filter)
-
-let action_filter_list_of_yojson tree path = list_of_yojson action_filter_of_yojson tree path
-
-let request_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ actions = option_of_yojson (value_for_key action_filter_list_of_yojson "actions") _list path }
-    : request_filter)
-
 let action_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "UPDATE_TAX_REGISTRATION_NUMBER" -> UPDATE_TAX_REGISTRATION_NUMBER
@@ -184,7 +140,6 @@ let recommended_action_of_yojson tree path =
 
 let recommended_actions_of_yojson tree path = list_of_yojson recommended_action_of_yojson tree path
 let next_token_of_yojson = string_of_yojson
-let max_results_of_yojson = int_of_yojson
 
 let list_recommended_actions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -194,15 +149,6 @@ let list_recommended_actions_response_of_yojson tree path =
        value_for_key_or ~default:[] recommended_actions_of_yojson "recommendedActions" _list path;
    }
     : list_recommended_actions_response)
-
-let list_recommended_actions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     filter = option_of_yojson (value_for_key request_filter_of_yojson "filter") _list path;
-   }
-    : list_recommended_actions_request)
 
 let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in

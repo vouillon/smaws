@@ -237,46 +237,6 @@ let export__of_yojson tree path =
    }
     : export_)
 
-let update_export_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     export_ =
-       value_for_key_or
-         ~default:
-           ({
-              refresh_cadence =
-                ({ frequency = (Unknown_value "" : frequency_option) } : refresh_cadence);
-              destination_configurations =
-                ({
-                   s3_destination =
-                     ({
-                        s3_output_configurations =
-                          ({
-                             overwrite = (Unknown_value "" : overwrite_option);
-                             compression = (Unknown_value "" : compression_option);
-                             format = (Unknown_value "" : format_option);
-                             output_type = (Unknown_value "" : s3_output_type);
-                           }
-                            : s3_output_configurations);
-                        s3_region = "";
-                        s3_prefix = "";
-                        s3_bucket_owner = None;
-                        s3_bucket = "";
-                      }
-                       : s3_destination);
-                 }
-                  : destination_configurations);
-              data_query = ({ table_configurations = None; query_statement = "" } : data_query);
-              description = None;
-              name = "";
-              export_arn = None;
-            }
-             : export_)
-         export__of_yojson "Export" _list path;
-     export_arn = value_for_key_or ~default:"" arn_of_yojson "ExportArn" _list path;
-   }
-    : update_export_request)
-
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -306,16 +266,6 @@ let untag_resource_response_of_yojson tree path =
   (() : unit)
 
 let resource_tag_key_of_yojson = string_of_yojson
-let resource_tag_key_list_of_yojson tree path = list_of_yojson resource_tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tag_keys =
-       value_for_key_or ~default:[] resource_tag_key_list_of_yojson "ResourceTagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -337,16 +287,6 @@ let resource_tag_of_yojson tree path =
     : resource_tag)
 
 let resource_tag_list_of_yojson tree path = list_of_yojson resource_tag_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tags =
-       value_for_key_or ~default:[] resource_tag_list_of_yojson "ResourceTags" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
-   }
-    : tag_resource_request)
-
 let generic_string_list_of_yojson tree path = list_of_yojson generic_string_of_yojson tree path
 
 let table_property_description_of_yojson tree path =
@@ -393,7 +333,6 @@ let service_quota_exceeded_exception_of_yojson tree path =
     : service_quota_exceeded_exception)
 
 let next_page_token_of_yojson = string_of_yojson
-let max_results_of_yojson = int_of_yojson
 
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -404,15 +343,6 @@ let list_tags_for_resource_response_of_yojson tree path =
    }
     : list_tags_for_resource_response)
 
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
-   }
-    : list_tags_for_resource_request)
-
 let list_tables_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -420,14 +350,6 @@ let list_tables_response_of_yojson tree path =
      tables = option_of_yojson (value_for_key table_list_of_yojson "Tables") _list path;
    }
     : list_tables_response)
-
-let list_tables_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "NextToken") _list path;
-   }
-    : list_tables_request)
 
 let export_status_code_of_yojson (tree : t) path =
   ((match tree with
@@ -503,14 +425,6 @@ let list_exports_response_of_yojson tree path =
    }
     : list_exports_response)
 
-let list_exports_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-   }
-    : list_exports_request)
-
 let execution_status_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "DELIVERY_FAILURE" -> DELIVERY_FAILURE
@@ -581,15 +495,6 @@ let list_executions_response_of_yojson tree path =
    }
     : list_executions_response)
 
-let list_executions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     export_arn = value_for_key_or ~default:"" arn_of_yojson "ExportArn" _list path;
-   }
-    : list_executions_request)
-
 let column_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -614,15 +519,6 @@ let get_table_response_of_yojson tree path =
    }
     : get_table_response)
 
-let get_table_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     table_properties =
-       option_of_yojson (value_for_key table_properties_of_yojson "TableProperties") _list path;
-     table_name = value_for_key_or ~default:"" table_name_of_yojson "TableName" _list path;
-   }
-    : get_table_request)
-
 let get_export_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -631,11 +527,6 @@ let get_export_response_of_yojson tree path =
      export_ = option_of_yojson (value_for_key export__of_yojson "Export") _list path;
    }
     : get_export_response)
-
-let get_export_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ export_arn = value_for_key_or ~default:"" arn_of_yojson "ExportArn" _list path }
-    : get_export_request)
 
 let get_execution_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -648,66 +539,12 @@ let get_execution_response_of_yojson tree path =
    }
     : get_execution_response)
 
-let get_execution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     execution_id = value_for_key_or ~default:"" generic_string_of_yojson "ExecutionId" _list path;
-     export_arn = value_for_key_or ~default:"" arn_of_yojson "ExportArn" _list path;
-   }
-    : get_execution_request)
-
 let delete_export_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ export_arn = option_of_yojson (value_for_key arn_of_yojson "ExportArn") _list path }
     : delete_export_response)
 
-let delete_export_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ export_arn = value_for_key_or ~default:"" arn_of_yojson "ExportArn" _list path }
-    : delete_export_request)
-
 let create_export_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ export_arn = option_of_yojson (value_for_key arn_of_yojson "ExportArn") _list path }
     : create_export_response)
-
-let create_export_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tags =
-       option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
-     export_ =
-       value_for_key_or
-         ~default:
-           ({
-              refresh_cadence =
-                ({ frequency = (Unknown_value "" : frequency_option) } : refresh_cadence);
-              destination_configurations =
-                ({
-                   s3_destination =
-                     ({
-                        s3_output_configurations =
-                          ({
-                             overwrite = (Unknown_value "" : overwrite_option);
-                             compression = (Unknown_value "" : compression_option);
-                             format = (Unknown_value "" : format_option);
-                             output_type = (Unknown_value "" : s3_output_type);
-                           }
-                            : s3_output_configurations);
-                        s3_region = "";
-                        s3_prefix = "";
-                        s3_bucket_owner = None;
-                        s3_bucket = "";
-                      }
-                       : s3_destination);
-                 }
-                  : destination_configurations);
-              data_query = ({ table_configurations = None; query_statement = "" } : data_query);
-              description = None;
-              name = "";
-              export_arn = None;
-            }
-             : export_)
-         export__of_yojson "Export" _list path;
-   }
-    : create_export_request)

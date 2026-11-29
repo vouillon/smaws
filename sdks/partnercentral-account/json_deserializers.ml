@@ -89,20 +89,6 @@ let verification_response_details_of_yojson (tree : t) path =
    | unknown -> Unknown_value unknown
     : verification_response_details)
 
-let registrant_verification_details_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let verification_details_of_yojson (tree : t) path =
-  let key, value_ = union_member_of_yojson tree path in
-  (match key with
-   | "RegistrantVerificationDetails" ->
-       RegistrantVerificationDetails (registrant_verification_details_of_yojson value_ path)
-   | "BusinessVerificationDetails" ->
-       BusinessVerificationDetails (business_verification_details_of_yojson value_ path)
-   | unknown -> Unknown_value unknown
-    : verification_details)
-
 let validation_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "BUSINESS_VALIDATION_FAILED" -> BUSINESS_VALIDATION_FAILED
@@ -240,22 +226,6 @@ let update_connection_preferences_response_of_yojson tree path =
    }
     : update_connection_preferences_response)
 
-let update_connection_preferences_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     excluded_participant_identifiers =
-       option_of_yojson
-         (value_for_key participant_identifier_list_of_yojson "ExcludedParticipantIdentifiers")
-         _list path;
-     access_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : access_type)
-         access_type_of_yojson "AccessType" _list path;
-     revision = value_for_key_or ~default:0L revision_of_yojson "Revision" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : update_connection_preferences_request)
-
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -344,16 +314,6 @@ let untag_resource_response_of_yojson tree path =
 
 let taggable_resource_arn_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let resource_not_found_exception_reason_of_yojson (tree : t) path =
   ((match tree with
@@ -501,15 +461,6 @@ let tag_of_yojson tree path =
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : tag_resource_request)
-
 let start_verification_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -536,19 +487,6 @@ let start_verification_response_of_yojson tree path =
          verification_type_of_yojson "VerificationType" _list path;
    }
     : start_verification_response)
-
-let client_token_of_yojson = string_of_yojson
-
-let start_verification_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     verification_details =
-       option_of_yojson
-         (value_for_key verification_details_of_yojson "VerificationDetails")
-         _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-   }
-    : start_verification_request)
 
 let service_quota_exceeded_exception_reason_of_yojson (tree : t) path =
   ((match tree with
@@ -665,32 +603,6 @@ let start_profile_update_task_response_of_yojson tree path =
    }
     : start_profile_update_task_response)
 
-let partner_identifier_of_yojson = string_of_yojson
-
-let start_profile_update_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task_details =
-       value_for_key_or
-         ~default:
-           ({
-              localized_contents = None;
-              translation_source_locale = "";
-              industry_segments = [];
-              primary_solution_type = (Unknown_value "" : primary_solution_type);
-              logo_url = "";
-              website_url = "";
-              description = "";
-              display_name = "";
-            }
-             : task_details)
-         task_details_of_yojson "TaskDetails" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     identifier = value_for_key_or ~default:"" partner_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : start_profile_update_task_request)
-
 let sensitive_unicode_string_of_yojson = string_of_yojson
 
 let send_email_verification_code_response_of_yojson tree path =
@@ -698,15 +610,6 @@ let send_email_verification_code_response_of_yojson tree path =
   (() : unit)
 
 let email_of_yojson = string_of_yojson
-
-let send_email_verification_code_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     email = value_for_key_or ~default:"" email_of_yojson "Email" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : send_email_verification_code_request)
-
 let seller_profile_id_of_yojson = string_of_yojson
 
 let seller_profile_summary_of_yojson tree path =
@@ -792,20 +695,6 @@ let reject_connection_invitation_response_of_yojson tree path =
    }
     : reject_connection_invitation_response)
 
-let reject_connection_invitation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     reason =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Reason")
-         _list path;
-     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-     identifier =
-       value_for_key_or ~default:"" connection_invitation_id_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : reject_connection_invitation_request)
-
 let profile_visibility_of_yojson (tree : t) path =
   ((match tree with
     | `String "PUBLIC" -> PUBLIC
@@ -830,18 +719,6 @@ let put_profile_visibility_response_of_yojson tree path =
      catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
    }
     : put_profile_visibility_response)
-
-let put_profile_visibility_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     visibility =
-       value_for_key_or
-         ~default:(Unknown_value "" : profile_visibility)
-         profile_visibility_of_yojson "Visibility" _list path;
-     identifier = value_for_key_or ~default:"" partner_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : put_profile_visibility_request)
 
 let alliance_lead_contact_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -870,26 +747,6 @@ let put_alliance_lead_contact_response_of_yojson tree path =
      catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
    }
     : put_alliance_lead_contact_response)
-
-let email_verification_code_of_yojson = string_of_yojson
-
-let put_alliance_lead_contact_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     email_verification_code =
-       option_of_yojson
-         (value_for_key email_verification_code_of_yojson "EmailVerificationCode")
-         _list path;
-     alliance_lead_contact =
-       value_for_key_or
-         ~default:
-           ({ business_title = ""; email = ""; last_name = ""; first_name = "" }
-             : alliance_lead_contact)
-         alliance_lead_contact_of_yojson "AllianceLeadContact" _list path;
-     identifier = value_for_key_or ~default:"" partner_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : put_alliance_lead_contact_request)
 
 let partner_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -964,14 +821,6 @@ let list_tags_for_resource_response_of_yojson tree path =
    }
     : list_tags_for_resource_response)
 
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : list_tags_for_resource_request)
-
 let get_verification_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -999,16 +848,6 @@ let get_verification_response_of_yojson tree path =
    }
     : get_verification_response)
 
-let get_verification_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     verification_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : verification_type)
-         verification_type_of_yojson "VerificationType" _list path;
-   }
-    : get_verification_request)
-
 let account_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ name = value_for_key_or ~default:"" unicode_string_of_yojson "Name" _list path }
@@ -1024,7 +863,6 @@ let participant_of_yojson (tree : t) path =
     : participant)
 
 let next_token_of_yojson = string_of_yojson
-let max_results_of_yojson = int_of_yojson
 
 let list_partners_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1034,14 +872,6 @@ let list_partners_response_of_yojson tree path =
        value_for_key_or ~default:[] partner_summary_list_of_yojson "PartnerSummaryList" _list path;
    }
     : list_partners_response)
-
-let list_partners_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : list_partners_request)
 
 let connection_arn_of_yojson = string_of_yojson
 let aws_account_id_of_yojson = string_of_yojson
@@ -1103,23 +933,6 @@ let list_connections_response_of_yojson tree path =
    }
     : list_connections_response)
 
-let connection_type_filter_of_yojson = string_of_yojson
-
-let list_connections_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     other_participant_identifiers =
-       option_of_yojson
-         (value_for_key participant_identifier_list_of_yojson "OtherParticipantIdentifiers")
-         _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     connection_type =
-       option_of_yojson (value_for_key connection_type_filter_of_yojson "ConnectionType") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : list_connections_request)
-
 let connection_invitation_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1168,24 +981,6 @@ let list_connection_invitations_response_of_yojson tree path =
    }
     : list_connection_invitations_response)
 
-let list_connection_invitations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status = option_of_yojson (value_for_key invitation_status_of_yojson "Status") _list path;
-     participant_type =
-       option_of_yojson (value_for_key participant_type_of_yojson "ParticipantType") _list path;
-     other_participant_identifiers =
-       option_of_yojson
-         (value_for_key participant_identifier_list_of_yojson "OtherParticipantIdentifiers")
-         _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     connection_type =
-       option_of_yojson (value_for_key connection_type_of_yojson "ConnectionType") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : list_connection_invitations_request)
-
 let get_profile_visibility_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1199,14 +994,6 @@ let get_profile_visibility_response_of_yojson tree path =
      catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
    }
     : get_profile_visibility_response)
-
-let get_profile_visibility_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier = value_for_key_or ~default:"" partner_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : get_profile_visibility_request)
 
 let get_profile_update_task_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1244,14 +1031,6 @@ let get_profile_update_task_response_of_yojson tree path =
    }
     : get_profile_update_task_response)
 
-let get_profile_update_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier = value_for_key_or ~default:"" partner_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : get_profile_update_task_request)
-
 let get_partner_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1286,14 +1065,6 @@ let get_partner_response_of_yojson tree path =
      catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
    }
     : get_partner_response)
-
-let get_partner_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier = value_for_key_or ~default:"" partner_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : get_partner_request)
 
 let connection_type_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1339,14 +1110,6 @@ let get_connection_response_of_yojson tree path =
    }
     : get_connection_response)
 
-let get_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier = value_for_key_or ~default:"" connection_id_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : get_connection_request)
-
 let get_connection_preferences_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1367,11 +1130,6 @@ let get_connection_preferences_response_of_yojson tree path =
      catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
    }
     : get_connection_preferences_response)
-
-let get_connection_preferences_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path }
-    : get_connection_preferences_request)
 
 let get_connection_invitation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1414,15 +1172,6 @@ let get_connection_invitation_response_of_yojson tree path =
    }
     : get_connection_invitation_response)
 
-let get_connection_invitation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier =
-       value_for_key_or ~default:"" connection_invitation_id_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : get_connection_invitation_request)
-
 let get_alliance_lead_contact_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1438,27 +1187,9 @@ let get_alliance_lead_contact_response_of_yojson tree path =
    }
     : get_alliance_lead_contact_response)
 
-let get_alliance_lead_contact_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier = value_for_key_or ~default:"" partner_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : get_alliance_lead_contact_request)
-
 let disassociate_aws_training_certification_email_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let disassociate_aws_training_certification_email_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     identifier = value_for_key_or ~default:"" partner_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : disassociate_aws_training_certification_email_domain_request)
 
 let create_partner_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1501,30 +1232,6 @@ let create_partner_response_of_yojson tree path =
    }
     : create_partner_response)
 
-let create_partner_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     email_verification_code =
-       value_for_key_or ~default:"" email_verification_code_of_yojson "EmailVerificationCode" _list
-         path;
-     alliance_lead_contact =
-       value_for_key_or
-         ~default:
-           ({ business_title = ""; email = ""; last_name = ""; first_name = "" }
-             : alliance_lead_contact)
-         alliance_lead_contact_of_yojson "AllianceLeadContact" _list path;
-     primary_solution_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : primary_solution_type)
-         primary_solution_type_of_yojson "PrimarySolutionType" _list path;
-     legal_name =
-       value_for_key_or ~default:"" sensitive_unicode_string_of_yojson "LegalName" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : create_partner_request)
-
 let create_connection_invitation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1565,24 +1272,6 @@ let create_connection_invitation_response_of_yojson tree path =
      catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
    }
     : create_connection_invitation_response)
-
-let create_connection_invitation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     receiver_identifier =
-       value_for_key_or ~default:"" participant_identifier_of_yojson "ReceiverIdentifier" _list path;
-     name = value_for_key_or ~default:"" sensitive_unicode_string_of_yojson "Name" _list path;
-     message =
-       value_for_key_or ~default:"" unicode_string_including_new_line_of_yojson "Message" _list path;
-     email = value_for_key_or ~default:"" email_of_yojson "Email" _list path;
-     connection_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : connection_type)
-         connection_type_of_yojson "ConnectionType" _list path;
-     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : create_connection_invitation_request)
 
 let connection_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1638,16 +1327,6 @@ let cancel_profile_update_task_response_of_yojson tree path =
    }
     : cancel_profile_update_task_response)
 
-let cancel_profile_update_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task_id = value_for_key_or ~default:"" profile_task_id_of_yojson "TaskId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     identifier = value_for_key_or ~default:"" partner_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : cancel_profile_update_task_request)
-
 let cancel_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1665,22 +1344,6 @@ let cancel_connection_response_of_yojson tree path =
      catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
    }
     : cancel_connection_response)
-
-let cancel_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-     reason =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "Reason" _list path;
-     connection_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : connection_type)
-         connection_type_of_yojson "ConnectionType" _list path;
-     identifier = value_for_key_or ~default:"" connection_id_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : cancel_connection_request)
 
 let cancel_connection_invitation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1723,32 +1386,9 @@ let cancel_connection_invitation_response_of_yojson tree path =
    }
     : cancel_connection_invitation_response)
 
-let cancel_connection_invitation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-     identifier =
-       value_for_key_or ~default:"" connection_invitation_id_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : cancel_connection_invitation_request)
-
 let associate_aws_training_certification_email_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let associate_aws_training_certification_email_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     email_verification_code =
-       value_for_key_or ~default:"" email_verification_code_of_yojson "EmailVerificationCode" _list
-         path;
-     email = value_for_key_or ~default:"" email_of_yojson "Email" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     identifier = value_for_key_or ~default:"" partner_identifier_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : associate_aws_training_certification_email_domain_request)
 
 let accept_connection_invitation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1768,13 +1408,3 @@ let accept_connection_invitation_response_of_yojson tree path =
          connection_of_yojson "Connection" _list path;
    }
     : accept_connection_invitation_response)
-
-let accept_connection_invitation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-     identifier =
-       value_for_key_or ~default:"" connection_invitation_id_of_yojson "Identifier" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : accept_connection_invitation_request)

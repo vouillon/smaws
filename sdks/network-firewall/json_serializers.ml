@@ -3,68 +3,10 @@ open Types
 
 let vpc_id_to_yojson = string_to_yojson
 let vpc_ids_to_yojson tree = list_to_yojson vpc_id_to_yojson tree
-let vpc_endpoint_service_name_to_yojson = string_to_yojson
 let vpc_endpoint_id_to_yojson = string_to_yojson
 let resource_arn_to_yojson = string_to_yojson
-
-let vpc_endpoint_association_metadata_to_yojson (x : vpc_endpoint_association_metadata) =
-  assoc_to_yojson
-    [
-      ( "VpcEndpointAssociationArn",
-        option_to_yojson resource_arn_to_yojson x.vpc_endpoint_association_arn );
-    ]
-
-let vpc_endpoint_associations_to_yojson tree =
-  list_to_yojson vpc_endpoint_association_metadata_to_yojson tree
-
-let firewall_status_value_to_yojson (x : firewall_status_value) =
-  match x with
-  | READY -> `String "READY"
-  | DELETING -> `String "DELETING"
-  | PROVISIONING -> `String "PROVISIONING"
-  | Unknown_value v -> `String v
-
 let az_subnet_to_yojson = string_to_yojson
-let endpoint_id_to_yojson = string_to_yojson
-
-let attachment_status_to_yojson (x : attachment_status) =
-  match x with
-  | READY -> `String "READY"
-  | SCALING -> `String "SCALING"
-  | ERROR -> `String "ERROR"
-  | FAILED -> `String "FAILED"
-  | DELETING -> `String "DELETING"
-  | CREATING -> `String "CREATING"
-  | Unknown_value v -> `String v
-
-let status_message_to_yojson = string_to_yojson
-
-let attachment_to_yojson (x : attachment) =
-  assoc_to_yojson
-    [
-      ("StatusMessage", option_to_yojson status_message_to_yojson x.status_message);
-      ("Status", option_to_yojson attachment_status_to_yojson x.status);
-      ("EndpointId", option_to_yojson endpoint_id_to_yojson x.endpoint_id);
-      ("SubnetId", option_to_yojson az_subnet_to_yojson x.subnet_id);
-    ]
-
-let az_sync_state_to_yojson (x : az_sync_state) =
-  assoc_to_yojson [ ("Attachment", option_to_yojson attachment_to_yojson x.attachment) ]
-
 let availability_zone_to_yojson = string_to_yojson
-
-let association_sync_state_to_yojson tree =
-  map_to_yojson availability_zone_to_yojson az_sync_state_to_yojson tree
-
-let vpc_endpoint_association_status_to_yojson (x : vpc_endpoint_association_status) =
-  assoc_to_yojson
-    [
-      ( "AssociationSyncState",
-        option_to_yojson association_sync_state_to_yojson x.association_sync_state );
-      ("Status", Some (firewall_status_value_to_yojson x.status));
-    ]
-
-let resource_id_to_yojson = string_to_yojson
 let collection_member__string_to_yojson = string_to_yojson
 
 let ip_address_type_to_yojson (x : ip_address_type) =
@@ -90,36 +32,10 @@ let tag_to_yojson (x : tag) =
     [ ("Value", Some (tag_value_to_yojson x.value)); ("Key", Some (tag_key_to_yojson x.key)) ]
 
 let tag_list_to_yojson tree = list_to_yojson tag_to_yojson tree
-
-let vpc_endpoint_association_to_yojson (x : vpc_endpoint_association) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("SubnetMapping", Some (subnet_mapping_to_yojson x.subnet_mapping));
-      ("VpcId", Some (vpc_id_to_yojson x.vpc_id));
-      ("FirewallArn", Some (resource_arn_to_yojson x.firewall_arn));
-      ("VpcEndpointAssociationArn", Some (resource_arn_to_yojson x.vpc_endpoint_association_arn));
-      ( "VpcEndpointAssociationId",
-        option_to_yojson resource_id_to_yojson x.vpc_endpoint_association_id );
-    ]
-
-let vendor_name_to_yojson = string_to_yojson
 let variable_definition_to_yojson = string_to_yojson
 let variable_definition_list_to_yojson tree = list_to_yojson variable_definition_to_yojson tree
 let update_token_to_yojson = string_to_yojson
-let update_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let resource_name_to_yojson = string_to_yojson
-
-let resource_status_to_yojson (x : resource_status) =
-  match x with
-  | ERROR -> `String "ERROR"
-  | DELETING -> `String "DELETING"
-  | ACTIVE -> `String "ACTIVE"
-  | Unknown_value v -> `String v
-
-let last_update_time_to_yojson = timestamp_epoch_seconds_to_yojson
-let number_of_associations_to_yojson = int_to_yojson
 let key_id_to_yojson = string_to_yojson
 
 let encryption_type_to_yojson (x : encryption_type) =
@@ -133,54 +49,6 @@ let encryption_configuration_to_yojson (x : encryption_configuration) =
     [
       ("Type", Some (encryption_type_to_yojson x.type_));
       ("KeyId", option_to_yojson key_id_to_yojson x.key_id);
-    ]
-
-let status_reason_to_yojson = string_to_yojson
-
-let tls_certificate_data_to_yojson (x : tls_certificate_data) =
-  assoc_to_yojson
-    [
-      ("StatusMessage", option_to_yojson status_reason_to_yojson x.status_message);
-      ("Status", option_to_yojson collection_member__string_to_yojson x.status);
-      ( "CertificateSerial",
-        option_to_yojson collection_member__string_to_yojson x.certificate_serial );
-      ("CertificateArn", option_to_yojson resource_arn_to_yojson x.certificate_arn);
-    ]
-
-let certificates_to_yojson tree = list_to_yojson tls_certificate_data_to_yojson tree
-
-let tls_inspection_configuration_response_to_yojson (x : tls_inspection_configuration_response) =
-  assoc_to_yojson
-    [
-      ( "CertificateAuthority",
-        option_to_yojson tls_certificate_data_to_yojson x.certificate_authority );
-      ("Certificates", option_to_yojson certificates_to_yojson x.certificates);
-      ( "EncryptionConfiguration",
-        option_to_yojson encryption_configuration_to_yojson x.encryption_configuration );
-      ( "NumberOfAssociations",
-        option_to_yojson number_of_associations_to_yojson x.number_of_associations );
-      ("LastModifiedTime", option_to_yojson last_update_time_to_yojson x.last_modified_time);
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ( "TLSInspectionConfigurationStatus",
-        option_to_yojson resource_status_to_yojson x.tls_inspection_configuration_status );
-      ( "TLSInspectionConfigurationId",
-        Some (resource_id_to_yojson x.tls_inspection_configuration_id) );
-      ( "TLSInspectionConfigurationName",
-        Some (resource_name_to_yojson x.tls_inspection_configuration_name) );
-      ( "TLSInspectionConfigurationArn",
-        Some (resource_arn_to_yojson x.tls_inspection_configuration_arn) );
-    ]
-
-let update_tls_inspection_configuration_response_to_yojson
-    (x : update_tls_inspection_configuration_response) =
-  assoc_to_yojson
-    [
-      ( "TLSInspectionConfigurationResponse",
-        Some
-          (tls_inspection_configuration_response_to_yojson x.tls_inspection_configuration_response)
-      );
-      ("UpdateToken", Some (update_token_to_yojson x.update_token));
     ]
 
 let server_certificate_to_yojson (x : server_certificate) =
@@ -276,34 +144,7 @@ let update_tls_inspection_configuration_request_to_yojson
         option_to_yojson resource_arn_to_yojson x.tls_inspection_configuration_arn );
     ]
 
-let error_message_to_yojson = string_to_yojson
-
-let throttling_exception_to_yojson (x : throttling_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_token_exception_to_yojson (x : invalid_token_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_request_exception_to_yojson (x : invalid_request_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let internal_server_error_to_yojson (x : internal_server_error) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
 let boolean__to_yojson = bool_to_yojson
-
-let update_subnet_change_protection_response_to_yojson
-    (x : update_subnet_change_protection_response) =
-  assoc_to_yojson
-    [
-      ("SubnetChangeProtection", option_to_yojson boolean__to_yojson x.subnet_change_protection);
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-    ]
 
 let update_subnet_change_protection_request_to_yojson (x : update_subnet_change_protection_request)
     =
@@ -314,9 +155,6 @@ let update_subnet_change_protection_request_to_yojson (x : update_subnet_change_
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
       ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
     ]
-
-let resource_owner_check_exception_to_yojson (x : resource_owner_check_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let rule_group_type_to_yojson (x : rule_group_type) =
   match x with
@@ -334,24 +172,6 @@ let source_metadata_to_yojson (x : source_metadata) =
       ("SourceArn", option_to_yojson resource_arn_to_yojson x.source_arn);
     ]
 
-let rule_id_list_to_yojson tree = list_to_yojson collection_member__string_to_yojson tree
-
-let identified_type_to_yojson (x : identified_type) =
-  match x with
-  | STATELESS_RULE_CONTAINS_TCP_FLAGS -> `String "STATELESS_RULE_CONTAINS_TCP_FLAGS"
-  | STATELESS_RULE_FORWARDING_ASYMMETRICALLY -> `String "STATELESS_RULE_FORWARDING_ASYMMETRICALLY"
-  | Unknown_value v -> `String v
-
-let analysis_result_to_yojson (x : analysis_result) =
-  assoc_to_yojson
-    [
-      ("AnalysisDetail", option_to_yojson collection_member__string_to_yojson x.analysis_detail);
-      ("IdentifiedType", option_to_yojson identified_type_to_yojson x.identified_type);
-      ("IdentifiedRuleIds", option_to_yojson rule_id_list_to_yojson x.identified_rule_ids);
-    ]
-
-let analysis_result_list_to_yojson tree = list_to_yojson analysis_result_to_yojson tree
-
 let summary_rule_option_to_yojson (x : summary_rule_option) =
   match x with
   | METADATA -> `String "METADATA"
@@ -364,37 +184,6 @@ let summary_rule_options_to_yojson tree = list_to_yojson summary_rule_option_to_
 let summary_configuration_to_yojson (x : summary_configuration) =
   assoc_to_yojson
     [ ("RuleOptions", option_to_yojson summary_rule_options_to_yojson x.rule_options) ]
-
-let rule_group_response_to_yojson (x : rule_group_response) =
-  assoc_to_yojson
-    [
-      ( "SummaryConfiguration",
-        option_to_yojson summary_configuration_to_yojson x.summary_configuration );
-      ("AnalysisResults", option_to_yojson analysis_result_list_to_yojson x.analysis_results);
-      ("LastModifiedTime", option_to_yojson last_update_time_to_yojson x.last_modified_time);
-      ("SnsTopic", option_to_yojson resource_arn_to_yojson x.sns_topic);
-      ("SourceMetadata", option_to_yojson source_metadata_to_yojson x.source_metadata);
-      ( "EncryptionConfiguration",
-        option_to_yojson encryption_configuration_to_yojson x.encryption_configuration );
-      ( "NumberOfAssociations",
-        option_to_yojson number_of_associations_to_yojson x.number_of_associations );
-      ("ConsumedCapacity", option_to_yojson rule_capacity_to_yojson x.consumed_capacity);
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("RuleGroupStatus", option_to_yojson resource_status_to_yojson x.rule_group_status);
-      ("Capacity", option_to_yojson rule_capacity_to_yojson x.capacity);
-      ("Type", option_to_yojson rule_group_type_to_yojson x.type_);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("RuleGroupId", Some (resource_id_to_yojson x.rule_group_id));
-      ("RuleGroupName", Some (resource_name_to_yojson x.rule_group_name));
-      ("RuleGroupArn", Some (resource_arn_to_yojson x.rule_group_arn));
-    ]
-
-let update_rule_group_response_to_yojson (x : update_rule_group_response) =
-  assoc_to_yojson
-    [
-      ("RuleGroupResponse", Some (rule_group_response_to_yojson x.rule_group_response));
-      ("UpdateToken", Some (update_token_to_yojson x.update_token));
-    ]
 
 let ip_set_to_yojson (x : ip_set) =
   assoc_to_yojson [ ("Definition", Some (variable_definition_list_to_yojson x.definition)) ]
@@ -695,15 +484,6 @@ let proxy_rule_to_yojson (x : proxy_rule) =
       ("ProxyRuleName", option_to_yojson resource_name_to_yojson x.proxy_rule_name);
     ]
 
-let update_proxy_rule_response_to_yojson (x : update_proxy_rule_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ( "RemovedConditions",
-        option_to_yojson proxy_rule_condition_list_to_yojson x.removed_conditions );
-      ("ProxyRule", option_to_yojson proxy_rule_to_yojson x.proxy_rule);
-    ]
-
 let update_proxy_rule_request_to_yojson (x : update_proxy_rule_request) =
   assoc_to_yojson
     [
@@ -735,17 +515,6 @@ let proxy_rule_priority_to_yojson (x : proxy_rule_priority) =
 
 let proxy_rule_priority_list_to_yojson tree = list_to_yojson proxy_rule_priority_to_yojson tree
 
-let update_proxy_rule_priorities_response_to_yojson (x : update_proxy_rule_priorities_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("Rules", option_to_yojson proxy_rule_priority_list_to_yojson x.rules);
-      ( "RuleGroupRequestPhase",
-        option_to_yojson rule_group_request_phase_to_yojson x.rule_group_request_phase );
-      ("ProxyRuleGroupArn", option_to_yojson resource_arn_to_yojson x.proxy_rule_group_arn);
-      ("ProxyRuleGroupName", option_to_yojson resource_name_to_yojson x.proxy_rule_group_name);
-    ]
-
 let update_proxy_rule_priorities_request_to_yojson (x : update_proxy_rule_priorities_request) =
   assoc_to_yojson
     [
@@ -754,27 +523,6 @@ let update_proxy_rule_priorities_request_to_yojson (x : update_proxy_rule_priori
       ("RuleGroupRequestPhase", Some (rule_group_request_phase_to_yojson x.rule_group_request_phase));
       ("ProxyRuleGroupArn", option_to_yojson resource_arn_to_yojson x.proxy_rule_group_arn);
       ("ProxyRuleGroupName", option_to_yojson resource_name_to_yojson x.proxy_rule_group_name);
-    ]
-
-let proxy_rule_group_priority_result_priority_to_yojson = int_to_yojson
-
-let proxy_rule_group_priority_result_to_yojson (x : proxy_rule_group_priority_result) =
-  assoc_to_yojson
-    [
-      ("Priority", option_to_yojson proxy_rule_group_priority_result_priority_to_yojson x.priority);
-      ("ProxyRuleGroupName", option_to_yojson resource_name_to_yojson x.proxy_rule_group_name);
-    ]
-
-let proxy_rule_group_priority_result_list_to_yojson tree =
-  list_to_yojson proxy_rule_group_priority_result_to_yojson tree
-
-let update_proxy_rule_group_priorities_response_to_yojson
-    (x : update_proxy_rule_group_priorities_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ( "ProxyRuleGroups",
-        option_to_yojson proxy_rule_group_priority_result_list_to_yojson x.proxy_rule_groups );
     ]
 
 let proxy_rule_group_priority_to_yojson (x : proxy_rule_group_priority) =
@@ -797,83 +545,17 @@ let update_proxy_rule_group_priorities_request_to_yojson
       ("ProxyConfigurationName", option_to_yojson resource_name_to_yojson x.proxy_configuration_name);
     ]
 
-let create_time_to_yojson = timestamp_epoch_seconds_to_yojson
-let delete_time_to_yojson = timestamp_epoch_seconds_to_yojson
-let failure_code_to_yojson = string_to_yojson
-let failure_message_to_yojson = string_to_yojson
-
-let proxy_state_to_yojson (x : proxy_state) =
-  match x with
-  | DETACH_FAILED -> `String "DETACH_FAILED"
-  | ATTACH_FAILED -> `String "ATTACH_FAILED"
-  | DETACHED -> `String "DETACHED"
-  | DETACHING -> `String "DETACHING"
-  | ATTACHED -> `String "ATTACHED"
-  | ATTACHING -> `String "ATTACHING"
-  | Unknown_value v -> `String v
-
-let proxy_modify_state_to_yojson (x : proxy_modify_state) =
-  match x with
-  | FAILED -> `String "FAILED"
-  | COMPLETED -> `String "COMPLETED"
-  | MODIFYING -> `String "MODIFYING"
-  | Unknown_value v -> `String v
-
 let nat_gateway_id_to_yojson = string_to_yojson
 let nat_gateway_port_to_yojson = int_to_yojson
 
 let listener_property_type_to_yojson (x : listener_property_type) =
   match x with HTTPS -> `String "HTTPS" | HTTP -> `String "HTTP" | Unknown_value v -> `String v
 
-let listener_property_to_yojson (x : listener_property) =
-  assoc_to_yojson
-    [
-      ("Type", option_to_yojson listener_property_type_to_yojson x.type_);
-      ("Port", option_to_yojson nat_gateway_port_to_yojson x.port);
-    ]
-
-let listener_properties_to_yojson tree = list_to_yojson listener_property_to_yojson tree
-
 let tls_intercept_mode_to_yojson (x : tls_intercept_mode) =
   match x with
   | DISABLED -> `String "DISABLED"
   | ENABLED -> `String "ENABLED"
   | Unknown_value v -> `String v
-
-let tls_intercept_properties_to_yojson (x : tls_intercept_properties) =
-  assoc_to_yojson
-    [
-      ("TlsInterceptMode", option_to_yojson tls_intercept_mode_to_yojson x.tls_intercept_mode);
-      ("PcaArn", option_to_yojson resource_arn_to_yojson x.pca_arn);
-    ]
-
-let proxy_to_yojson (x : proxy) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "TlsInterceptProperties",
-        option_to_yojson tls_intercept_properties_to_yojson x.tls_intercept_properties );
-      ("ListenerProperties", option_to_yojson listener_properties_to_yojson x.listener_properties);
-      ("ProxyArn", option_to_yojson resource_arn_to_yojson x.proxy_arn);
-      ("ProxyName", option_to_yojson resource_name_to_yojson x.proxy_name);
-      ("ProxyConfigurationArn", option_to_yojson resource_arn_to_yojson x.proxy_configuration_arn);
-      ("ProxyConfigurationName", option_to_yojson resource_name_to_yojson x.proxy_configuration_name);
-      ("NatGatewayId", option_to_yojson nat_gateway_id_to_yojson x.nat_gateway_id);
-      ("ProxyModifyState", option_to_yojson proxy_modify_state_to_yojson x.proxy_modify_state);
-      ("ProxyState", option_to_yojson proxy_state_to_yojson x.proxy_state);
-      ("FailureMessage", option_to_yojson failure_message_to_yojson x.failure_message);
-      ("FailureCode", option_to_yojson failure_code_to_yojson x.failure_code);
-      ("UpdateTime", option_to_yojson update_time_to_yojson x.update_time);
-      ("DeleteTime", option_to_yojson delete_time_to_yojson x.delete_time);
-      ("CreateTime", option_to_yojson create_time_to_yojson x.create_time);
-    ]
-
-let update_proxy_response_to_yojson (x : update_proxy_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("Proxy", option_to_yojson proxy_to_yojson x.proxy);
-    ]
 
 let listener_property_request_to_yojson (x : listener_property_request) =
   assoc_to_yojson
@@ -907,21 +589,6 @@ let update_proxy_request_to_yojson (x : update_proxy_request) =
       ("NatGatewayId", Some (nat_gateway_id_to_yojson x.nat_gateway_id));
     ]
 
-let proxy_config_rule_group_type_to_yojson = string_to_yojson
-let proxy_config_rule_group_priority_to_yojson = int_to_yojson
-
-let proxy_config_rule_group_to_yojson (x : proxy_config_rule_group) =
-  assoc_to_yojson
-    [
-      ("Priority", option_to_yojson proxy_config_rule_group_priority_to_yojson x.priority);
-      ("Type", option_to_yojson proxy_config_rule_group_type_to_yojson x.type_);
-      ("ProxyRuleGroupArn", option_to_yojson resource_arn_to_yojson x.proxy_rule_group_arn);
-      ("ProxyRuleGroupName", option_to_yojson resource_name_to_yojson x.proxy_rule_group_name);
-    ]
-
-let proxy_config_rule_group_set_to_yojson tree =
-  list_to_yojson proxy_config_rule_group_to_yojson tree
-
 let proxy_config_default_rule_phase_actions_request_to_yojson
     (x : proxy_config_default_rule_phase_actions_request) =
   assoc_to_yojson
@@ -929,28 +596,6 @@ let proxy_config_default_rule_phase_actions_request_to_yojson
       ("PostRESPONSE", option_to_yojson proxy_rule_phase_action_to_yojson x.post_respons_e);
       ("PreREQUEST", option_to_yojson proxy_rule_phase_action_to_yojson x.pre_reques_t);
       ("PreDNS", option_to_yojson proxy_rule_phase_action_to_yojson x.pre_dn_s);
-    ]
-
-let proxy_configuration_to_yojson (x : proxy_configuration) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "DefaultRulePhaseActions",
-        option_to_yojson proxy_config_default_rule_phase_actions_request_to_yojson
-          x.default_rule_phase_actions );
-      ("RuleGroups", option_to_yojson proxy_config_rule_group_set_to_yojson x.rule_groups);
-      ("DeleteTime", option_to_yojson delete_time_to_yojson x.delete_time);
-      ("CreateTime", option_to_yojson create_time_to_yojson x.create_time);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("ProxyConfigurationArn", option_to_yojson resource_arn_to_yojson x.proxy_configuration_arn);
-      ("ProxyConfigurationName", option_to_yojson resource_name_to_yojson x.proxy_configuration_name);
-    ]
-
-let update_proxy_configuration_response_to_yojson (x : update_proxy_configuration_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("ProxyConfiguration", option_to_yojson proxy_configuration_to_yojson x.proxy_configuration);
     ]
 
 let update_proxy_configuration_request_to_yojson (x : update_proxy_configuration_request) =
@@ -964,9 +609,6 @@ let update_proxy_configuration_request_to_yojson (x : update_proxy_configuration
       ("ProxyConfigurationArn", option_to_yojson resource_arn_to_yojson x.proxy_configuration_arn);
       ("ProxyConfigurationName", option_to_yojson resource_name_to_yojson x.proxy_configuration_name);
     ]
-
-let unsupported_operation_exception_to_yojson (x : unsupported_operation_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let log_type_to_yojson (x : log_type) =
   match x with
@@ -1006,17 +648,6 @@ let logging_configuration_to_yojson (x : logging_configuration) =
 
 let enable_monitoring_dashboard_to_yojson = bool_to_yojson
 
-let update_logging_configuration_response_to_yojson (x : update_logging_configuration_response) =
-  assoc_to_yojson
-    [
-      ( "EnableMonitoringDashboard",
-        option_to_yojson enable_monitoring_dashboard_to_yojson x.enable_monitoring_dashboard );
-      ( "LoggingConfiguration",
-        option_to_yojson logging_configuration_to_yojson x.logging_configuration );
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-    ]
-
 let update_logging_configuration_request_to_yojson (x : update_logging_configuration_request) =
   assoc_to_yojson
     [
@@ -1026,39 +657,6 @@ let update_logging_configuration_request_to_yojson (x : update_logging_configura
         option_to_yojson logging_configuration_to_yojson x.logging_configuration );
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-    ]
-
-let log_destination_permission_exception_to_yojson (x : log_destination_permission_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let firewall_policy_response_to_yojson (x : firewall_policy_response) =
-  assoc_to_yojson
-    [
-      ("LastModifiedTime", option_to_yojson last_update_time_to_yojson x.last_modified_time);
-      ( "EncryptionConfiguration",
-        option_to_yojson encryption_configuration_to_yojson x.encryption_configuration );
-      ( "NumberOfAssociations",
-        option_to_yojson number_of_associations_to_yojson x.number_of_associations );
-      ( "ConsumedStatefulDomainCapacity",
-        option_to_yojson rule_capacity_to_yojson x.consumed_stateful_domain_capacity );
-      ( "ConsumedStatefulRuleCapacity",
-        option_to_yojson rule_capacity_to_yojson x.consumed_stateful_rule_capacity );
-      ( "ConsumedStatelessRuleCapacity",
-        option_to_yojson rule_capacity_to_yojson x.consumed_stateless_rule_capacity );
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("FirewallPolicyStatus", option_to_yojson resource_status_to_yojson x.firewall_policy_status);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("FirewallPolicyId", Some (resource_id_to_yojson x.firewall_policy_id));
-      ("FirewallPolicyArn", Some (resource_arn_to_yojson x.firewall_policy_arn));
-      ("FirewallPolicyName", Some (resource_name_to_yojson x.firewall_policy_name));
-    ]
-
-let update_firewall_policy_response_to_yojson (x : update_firewall_policy_response) =
-  assoc_to_yojson
-    [
-      ( "FirewallPolicyResponse",
-        Some (firewall_policy_response_to_yojson x.firewall_policy_response) );
-      ("UpdateToken", Some (update_token_to_yojson x.update_token));
     ]
 
 let stateless_rule_group_reference_to_yojson (x : stateless_rule_group_reference) =
@@ -1162,17 +760,6 @@ let update_firewall_policy_request_to_yojson (x : update_firewall_policy_request
       ("UpdateToken", Some (update_token_to_yojson x.update_token));
     ]
 
-let update_firewall_policy_change_protection_response_to_yojson
-    (x : update_firewall_policy_change_protection_response) =
-  assoc_to_yojson
-    [
-      ( "FirewallPolicyChangeProtection",
-        option_to_yojson boolean__to_yojson x.firewall_policy_change_protection );
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-    ]
-
 let update_firewall_policy_change_protection_request_to_yojson
     (x : update_firewall_policy_change_protection_request) =
   assoc_to_yojson
@@ -1182,17 +769,6 @@ let update_firewall_policy_change_protection_request_to_yojson
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
       ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-    ]
-
-let update_firewall_encryption_configuration_response_to_yojson
-    (x : update_firewall_encryption_configuration_response) =
-  assoc_to_yojson
-    [
-      ( "EncryptionConfiguration",
-        option_to_yojson encryption_configuration_to_yojson x.encryption_configuration );
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
     ]
 
 let update_firewall_encryption_configuration_request_to_yojson
@@ -1206,15 +782,6 @@ let update_firewall_encryption_configuration_request_to_yojson
       ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
     ]
 
-let update_firewall_description_response_to_yojson (x : update_firewall_description_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-    ]
-
 let update_firewall_description_request_to_yojson (x : update_firewall_description_request) =
   assoc_to_yojson
     [
@@ -1222,16 +789,6 @@ let update_firewall_description_request_to_yojson (x : update_firewall_descripti
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
       ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-    ]
-
-let update_firewall_delete_protection_response_to_yojson
-    (x : update_firewall_delete_protection_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("DeleteProtection", option_to_yojson boolean__to_yojson x.delete_protection);
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
     ]
 
 let update_firewall_delete_protection_request_to_yojson
@@ -1251,17 +808,6 @@ let enabled_analysis_type_to_yojson (x : enabled_analysis_type) =
   | Unknown_value v -> `String v
 
 let enabled_analysis_types_to_yojson tree = list_to_yojson enabled_analysis_type_to_yojson tree
-
-let update_firewall_analysis_settings_response_to_yojson
-    (x : update_firewall_analysis_settings_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-      ( "EnabledAnalysisTypes",
-        option_to_yojson enabled_analysis_types_to_yojson x.enabled_analysis_types );
-    ]
 
 let update_firewall_analysis_settings_request_to_yojson
     (x : update_firewall_analysis_settings_request) =
@@ -1299,30 +845,6 @@ let container_monitoring_configuration_to_yojson (x : container_monitoring_confi
 let container_monitoring_configurations_to_yojson tree =
   list_to_yojson container_monitoring_configuration_to_yojson tree
 
-let container_association_status_to_yojson (x : container_association_status) =
-  match x with
-  | DELETING -> `String "DELETING"
-  | CREATING -> `String "CREATING"
-  | ACTIVE -> `String "ACTIVE"
-  | Unknown_value v -> `String v
-
-let update_container_association_response_to_yojson (x : update_container_association_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("Status", option_to_yojson container_association_status_to_yojson x.status);
-      ( "ContainerMonitoringConfigurations",
-        option_to_yojson container_monitoring_configurations_to_yojson
-          x.container_monitoring_configurations );
-      ("Type", option_to_yojson container_monitoring_type_to_yojson x.type_);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ( "ContainerAssociationArn",
-        option_to_yojson resource_arn_to_yojson x.container_association_arn );
-      ( "ContainerAssociationName",
-        option_to_yojson resource_name_to_yojson x.container_association_name );
-    ]
-
 let update_container_association_request_to_yojson (x : update_container_association_request) =
   assoc_to_yojson
     [
@@ -1339,17 +861,6 @@ let update_container_association_request_to_yojson (x : update_container_associa
         option_to_yojson resource_name_to_yojson x.container_association_name );
     ]
 
-let update_availability_zone_change_protection_response_to_yojson
-    (x : update_availability_zone_change_protection_response) =
-  assoc_to_yojson
-    [
-      ( "AvailabilityZoneChangeProtection",
-        option_to_yojson boolean__to_yojson x.availability_zone_change_protection );
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-    ]
-
 let update_availability_zone_change_protection_request_to_yojson
     (x : update_availability_zone_change_protection_request) =
   assoc_to_yojson
@@ -1361,7 +872,6 @@ let update_availability_zone_change_protection_request_to_yojson
       ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
     ]
 
-let untag_resource_response_to_yojson = unit_to_yojson
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_to_yojson tree
 
 let untag_resource_request_to_yojson (x : untag_resource_request) =
@@ -1371,42 +881,9 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn));
     ]
 
-let count_to_yojson = int_to_yojson
-
-let unique_sources_to_yojson (x : unique_sources) =
-  assoc_to_yojson [ ("Count", option_to_yojson count_to_yojson x.count) ]
-
 let transit_gateway_id_to_yojson = string_to_yojson
-let transit_gateway_attachment_sync_state_message_to_yojson = string_to_yojson
-let attachment_id_to_yojson = string_to_yojson
-
-let transit_gateway_attachment_status_to_yojson (x : transit_gateway_attachment_status) =
-  match x with
-  | REJECTED -> `String "REJECTED"
-  | REJECTING -> `String "REJECTING"
-  | PENDING_ACCEPTANCE -> `String "PENDING_ACCEPTANCE"
-  | READY -> `String "READY"
-  | ERROR -> `String "ERROR"
-  | FAILED -> `String "FAILED"
-  | DELETED -> `String "DELETED"
-  | DELETING -> `String "DELETING"
-  | CREATING -> `String "CREATING"
-  | Unknown_value v -> `String v
-
-let transit_gateway_attachment_sync_state_to_yojson (x : transit_gateway_attachment_sync_state) =
-  assoc_to_yojson
-    [
-      ( "StatusMessage",
-        option_to_yojson transit_gateway_attachment_sync_state_message_to_yojson x.status_message );
-      ( "TransitGatewayAttachmentStatus",
-        option_to_yojson transit_gateway_attachment_status_to_yojson
-          x.transit_gateway_attachment_status );
-      ("AttachmentId", option_to_yojson attachment_id_to_yojson x.attachment_id);
-    ]
-
 let transit_gateway_attachment_id_to_yojson = string_to_yojson
 let tags_pagination_max_results_to_yojson = int_to_yojson
-let tag_resource_response_to_yojson = unit_to_yojson
 
 let tag_resource_request_to_yojson (x : tag_resource_request) =
   assoc_to_yojson
@@ -1415,64 +892,6 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
       ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn));
     ]
 
-let tls_inspection_configuration_metadata_to_yojson (x : tls_inspection_configuration_metadata) =
-  assoc_to_yojson
-    [
-      ("Arn", option_to_yojson resource_arn_to_yojson x.arn);
-      ("Name", option_to_yojson resource_name_to_yojson x.name);
-    ]
-
-let tls_inspection_configurations_to_yojson tree =
-  list_to_yojson tls_inspection_configuration_metadata_to_yojson tree
-
-let per_object_sync_status_to_yojson (x : per_object_sync_status) =
-  match x with
-  | DEPRECATED -> `String "DEPRECATED"
-  | NOT_SUBSCRIBED -> `String "NOT_SUBSCRIBED"
-  | CAPACITY_CONSTRAINED -> `String "CAPACITY_CONSTRAINED"
-  | IN_SYNC -> `String "IN_SYNC"
-  | PENDING -> `String "PENDING"
-  | Unknown_value v -> `String v
-
-let per_object_status_to_yojson (x : per_object_status) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("SyncStatus", option_to_yojson per_object_sync_status_to_yojson x.sync_status);
-    ]
-
-let sync_state_config_to_yojson tree =
-  map_to_yojson resource_name_to_yojson per_object_status_to_yojson tree
-
-let sync_state_to_yojson (x : sync_state) =
-  assoc_to_yojson
-    [
-      ("Config", option_to_yojson sync_state_config_to_yojson x.config);
-      ("Attachment", option_to_yojson attachment_to_yojson x.attachment);
-    ]
-
-let sync_states_to_yojson tree = map_to_yojson availability_zone_to_yojson sync_state_to_yojson tree
-
-let availability_zone_metadata_to_yojson (x : availability_zone_metadata) =
-  assoc_to_yojson
-    [ ("IPAddressType", option_to_yojson ip_address_type_to_yojson x.ip_address_type) ]
-
-let supported_availability_zones_to_yojson tree =
-  map_to_yojson availability_zone_to_yojson availability_zone_metadata_to_yojson tree
-
-let rule_summary_to_yojson (x : rule_summary) =
-  assoc_to_yojson
-    [
-      ("Metadata", option_to_yojson collection_member__string_to_yojson x.metadata);
-      ("Msg", option_to_yojson collection_member__string_to_yojson x.msg);
-      ("SID", option_to_yojson collection_member__string_to_yojson x.si_d);
-    ]
-
-let rule_summaries_to_yojson tree = list_to_yojson rule_summary_to_yojson tree
-
-let summary_to_yojson (x : summary) =
-  assoc_to_yojson [ ("RuleSummaries", option_to_yojson rule_summaries_to_yojson x.rule_summaries) ]
-
 let subscription_status_to_yojson (x : subscription_status) =
   match x with
   | SUBSCRIBED -> `String "SUBSCRIBED"
@@ -1480,27 +899,7 @@ let subscription_status_to_yojson (x : subscription_status) =
   | Unknown_value v -> `String v
 
 let subnet_mappings_to_yojson tree = list_to_yojson subnet_mapping_to_yojson tree
-let status_to_yojson = string_to_yojson
-let start_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let flow_operation_id_to_yojson = string_to_yojson
-
-let flow_operation_status_to_yojson (x : flow_operation_status) =
-  match x with
-  | COMPLETED_WITH_ERRORS -> `String "COMPLETED_WITH_ERRORS"
-  | FAILED -> `String "FAILED"
-  | IN_PROGRESS -> `String "IN_PROGRESS"
-  | COMPLETED -> `String "COMPLETED"
-  | Unknown_value v -> `String v
-
-let start_flow_flush_response_to_yojson (x : start_flow_flush_response) =
-  assoc_to_yojson
-    [
-      ( "FlowOperationStatus",
-        option_to_yojson flow_operation_status_to_yojson x.flow_operation_status );
-      ("FlowOperationId", option_to_yojson flow_operation_id_to_yojson x.flow_operation_id);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-    ]
-
 let age_to_yojson = int_to_yojson
 let protocol_string_to_yojson = string_to_yojson
 let protocol_strings_to_yojson tree = list_to_yojson protocol_string_to_yojson tree
@@ -1529,15 +928,6 @@ let start_flow_flush_request_to_yojson (x : start_flow_flush_request) =
       ("FirewallArn", Some (resource_arn_to_yojson x.firewall_arn));
     ]
 
-let start_flow_capture_response_to_yojson (x : start_flow_capture_response) =
-  assoc_to_yojson
-    [
-      ( "FlowOperationStatus",
-        option_to_yojson flow_operation_status_to_yojson x.flow_operation_status );
-      ("FlowOperationId", option_to_yojson flow_operation_id_to_yojson x.flow_operation_id);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-    ]
-
 let start_flow_capture_request_to_yojson (x : start_flow_capture_request) =
   assoc_to_yojson
     [
@@ -1552,9 +942,6 @@ let start_flow_capture_request_to_yojson (x : start_flow_capture_request) =
 
 let analysis_report_id_to_yojson = string_to_yojson
 
-let start_analysis_report_response_to_yojson (x : start_analysis_report_response) =
-  assoc_to_yojson [ ("AnalysisReportId", Some (analysis_report_id_to_yojson x.analysis_report_id)) ]
-
 let start_analysis_report_request_to_yojson (x : start_analysis_report_request) =
   assoc_to_yojson
     [
@@ -1563,15 +950,6 @@ let start_analysis_report_request_to_yojson (x : start_analysis_report_request) 
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
     ]
 
-let rule_group_metadata_to_yojson (x : rule_group_metadata) =
-  assoc_to_yojson
-    [
-      ("VendorName", option_to_yojson vendor_name_to_yojson x.vendor_name);
-      ("Arn", option_to_yojson resource_arn_to_yojson x.arn);
-      ("Name", option_to_yojson resource_name_to_yojson x.name);
-    ]
-
-let rule_groups_to_yojson tree = list_to_yojson rule_group_metadata_to_yojson tree
 let resource_name_list_to_yojson tree = list_to_yojson resource_name_to_yojson tree
 
 let resource_managed_type_to_yojson (x : resource_managed_type) =
@@ -1589,17 +967,6 @@ let resource_managed_status_to_yojson (x : resource_managed_status) =
   | Unknown_value v -> `String v
 
 let resource_arn_list_to_yojson tree = list_to_yojson resource_arn_to_yojson tree
-let report_time_to_yojson = timestamp_epoch_seconds_to_yojson
-
-let reject_network_firewall_transit_gateway_attachment_response_to_yojson
-    (x : reject_network_firewall_transit_gateway_attachment_response) =
-  assoc_to_yojson
-    [
-      ( "TransitGatewayAttachmentStatus",
-        Some (transit_gateway_attachment_status_to_yojson x.transit_gateway_attachment_status) );
-      ( "TransitGatewayAttachmentId",
-        Some (transit_gateway_attachment_id_to_yojson x.transit_gateway_attachment_id) );
-    ]
 
 let reject_network_firewall_transit_gateway_attachment_request_to_yojson
     (x : reject_network_firewall_transit_gateway_attachment_request) =
@@ -1609,7 +976,6 @@ let reject_network_firewall_transit_gateway_attachment_request_to_yojson
         Some (transit_gateway_attachment_id_to_yojson x.transit_gateway_attachment_id) );
     ]
 
-let put_resource_policy_response_to_yojson = unit_to_yojson
 let policy_string_to_yojson = string_to_yojson
 
 let put_resource_policy_request_to_yojson (x : put_resource_policy_request) =
@@ -1618,9 +984,6 @@ let put_resource_policy_request_to_yojson (x : put_resource_policy_request) =
       ("Policy", Some (policy_string_to_yojson x.policy));
       ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn));
     ]
-
-let invalid_resource_policy_exception_to_yojson (x : invalid_resource_policy_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let proxy_rule_list_to_yojson tree = list_to_yojson proxy_rule_to_yojson tree
 
@@ -1632,15 +995,6 @@ let proxy_rules_by_request_phase_to_yojson (x : proxy_rules_by_request_phase) =
       ("PreDNS", option_to_yojson proxy_rule_list_to_yojson x.pre_dn_s);
     ]
 
-let proxy_rule_group_metadata_to_yojson (x : proxy_rule_group_metadata) =
-  assoc_to_yojson
-    [
-      ("Arn", option_to_yojson resource_arn_to_yojson x.arn);
-      ("Name", option_to_yojson resource_name_to_yojson x.name);
-    ]
-
-let proxy_rule_groups_to_yojson tree = list_to_yojson proxy_rule_group_metadata_to_yojson tree
-
 let proxy_rule_group_attachment_to_yojson (x : proxy_rule_group_attachment) =
   assoc_to_yojson
     [
@@ -1651,63 +1005,14 @@ let proxy_rule_group_attachment_to_yojson (x : proxy_rule_group_attachment) =
 let proxy_rule_group_attachment_list_to_yojson tree =
   list_to_yojson proxy_rule_group_attachment_to_yojson tree
 
-let proxy_rule_group_to_yojson (x : proxy_rule_group) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("Rules", option_to_yojson proxy_rules_by_request_phase_to_yojson x.rules);
-      ("DeleteTime", option_to_yojson delete_time_to_yojson x.delete_time);
-      ("CreateTime", option_to_yojson create_time_to_yojson x.create_time);
-      ("ProxyRuleGroupArn", option_to_yojson resource_arn_to_yojson x.proxy_rule_group_arn);
-      ("ProxyRuleGroupName", option_to_yojson resource_name_to_yojson x.proxy_rule_group_name);
-    ]
-
-let proxy_metadata_to_yojson (x : proxy_metadata) =
-  assoc_to_yojson
-    [
-      ("Arn", option_to_yojson resource_arn_to_yojson x.arn);
-      ("Name", option_to_yojson resource_name_to_yojson x.name);
-    ]
-
-let proxy_configuration_metadata_to_yojson (x : proxy_configuration_metadata) =
-  assoc_to_yojson
-    [
-      ("Arn", option_to_yojson resource_arn_to_yojson x.arn);
-      ("Name", option_to_yojson resource_name_to_yojson x.name);
-    ]
-
-let proxy_configurations_to_yojson tree = list_to_yojson proxy_configuration_metadata_to_yojson tree
-let proxies_to_yojson tree = list_to_yojson proxy_metadata_to_yojson tree
-let product_id_to_yojson = string_to_yojson
-let private_dns_name_to_yojson = string_to_yojson
 let pagination_token_to_yojson = string_to_yojson
 let pagination_max_results_to_yojson = int_to_yojson
-let packet_count_to_yojson = int_to_yojson
-
-let list_vpc_endpoint_associations_response_to_yojson (x : list_vpc_endpoint_associations_response)
-    =
-  assoc_to_yojson
-    [
-      ( "VpcEndpointAssociations",
-        option_to_yojson vpc_endpoint_associations_to_yojson x.vpc_endpoint_associations );
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
 
 let list_vpc_endpoint_associations_request_to_yojson (x : list_vpc_endpoint_associations_request) =
   assoc_to_yojson
     [
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
       ("MaxResults", option_to_yojson pagination_max_results_to_yojson x.max_results);
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
-let list_tls_inspection_configurations_response_to_yojson
-    (x : list_tls_inspection_configurations_response) =
-  assoc_to_yojson
-    [
-      ( "TLSInspectionConfigurations",
-        option_to_yojson tls_inspection_configurations_to_yojson x.tls_inspection_configurations );
       ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
     ]
 
@@ -1719,25 +1024,11 @@ let list_tls_inspection_configurations_request_to_yojson
       ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
     ]
 
-let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson
     [
       ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn));
       ("MaxResults", option_to_yojson tags_pagination_max_results_to_yojson x.max_results);
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
-let list_rule_groups_response_to_yojson (x : list_rule_groups_response) =
-  assoc_to_yojson
-    [
-      ("RuleGroups", option_to_yojson rule_groups_to_yojson x.rule_groups);
       ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
     ]
 
@@ -1752,13 +1043,6 @@ let list_rule_groups_request_to_yojson (x : list_rule_groups_request) =
       ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
     ]
 
-let list_proxy_rule_groups_response_to_yojson (x : list_proxy_rule_groups_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("ProxyRuleGroups", option_to_yojson proxy_rule_groups_to_yojson x.proxy_rule_groups);
-    ]
-
 let list_proxy_rule_groups_request_to_yojson (x : list_proxy_rule_groups_request) =
   assoc_to_yojson
     [
@@ -1766,25 +1050,11 @@ let list_proxy_rule_groups_request_to_yojson (x : list_proxy_rule_groups_request
       ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
     ]
 
-let list_proxy_configurations_response_to_yojson (x : list_proxy_configurations_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("ProxyConfigurations", option_to_yojson proxy_configurations_to_yojson x.proxy_configurations);
-    ]
-
 let list_proxy_configurations_request_to_yojson (x : list_proxy_configurations_request) =
   assoc_to_yojson
     [
       ("MaxResults", option_to_yojson pagination_max_results_to_yojson x.max_results);
       ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
-let list_proxies_response_to_yojson (x : list_proxies_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("Proxies", option_to_yojson proxies_to_yojson x.proxies);
     ]
 
 let list_proxies_request_to_yojson (x : list_proxies_request) =
@@ -1800,28 +1070,6 @@ let flow_operation_type_to_yojson (x : flow_operation_type) =
   | FLOW_FLUSH -> `String "FLOW_FLUSH"
   | Unknown_value v -> `String v
 
-let flow_request_timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
-
-let flow_operation_metadata_to_yojson (x : flow_operation_metadata) =
-  assoc_to_yojson
-    [
-      ( "FlowOperationStatus",
-        option_to_yojson flow_operation_status_to_yojson x.flow_operation_status );
-      ( "FlowRequestTimestamp",
-        option_to_yojson flow_request_timestamp_to_yojson x.flow_request_timestamp );
-      ("FlowOperationType", option_to_yojson flow_operation_type_to_yojson x.flow_operation_type);
-      ("FlowOperationId", option_to_yojson flow_operation_id_to_yojson x.flow_operation_id);
-    ]
-
-let flow_operations_to_yojson tree = list_to_yojson flow_operation_metadata_to_yojson tree
-
-let list_flow_operations_response_to_yojson (x : list_flow_operations_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("FlowOperations", option_to_yojson flow_operations_to_yojson x.flow_operations);
-    ]
-
 let list_flow_operations_request_to_yojson (x : list_flow_operations_request) =
   assoc_to_yojson
     [
@@ -1833,41 +1081,6 @@ let list_flow_operations_request_to_yojson (x : list_flow_operations_request) =
         option_to_yojson resource_arn_to_yojson x.vpc_endpoint_association_arn );
       ("AvailabilityZone", option_to_yojson availability_zone_to_yojson x.availability_zone);
       ("FirewallArn", Some (resource_arn_to_yojson x.firewall_arn));
-    ]
-
-let byte_count_to_yojson = long_to_yojson
-
-let flow_to_yojson (x : flow) =
-  assoc_to_yojson
-    [
-      ("ByteCount", option_to_yojson byte_count_to_yojson x.byte_count);
-      ("PacketCount", option_to_yojson packet_count_to_yojson x.packet_count);
-      ("Age", option_to_yojson age_to_yojson x.age);
-      ("Protocol", option_to_yojson protocol_string_to_yojson x.protocol);
-      ("DestinationPort", option_to_yojson port_to_yojson x.destination_port);
-      ("SourcePort", option_to_yojson port_to_yojson x.source_port);
-      ("DestinationAddress", option_to_yojson address_to_yojson x.destination_address);
-      ("SourceAddress", option_to_yojson address_to_yojson x.source_address);
-    ]
-
-let flows_to_yojson tree = list_to_yojson flow_to_yojson tree
-
-let list_flow_operation_results_response_to_yojson (x : list_flow_operation_results_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("Flows", option_to_yojson flows_to_yojson x.flows);
-      ( "FlowRequestTimestamp",
-        option_to_yojson flow_request_timestamp_to_yojson x.flow_request_timestamp );
-      ("StatusMessage", option_to_yojson status_reason_to_yojson x.status_message);
-      ( "FlowOperationStatus",
-        option_to_yojson flow_operation_status_to_yojson x.flow_operation_status );
-      ("FlowOperationId", option_to_yojson flow_operation_id_to_yojson x.flow_operation_id);
-      ("VpcEndpointId", option_to_yojson vpc_endpoint_id_to_yojson x.vpc_endpoint_id);
-      ( "VpcEndpointAssociationArn",
-        option_to_yojson resource_arn_to_yojson x.vpc_endpoint_association_arn );
-      ("AvailabilityZone", option_to_yojson availability_zone_to_yojson x.availability_zone);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
     ]
 
 let list_flow_operation_results_request_to_yojson (x : list_flow_operation_results_request) =
@@ -1883,45 +1096,11 @@ let list_flow_operation_results_request_to_yojson (x : list_flow_operation_resul
       ("FirewallArn", Some (resource_arn_to_yojson x.firewall_arn));
     ]
 
-let firewall_metadata_to_yojson (x : firewall_metadata) =
-  assoc_to_yojson
-    [
-      ( "TransitGatewayAttachmentId",
-        option_to_yojson transit_gateway_attachment_id_to_yojson x.transit_gateway_attachment_id );
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-    ]
-
-let firewalls_to_yojson tree = list_to_yojson firewall_metadata_to_yojson tree
-
-let list_firewalls_response_to_yojson (x : list_firewalls_response) =
-  assoc_to_yojson
-    [
-      ("Firewalls", option_to_yojson firewalls_to_yojson x.firewalls);
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
 let list_firewalls_request_to_yojson (x : list_firewalls_request) =
   assoc_to_yojson
     [
       ("MaxResults", option_to_yojson pagination_max_results_to_yojson x.max_results);
       ("VpcIds", option_to_yojson vpc_ids_to_yojson x.vpc_ids);
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
-let firewall_policy_metadata_to_yojson (x : firewall_policy_metadata) =
-  assoc_to_yojson
-    [
-      ("Arn", option_to_yojson resource_arn_to_yojson x.arn);
-      ("Name", option_to_yojson resource_name_to_yojson x.name);
-    ]
-
-let firewall_policies_to_yojson tree = list_to_yojson firewall_policy_metadata_to_yojson tree
-
-let list_firewall_policies_response_to_yojson (x : list_firewall_policies_response) =
-  assoc_to_yojson
-    [
-      ("FirewallPolicies", option_to_yojson firewall_policies_to_yojson x.firewall_policies);
       ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
     ]
 
@@ -1932,47 +1111,11 @@ let list_firewall_policies_request_to_yojson (x : list_firewall_policies_request
       ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
     ]
 
-let container_association_summary_to_yojson (x : container_association_summary) =
-  assoc_to_yojson
-    [
-      ("Name", option_to_yojson resource_name_to_yojson x.name);
-      ("Arn", option_to_yojson resource_arn_to_yojson x.arn);
-    ]
-
-let container_associations_to_yojson tree =
-  list_to_yojson container_association_summary_to_yojson tree
-
-let list_container_associations_response_to_yojson (x : list_container_associations_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ( "ContainerAssociations",
-        option_to_yojson container_associations_to_yojson x.container_associations );
-    ]
-
 let list_container_associations_request_to_yojson (x : list_container_associations_request) =
   assoc_to_yojson
     [
       ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
       ("MaxResults", option_to_yojson pagination_max_results_to_yojson x.max_results);
-    ]
-
-let analysis_report_to_yojson (x : analysis_report) =
-  assoc_to_yojson
-    [
-      ("Status", option_to_yojson status_to_yojson x.status);
-      ("ReportTime", option_to_yojson report_time_to_yojson x.report_time);
-      ("AnalysisType", option_to_yojson enabled_analysis_type_to_yojson x.analysis_type);
-      ("AnalysisReportId", option_to_yojson analysis_report_id_to_yojson x.analysis_report_id);
-    ]
-
-let analysis_reports_to_yojson tree = list_to_yojson analysis_report_to_yojson tree
-
-let list_analysis_reports_response_to_yojson (x : list_analysis_reports_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("AnalysisReports", option_to_yojson analysis_reports_to_yojson x.analysis_reports);
     ]
 
 let list_analysis_reports_request_to_yojson (x : list_analysis_reports_request) =
@@ -1984,41 +1127,7 @@ let list_analysis_reports_request_to_yojson (x : list_analysis_reports_request) 
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
     ]
 
-let end_time_to_yojson = timestamp_epoch_seconds_to_yojson
 let analysis_report_next_token_to_yojson = string_to_yojson
-let first_accessed_to_yojson = timestamp_epoch_seconds_to_yojson
-let last_accessed_to_yojson = timestamp_epoch_seconds_to_yojson
-let domain_to_yojson = string_to_yojson
-
-let hits_to_yojson (x : hits) =
-  assoc_to_yojson [ ("Count", option_to_yojson count_to_yojson x.count) ]
-
-let analysis_type_report_result_to_yojson (x : analysis_type_report_result) =
-  assoc_to_yojson
-    [
-      ("UniqueSources", option_to_yojson unique_sources_to_yojson x.unique_sources);
-      ("Hits", option_to_yojson hits_to_yojson x.hits);
-      ("Domain", option_to_yojson domain_to_yojson x.domain);
-      ("LastAccessed", option_to_yojson last_accessed_to_yojson x.last_accessed);
-      ("FirstAccessed", option_to_yojson first_accessed_to_yojson x.first_accessed);
-      ("Protocol", option_to_yojson collection_member__string_to_yojson x.protocol);
-    ]
-
-let analysis_report_results_to_yojson tree =
-  list_to_yojson analysis_type_report_result_to_yojson tree
-
-let get_analysis_report_results_response_to_yojson (x : get_analysis_report_results_response) =
-  assoc_to_yojson
-    [
-      ( "AnalysisReportResults",
-        option_to_yojson analysis_report_results_to_yojson x.analysis_report_results );
-      ("NextToken", option_to_yojson analysis_report_next_token_to_yojson x.next_token);
-      ("AnalysisType", option_to_yojson enabled_analysis_type_to_yojson x.analysis_type);
-      ("ReportTime", option_to_yojson report_time_to_yojson x.report_time);
-      ("EndTime", option_to_yojson end_time_to_yojson x.end_time);
-      ("StartTime", option_to_yojson start_time_to_yojson x.start_time);
-      ("Status", option_to_yojson status_to_yojson x.status);
-    ]
 
 let get_analysis_report_results_request_to_yojson (x : get_analysis_report_results_request) =
   assoc_to_yojson
@@ -2028,18 +1137,6 @@ let get_analysis_report_results_request_to_yojson (x : get_analysis_report_resul
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
       ("AnalysisReportId", Some (analysis_report_id_to_yojson x.analysis_report_id));
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-    ]
-
-let invalid_operation_exception_to_yojson (x : invalid_operation_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let disassociate_subnets_response_to_yojson (x : disassociate_subnets_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("SubnetMappings", option_to_yojson subnet_mappings_to_yojson x.subnet_mappings);
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
     ]
 
 let az_subnets_to_yojson tree = list_to_yojson az_subnet_to_yojson tree
@@ -2062,17 +1159,6 @@ let availability_zone_mapping_to_yojson (x : availability_zone_mapping) =
 let availability_zone_mappings_to_yojson tree =
   list_to_yojson availability_zone_mapping_to_yojson tree
 
-let disassociate_availability_zones_response_to_yojson
-    (x : disassociate_availability_zones_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ( "AvailabilityZoneMappings",
-        option_to_yojson availability_zone_mappings_to_yojson x.availability_zone_mappings );
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-    ]
-
 let disassociate_availability_zones_request_to_yojson (x : disassociate_availability_zones_request)
     =
   assoc_to_yojson
@@ -2082,14 +1168,6 @@ let disassociate_availability_zones_request_to_yojson (x : disassociate_availabi
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
       ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-    ]
-
-let detach_rule_groups_from_proxy_configuration_response_to_yojson
-    (x : detach_rule_groups_from_proxy_configuration_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("ProxyConfiguration", option_to_yojson proxy_configuration_to_yojson x.proxy_configuration);
     ]
 
 let detach_rule_groups_from_proxy_configuration_request_to_yojson
@@ -2103,34 +1181,10 @@ let detach_rule_groups_from_proxy_configuration_request_to_yojson
       ("ProxyConfigurationName", option_to_yojson resource_name_to_yojson x.proxy_configuration_name);
     ]
 
-let describe_vpc_endpoint_association_response_to_yojson
-    (x : describe_vpc_endpoint_association_response) =
-  assoc_to_yojson
-    [
-      ( "VpcEndpointAssociationStatus",
-        option_to_yojson vpc_endpoint_association_status_to_yojson x.vpc_endpoint_association_status
-      );
-      ( "VpcEndpointAssociation",
-        option_to_yojson vpc_endpoint_association_to_yojson x.vpc_endpoint_association );
-    ]
-
 let describe_vpc_endpoint_association_request_to_yojson
     (x : describe_vpc_endpoint_association_request) =
   assoc_to_yojson
     [ ("VpcEndpointAssociationArn", Some (resource_arn_to_yojson x.vpc_endpoint_association_arn)) ]
-
-let describe_tls_inspection_configuration_response_to_yojson
-    (x : describe_tls_inspection_configuration_response) =
-  assoc_to_yojson
-    [
-      ( "TLSInspectionConfigurationResponse",
-        Some
-          (tls_inspection_configuration_response_to_yojson x.tls_inspection_configuration_response)
-      );
-      ( "TLSInspectionConfiguration",
-        option_to_yojson tls_inspection_configuration_to_yojson x.tls_inspection_configuration );
-      ("UpdateToken", Some (update_token_to_yojson x.update_token));
-    ]
 
 let describe_tls_inspection_configuration_request_to_yojson
     (x : describe_tls_inspection_configuration_request) =
@@ -2142,14 +1196,6 @@ let describe_tls_inspection_configuration_request_to_yojson
         option_to_yojson resource_arn_to_yojson x.tls_inspection_configuration_arn );
     ]
 
-let describe_rule_group_summary_response_to_yojson (x : describe_rule_group_summary_response) =
-  assoc_to_yojson
-    [
-      ("Summary", option_to_yojson summary_to_yojson x.summary);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("RuleGroupName", Some (resource_name_to_yojson x.rule_group_name));
-    ]
-
 let describe_rule_group_summary_request_to_yojson (x : describe_rule_group_summary_request) =
   assoc_to_yojson
     [
@@ -2158,38 +1204,12 @@ let describe_rule_group_summary_request_to_yojson (x : describe_rule_group_summa
       ("RuleGroupName", option_to_yojson resource_name_to_yojson x.rule_group_name);
     ]
 
-let listing_name_to_yojson = string_to_yojson
-
-let describe_rule_group_metadata_response_to_yojson (x : describe_rule_group_metadata_response) =
-  assoc_to_yojson
-    [
-      ("ListingName", option_to_yojson listing_name_to_yojson x.listing_name);
-      ("ProductId", option_to_yojson product_id_to_yojson x.product_id);
-      ("VendorName", option_to_yojson vendor_name_to_yojson x.vendor_name);
-      ("LastModifiedTime", option_to_yojson last_update_time_to_yojson x.last_modified_time);
-      ( "StatefulRuleOptions",
-        option_to_yojson stateful_rule_options_to_yojson x.stateful_rule_options );
-      ("Capacity", option_to_yojson rule_capacity_to_yojson x.capacity);
-      ("Type", option_to_yojson rule_group_type_to_yojson x.type_);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("RuleGroupName", Some (resource_name_to_yojson x.rule_group_name));
-      ("RuleGroupArn", Some (resource_arn_to_yojson x.rule_group_arn));
-    ]
-
 let describe_rule_group_metadata_request_to_yojson (x : describe_rule_group_metadata_request) =
   assoc_to_yojson
     [
       ("Type", option_to_yojson rule_group_type_to_yojson x.type_);
       ("RuleGroupArn", option_to_yojson resource_arn_to_yojson x.rule_group_arn);
       ("RuleGroupName", option_to_yojson resource_name_to_yojson x.rule_group_name);
-    ]
-
-let describe_rule_group_response_to_yojson (x : describe_rule_group_response) =
-  assoc_to_yojson
-    [
-      ("RuleGroupResponse", Some (rule_group_response_to_yojson x.rule_group_response));
-      ("RuleGroup", option_to_yojson rule_group_to_yojson x.rule_group);
-      ("UpdateToken", Some (update_token_to_yojson x.update_token));
     ]
 
 let describe_rule_group_request_to_yojson (x : describe_rule_group_request) =
@@ -2201,31 +1221,14 @@ let describe_rule_group_request_to_yojson (x : describe_rule_group_request) =
       ("RuleGroupName", option_to_yojson resource_name_to_yojson x.rule_group_name);
     ]
 
-let describe_resource_policy_response_to_yojson (x : describe_resource_policy_response) =
-  assoc_to_yojson [ ("Policy", option_to_yojson policy_string_to_yojson x.policy) ]
-
 let describe_resource_policy_request_to_yojson (x : describe_resource_policy_request) =
   assoc_to_yojson [ ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
-
-let describe_proxy_rule_group_response_to_yojson (x : describe_proxy_rule_group_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("ProxyRuleGroup", option_to_yojson proxy_rule_group_to_yojson x.proxy_rule_group);
-    ]
 
 let describe_proxy_rule_group_request_to_yojson (x : describe_proxy_rule_group_request) =
   assoc_to_yojson
     [
       ("ProxyRuleGroupArn", option_to_yojson resource_arn_to_yojson x.proxy_rule_group_arn);
       ("ProxyRuleGroupName", option_to_yojson resource_name_to_yojson x.proxy_rule_group_name);
-    ]
-
-let describe_proxy_rule_response_to_yojson (x : describe_proxy_rule_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("ProxyRule", option_to_yojson proxy_rule_to_yojson x.proxy_rule);
     ]
 
 let describe_proxy_rule_request_to_yojson (x : describe_proxy_rule_request) =
@@ -2236,49 +1239,11 @@ let describe_proxy_rule_request_to_yojson (x : describe_proxy_rule_request) =
       ("ProxyRuleName", Some (resource_name_to_yojson x.proxy_rule_name));
     ]
 
-let describe_proxy_configuration_response_to_yojson (x : describe_proxy_configuration_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("ProxyConfiguration", option_to_yojson proxy_configuration_to_yojson x.proxy_configuration);
-    ]
-
 let describe_proxy_configuration_request_to_yojson (x : describe_proxy_configuration_request) =
   assoc_to_yojson
     [
       ("ProxyConfigurationArn", option_to_yojson resource_arn_to_yojson x.proxy_configuration_arn);
       ("ProxyConfigurationName", option_to_yojson resource_name_to_yojson x.proxy_configuration_name);
-    ]
-
-let describe_proxy_resource_to_yojson (x : describe_proxy_resource) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("FailureMessage", option_to_yojson failure_message_to_yojson x.failure_message);
-      ("FailureCode", option_to_yojson failure_code_to_yojson x.failure_code);
-      ("UpdateTime", option_to_yojson update_time_to_yojson x.update_time);
-      ("DeleteTime", option_to_yojson delete_time_to_yojson x.delete_time);
-      ("CreateTime", option_to_yojson create_time_to_yojson x.create_time);
-      ("PrivateDNSName", option_to_yojson private_dns_name_to_yojson x.private_dns_name);
-      ( "VpcEndpointServiceName",
-        option_to_yojson vpc_endpoint_service_name_to_yojson x.vpc_endpoint_service_name );
-      ( "TlsInterceptProperties",
-        option_to_yojson tls_intercept_properties_to_yojson x.tls_intercept_properties );
-      ("ListenerProperties", option_to_yojson listener_properties_to_yojson x.listener_properties);
-      ("ProxyModifyState", option_to_yojson proxy_modify_state_to_yojson x.proxy_modify_state);
-      ("ProxyState", option_to_yojson proxy_state_to_yojson x.proxy_state);
-      ("NatGatewayId", option_to_yojson nat_gateway_id_to_yojson x.nat_gateway_id);
-      ("ProxyConfigurationArn", option_to_yojson resource_arn_to_yojson x.proxy_configuration_arn);
-      ("ProxyConfigurationName", option_to_yojson resource_name_to_yojson x.proxy_configuration_name);
-      ("ProxyArn", option_to_yojson resource_arn_to_yojson x.proxy_arn);
-      ("ProxyName", option_to_yojson resource_name_to_yojson x.proxy_name);
-    ]
-
-let describe_proxy_response_to_yojson (x : describe_proxy_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("Proxy", option_to_yojson describe_proxy_resource_to_yojson x.proxy);
     ]
 
 let describe_proxy_request_to_yojson (x : describe_proxy_request) =
@@ -2288,46 +1253,10 @@ let describe_proxy_request_to_yojson (x : describe_proxy_request) =
       ("ProxyName", option_to_yojson resource_name_to_yojson x.proxy_name);
     ]
 
-let describe_logging_configuration_response_to_yojson (x : describe_logging_configuration_response)
-    =
-  assoc_to_yojson
-    [
-      ( "EnableMonitoringDashboard",
-        option_to_yojson enable_monitoring_dashboard_to_yojson x.enable_monitoring_dashboard );
-      ( "LoggingConfiguration",
-        option_to_yojson logging_configuration_to_yojson x.logging_configuration );
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-    ]
-
 let describe_logging_configuration_request_to_yojson (x : describe_logging_configuration_request) =
   assoc_to_yojson
     [
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-    ]
-
-let flow_operation_to_yojson (x : flow_operation) =
-  assoc_to_yojson
-    [
-      ("FlowFilters", option_to_yojson flow_filters_to_yojson x.flow_filters);
-      ("MinimumFlowAgeInSeconds", option_to_yojson age_to_yojson x.minimum_flow_age_in_seconds);
-    ]
-
-let describe_flow_operation_response_to_yojson (x : describe_flow_operation_response) =
-  assoc_to_yojson
-    [
-      ("FlowOperation", option_to_yojson flow_operation_to_yojson x.flow_operation);
-      ( "FlowRequestTimestamp",
-        option_to_yojson flow_request_timestamp_to_yojson x.flow_request_timestamp );
-      ("StatusMessage", option_to_yojson status_reason_to_yojson x.status_message);
-      ( "FlowOperationStatus",
-        option_to_yojson flow_operation_status_to_yojson x.flow_operation_status );
-      ("FlowOperationType", option_to_yojson flow_operation_type_to_yojson x.flow_operation_type);
-      ("FlowOperationId", option_to_yojson flow_operation_id_to_yojson x.flow_operation_id);
-      ("VpcEndpointId", option_to_yojson vpc_endpoint_id_to_yojson x.vpc_endpoint_id);
-      ( "VpcEndpointAssociationArn",
-        option_to_yojson resource_arn_to_yojson x.vpc_endpoint_association_arn );
-      ("AvailabilityZone", option_to_yojson availability_zone_to_yojson x.availability_zone);
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
     ]
 
@@ -2342,15 +1271,6 @@ let describe_flow_operation_request_to_yojson (x : describe_flow_operation_reque
       ("FirewallArn", Some (resource_arn_to_yojson x.firewall_arn));
     ]
 
-let describe_firewall_policy_response_to_yojson (x : describe_firewall_policy_response) =
-  assoc_to_yojson
-    [
-      ("FirewallPolicy", option_to_yojson firewall_policy_to_yojson x.firewall_policy);
-      ( "FirewallPolicyResponse",
-        Some (firewall_policy_response_to_yojson x.firewall_policy_response) );
-      ("UpdateToken", Some (update_token_to_yojson x.update_token));
-    ]
-
 let describe_firewall_policy_request_to_yojson (x : describe_firewall_policy_request) =
   assoc_to_yojson
     [
@@ -2358,133 +1278,14 @@ let describe_firewall_policy_request_to_yojson (x : describe_firewall_policy_req
       ("FirewallPolicyName", option_to_yojson resource_name_to_yojson x.firewall_policy_name);
     ]
 
-let describe_firewall_metadata_response_to_yojson (x : describe_firewall_metadata_response) =
-  assoc_to_yojson
-    [
-      ( "TransitGatewayAttachmentId",
-        option_to_yojson transit_gateway_attachment_id_to_yojson x.transit_gateway_attachment_id );
-      ( "SupportedAvailabilityZones",
-        option_to_yojson supported_availability_zones_to_yojson x.supported_availability_zones );
-      ("Status", option_to_yojson firewall_status_value_to_yojson x.status);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("FirewallPolicyArn", option_to_yojson resource_arn_to_yojson x.firewall_policy_arn);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-    ]
-
 let describe_firewall_metadata_request_to_yojson (x : describe_firewall_metadata_request) =
   assoc_to_yojson [ ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn) ]
-
-let aws_account_id_to_yojson = string_to_yojson
-
-let firewall_to_yojson (x : firewall) =
-  assoc_to_yojson
-    [
-      ( "AvailabilityZoneChangeProtection",
-        option_to_yojson boolean__to_yojson x.availability_zone_change_protection );
-      ( "AvailabilityZoneMappings",
-        option_to_yojson availability_zone_mappings_to_yojson x.availability_zone_mappings );
-      ( "TransitGatewayOwnerAccountId",
-        option_to_yojson aws_account_id_to_yojson x.transit_gateway_owner_account_id );
-      ("TransitGatewayId", option_to_yojson transit_gateway_id_to_yojson x.transit_gateway_id);
-      ( "EnabledAnalysisTypes",
-        option_to_yojson enabled_analysis_types_to_yojson x.enabled_analysis_types );
-      ( "NumberOfAssociations",
-        option_to_yojson number_of_associations_to_yojson x.number_of_associations );
-      ( "EncryptionConfiguration",
-        option_to_yojson encryption_configuration_to_yojson x.encryption_configuration );
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("FirewallId", Some (resource_id_to_yojson x.firewall_id));
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ( "FirewallPolicyChangeProtection",
-        option_to_yojson boolean__to_yojson x.firewall_policy_change_protection );
-      ("SubnetChangeProtection", option_to_yojson boolean__to_yojson x.subnet_change_protection);
-      ("DeleteProtection", option_to_yojson boolean__to_yojson x.delete_protection);
-      ("SubnetMappings", Some (subnet_mappings_to_yojson x.subnet_mappings));
-      ("VpcId", Some (vpc_id_to_yojson x.vpc_id));
-      ("FirewallPolicyArn", Some (resource_arn_to_yojson x.firewall_policy_arn));
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-    ]
-
-let configuration_sync_state_to_yojson (x : configuration_sync_state) =
-  match x with
-  | CAPACITY_CONSTRAINED -> `String "CAPACITY_CONSTRAINED"
-  | IN_SYNC -> `String "IN_SYNC"
-  | PENDING -> `String "PENDING"
-  | Unknown_value v -> `String v
-
-let cidr_count_to_yojson = int_to_yojson
-
-let ip_set_metadata_to_yojson (x : ip_set_metadata) =
-  assoc_to_yojson
-    [ ("ResolvedCIDRCount", option_to_yojson cidr_count_to_yojson x.resolved_cidr_count) ]
-
-let ip_set_arn_to_yojson = string_to_yojson
-
-let ip_set_metadata_map_to_yojson tree =
-  map_to_yojson ip_set_arn_to_yojson ip_set_metadata_to_yojson tree
-
-let cidr_summary_to_yojson (x : cidr_summary) =
-  assoc_to_yojson
-    [
-      ("IPSetReferences", option_to_yojson ip_set_metadata_map_to_yojson x.ip_set_references);
-      ("UtilizedCIDRCount", option_to_yojson cidr_count_to_yojson x.utilized_cidr_count);
-      ("AvailableCIDRCount", option_to_yojson cidr_count_to_yojson x.available_cidr_count);
-    ]
-
-let capacity_usage_summary_to_yojson (x : capacity_usage_summary) =
-  assoc_to_yojson [ ("CIDRs", option_to_yojson cidr_summary_to_yojson x.cid_rs) ]
-
-let firewall_status_to_yojson (x : firewall_status) =
-  assoc_to_yojson
-    [
-      ( "TransitGatewayAttachmentSyncState",
-        option_to_yojson transit_gateway_attachment_sync_state_to_yojson
-          x.transit_gateway_attachment_sync_state );
-      ( "CapacityUsageSummary",
-        option_to_yojson capacity_usage_summary_to_yojson x.capacity_usage_summary );
-      ("SyncStates", option_to_yojson sync_states_to_yojson x.sync_states);
-      ( "ConfigurationSyncStateSummary",
-        Some (configuration_sync_state_to_yojson x.configuration_sync_state_summary) );
-      ("Status", Some (firewall_status_value_to_yojson x.status));
-    ]
-
-let describe_firewall_response_to_yojson (x : describe_firewall_response) =
-  assoc_to_yojson
-    [
-      ("FirewallStatus", option_to_yojson firewall_status_to_yojson x.firewall_status);
-      ("Firewall", option_to_yojson firewall_to_yojson x.firewall);
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-    ]
 
 let describe_firewall_request_to_yojson (x : describe_firewall_request) =
   assoc_to_yojson
     [
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-    ]
-
-let container_association_last_updated_time_to_yojson = timestamp_epoch_seconds_to_yojson
-
-let describe_container_association_response_to_yojson (x : describe_container_association_response)
-    =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "LastUpdatedTime",
-        option_to_yojson container_association_last_updated_time_to_yojson x.last_updated_time );
-      ("ResolvedCidrCount", option_to_yojson cidr_count_to_yojson x.resolved_cidr_count);
-      ("Status", option_to_yojson container_association_status_to_yojson x.status);
-      ( "ContainerMonitoringConfigurations",
-        option_to_yojson container_monitoring_configurations_to_yojson
-          x.container_monitoring_configurations );
-      ("Type", option_to_yojson container_monitoring_type_to_yojson x.type_);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ( "ContainerAssociationArn",
-        option_to_yojson resource_arn_to_yojson x.container_association_arn );
-      ( "ContainerAssociationName",
-        option_to_yojson resource_name_to_yojson x.container_association_name );
     ]
 
 let describe_container_association_request_to_yojson (x : describe_container_association_request) =
@@ -2496,31 +1297,10 @@ let describe_container_association_request_to_yojson (x : describe_container_ass
         option_to_yojson resource_name_to_yojson x.container_association_name );
     ]
 
-let delete_vpc_endpoint_association_response_to_yojson
-    (x : delete_vpc_endpoint_association_response) =
-  assoc_to_yojson
-    [
-      ( "VpcEndpointAssociationStatus",
-        option_to_yojson vpc_endpoint_association_status_to_yojson x.vpc_endpoint_association_status
-      );
-      ( "VpcEndpointAssociation",
-        option_to_yojson vpc_endpoint_association_to_yojson x.vpc_endpoint_association );
-    ]
-
 let delete_vpc_endpoint_association_request_to_yojson (x : delete_vpc_endpoint_association_request)
     =
   assoc_to_yojson
     [ ("VpcEndpointAssociationArn", Some (resource_arn_to_yojson x.vpc_endpoint_association_arn)) ]
-
-let delete_tls_inspection_configuration_response_to_yojson
-    (x : delete_tls_inspection_configuration_response) =
-  assoc_to_yojson
-    [
-      ( "TLSInspectionConfigurationResponse",
-        Some
-          (tls_inspection_configuration_response_to_yojson x.tls_inspection_configuration_response)
-      );
-    ]
 
 let delete_tls_inspection_configuration_request_to_yojson
     (x : delete_tls_inspection_configuration_request) =
@@ -2532,10 +1312,6 @@ let delete_tls_inspection_configuration_request_to_yojson
         option_to_yojson resource_arn_to_yojson x.tls_inspection_configuration_arn );
     ]
 
-let delete_rule_group_response_to_yojson (x : delete_rule_group_response) =
-  assoc_to_yojson
-    [ ("RuleGroupResponse", Some (rule_group_response_to_yojson x.rule_group_response)) ]
-
 let delete_rule_group_request_to_yojson (x : delete_rule_group_request) =
   assoc_to_yojson
     [
@@ -2544,14 +1320,8 @@ let delete_rule_group_request_to_yojson (x : delete_rule_group_request) =
       ("RuleGroupName", option_to_yojson resource_name_to_yojson x.rule_group_name);
     ]
 
-let delete_resource_policy_response_to_yojson = unit_to_yojson
-
 let delete_resource_policy_request_to_yojson (x : delete_resource_policy_request) =
   assoc_to_yojson [ ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
-
-let delete_proxy_rules_response_to_yojson (x : delete_proxy_rules_response) =
-  assoc_to_yojson
-    [ ("ProxyRuleGroup", option_to_yojson proxy_rule_group_to_yojson x.proxy_rule_group) ]
 
 let delete_proxy_rules_request_to_yojson (x : delete_proxy_rules_request) =
   assoc_to_yojson
@@ -2561,13 +1331,6 @@ let delete_proxy_rules_request_to_yojson (x : delete_proxy_rules_request) =
       ("ProxyRuleGroupArn", option_to_yojson resource_arn_to_yojson x.proxy_rule_group_arn);
     ]
 
-let delete_proxy_rule_group_response_to_yojson (x : delete_proxy_rule_group_response) =
-  assoc_to_yojson
-    [
-      ("ProxyRuleGroupArn", option_to_yojson resource_arn_to_yojson x.proxy_rule_group_arn);
-      ("ProxyRuleGroupName", option_to_yojson resource_name_to_yojson x.proxy_rule_group_name);
-    ]
-
 let delete_proxy_rule_group_request_to_yojson (x : delete_proxy_rule_group_request) =
   assoc_to_yojson
     [
@@ -2575,26 +1338,11 @@ let delete_proxy_rule_group_request_to_yojson (x : delete_proxy_rule_group_reque
       ("ProxyRuleGroupName", option_to_yojson resource_name_to_yojson x.proxy_rule_group_name);
     ]
 
-let delete_proxy_configuration_response_to_yojson (x : delete_proxy_configuration_response) =
-  assoc_to_yojson
-    [
-      ("ProxyConfigurationArn", option_to_yojson resource_arn_to_yojson x.proxy_configuration_arn);
-      ("ProxyConfigurationName", option_to_yojson resource_name_to_yojson x.proxy_configuration_name);
-    ]
-
 let delete_proxy_configuration_request_to_yojson (x : delete_proxy_configuration_request) =
   assoc_to_yojson
     [
       ("ProxyConfigurationArn", option_to_yojson resource_arn_to_yojson x.proxy_configuration_arn);
       ("ProxyConfigurationName", option_to_yojson resource_name_to_yojson x.proxy_configuration_name);
-    ]
-
-let delete_proxy_response_to_yojson (x : delete_proxy_response) =
-  assoc_to_yojson
-    [
-      ("ProxyArn", option_to_yojson resource_arn_to_yojson x.proxy_arn);
-      ("ProxyName", option_to_yojson resource_name_to_yojson x.proxy_name);
-      ("NatGatewayId", option_to_yojson nat_gateway_id_to_yojson x.nat_gateway_id);
     ]
 
 let delete_proxy_request_to_yojson (x : delete_proxy_request) =
@@ -2605,29 +1353,12 @@ let delete_proxy_request_to_yojson (x : delete_proxy_request) =
       ("NatGatewayId", Some (nat_gateway_id_to_yojson x.nat_gateway_id));
     ]
 
-let delete_network_firewall_transit_gateway_attachment_response_to_yojson
-    (x : delete_network_firewall_transit_gateway_attachment_response) =
-  assoc_to_yojson
-    [
-      ( "TransitGatewayAttachmentStatus",
-        Some (transit_gateway_attachment_status_to_yojson x.transit_gateway_attachment_status) );
-      ( "TransitGatewayAttachmentId",
-        Some (transit_gateway_attachment_id_to_yojson x.transit_gateway_attachment_id) );
-    ]
-
 let delete_network_firewall_transit_gateway_attachment_request_to_yojson
     (x : delete_network_firewall_transit_gateway_attachment_request) =
   assoc_to_yojson
     [
       ( "TransitGatewayAttachmentId",
         Some (transit_gateway_attachment_id_to_yojson x.transit_gateway_attachment_id) );
-    ]
-
-let delete_firewall_policy_response_to_yojson (x : delete_firewall_policy_response) =
-  assoc_to_yojson
-    [
-      ( "FirewallPolicyResponse",
-        Some (firewall_policy_response_to_yojson x.firewall_policy_response) );
     ]
 
 let delete_firewall_policy_request_to_yojson (x : delete_firewall_policy_request) =
@@ -2637,28 +1368,11 @@ let delete_firewall_policy_request_to_yojson (x : delete_firewall_policy_request
       ("FirewallPolicyName", option_to_yojson resource_name_to_yojson x.firewall_policy_name);
     ]
 
-let delete_firewall_response_to_yojson (x : delete_firewall_response) =
-  assoc_to_yojson
-    [
-      ("FirewallStatus", option_to_yojson firewall_status_to_yojson x.firewall_status);
-      ("Firewall", option_to_yojson firewall_to_yojson x.firewall);
-    ]
-
 let delete_firewall_request_to_yojson (x : delete_firewall_request) =
   assoc_to_yojson
     [
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-    ]
-
-let delete_container_association_response_to_yojson (x : delete_container_association_response) =
-  assoc_to_yojson
-    [
-      ("Status", option_to_yojson container_association_status_to_yojson x.status);
-      ( "ContainerAssociationArn",
-        option_to_yojson resource_arn_to_yojson x.container_association_arn );
-      ( "ContainerAssociationName",
-        option_to_yojson resource_name_to_yojson x.container_association_name );
     ]
 
 let delete_container_association_request_to_yojson (x : delete_container_association_request) =
@@ -2670,23 +1384,6 @@ let delete_container_association_request_to_yojson (x : delete_container_associa
         option_to_yojson resource_name_to_yojson x.container_association_name );
     ]
 
-let limit_exceeded_exception_to_yojson (x : limit_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let insufficient_capacity_exception_to_yojson (x : insufficient_capacity_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let create_vpc_endpoint_association_response_to_yojson
-    (x : create_vpc_endpoint_association_response) =
-  assoc_to_yojson
-    [
-      ( "VpcEndpointAssociationStatus",
-        option_to_yojson vpc_endpoint_association_status_to_yojson x.vpc_endpoint_association_status
-      );
-      ( "VpcEndpointAssociation",
-        option_to_yojson vpc_endpoint_association_to_yojson x.vpc_endpoint_association );
-    ]
-
 let create_vpc_endpoint_association_request_to_yojson (x : create_vpc_endpoint_association_request)
     =
   assoc_to_yojson
@@ -2696,17 +1393,6 @@ let create_vpc_endpoint_association_request_to_yojson (x : create_vpc_endpoint_a
       ("SubnetMapping", Some (subnet_mapping_to_yojson x.subnet_mapping));
       ("VpcId", Some (vpc_id_to_yojson x.vpc_id));
       ("FirewallArn", Some (resource_arn_to_yojson x.firewall_arn));
-    ]
-
-let create_tls_inspection_configuration_response_to_yojson
-    (x : create_tls_inspection_configuration_response) =
-  assoc_to_yojson
-    [
-      ( "TLSInspectionConfigurationResponse",
-        Some
-          (tls_inspection_configuration_response_to_yojson x.tls_inspection_configuration_response)
-      );
-      ("UpdateToken", Some (update_token_to_yojson x.update_token));
     ]
 
 let create_tls_inspection_configuration_request_to_yojson
@@ -2721,13 +1407,6 @@ let create_tls_inspection_configuration_request_to_yojson
         Some (tls_inspection_configuration_to_yojson x.tls_inspection_configuration) );
       ( "TLSInspectionConfigurationName",
         Some (resource_name_to_yojson x.tls_inspection_configuration_name) );
-    ]
-
-let create_rule_group_response_to_yojson (x : create_rule_group_response) =
-  assoc_to_yojson
-    [
-      ("RuleGroupResponse", Some (rule_group_response_to_yojson x.rule_group_response));
-      ("UpdateToken", Some (update_token_to_yojson x.update_token));
     ]
 
 let create_rule_group_request_to_yojson (x : create_rule_group_request) =
@@ -2747,13 +1426,6 @@ let create_rule_group_request_to_yojson (x : create_rule_group_request) =
       ("Rules", option_to_yojson rules_string_to_yojson x.rules);
       ("RuleGroup", option_to_yojson rule_group_to_yojson x.rule_group);
       ("RuleGroupName", Some (resource_name_to_yojson x.rule_group_name));
-    ]
-
-let create_proxy_rules_response_to_yojson (x : create_proxy_rules_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("ProxyRuleGroup", option_to_yojson proxy_rule_group_to_yojson x.proxy_rule_group);
     ]
 
 let create_proxy_rule_to_yojson (x : create_proxy_rule) =
@@ -2784,13 +1456,6 @@ let create_proxy_rules_request_to_yojson (x : create_proxy_rules_request) =
       ("ProxyRuleGroupArn", option_to_yojson resource_arn_to_yojson x.proxy_rule_group_arn);
     ]
 
-let create_proxy_rule_group_response_to_yojson (x : create_proxy_rule_group_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("ProxyRuleGroup", option_to_yojson proxy_rule_group_to_yojson x.proxy_rule_group);
-    ]
-
 let create_proxy_rule_group_request_to_yojson (x : create_proxy_rule_group_request) =
   assoc_to_yojson
     [
@@ -2798,13 +1463,6 @@ let create_proxy_rule_group_request_to_yojson (x : create_proxy_rule_group_reque
       ("Rules", option_to_yojson proxy_rules_by_request_phase_to_yojson x.rules);
       ("Description", option_to_yojson description_to_yojson x.description);
       ("ProxyRuleGroupName", Some (resource_name_to_yojson x.proxy_rule_group_name));
-    ]
-
-let create_proxy_configuration_response_to_yojson (x : create_proxy_configuration_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("ProxyConfiguration", option_to_yojson proxy_configuration_to_yojson x.proxy_configuration);
     ]
 
 let create_proxy_configuration_request_to_yojson (x : create_proxy_configuration_request) =
@@ -2821,13 +1479,6 @@ let create_proxy_configuration_request_to_yojson (x : create_proxy_configuration
       ("ProxyConfigurationName", Some (resource_name_to_yojson x.proxy_configuration_name));
     ]
 
-let create_proxy_response_to_yojson (x : create_proxy_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("Proxy", option_to_yojson proxy_to_yojson x.proxy);
-    ]
-
 let create_proxy_request_to_yojson (x : create_proxy_request) =
   assoc_to_yojson
     [
@@ -2842,14 +1493,6 @@ let create_proxy_request_to_yojson (x : create_proxy_request) =
       ("ProxyName", Some (resource_name_to_yojson x.proxy_name));
     ]
 
-let create_firewall_policy_response_to_yojson (x : create_firewall_policy_response) =
-  assoc_to_yojson
-    [
-      ( "FirewallPolicyResponse",
-        Some (firewall_policy_response_to_yojson x.firewall_policy_response) );
-      ("UpdateToken", Some (update_token_to_yojson x.update_token));
-    ]
-
 let create_firewall_policy_request_to_yojson (x : create_firewall_policy_request) =
   assoc_to_yojson
     [
@@ -2860,13 +1503,6 @@ let create_firewall_policy_request_to_yojson (x : create_firewall_policy_request
       ("Description", option_to_yojson description_to_yojson x.description);
       ("FirewallPolicy", Some (firewall_policy_to_yojson x.firewall_policy));
       ("FirewallPolicyName", Some (resource_name_to_yojson x.firewall_policy_name));
-    ]
-
-let create_firewall_response_to_yojson (x : create_firewall_response) =
-  assoc_to_yojson
-    [
-      ("FirewallStatus", option_to_yojson firewall_status_to_yojson x.firewall_status);
-      ("Firewall", option_to_yojson firewall_to_yojson x.firewall);
     ]
 
 let create_firewall_request_to_yojson (x : create_firewall_request) =
@@ -2893,23 +1529,6 @@ let create_firewall_request_to_yojson (x : create_firewall_request) =
       ("FirewallName", Some (resource_name_to_yojson x.firewall_name));
     ]
 
-let create_container_association_response_to_yojson (x : create_container_association_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("Status", option_to_yojson container_association_status_to_yojson x.status);
-      ( "ContainerMonitoringConfigurations",
-        option_to_yojson container_monitoring_configurations_to_yojson
-          x.container_monitoring_configurations );
-      ("Type", option_to_yojson container_monitoring_type_to_yojson x.type_);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ( "ContainerAssociationArn",
-        option_to_yojson resource_arn_to_yojson x.container_association_arn );
-      ( "ContainerAssociationName",
-        option_to_yojson resource_name_to_yojson x.container_association_name );
-    ]
-
 let create_container_association_request_to_yojson (x : create_container_association_request) =
   assoc_to_yojson
     [
@@ -2922,14 +1541,6 @@ let create_container_association_request_to_yojson (x : create_container_associa
       ("ContainerAssociationName", Some (resource_name_to_yojson x.container_association_name));
     ]
 
-let attach_rule_groups_to_proxy_configuration_response_to_yojson
-    (x : attach_rule_groups_to_proxy_configuration_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("ProxyConfiguration", option_to_yojson proxy_configuration_to_yojson x.proxy_configuration);
-    ]
-
 let attach_rule_groups_to_proxy_configuration_request_to_yojson
     (x : attach_rule_groups_to_proxy_configuration_request) =
   assoc_to_yojson
@@ -2938,15 +1549,6 @@ let attach_rule_groups_to_proxy_configuration_request_to_yojson
       ("RuleGroups", Some (proxy_rule_group_attachment_list_to_yojson x.rule_groups));
       ("ProxyConfigurationArn", option_to_yojson resource_arn_to_yojson x.proxy_configuration_arn);
       ("ProxyConfigurationName", option_to_yojson resource_name_to_yojson x.proxy_configuration_name);
-    ]
-
-let associate_subnets_response_to_yojson (x : associate_subnets_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("SubnetMappings", option_to_yojson subnet_mappings_to_yojson x.subnet_mappings);
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
     ]
 
 let associate_subnets_request_to_yojson (x : associate_subnets_request) =
@@ -2958,15 +1560,6 @@ let associate_subnets_request_to_yojson (x : associate_subnets_request) =
       ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
     ]
 
-let associate_firewall_policy_response_to_yojson (x : associate_firewall_policy_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ("FirewallPolicyArn", option_to_yojson resource_arn_to_yojson x.firewall_policy_arn);
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
-    ]
-
 let associate_firewall_policy_request_to_yojson (x : associate_firewall_policy_request) =
   assoc_to_yojson
     [
@@ -2974,16 +1567,6 @@ let associate_firewall_policy_request_to_yojson (x : associate_firewall_policy_r
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
       ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-    ]
-
-let associate_availability_zones_response_to_yojson (x : associate_availability_zones_response) =
-  assoc_to_yojson
-    [
-      ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-      ( "AvailabilityZoneMappings",
-        option_to_yojson availability_zone_mappings_to_yojson x.availability_zone_mappings );
-      ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
-      ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
     ]
 
 let associate_availability_zones_request_to_yojson (x : associate_availability_zones_request) =
@@ -2994,16 +1577,6 @@ let associate_availability_zones_request_to_yojson (x : associate_availability_z
       ("FirewallName", option_to_yojson resource_name_to_yojson x.firewall_name);
       ("FirewallArn", option_to_yojson resource_arn_to_yojson x.firewall_arn);
       ("UpdateToken", option_to_yojson update_token_to_yojson x.update_token);
-    ]
-
-let accept_network_firewall_transit_gateway_attachment_response_to_yojson
-    (x : accept_network_firewall_transit_gateway_attachment_response) =
-  assoc_to_yojson
-    [
-      ( "TransitGatewayAttachmentStatus",
-        Some (transit_gateway_attachment_status_to_yojson x.transit_gateway_attachment_status) );
-      ( "TransitGatewayAttachmentId",
-        Some (transit_gateway_attachment_id_to_yojson x.transit_gateway_attachment_id) );
     ]
 
 let accept_network_firewall_transit_gateway_attachment_request_to_yojson

@@ -165,8 +165,6 @@ let field_of_yojson (tree : t) path =
 
 let field_list_of_yojson tree path = list_of_yojson field_of_yojson tree path
 let sql_records_of_yojson tree path = list_of_yojson field_list_of_yojson tree path
-let sql_list_of_yojson tree path = list_of_yojson statement_string_of_yojson tree path
-let session_alive_seconds_of_yojson = int_of_yojson
 let schema_list_of_yojson tree path = list_of_yojson string__of_yojson tree path
 
 let resource_not_found_exception_of_yojson tree path =
@@ -201,28 +199,6 @@ let list_tables_response_of_yojson tree path =
     : list_tables_response)
 
 let cluster_identifier_string_of_yojson = string_of_yojson
-let page_size_of_yojson = int_of_yojson
-
-let list_tables_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     workgroup_name =
-       option_of_yojson (value_for_key workgroup_name_string_of_yojson "WorkgroupName") _list path;
-     max_results = option_of_yojson (value_for_key page_size_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     table_pattern = option_of_yojson (value_for_key string__of_yojson "TablePattern") _list path;
-     schema_pattern = option_of_yojson (value_for_key string__of_yojson "SchemaPattern") _list path;
-     connected_database =
-       option_of_yojson (value_for_key string__of_yojson "ConnectedDatabase") _list path;
-     database = value_for_key_or ~default:"" string__of_yojson "Database" _list path;
-     db_user = option_of_yojson (value_for_key string__of_yojson "DbUser") _list path;
-     secret_arn = option_of_yojson (value_for_key secret_arn_of_yojson "SecretArn") _list path;
-     cluster_identifier =
-       option_of_yojson
-         (value_for_key cluster_identifier_string_of_yojson "ClusterIdentifier")
-         _list path;
-   }
-    : list_tables_request)
 
 let list_statements_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -232,31 +208,6 @@ let list_statements_response_of_yojson tree path =
    }
     : list_statements_response)
 
-let list_statements_limit_of_yojson = int_of_yojson
-
-let list_statements_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     workgroup_name =
-       option_of_yojson (value_for_key workgroup_name_string_of_yojson "WorkgroupName") _list path;
-     cluster_identifier =
-       option_of_yojson
-         (value_for_key cluster_identifier_string_of_yojson "ClusterIdentifier")
-         _list path;
-     database = option_of_yojson (value_for_key string__of_yojson "Database") _list path;
-     role_level =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "RoleLevel")
-         _list path;
-     status = option_of_yojson (value_for_key status_string_of_yojson "Status") _list path;
-     statement_name =
-       option_of_yojson (value_for_key statement_name_string_of_yojson "StatementName") _list path;
-     max_results =
-       option_of_yojson (value_for_key list_statements_limit_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-   }
-    : list_statements_request)
-
 let list_schemas_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -264,26 +215,6 @@ let list_schemas_response_of_yojson tree path =
      schemas = option_of_yojson (value_for_key schema_list_of_yojson "Schemas") _list path;
    }
     : list_schemas_response)
-
-let list_schemas_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     workgroup_name =
-       option_of_yojson (value_for_key workgroup_name_string_of_yojson "WorkgroupName") _list path;
-     max_results = option_of_yojson (value_for_key page_size_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     schema_pattern = option_of_yojson (value_for_key string__of_yojson "SchemaPattern") _list path;
-     connected_database =
-       option_of_yojson (value_for_key string__of_yojson "ConnectedDatabase") _list path;
-     database = value_for_key_or ~default:"" string__of_yojson "Database" _list path;
-     db_user = option_of_yojson (value_for_key string__of_yojson "DbUser") _list path;
-     secret_arn = option_of_yojson (value_for_key secret_arn_of_yojson "SecretArn") _list path;
-     cluster_identifier =
-       option_of_yojson
-         (value_for_key cluster_identifier_string_of_yojson "ClusterIdentifier")
-         _list path;
-   }
-    : list_schemas_request)
 
 let database_list_of_yojson tree path = list_of_yojson string__of_yojson tree path
 
@@ -294,23 +225,6 @@ let list_databases_response_of_yojson tree path =
      databases = option_of_yojson (value_for_key database_list_of_yojson "Databases") _list path;
    }
     : list_databases_response)
-
-let list_databases_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     workgroup_name =
-       option_of_yojson (value_for_key workgroup_name_string_of_yojson "WorkgroupName") _list path;
-     max_results = option_of_yojson (value_for_key page_size_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     db_user = option_of_yojson (value_for_key string__of_yojson "DbUser") _list path;
-     secret_arn = option_of_yojson (value_for_key secret_arn_of_yojson "SecretArn") _list path;
-     database = value_for_key_or ~default:"" string__of_yojson "Database" _list path;
-     cluster_identifier =
-       option_of_yojson
-         (value_for_key cluster_identifier_string_of_yojson "ClusterIdentifier")
-         _list path;
-   }
-    : list_databases_request)
 
 let query_records_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
@@ -357,14 +271,6 @@ let get_statement_result_v2_response_of_yojson tree path =
    }
     : get_statement_result_v2_response)
 
-let get_statement_result_v2_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     id = value_for_key_or ~default:"" uui_d_of_yojson "Id" _list path;
-   }
-    : get_statement_result_v2_request)
-
 let get_statement_result_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -375,14 +281,6 @@ let get_statement_result_response_of_yojson tree path =
      records = value_for_key_or ~default:[] sql_records_of_yojson "Records" _list path;
    }
     : get_statement_result_response)
-
-let get_statement_result_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     id = value_for_key_or ~default:"" uui_d_of_yojson "Id" _list path;
-   }
-    : get_statement_result_request)
 
 let execute_statement_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -427,40 +325,6 @@ let execute_statement_output_of_yojson tree path =
    }
     : execute_statement_output)
 
-let client_token_of_yojson = string_of_yojson
-
-let execute_statement_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     session_id = option_of_yojson (value_for_key uui_d_of_yojson "SessionId") _list path;
-     session_keep_alive_seconds =
-       option_of_yojson
-         (value_for_key session_alive_seconds_of_yojson "SessionKeepAliveSeconds")
-         _list path;
-     result_format =
-       option_of_yojson (value_for_key result_format_string_of_yojson "ResultFormat") _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     workgroup_name =
-       option_of_yojson (value_for_key workgroup_name_string_of_yojson "WorkgroupName") _list path;
-     parameters =
-       option_of_yojson (value_for_key sql_parameters_list_of_yojson "Parameters") _list path;
-     statement_name =
-       option_of_yojson (value_for_key statement_name_string_of_yojson "StatementName") _list path;
-     with_event =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "WithEvent")
-         _list path;
-     database = option_of_yojson (value_for_key string__of_yojson "Database") _list path;
-     db_user = option_of_yojson (value_for_key string__of_yojson "DbUser") _list path;
-     secret_arn = option_of_yojson (value_for_key secret_arn_of_yojson "SecretArn") _list path;
-     cluster_identifier =
-       option_of_yojson
-         (value_for_key cluster_identifier_string_of_yojson "ClusterIdentifier")
-         _list path;
-     sql = value_for_key_or ~default:"" statement_string_of_yojson "Sql" _list path;
-   }
-    : execute_statement_input)
-
 let column_list_of_yojson tree path = list_of_yojson column_metadata_of_yojson tree path
 
 let describe_table_response_of_yojson tree path =
@@ -471,27 +335,6 @@ let describe_table_response_of_yojson tree path =
      table_name = option_of_yojson (value_for_key string__of_yojson "TableName") _list path;
    }
     : describe_table_response)
-
-let describe_table_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     workgroup_name =
-       option_of_yojson (value_for_key workgroup_name_string_of_yojson "WorkgroupName") _list path;
-     max_results = option_of_yojson (value_for_key page_size_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     table = option_of_yojson (value_for_key string__of_yojson "Table") _list path;
-     schema = option_of_yojson (value_for_key string__of_yojson "Schema") _list path;
-     connected_database =
-       option_of_yojson (value_for_key string__of_yojson "ConnectedDatabase") _list path;
-     database = value_for_key_or ~default:"" string__of_yojson "Database" _list path;
-     db_user = option_of_yojson (value_for_key string__of_yojson "DbUser") _list path;
-     secret_arn = option_of_yojson (value_for_key secret_arn_of_yojson "SecretArn") _list path;
-     cluster_identifier =
-       option_of_yojson
-         (value_for_key cluster_identifier_string_of_yojson "ClusterIdentifier")
-         _list path;
-   }
-    : describe_table_request)
 
 let describe_statement_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -538,11 +381,6 @@ let describe_statement_response_of_yojson tree path =
    }
     : describe_statement_response)
 
-let describe_statement_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key_or ~default:"" uui_d_of_yojson "Id" _list path }
-    : describe_statement_request)
-
 let cancel_statement_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -552,10 +390,6 @@ let cancel_statement_response_of_yojson tree path =
          _list path;
    }
     : cancel_statement_response)
-
-let cancel_statement_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key_or ~default:"" uui_d_of_yojson "Id" _list path } : cancel_statement_request)
 
 let batch_execute_statement_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -587,35 +421,3 @@ let batch_execute_statement_output_of_yojson tree path =
      id = option_of_yojson (value_for_key uui_d_of_yojson "Id") _list path;
    }
     : batch_execute_statement_output)
-
-let batch_execute_statement_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     session_id = option_of_yojson (value_for_key uui_d_of_yojson "SessionId") _list path;
-     session_keep_alive_seconds =
-       option_of_yojson
-         (value_for_key session_alive_seconds_of_yojson "SessionKeepAliveSeconds")
-         _list path;
-     result_format =
-       option_of_yojson (value_for_key result_format_string_of_yojson "ResultFormat") _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     workgroup_name =
-       option_of_yojson (value_for_key workgroup_name_string_of_yojson "WorkgroupName") _list path;
-     parameters =
-       option_of_yojson (value_for_key sql_parameters_list_of_yojson "Parameters") _list path;
-     statement_name =
-       option_of_yojson (value_for_key statement_name_string_of_yojson "StatementName") _list path;
-     with_event =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "WithEvent")
-         _list path;
-     database = option_of_yojson (value_for_key string__of_yojson "Database") _list path;
-     db_user = option_of_yojson (value_for_key string__of_yojson "DbUser") _list path;
-     secret_arn = option_of_yojson (value_for_key secret_arn_of_yojson "SecretArn") _list path;
-     cluster_identifier =
-       option_of_yojson
-         (value_for_key cluster_identifier_string_of_yojson "ClusterIdentifier")
-         _list path;
-     sqls = value_for_key_or ~default:[] sql_list_of_yojson "Sqls" _list path;
-   }
-    : batch_execute_statement_input)

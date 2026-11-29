@@ -274,7 +274,6 @@ let volume_recommendation_of_yojson tree path =
 let volume_recommendations_of_yojson tree path =
   list_of_yojson volume_recommendation_of_yojson tree path
 
-let volume_arns_of_yojson tree path = list_of_yojson volume_arn_of_yojson tree path
 let very_low_of_yojson = long_of_yojson
 
 let customizable_metric_name_of_yojson (tree : t) path =
@@ -390,20 +389,6 @@ let update_enrollment_status_response_of_yojson tree path =
      status = option_of_yojson (value_for_key status_of_yojson "status") _list path;
    }
     : update_enrollment_status_response)
-
-let include_member_accounts_of_yojson = bool_of_yojson
-
-let update_enrollment_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_member_accounts =
-       option_of_yojson
-         (value_for_key include_member_accounts_of_yojson "includeMemberAccounts")
-         _list path;
-     status =
-       value_for_key_or ~default:(Unknown_value "" : status) status_of_yojson "status" _list path;
-   }
-    : update_enrollment_status_request)
 
 let error_message_of_yojson = string_of_yojson
 
@@ -547,7 +532,6 @@ let service_configuration_of_yojson tree path =
     : service_configuration)
 
 let service_arn_of_yojson = string_of_yojson
-let service_arns_of_yojson tree path = list_of_yojson service_arn_of_yojson tree path
 let scope_value_of_yojson = string_of_yojson
 
 let scope_name_of_yojson (tree : t) path =
@@ -578,17 +562,6 @@ let savings_estimation_mode_of_yojson (tree : t) path =
     : savings_estimation_mode)
 
 let destination_bucket_of_yojson = string_of_yojson
-let destination_key_prefix_of_yojson = string_of_yojson
-
-let s3_destination_config_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     key_prefix =
-       option_of_yojson (value_for_key destination_key_prefix_of_yojson "keyPrefix") _list path;
-     bucket = option_of_yojson (value_for_key destination_bucket_of_yojson "bucket") _list path;
-   }
-    : s3_destination_config)
-
 let destination_key_of_yojson = string_of_yojson
 let metadata_key_of_yojson = string_of_yojson
 
@@ -625,7 +598,6 @@ let resource_not_found_exception_of_yojson tree path =
 
 let resource_id_of_yojson = string_of_yojson
 let resource_arn_of_yojson = string_of_yojson
-let resource_arns_of_yojson tree path = list_of_yojson resource_arn_of_yojson tree path
 let recommended_instance_type_of_yojson = string_of_yojson
 let metric_values_of_yojson tree path = list_of_yojson metric_value_of_yojson tree path
 
@@ -925,32 +897,6 @@ let cpu_vendor_architecture_of_yojson (tree : t) path =
 
 let cpu_vendor_architectures_of_yojson tree path =
   list_of_yojson cpu_vendor_architecture_of_yojson tree path
-
-let recommendation_preferences_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cpu_vendor_architectures =
-       option_of_yojson
-         (value_for_key cpu_vendor_architectures_of_yojson "cpuVendorArchitectures")
-         _list path;
-   }
-    : recommendation_preferences)
-
-let recommendation_preference_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "UtilizationPreferences" -> UTILIZATION_PREFERENCES
-    | `String "PreferredResources" -> PREFERRED_RESOURCES
-    | `String "LookBackPeriodPreference" -> LOOKBACK_PERIOD_PREFERENCE
-    | `String "ExternalMetricsPreference" -> EXTERNAL_METRICS_PREFERENCE
-    | `String "InferredWorkloadTypes" -> INFERRED_WORKLOAD_TYPES
-    | `String "EnhancedInfrastructureMetrics" -> ENHANCED_INFRASTRUCTURE_METRICS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RecommendationPreferenceName")
-     : recommendation_preference_name)
-    : recommendation_preference_name)
-
-let recommendation_preference_names_of_yojson tree path =
-  list_of_yojson recommendation_preference_name_of_yojson tree path
 
 let instance_type_of_yojson = string_of_yojson
 let gpu_count_of_yojson = int_of_yojson
@@ -1536,121 +1482,14 @@ let rdsdb_recommendation_of_yojson tree path =
 let rdsdb_recommendations_of_yojson tree path =
   list_of_yojson rdsdb_recommendation_of_yojson tree path
 
-let rdsdb_recommendation_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Idle" -> IDLE
-    | `String "StorageFindingReasonCode" -> STORAGE_FINDING_REASON_CODE
-    | `String "StorageFinding" -> STORAGE_FINDING
-    | `String "InstanceFindingReasonCode" -> INSTANCE_FINDING_REASON_CODE
-    | `String "InstanceFinding" -> INSTANCE_FINDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RDSDBRecommendationFilterName")
-     : rdsdb_recommendation_filter_name)
-    : rdsdb_recommendation_filter_name)
-
-let filter_value_of_yojson = string_of_yojson
-let filter_values_of_yojson tree path = list_of_yojson filter_value_of_yojson tree path
-
-let rdsdb_recommendation_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = option_of_yojson (value_for_key filter_values_of_yojson "values") _list path;
-     name =
-       option_of_yojson (value_for_key rdsdb_recommendation_filter_name_of_yojson "name") _list path;
-   }
-    : rdsdb_recommendation_filter)
-
-let rdsdb_recommendation_filters_of_yojson tree path =
-  list_of_yojson rdsdb_recommendation_filter_of_yojson tree path
-
 let put_recommendation_preferences_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let preferred_resource_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     exclude_list =
-       option_of_yojson (value_for_key preferred_resource_values_of_yojson "excludeList") _list path;
-     include_list =
-       option_of_yojson (value_for_key preferred_resource_values_of_yojson "includeList") _list path;
-     name = option_of_yojson (value_for_key preferred_resource_name_of_yojson "name") _list path;
-   }
-    : preferred_resource)
-
-let preferred_resources_of_yojson tree path = list_of_yojson preferred_resource_of_yojson tree path
-
-let put_recommendation_preferences_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     savings_estimation_mode =
-       option_of_yojson
-         (value_for_key savings_estimation_mode_of_yojson "savingsEstimationMode")
-         _list path;
-     preferred_resources =
-       option_of_yojson
-         (value_for_key preferred_resources_of_yojson "preferredResources")
-         _list path;
-     utilization_preferences =
-       option_of_yojson
-         (value_for_key utilization_preferences_of_yojson "utilizationPreferences")
-         _list path;
-     look_back_period =
-       option_of_yojson
-         (value_for_key look_back_period_preference_of_yojson "lookBackPeriod")
-         _list path;
-     external_metrics_preference =
-       option_of_yojson
-         (value_for_key external_metrics_preference_of_yojson "externalMetricsPreference")
-         _list path;
-     inferred_workload_types =
-       option_of_yojson
-         (value_for_key inferred_workload_types_preference_of_yojson "inferredWorkloadTypes")
-         _list path;
-     enhanced_infrastructure_metrics =
-       option_of_yojson
-         (value_for_key enhanced_infrastructure_metrics_of_yojson "enhancedInfrastructureMetrics")
-         _list path;
-     scope = option_of_yojson (value_for_key scope_of_yojson "scope") _list path;
-     resource_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : resource_type)
-         resource_type_of_yojson "resourceType" _list path;
-   }
-    : put_recommendation_preferences_request)
 
 let opt_in_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
     : opt_in_required_exception)
-
-let period_of_yojson = int_of_yojson
-
-let dimension_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "SavingsValueAfterDiscount" -> SAVINGS_VALUE_AFTER_DISCOUNT
-    | `String "SavingsValue" -> SAVINGS_VALUE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "Dimension")
-     : dimension)
-    : dimension)
-
-let order_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Desc" -> DESC
-    | `String "Asc" -> ASC
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "Order")
-     : order)
-    : order)
-
-let order_by_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     order = option_of_yojson (value_for_key order_of_yojson "order") _list path;
-     dimension = option_of_yojson (value_for_key dimension_of_yojson "dimension") _list path;
-   }
-    : order_by)
 
 let operating_system_of_yojson = string_of_yojson
 let number_of_member_accounts_opted_in_of_yojson = int_of_yojson
@@ -1691,7 +1530,6 @@ let message_of_yojson = string_of_yojson
 let memory_size_of_yojson = int_of_yojson
 let member_accounts_enrolled_of_yojson = bool_of_yojson
 let max_size_of_yojson = int_of_yojson
-let max_results_of_yojson = int_of_yojson
 let lower_bound_value_of_yojson = double_of_yojson
 
 let limit_exceeded_exception_of_yojson tree path =
@@ -1826,30 +1664,6 @@ let license_recommendation_of_yojson tree path =
 
 let license_recommendations_of_yojson tree path =
   list_of_yojson license_recommendation_of_yojson tree path
-
-let license_recommendation_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "LicenseName" -> LICENSE_NAME
-    | `String "FindingReasonCode" -> LICENSE_FINDING_REASON_CODE
-    | `String "Finding" -> LICENSE_FINDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "LicenseRecommendationFilterName")
-     : license_recommendation_filter_name)
-    : license_recommendation_filter_name)
-
-let license_recommendation_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = option_of_yojson (value_for_key filter_values_of_yojson "values") _list path;
-     name =
-       option_of_yojson
-         (value_for_key license_recommendation_filter_name_of_yojson "name")
-         _list path;
-   }
-    : license_recommendation_filter)
-
-let license_recommendation_filters_of_yojson tree path =
-  list_of_yojson license_recommendation_filter_of_yojson tree path
 
 let lambda_estimated_monthly_savings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2079,50 +1893,6 @@ let lambda_function_recommendation_of_yojson tree path =
 let lambda_function_recommendations_of_yojson tree path =
   list_of_yojson lambda_function_recommendation_of_yojson tree path
 
-let lambda_function_recommendation_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "FindingReasonCode" -> FINDING_REASON_CODE
-    | `String "Finding" -> FINDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "LambdaFunctionRecommendationFilterName")
-     : lambda_function_recommendation_filter_name)
-    : lambda_function_recommendation_filter_name)
-
-let lambda_function_recommendation_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = option_of_yojson (value_for_key filter_values_of_yojson "values") _list path;
-     name =
-       option_of_yojson
-         (value_for_key lambda_function_recommendation_filter_name_of_yojson "name")
-         _list path;
-   }
-    : lambda_function_recommendation_filter)
-
-let lambda_function_recommendation_filters_of_yojson tree path =
-  list_of_yojson lambda_function_recommendation_filter_of_yojson tree path
-
-let job_ids_of_yojson tree path = list_of_yojson job_id_of_yojson tree path
-
-let job_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "JobStatus" -> JOB_STATUS
-    | `String "ResourceType" -> RESOURCE_TYPE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "JobFilterName")
-     : job_filter_name)
-    : job_filter_name)
-
-let job_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = option_of_yojson (value_for_key filter_values_of_yojson "values") _list path;
-     name = option_of_yojson (value_for_key job_filter_name_of_yojson "name") _list path;
-   }
-    : job_filter)
-
-let job_filters_of_yojson tree path = list_of_yojson job_filter_of_yojson tree path
-
 let instance_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "stopped" -> STOPPED
@@ -2335,8 +2105,6 @@ let instance_recommendation_of_yojson tree path =
 let instance_recommendations_of_yojson tree path =
   list_of_yojson instance_recommendation_of_yojson tree path
 
-let instance_arns_of_yojson tree path = list_of_yojson instance_arn_of_yojson tree path
-
 let idle_metric_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "CurrConnections" -> CURR_CONNECTIONS
@@ -2501,27 +2269,6 @@ let idle_recommendation_of_yojson tree path =
 let idle_recommendations_of_yojson tree path =
   list_of_yojson idle_recommendation_of_yojson tree path
 
-let idle_recommendation_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "ResourceType" -> RESOURCE_TYPE
-    | `String "Finding" -> FINDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "IdleRecommendationFilterName")
-     : idle_recommendation_filter_name)
-    : idle_recommendation_filter_name)
-
-let idle_recommendation_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = option_of_yojson (value_for_key filter_values_of_yojson "values") _list path;
-     name =
-       option_of_yojson (value_for_key idle_recommendation_filter_name_of_yojson "name") _list path;
-   }
-    : idle_recommendation_filter)
-
-let idle_recommendation_filters_of_yojson tree path =
-  list_of_yojson idle_recommendation_filter_of_yojson tree path
-
 let identifier_of_yojson = string_of_yojson
 let code_of_yojson = string_of_yojson
 
@@ -2541,8 +2288,6 @@ let idle_recommendation_error_of_yojson tree path =
 let idle_recommendation_errors_of_yojson tree path =
   list_of_yojson idle_recommendation_error_of_yojson tree path
 
-let idle_max_results_of_yojson = int_of_yojson
-
 let get_recommendation_summaries_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2553,17 +2298,6 @@ let get_recommendation_summaries_response_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
     : get_recommendation_summaries_response)
-
-let account_ids_of_yojson tree path = list_of_yojson account_id_of_yojson tree path
-
-let get_recommendation_summaries_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-   }
-    : get_recommendation_summaries_request)
 
 let get_recommendation_preferences_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2576,19 +2310,6 @@ let get_recommendation_preferences_response_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
     : get_recommendation_preferences_response)
-
-let get_recommendation_preferences_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     scope = option_of_yojson (value_for_key scope_of_yojson "scope") _list path;
-     resource_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : resource_type)
-         resource_type_of_yojson "resourceType" _list path;
-   }
-    : get_recommendation_preferences_request)
 
 let get_recommendation_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2615,23 +2336,6 @@ let get_rds_database_recommendations_response_of_yojson tree path =
    }
     : get_rds_database_recommendations_response)
 
-let get_rds_database_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_preferences =
-       option_of_yojson
-         (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
-         _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-     filters =
-       option_of_yojson (value_for_key rdsdb_recommendation_filters_of_yojson "filters") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     resource_arns =
-       option_of_yojson (value_for_key resource_arns_of_yojson "resourceArns") _list path;
-   }
-    : get_rds_database_recommendations_request)
-
 let get_rds_database_recommendation_projected_metrics_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2642,30 +2346,6 @@ let get_rds_database_recommendation_projected_metrics_response_of_yojson tree pa
          _list path;
    }
     : get_rds_database_recommendation_projected_metrics_response)
-
-let get_rds_database_recommendation_projected_metrics_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_preferences =
-       option_of_yojson
-         (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
-         _list path;
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "endTime" _list path;
-     start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "startTime" _list path;
-     period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
-     stat =
-       value_for_key_or
-         ~default:(Unknown_value "" : metric_statistic)
-         metric_statistic_of_yojson "stat" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : get_rds_database_recommendation_projected_metrics_request)
 
 let get_license_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2680,21 +2360,6 @@ let get_license_recommendations_response_of_yojson tree path =
    }
     : get_license_recommendations_response)
 
-let get_license_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key license_recommendation_filters_of_yojson "filters")
-         _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     resource_arns =
-       option_of_yojson (value_for_key resource_arns_of_yojson "resourceArns") _list path;
-   }
-    : get_license_recommendations_request)
-
 let get_lambda_function_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2705,23 +2370,6 @@ let get_lambda_function_recommendations_response_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
     : get_lambda_function_recommendations_response)
-
-let function_arns_of_yojson tree path = list_of_yojson function_arn_of_yojson tree path
-
-let get_lambda_function_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key lambda_function_recommendation_filters_of_yojson "filters")
-         _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-     function_arns =
-       option_of_yojson (value_for_key function_arns_of_yojson "functionArns") _list path;
-   }
-    : get_lambda_function_recommendations_request)
 
 let get_idle_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2735,21 +2383,6 @@ let get_idle_recommendations_response_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
     : get_idle_recommendations_response)
-
-let get_idle_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     order_by = option_of_yojson (value_for_key order_by_of_yojson "orderBy") _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-     filters =
-       option_of_yojson (value_for_key idle_recommendation_filters_of_yojson "filters") _list path;
-     max_results =
-       option_of_yojson (value_for_key idle_max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     resource_arns =
-       option_of_yojson (value_for_key resource_arns_of_yojson "resourceArns") _list path;
-   }
-    : get_idle_recommendations_request)
 
 let account_enrollment_status_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2779,33 +2412,6 @@ let get_enrollment_statuses_for_organization_response_of_yojson tree path =
    }
     : get_enrollment_statuses_for_organization_response)
 
-let enrollment_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Status" -> STATUS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "EnrollmentFilterName")
-     : enrollment_filter_name)
-    : enrollment_filter_name)
-
-let enrollment_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = option_of_yojson (value_for_key filter_values_of_yojson "values") _list path;
-     name = option_of_yojson (value_for_key enrollment_filter_name_of_yojson "name") _list path;
-   }
-    : enrollment_filter)
-
-let enrollment_filters_of_yojson tree path = list_of_yojson enrollment_filter_of_yojson tree path
-
-let get_enrollment_statuses_for_organization_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     filters = option_of_yojson (value_for_key enrollment_filters_of_yojson "filters") _list path;
-   }
-    : get_enrollment_statuses_for_organization_request)
-
 let get_enrollment_status_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2826,10 +2432,6 @@ let get_enrollment_status_response_of_yojson tree path =
      status = option_of_yojson (value_for_key status_of_yojson "status") _list path;
    }
     : get_enrollment_status_response)
-
-let get_enrollment_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let get_effective_recommendation_preferences_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2856,11 +2458,6 @@ let get_effective_recommendation_preferences_response_of_yojson tree path =
          _list path;
    }
     : get_effective_recommendation_preferences_response)
-
-let get_effective_recommendation_preferences_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path }
-    : get_effective_recommendation_preferences_request)
 
 let ecs_service_metric_name_of_yojson (tree : t) path =
   ((match tree with
@@ -3112,43 +2709,6 @@ let get_ecs_service_recommendations_response_of_yojson tree path =
    }
     : get_ecs_service_recommendations_response)
 
-let ecs_service_recommendation_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "FindingReasonCode" -> FINDING_REASON_CODE
-    | `String "Finding" -> FINDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ECSServiceRecommendationFilterName")
-     : ecs_service_recommendation_filter_name)
-    : ecs_service_recommendation_filter_name)
-
-let ecs_service_recommendation_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = option_of_yojson (value_for_key filter_values_of_yojson "values") _list path;
-     name =
-       option_of_yojson
-         (value_for_key ecs_service_recommendation_filter_name_of_yojson "name")
-         _list path;
-   }
-    : ecs_service_recommendation_filter)
-
-let ecs_service_recommendation_filters_of_yojson tree path =
-  list_of_yojson ecs_service_recommendation_filter_of_yojson tree path
-
-let get_ecs_service_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key ecs_service_recommendation_filters_of_yojson "filters")
-         _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     service_arns = option_of_yojson (value_for_key service_arns_of_yojson "serviceArns") _list path;
-   }
-    : get_ecs_service_recommendations_request)
-
 let cpu_size_of_yojson = int_of_yojson
 
 let ecs_service_projected_metric_of_yojson tree path =
@@ -3194,26 +2754,6 @@ let get_ecs_service_recommendation_projected_metrics_response_of_yojson tree pat
    }
     : get_ecs_service_recommendation_projected_metrics_response)
 
-let get_ecs_service_recommendation_projected_metrics_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "endTime" _list path;
-     start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "startTime" _list path;
-     period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
-     stat =
-       value_for_key_or
-         ~default:(Unknown_value "" : metric_statistic)
-         metric_statistic_of_yojson "stat" _list path;
-     service_arn = value_for_key_or ~default:"" service_arn_of_yojson "serviceArn" _list path;
-   }
-    : get_ecs_service_recommendation_projected_metrics_request)
-
 let get_ec2_recommendation_projected_metrics_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3224,30 +2764,6 @@ let get_ec2_recommendation_projected_metrics_response_of_yojson tree path =
          _list path;
    }
     : get_ec2_recommendation_projected_metrics_response)
-
-let get_ec2_recommendation_projected_metrics_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_preferences =
-       option_of_yojson
-         (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
-         _list path;
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "endTime" _list path;
-     start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "startTime" _list path;
-     period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
-     stat =
-       value_for_key_or
-         ~default:(Unknown_value "" : metric_statistic)
-         metric_statistic_of_yojson "stat" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "instanceArn" _list path;
-   }
-    : get_ec2_recommendation_projected_metrics_request)
 
 let get_ec2_instance_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3262,43 +2778,6 @@ let get_ec2_instance_recommendations_response_of_yojson tree path =
    }
     : get_ec2_instance_recommendations_response)
 
-let filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "InferredWorkloadTypes" -> INFERRED_WORKLOAD_TYPES
-    | `String "RecommendationSourceType" -> RECOMMENDATION_SOURCE_TYPE
-    | `String "FindingReasonCodes" -> FINDING_REASON_CODES
-    | `String "Finding" -> FINDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "FilterName")
-     : filter_name)
-    : filter_name)
-
-let filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = option_of_yojson (value_for_key filter_values_of_yojson "values") _list path;
-     name = option_of_yojson (value_for_key filter_name_of_yojson "name") _list path;
-   }
-    : filter)
-
-let filters_of_yojson tree path = list_of_yojson filter_of_yojson tree path
-
-let get_ec2_instance_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_preferences =
-       option_of_yojson
-         (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
-         _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-     filters = option_of_yojson (value_for_key filters_of_yojson "filters") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     instance_arns =
-       option_of_yojson (value_for_key instance_arns_of_yojson "instanceArns") _list path;
-   }
-    : get_ec2_instance_recommendations_request)
-
 let get_ebs_volume_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3311,35 +2790,6 @@ let get_ebs_volume_recommendations_response_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
     : get_ebs_volume_recommendations_response)
-
-let ebs_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Finding" -> FINDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "EBSFilterName")
-     : ebs_filter_name)
-    : ebs_filter_name)
-
-let ebs_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = option_of_yojson (value_for_key filter_values_of_yojson "values") _list path;
-     name = option_of_yojson (value_for_key ebs_filter_name_of_yojson "name") _list path;
-   }
-    : ebs_filter)
-
-let ebs_filters_of_yojson tree path = list_of_yojson ebs_filter_of_yojson tree path
-
-let get_ebs_volume_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-     filters = option_of_yojson (value_for_key ebs_filters_of_yojson "filters") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     volume_arns = option_of_yojson (value_for_key volume_arns_of_yojson "volumeArns") _list path;
-   }
-    : get_ebs_volume_recommendations_request)
 
 let auto_scaling_group_arn_of_yojson = string_of_yojson
 let auto_scaling_group_name_of_yojson = string_of_yojson
@@ -3513,703 +2963,6 @@ let get_auto_scaling_group_recommendations_response_of_yojson tree path =
    }
     : get_auto_scaling_group_recommendations_response)
 
-let auto_scaling_group_arns_of_yojson tree path =
-  list_of_yojson auto_scaling_group_arn_of_yojson tree path
-
-let get_auto_scaling_group_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_preferences =
-       option_of_yojson
-         (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
-         _list path;
-     filters = option_of_yojson (value_for_key filters_of_yojson "filters") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     auto_scaling_group_arns =
-       option_of_yojson
-         (value_for_key auto_scaling_group_arns_of_yojson "autoScalingGroupArns")
-         _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-   }
-    : get_auto_scaling_group_recommendations_request)
-
-let file_format_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Csv" -> CSV
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "FileFormat")
-     : file_format)
-    : file_format)
-
-let exportable_volume_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "EffectiveRecommendationPreferencesLookBackPeriod" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD
-    | `String "RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS
-    | `String "RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS
-    | `String "RecommendationOptionsSavingsOpportunityAfterDiscountsPercentage" ->
-        RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE
-    | `String "EffectiveRecommendationPreferencesSavingsEstimationMode" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE
-    | `String "CurrentConfigurationRootVolume" -> CURRENT_CONFIGURATION_ROOT_VOLUME
-    | `String "RootVolume" -> ROOT_VOLUME
-    | `String "Tags" -> TAGS
-    | `String "RecommendationOptionsEstimatedMonthlySavingsValue" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE
-    | `String "RecommendationOptionsEstimatedMonthlySavingsCurrency" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY
-    | `String "RecommendationOptionsSavingsOpportunityPercentage" ->
-        RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE
-    | `String "CurrentPerformanceRisk" -> CURRENT_PERFORMANCE_RISK
-    | `String "LastRefreshTimestamp" -> LAST_REFRESH_TIMESTAMP
-    | `String "RecommendationOptionsPerformanceRisk" -> RECOMMENDATION_OPTIONS_PERFORMANCE_RISK
-    | `String "RecommendationOptionsMonthlyPrice" -> RECOMMENDATION_OPTIONS_MONTHLY_PRICE
-    | `String "RecommendationOptionsConfigurationVolumeSize" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_SIZE
-    | `String "RecommendationOptionsConfigurationVolumeBurstThroughput" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_THROUGHPUT
-    | `String "RecommendationOptionsConfigurationVolumeBurstIOPS" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_IOPS
-    | `String "RecommendationOptionsConfigurationVolumeBaselineThroughput" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT
-    | `String "RecommendationOptionsConfigurationVolumeBaselineIOPS" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_IOPS
-    | `String "RecommendationOptionsConfigurationVolumeType" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_TYPE
-    | `String "CurrentMonthlyPrice" -> CURRENT_MONTHLY_PRICE
-    | `String "CurrentConfigurationVolumeSize" -> CURRENT_CONFIGURATION_VOLUME_SIZE
-    | `String "CurrentConfigurationVolumeBurstThroughput" ->
-        CURRENT_CONFIGURATION_VOLUME_BURST_THROUGHPUT
-    | `String "CurrentConfigurationVolumeBurstIOPS" -> CURRENT_CONFIGURATION_VOLUME_BURST_IOPS
-    | `String "CurrentConfigurationVolumeBaselineThroughput" ->
-        CURRENT_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT
-    | `String "CurrentConfigurationVolumeBaselineIOPS" -> CURRENT_CONFIGURATION_VOLUME_BASELINE_IOPS
-    | `String "CurrentConfigurationVolumeType" -> CURRENT_CONFIGURATION_VOLUME_TYPE
-    | `String "LookbackPeriodInDays" -> LOOKBACK_PERIOD_IN_DAYS
-    | `String "UtilizationMetricsVolumeThroughputExceededMaximum" ->
-        UTILIZATION_METRICS_VOLUME_THROUGHPUT_EXCEEDED_MAXIMUM
-    | `String "UtilizationMetricsVolumeIOPSExceededMaximum" ->
-        UTILIZATION_METRICS_VOLUME_IOPS_EXCEEDED_MAXIMUM
-    | `String "UtilizationMetricsVolumeWriteBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_VOLUME_WRITE_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsVolumeReadBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_VOLUME_READ_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsVolumeWriteOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsVolumeReadOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM
-    | `String "Finding" -> FINDING
-    | `String "VolumeArn" -> VOLUME_ARN
-    | `String "AccountId" -> ACCOUNT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ExportableVolumeField")
-     : exportable_volume_field)
-    : exportable_volume_field)
-
-let exportable_volume_fields_of_yojson tree path =
-  list_of_yojson exportable_volume_field_of_yojson tree path
-
-let exportable_rdsdb_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "PromotionTier" -> PROMOTION_TIER
-    | `String "DBClusterIdentifier" -> DB_CLUSTER_IDENTIFIER
-    | `String "Tags" -> TAGS
-    | `String "LastRefreshTimestamp" -> LAST_REFRESH_TIMESTAMP
-    | `String "EffectiveRecommendationPreferencesSavingsEstimationMode" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE
-    | `String "EffectiveRecommendationPreferencesLookBackPeriod" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD
-    | `String "EffectiveRecommendationPreferencesEnhancedInfrastructureMetrics" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS
-    | `String "EffectiveRecommendationPreferencesCpuVendorArchitectures" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES
-    | `String "StorageRecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts" ->
-        STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS
-    | `String "StorageRecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts" ->
-        STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS
-    | `String "StorageRecommendationOptionsSavingsOpportunityAfterDiscountsPercentage" ->
-        STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE
-    | `String "StorageRecommendationOptionsEstimatedMonthlySavingsValue" ->
-        STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE
-    | `String "StorageRecommendationOptionsEstimatedMonthlySavingsCurrency" ->
-        STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY
-    | `String "StorageRecommendationOptionsSavingsOpportunityPercentage" ->
-        STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE
-    | `String "StorageRecommendationOptionsEstimatedClusterStorageIOOnDemandMonthlyCost" ->
-        STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST
-    | `String "StorageRecommendationOptionsEstimatedClusterStorageOnDemandMonthlyCost" ->
-        STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST
-    | `String "StorageRecommendationOptionsEstimatedClusterInstanceOnDemandMonthlyCost" ->
-        STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST
-    | `String "StorageRecommendationOptionsOnDemandMonthlyPrice" ->
-        STORAGE_RECOMMENDATION_OPTIONS_ON_DEMAND_MONTHLY_PRICE
-    | `String "InstanceRecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts" ->
-        INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS
-    | `String "InstanceRecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts" ->
-        INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS
-    | `String "InstanceRecommendationOptionsSavingsOpportunityAfterDiscountsPercentage" ->
-        INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE
-    | `String "InstanceRecommendationOptionsEstimatedMonthlySavingsValue" ->
-        INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE
-    | `String "InstanceRecommendationOptionsEstimatedMonthlySavingsCurrency" ->
-        INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY
-    | `String "InstanceRecommendationOptionsSavingsOpportunityPercentage" ->
-        INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE
-    | `String "InstanceRecommendationOptionsInstanceOnDemandHourlyPrice" ->
-        INSTANCE_RECOMMENDATION_OPTIONS_INSTANCE_ON_DEMAND_HOURLY_PRICE
-    | `String "StorageRecommendationOptionsEstimatedMonthlyVolumeIOPsCostVariation" ->
-        STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION
-    | `String "StorageRecommendationOptionsRank" -> STORAGE_RECOMMENDATION_OPTIONS_RANK
-    | `String "StorageRecommendationOptionsStorageThroughput" ->
-        STORAGE_RECOMMENDATION_OPTIONS_STORAGE_THROUGHPUT
-    | `String "StorageRecommendationOptionsIOPS" -> STORAGE_RECOMMENDATION_OPTIONS_IOPS
-    | `String "StorageRecommendationOptionsMaxAllocatedStorage" ->
-        STORAGE_RECOMMENDATION_OPTIONS_MAX_ALLOCATED_STORAGE
-    | `String "StorageRecommendationOptionsAllocatedStorage" ->
-        STORAGE_RECOMMENDATION_OPTIONS_ALLOCATED_STORAGE
-    | `String "StorageRecommendationOptionsStorageType" ->
-        STORAGE_RECOMMENDATION_OPTIONS_STORAGE_TYPE
-    | `String "InstanceRecommendationOptionsProjectedUtilizationMetricsCpuMaximum" ->
-        INSTANCE_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM
-    | `String "InstanceRecommendationOptionsPerformanceRisk" ->
-        INSTANCE_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK
-    | `String "InstanceRecommendationOptionsRank" -> INSTANCE_RECOMMENDATION_OPTIONS_RANK
-    | `String "InstanceRecommendationOptionsDBInstanceClass" ->
-        INSTANCE_RECOMMENDATION_OPTIONS_DB_INSTANCE_CLASS
-    | `String "StorageFindingReasonCodes" -> STORAGE_FINDING_REASON_CODES
-    | `String "StorageFinding" -> STORAGE_FINDING
-    | `String "InstanceFindingReasonCodes" -> INSTANCE_FINDING_REASON_CODES
-    | `String "InstanceFinding" -> INSTANCE_FINDING
-    | `String "UtilizationMetricsVolumeWriteIOPsAverage" ->
-        UTILIZATION_METRICS_VOLUME_WRITE_IOPS_AVERAGE
-    | `String "UtilizationMetricsVolumeReadIOPsAverage" ->
-        UTILIZATION_METRICS_VOLUME_READ_IOPS_AVERAGE
-    | `String "UtilizationMetricsVolumeBytesUsedAverage" ->
-        UTILIZATION_METRICS_VOLUME_BYTES_USED_AVERAGE
-    | `String "UtilizationMetricsWriteIOPSEphemeralStorageMaximum" ->
-        UTILIZATION_METRICS_WRITE_IOPS_EPHEMERAL_STORAGE_MAXIMUM
-    | `String "UtilizationMetricsReadIOPSEphemeralStorageMaximum" ->
-        UTILIZATION_METRICS_READ_IOPS_EPHEMERAL_STORAGE_MAXIMUM
-    | `String "UtilizationMetricsAuroraMemoryNumKillQueryTotalMaximum" ->
-        UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_QUERY_TOTAL_MAXIMUM
-    | `String "UtilizationMetricsAuroraMemoryNumKillConnTotalMaximum" ->
-        UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_CONN_TOTAL_MAXIMUM
-    | `String "UtilizationMetricsAuroraMemoryNumDeclinedSqlTotalMaximum" ->
-        UTILIZATION_METRICS_AURORA_MEMORY_NUM_DECLINED_SQL_TOTAL_MAXIMUM
-    | `String "UtilizationMetricsAuroraMemoryHealthStateMaximum" ->
-        UTILIZATION_METRICS_AURORA_MEMORY_HEALTH_STATE_MAXIMUM
-    | `String "UtilizationMetricsStorageNetworkTransmitThroughputMaximum" ->
-        UTILIZATION_METRICS_STORAGE_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM
-    | `String "UtilizationMetricsStorageNetworkReceiveThroughputMaximum" ->
-        UTILIZATION_METRICS_STORAGE_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM
-    | `String "UtilizationMetricsDatabaseConnectionsMaximum" ->
-        UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM
-    | `String "UtilizationMetricsEBSVolumeWriteThroughputMaximum" ->
-        UTILIZATION_METRICS_EBS_VOLUME_WRITE_THROUGHPUT_MAXIMUM
-    | `String "UtilizationMetricsEBSVolumeReadThroughputMaximum" ->
-        UTILIZATION_METRICS_EBS_VOLUME_READ_THROUGHPUT_MAXIMUM
-    | `String "UtilizationMetricsEBSVolumeWriteIOPSMaximum" ->
-        UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM
-    | `String "UtilizationMetricsEBSVolumeReadIOPSMaximum" ->
-        UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM
-    | `String "UtilizationMetricsNetworkTransmitThroughputMaximum" ->
-        UTILIZATION_METRICS_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM
-    | `String "UtilizationMetricsNetworkReceiveThroughputMaximum" ->
-        UTILIZATION_METRICS_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM
-    | `String "UtilizationMetricsEBSVolumeStorageSpaceUtilizationMaximum" ->
-        UTILIZATION_METRICS_EBS_VOLUME_STORAGE_SPACE_UTILIZATION_MAXIMUM
-    | `String "UtilizationMetricsMemoryMaximum" -> UTILIZATION_METRICS_MEMORY_MAXIMUM
-    | `String "UtilizationMetricsCpuMaximum" -> UTILIZATION_METRICS_CPU_MAXIMUM
-    | `String "CurrentInstancePerformanceRisk" -> CURRENT_INSTANCE_PERFORMANCE_RISK
-    | `String "CurrentStorageEstimatedClusterStorageIOOnDemandMonthlyCost" ->
-        CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST
-    | `String "CurrentStorageEstimatedClusterStorageOnDemandMonthlyCost" ->
-        CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST
-    | `String "CurrentStorageEstimatedClusterInstanceOnDemandMonthlyCost" ->
-        CURRENT_STORAGE_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST
-    | `String "LookbackPeriodInDays" -> LOOKBACK_PERIOD_IN_DAYS
-    | `String "CurrentStorageOnDemandMonthlyPrice" -> CURRENT_STORAGE_ON_DEMAND_MONTHLY_PRICE
-    | `String "CurrentInstanceOnDemandHourlyPrice" -> CURRENT_INSTANCE_ON_DEMAND_HOURLY_PRICE
-    | `String "CurrentStorageEstimatedMonthlyVolumeIOPsCostVariation" ->
-        CURRENT_STORAGE_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION
-    | `String "CurrentStorageConfigurationStorageThroughput" ->
-        CURRENT_STORAGE_CONFIGURATION_STORAGE_THROUGHPUT
-    | `String "CurrentStorageConfigurationIOPS" -> CURRENT_STORAGE_CONFIGURATION_IOPS
-    | `String "CurrentStorageConfigurationMaxAllocatedStorage" ->
-        CURRENT_STORAGE_CONFIGURATION_MAX_ALLOCATED_STORAGE
-    | `String "CurrentStorageConfigurationAllocatedStorage" ->
-        CURRENT_STORAGE_CONFIGURATION_ALLOCATED_STORAGE
-    | `String "CurrentStorageConfigurationStorageType" -> CURRENT_STORAGE_CONFIGURATION_STORAGE_TYPE
-    | `String "CurrentDBInstanceClass" -> CURRENT_DB_INSTANCE_CLASS
-    | `String "ClusterWriter" -> CLUSTER_WRITER
-    | `String "MultiAZDBInstance" -> MULTI_AZ_DB_INSTANCE
-    | `String "Idle" -> IDLE
-    | `String "EngineVersion" -> ENGINE_VERSION
-    | `String "Engine" -> ENGINE
-    | `String "AccountId" -> ACCOUNT_ID
-    | `String "ResourceArn" -> RESOURCE_ARN
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ExportableRDSDBField")
-     : exportable_rdsdb_field)
-    : exportable_rdsdb_field)
-
-let exportable_rdsdb_fields_of_yojson tree path =
-  list_of_yojson exportable_rdsdb_field_of_yojson tree path
-
-let exportable_license_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Tags" -> TAGS
-    | `String "RecommendationOptionsEstimatedMonthlySavingsValue" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE
-    | `String "RecommendationOptionsEstimatedMonthlySavingsCurrency" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY
-    | `String "RecommendationOptionsSavingsOpportunityPercentage" ->
-        RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE
-    | `String "RecommendationOptionsLicenseModel" -> RECOMMENDATION_OPTIONS_LICENSE_MODEL
-    | `String "RecommendationOptionsLicenseEdition" -> RECOMMENDATION_OPTIONS_LICENSE_EDITION
-    | `String "RecommendationOptionsOperatingSystem" -> RECOMMENDATION_OPTIONS_OPERATING_SYSTEM
-    | `String "CurrentLicenseConfigurationMetricsSource" ->
-        CURRENT_LICENSE_CONFIGURATION_METRICS_SOURCE
-    | `String "CurrentLicenseConfigurationLicenseVersion" ->
-        CURRENT_LICENSE_CONFIGURATION_LICENSE_VERSION
-    | `String "CurrentLicenseConfigurationLicenseModel" ->
-        CURRENT_LICENSE_CONFIGURATION_LICENSE_MODEL
-    | `String "CurrentLicenseConfigurationLicenseEdition" ->
-        CURRENT_LICENSE_CONFIGURATION_LICENSE_EDITION
-    | `String "CurrentLicenseConfigurationLicenseName" -> CURRENT_LICENSE_CONFIGURATION_LICENSE_NAME
-    | `String "CurrentLicenseConfigurationOperatingSystem" ->
-        CURRENT_LICENSE_CONFIGURATION_OPERATING_SYSTEM
-    | `String "CurrentLicenseConfigurationInstanceType" ->
-        CURRENT_LICENSE_CONFIGURATION_INSTANCE_TYPE
-    | `String "CurrentLicenseConfigurationNumberOfCores" ->
-        CURRENT_LICENSE_CONFIGURATION_NUMBER_OF_CORES
-    | `String "FindingReasonCodes" -> LICENSE_FINDING_REASON_CODES
-    | `String "Finding" -> LICENSE_FINDING
-    | `String "LastRefreshTimestamp" -> LAST_REFRESH_TIMESTAMP
-    | `String "LookbackPeriodInDays" -> LOOKBACK_PERIOD_IN_DAYS
-    | `String "ResourceArn" -> RESOURCE_ARN
-    | `String "AccountId" -> ACCOUNT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ExportableLicenseField")
-     : exportable_license_field)
-    : exportable_license_field)
-
-let exportable_license_fields_of_yojson tree path =
-  list_of_yojson exportable_license_field_of_yojson tree path
-
-let exportable_lambda_function_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS
-    | `String "RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS
-    | `String "RecommendationOptionsSavingsOpportunityAfterDiscountsPercentage" ->
-        RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE
-    | `String "EffectiveRecommendationPreferencesSavingsEstimationMode" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE
-    | `String "Tags" -> TAGS
-    | `String "RecommendationOptionsEstimatedMonthlySavingsValue" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE
-    | `String "RecommendationOptionsEstimatedMonthlySavingsCurrency" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY
-    | `String "RecommendationOptionsSavingsOpportunityPercentage" ->
-        RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE
-    | `String "CurrentPerformanceRisk" -> CURRENT_PERFORMANCE_RISK
-    | `String "LastRefreshTimestamp" -> LAST_REFRESH_TIMESTAMP
-    | `String "RecommendationOptionsProjectedUtilizationMetricsDurationExpected" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_EXPECTED
-    | `String "RecommendationOptionsProjectedUtilizationMetricsDurationUpperBound" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_UPPER_BOUND
-    | `String "RecommendationOptionsProjectedUtilizationMetricsDurationLowerBound" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_LOWER_BOUND
-    | `String "RecommendationOptionsCostHigh" -> RECOMMENDATION_OPTIONS_COST_HIGH
-    | `String "RecommendationOptionsCostLow" -> RECOMMENDATION_OPTIONS_COST_LOW
-    | `String "RecommendationOptionsConfigurationMemorySize" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_MEMORY_SIZE
-    | `String "CurrentCostAverage" -> CURRENT_COST_AVERAGE
-    | `String "CurrentCostTotal" -> CURRENT_COST_TOTAL
-    | `String "CurrentConfigurationTimeout" -> CURRENT_CONFIGURATION_TIMEOUT
-    | `String "CurrentConfigurationMemorySize" -> CURRENT_CONFIGURATION_MEMORY_SIZE
-    | `String "LookbackPeriodInDays" -> LOOKBACK_PERIOD_IN_DAYS
-    | `String "UtilizationMetricsMemoryAverage" -> UTILIZATION_METRICS_MEMORY_AVERAGE
-    | `String "UtilizationMetricsMemoryMaximum" -> UTILIZATION_METRICS_MEMORY_MAXIMUM
-    | `String "UtilizationMetricsDurationAverage" -> UTILIZATION_METRICS_DURATION_AVERAGE
-    | `String "UtilizationMetricsDurationMaximum" -> UTILIZATION_METRICS_DURATION_MAXIMUM
-    | `String "NumberOfInvocations" -> NUMBER_OF_INVOCATIONS
-    | `String "FindingReasonCodes" -> FINDING_REASON_CODES
-    | `String "Finding" -> FINDING
-    | `String "FunctionVersion" -> FUNCTION_VERSION
-    | `String "FunctionArn" -> FUNCTION_ARN
-    | `String "AccountId" -> ACCOUNT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ExportableLambdaFunctionField")
-     : exportable_lambda_function_field)
-    : exportable_lambda_function_field)
-
-let exportable_lambda_function_fields_of_yojson tree path =
-  list_of_yojson exportable_lambda_function_field_of_yojson tree path
-
-let exportable_instance_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS
-    | `String "RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS
-    | `String "RecommendationOptionsSavingsOpportunityAfterDiscountsPercentage" ->
-        RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE
-    | `String "EffectiveRecommendationPreferencesSavingsEstimationMode" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE
-    | `String "EffectiveRecommendationPreferencesUtilizationPreferences" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_UTILIZATION_PREFERENCES
-    | `String "EffectiveRecommendationPreferencesLookBackPeriod" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD
-    | `String "EffectiveRecommendationPreferencesPreferredResources" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES
-    | `String "Idle" -> IDLE
-    | `String "RecommendationOptionsProjectedUtilizationMetricsGpuMemoryPercentageMaximum" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM
-    | `String "RecommendationOptionsProjectedUtilizationMetricsGpuPercentageMaximum" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM
-    | `String "UtilizationMetricsGpuMemoryPercentageMaximum" ->
-        UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM
-    | `String "UtilizationMetricsGpuPercentageMaximum" -> UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM
-    | `String "RecommendationOptionsInstanceGpuInfo" -> RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO
-    | `String "CurrentInstanceGpuInfo" -> CURRENT_INSTANCE_GPU_INFO
-    | `String "ExternalMetricStatusReason" -> EXTERNAL_METRIC_STATUS_REASON
-    | `String "ExternalMetricStatusCode" -> EXTERNAL_METRIC_STATUS_CODE
-    | `String "InstanceState" -> INSTANCE_STATE
-    | `String "Tags" -> TAGS
-    | `String "EffectiveRecommendationPreferencesExternalMetricsSource" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_EXTERNAL_METRICS_SOURCE
-    | `String "RecommendationOptionsMigrationEffort" -> RECOMMENDATION_OPTIONS_MIGRATION_EFFORT
-    | `String "InferredWorkloadTypes" -> INFERRED_WORKLOAD_TYPES
-    | `String "EffectiveRecommendationPreferencesInferredWorkloadTypes" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES
-    | `String "EffectiveRecommendationPreferencesEnhancedInfrastructureMetrics" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS
-    | `String "EffectiveRecommendationPreferencesCpuVendorArchitectures" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES
-    | `String "RecommendationOptionsEstimatedMonthlySavingsValue" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE
-    | `String "RecommendationOptionsEstimatedMonthlySavingsCurrency" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY
-    | `String "RecommendationOptionsSavingsOpportunityPercentage" ->
-        RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE
-    | `String "CurrentPerformanceRisk" -> CURRENT_PERFORMANCE_RISK
-    | `String "LastRefreshTimestamp" -> LAST_REFRESH_TIMESTAMP
-    | `String "RecommendationsSourcesRecommendationSourceType" ->
-        RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_TYPE
-    | `String "RecommendationsSourcesRecommendationSourceArn" ->
-        RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_ARN
-    | `String "RecommendationOptionsStandardThreeYearNoUpfrontReservedPrice" ->
-        RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE
-    | `String "RecommendationOptionsStandardOneYearNoUpfrontReservedPrice" ->
-        RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE
-    | `String "RecommendationOptionsOnDemandPrice" -> RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE
-    | `String "RecommendationOptionsNetwork" -> RECOMMENDATION_OPTIONS_NETWORK
-    | `String "RecommendationOptionsStorage" -> RECOMMENDATION_OPTIONS_STORAGE
-    | `String "RecommendationOptionsMemory" -> RECOMMENDATION_OPTIONS_MEMORY
-    | `String "RecommendationOptionsVcpus" -> RECOMMENDATION_OPTIONS_VCPUS
-    | `String "RecommendationOptionsPerformanceRisk" -> RECOMMENDATION_OPTIONS_PERFORMANCE_RISK
-    | `String "RecommendationOptionsPlatformDifferences" ->
-        RECOMMENDATION_OPTIONS_PLATFORM_DIFFERENCES
-    | `String "RecommendationOptionsProjectedUtilizationMetricsMemoryMaximum" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM
-    | `String "RecommendationOptionsProjectedUtilizationMetricsCpuMaximum" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM
-    | `String "RecommendationOptionsInstanceType" -> RECOMMENDATION_OPTIONS_INSTANCE_TYPE
-    | `String "CurrentNetwork" -> CURRENT_NETWORK
-    | `String "CurrentStorage" -> CURRENT_STORAGE
-    | `String "CurrentMemory" -> CURRENT_MEMORY
-    | `String "CurrentVCpus" -> CURRENT_VCPUS
-    | `String "CurrentStandardThreeYearNoUpfrontReservedPrice" ->
-        CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE
-    | `String "CurrentStandardOneYearNoUpfrontReservedPrice" ->
-        CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE
-    | `String "CurrentOnDemandPrice" -> CURRENT_ON_DEMAND_PRICE
-    | `String "UtilizationMetricsNetworkPacketsOutPerSecondMaximum" ->
-        UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsNetworkPacketsInPerSecondMaximum" ->
-        UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsNetworkOutBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsNetworkInBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsDiskWriteBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsDiskReadBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsDiskWriteOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsDiskReadOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsEbsWriteBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsEbsReadBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsEbsWriteOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsEbsReadOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsMemoryMaximum" -> UTILIZATION_METRICS_MEMORY_MAXIMUM
-    | `String "UtilizationMetricsCpuMaximum" -> UTILIZATION_METRICS_CPU_MAXIMUM
-    | `String "CurrentInstanceType" -> CURRENT_INSTANCE_TYPE
-    | `String "LookbackPeriodInDays" -> LOOKBACK_PERIOD_IN_DAYS
-    | `String "FindingReasonCodes" -> Finding_Reason_Codes
-    | `String "Finding" -> FINDING
-    | `String "InstanceName" -> INSTANCE_NAME
-    | `String "InstanceArn" -> INSTANCE_ARN
-    | `String "AccountId" -> ACCOUNT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ExportableInstanceField")
-     : exportable_instance_field)
-    : exportable_instance_field)
-
-let exportable_instance_fields_of_yojson tree path =
-  list_of_yojson exportable_instance_field_of_yojson tree path
-
-let exportable_idle_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Tags" -> TAGS
-    | `String "FindingDescription" -> FINDING_DESCRIPTION
-    | `String "Finding" -> FINDING
-    | `String "UtilizationMetricsDatabaseConnectionsSum" ->
-        UTILIZATION_METRICS_DATABASE_CONNECTIONS_SUM
-    | `String "UtilizationMetricsCurrConnectionsSum" -> UTILIZATION_METRICS_CURR_CONNECTIONS_SUM
-    | `String "UtilizationMetricsElastiCacheProcessingUnitsSum" ->
-        UTILIZATION_METRICS_ELASTI_CACHE_PROCESSING_UNITS_SUM
-    | `String "UtilizationMetricsSetTypeCmdsSum" -> UTILIZATION_METRICS_SET_TYPE_CMDS_SUM
-    | `String "UtilizationMetricsGetTypeCmdsSum" -> UTILIZATION_METRICS_GET_TYPE_CMDS_SUM
-    | `String "UtilizationMetricsInvocationsSum" -> UTILIZATION_METRICS_INVOCATIONS_SUM
-    | `String "UtilizationMetricsUserConnectedSum" -> UTILIZATION_METRICS_USER_CONNECTED_SUM
-    | `String "UtilizationMetricsIsIdleMinimum" -> UTILIZATION_METRICS_IS_IDLE_MINIMUM
-    | `String "UtilizationMetricsKeyspaceMissesSum" -> UTILIZATION_METRICS_KEYSPACE_MISSES_SUM
-    | `String "UtilizationMetricsKeyspaceHitsSum" -> UTILIZATION_METRICS_KEYSPACE_HITS_SUM
-    | `String "UtilizationMetricsCacheMissesSum" -> UTILIZATION_METRICS_CACHE_MISSES_SUM
-    | `String "UtilizationMetricsCacheHitsSum" -> UTILIZATION_METRICS_CACHE_HITS_SUM
-    | `String "UtilizationMetricsEngineCPUUtilizationMaximum" ->
-        UTILIZATION_METRICS_ENGINE_CPU_UTILIZATION_MAXIMUM
-    | `String "UtilizationMetricsNewConnectionsSum" -> UTILIZATION_METRICS_NEW_CONNECTIONS_SUM
-    | `String "UtilizationMetricsConsumedWriteCapacityUnitsSum" ->
-        UTILIZATION_METRICS_CONSUMED_WRITE_CAPACITY_UNITS_SUM
-    | `String "UtilizationMetricsConsumedReadCapacityUnitsSum" ->
-        UTILIZATION_METRICS_CONSUMED_READ_CAPACITY_UNITS_SUM
-    | `String "UtilizationMetricsPacketsInFromDestinationMaximum" ->
-        UTILIZATION_METRICS_PACKETS_IN_FROM_DESTINATION_MAXIMUM
-    | `String "UtilizationMetricsPacketsInFromSourceMaximum" ->
-        UTILIZATION_METRICS_PACKETS_IN_FROM_SOURCE_MAXIMUM
-    | `String "UtilizationMetricsActiveConnectionCountMaximum" ->
-        UTILIZATION_METRICS_ACTIVE_CONNECTION_COUNT_MAXIMUM
-    | `String "UtilizationMetricsVolumeWriteOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsVolumeReadOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsEBSVolumeWriteIOPSMaximum" ->
-        UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM
-    | `String "UtilizationMetricsEBSVolumeReadIOPSMaximum" ->
-        UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM
-    | `String "UtilizationMetricsDatabaseConnectionsMaximum" ->
-        UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM
-    | `String "UtilizationMetricsNetworkInBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsNetworkOutBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsMemoryMaximum" -> UTILIZATION_METRICS_MEMORY_MAXIMUM
-    | `String "UtilizationMetricsCpuMaximum" -> UTILIZATION_METRICS_CPU_MAXIMUM
-    | `String "SavingsOpportunityAfterDiscount" -> SAVINGS_OPPORTUNITY_AFTER_DISCOUNT
-    | `String "SavingsOpportunity" -> SAVINGS_OPPORTUNITY
-    | `String "LookbackPeriodInDays" -> LOOKBACK_PERIOD_IN_DAYS
-    | `String "LastRefreshTimestamp" -> LAST_REFRESH_TIMESTAMP
-    | `String "ResourceType" -> RESOURCE_TYPE
-    | `String "ResourceId" -> RESOURCE_ID
-    | `String "ResourceArn" -> RESOURCE_ARN
-    | `String "AccountId" -> ACCOUNT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ExportableIdleField")
-     : exportable_idle_field)
-    : exportable_idle_field)
-
-let exportable_idle_fields_of_yojson tree path =
-  list_of_yojson exportable_idle_field_of_yojson tree path
-
-let exportable_ecs_service_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "EffectiveRecommendationPreferencesLookBackPeriod" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD
-    | `String "RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS
-    | `String "RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS
-    | `String "RecommendationOptionsSavingsOpportunityAfterDiscountsPercentage" ->
-        RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE
-    | `String "EffectiveRecommendationPreferencesSavingsEstimationMode" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE
-    | `String "Tags" -> TAGS
-    | `String "RecommendationOptionsProjectedUtilizationMetricsMemoryMaximum" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM
-    | `String "RecommendationOptionsProjectedUtilizationMetricsCpuMaximum" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM
-    | `String "RecommendationOptionsContainerRecommendations" ->
-        RECOMMENDATION_OPTIONS_CONTAINER_RECOMMENDATIONS
-    | `String "RecommendationOptionsEstimatedMonthlySavingsValue" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE
-    | `String "RecommendationOptionsEstimatedMonthlySavingsCurrency" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY
-    | `String "RecommendationOptionsSavingsOpportunityPercentage" ->
-        RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE
-    | `String "RecommendationOptionsCpu" -> RECOMMENDATION_OPTIONS_CPU
-    | `String "RecommendationOptionsMemory" -> RECOMMENDATION_OPTIONS_MEMORY
-    | `String "FindingReasonCodes" -> FINDING_REASON_CODES
-    | `String "Finding" -> FINDING
-    | `String "UtilizationMetricsMemoryMaximum" -> UTILIZATION_METRICS_MEMORY_MAXIMUM
-    | `String "UtilizationMetricsCpuMaximum" -> UTILIZATION_METRICS_CPU_MAXIMUM
-    | `String "CurrentServiceContainerConfigurations" -> CURRENT_SERVICE_CONTAINER_CONFIGURATIONS
-    | `String "CurrentServiceConfigurationAutoScalingConfiguration" ->
-        CURRENT_SERVICE_CONFIGURATION_AUTO_SCALING_CONFIGURATION
-    | `String "CurrentServiceConfigurationTaskDefinitionArn" ->
-        CURRENT_SERVICE_CONFIGURATION_TASK_DEFINITION_ARN
-    | `String "CurrentServiceConfigurationCpu" -> CURRENT_SERVICE_CONFIGURATION_CPU
-    | `String "CurrentServiceConfigurationMemory" -> CURRENT_SERVICE_CONFIGURATION_MEMORY
-    | `String "CurrentPerformanceRisk" -> CURRENT_PERFORMANCE_RISK
-    | `String "LaunchType" -> LAUNCH_TYPE
-    | `String "LastRefreshTimestamp" -> LAST_REFRESH_TIMESTAMP
-    | `String "LookbackPeriodInDays" -> LOOKBACK_PERIOD_IN_DAYS
-    | `String "ServiceArn" -> SERVICE_ARN
-    | `String "AccountId" -> ACCOUNT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ExportableECSServiceField")
-     : exportable_ecs_service_field)
-    : exportable_ecs_service_field)
-
-let exportable_ecs_service_fields_of_yojson tree path =
-  list_of_yojson exportable_ecs_service_field_of_yojson tree path
-
-let exportable_auto_scaling_group_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS
-    | `String "RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS
-    | `String "RecommendationOptionsSavingsOpportunityAfterDiscountsPercentage" ->
-        RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE
-    | `String "EffectiveRecommendationPreferencesSavingsEstimationMode" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE
-    | `String "RecommendationOptionsProjectedUtilizationMetricsGpuMemoryPercentageMaximum" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_MAXIMUM
-    | `String "RecommendationOptionsProjectedUtilizationMetricsGpuPercentageMaximum" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MAXIMUM
-    | `String "UtilizationMetricsGpuMemoryPercentageMaximum" ->
-        UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM
-    | `String "UtilizationMetricsGpuPercentageMaximum" -> UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM
-    | `String "RecommendationOptionsInstanceGpuInfo" -> RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO
-    | `String "CurrentInstanceGpuInfo" -> CURRENT_INSTANCE_GPU_INFO
-    | `String "RecommendationOptionsMigrationEffort" -> RECOMMENDATION_OPTIONS_MIGRATION_EFFORT
-    | `String "InferredWorkloadTypes" -> INFERRED_WORKLOAD_TYPES
-    | `String "EffectiveRecommendationPreferencesLookBackPeriod" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD
-    | `String "EffectiveRecommendationPreferencesPreferredResources" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES
-    | `String "EffectiveRecommendationPreferencesInferredWorkloadTypes" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES
-    | `String "EffectiveRecommendationPreferencesEnhancedInfrastructureMetrics" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS
-    | `String "EffectiveRecommendationPreferencesCpuVendorArchitectures" ->
-        EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES
-    | `String "RecommendationOptionsEstimatedMonthlySavingsValue" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE
-    | `String "RecommendationOptionsEstimatedMonthlySavingsCurrency" ->
-        RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY
-    | `String "RecommendationOptionsSavingsOpportunityPercentage" ->
-        RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE
-    | `String "CurrentPerformanceRisk" -> CURRENT_PERFORMANCE_RISK
-    | `String "LastRefreshTimestamp" -> LAST_REFRESH_TIMESTAMP
-    | `String "RecommendationOptionsNetwork" -> RECOMMENDATION_OPTIONS_NETWORK
-    | `String "RecommendationOptionsStorage" -> RECOMMENDATION_OPTIONS_STORAGE
-    | `String "RecommendationOptionsMemory" -> RECOMMENDATION_OPTIONS_MEMORY
-    | `String "RecommendationOptionsVcpus" -> RECOMMENDATION_OPTIONS_VCPUS
-    | `String "RecommendationOptionsStandardThreeYearNoUpfrontReservedPrice" ->
-        RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE
-    | `String "RecommendationOptionsStandardOneYearNoUpfrontReservedPrice" ->
-        RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE
-    | `String "RecommendationOptionsOnDemandPrice" -> RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE
-    | `String "RecommendationOptionsPerformanceRisk" -> RECOMMENDATION_OPTIONS_PERFORMANCE_RISK
-    | `String "RecommendationOptionsProjectedUtilizationMetricsMemoryMaximum" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM
-    | `String "RecommendationOptionsProjectedUtilizationMetricsCpuMaximum" ->
-        RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM
-    | `String "RecommendationOptionsConfigurationType" -> RECOMMENDATION_OPTIONS_CONFIGURATION_TYPE
-    | `String "RecommendationOptionsConfigurationMixedInstanceTypes" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_MIXED_INSTANCE_TYPES
-    | `String "RecommendationOptionsConfigurationAllocationStrategy" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_ALLOCATION_STRATEGY
-    | `String "RecommendationOptionsConfigurationEstimatedInstanceHourReductionPercentage" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_ESTIMATED_INSTANCE_HOUR_REDUCTION_PERCENTAGE
-    | `String "RecommendationOptionsConfigurationMaxSize" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_MAX_SIZE
-    | `String "RecommendationOptionsConfigurationMinSize" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_MIN_SIZE
-    | `String "RecommendationOptionsConfigurationDesiredCapacity" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_DESIRED_CAPACITY
-    | `String "RecommendationOptionsConfigurationInstanceType" ->
-        RECOMMENDATION_OPTIONS_CONFIGURATION_INSTANCE_TYPE
-    | `String "CurrentNetwork" -> CURRENT_NETWORK
-    | `String "CurrentStorage" -> CURRENT_STORAGE
-    | `String "CurrentMemory" -> CURRENT_MEMORY
-    | `String "CurrentVCpus" -> CURRENT_VCPUS
-    | `String "CurrentStandardThreeYearNoUpfrontReservedPrice" ->
-        CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE
-    | `String "CurrentStandardOneYearNoUpfrontReservedPrice" ->
-        CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE
-    | `String "CurrentOnDemandPrice" -> CURRENT_ON_DEMAND_PRICE
-    | `String "CurrentConfigurationType" -> CURRENT_CONFIGURATION_TYPE
-    | `String "CurrentConfigurationMixedInstanceTypes" -> CURRENT_CONFIGURATION_MIXED_INSTANCE_TYPES
-    | `String "CurrentConfigurationAllocationStrategy" -> CURRENT_CONFIGURATION_ALLOCATION_STRATEGY
-    | `String "CurrentConfigurationMaxSize" -> CURRENT_CONFIGURATION_MAX_SIZE
-    | `String "CurrentConfigurationMinSize" -> CURRENT_CONFIGURATION_MIN_SIZE
-    | `String "CurrentConfigurationDesiredCapacity" -> CURRENT_CONFIGURATION_DESIRED_CAPACITY
-    | `String "CurrentConfigurationInstanceType" -> CURRENT_CONFIGURATION_INSTANCE_TYPE
-    | `String "LookbackPeriodInDays" -> LOOKBACK_PERIOD_IN_DAYS
-    | `String "UtilizationMetricsNetworkPacketsOutPerSecondMaximum" ->
-        UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsNetworkPacketsInPerSecondMaximum" ->
-        UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsNetworkOutBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsNetworkInBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsDiskWriteBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsDiskReadBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsDiskWriteOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsDiskReadOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsEbsWriteBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsEbsReadBytesPerSecondMaximum" ->
-        UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsEbsWriteOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsEbsReadOpsPerSecondMaximum" ->
-        UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM
-    | `String "UtilizationMetricsMemoryMaximum" -> UTILIZATION_METRICS_MEMORY_MAXIMUM
-    | `String "UtilizationMetricsCpuMaximum" -> UTILIZATION_METRICS_CPU_MAXIMUM
-    | `String "Finding" -> FINDING
-    | `String "AutoScalingGroupName" -> AUTO_SCALING_GROUP_NAME
-    | `String "AutoScalingGroupArn" -> AUTO_SCALING_GROUP_ARN
-    | `String "AccountId" -> ACCOUNT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ExportableAutoScalingGroupField")
-     : exportable_auto_scaling_group_field)
-    : exportable_auto_scaling_group_field)
-
-let exportable_auto_scaling_group_fields_of_yojson tree path =
-  list_of_yojson exportable_auto_scaling_group_field_of_yojson tree path
-
 let export_rds_database_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4218,32 +2971,6 @@ let export_rds_database_recommendations_response_of_yojson tree path =
      job_id = option_of_yojson (value_for_key job_id_of_yojson "jobId") _list path;
    }
     : export_rds_database_recommendations_response)
-
-let export_rds_database_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_preferences =
-       option_of_yojson
-         (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
-         _list path;
-     include_member_accounts =
-       option_of_yojson
-         (value_for_key include_member_accounts_of_yojson "includeMemberAccounts")
-         _list path;
-     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
-     s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
-     fields_to_export =
-       option_of_yojson
-         (value_for_key exportable_rdsdb_fields_of_yojson "fieldsToExport")
-         _list path;
-     filters =
-       option_of_yojson (value_for_key rdsdb_recommendation_filters_of_yojson "filters") _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-   }
-    : export_rds_database_recommendations_request)
 
 let export_license_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4254,30 +2981,6 @@ let export_license_recommendations_response_of_yojson tree path =
    }
     : export_license_recommendations_response)
 
-let export_license_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_member_accounts =
-       option_of_yojson
-         (value_for_key include_member_accounts_of_yojson "includeMemberAccounts")
-         _list path;
-     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
-     s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
-     fields_to_export =
-       option_of_yojson
-         (value_for_key exportable_license_fields_of_yojson "fieldsToExport")
-         _list path;
-     filters =
-       option_of_yojson
-         (value_for_key license_recommendation_filters_of_yojson "filters")
-         _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-   }
-    : export_license_recommendations_request)
-
 let export_lambda_function_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4286,30 +2989,6 @@ let export_lambda_function_recommendations_response_of_yojson tree path =
      job_id = option_of_yojson (value_for_key job_id_of_yojson "jobId") _list path;
    }
     : export_lambda_function_recommendations_response)
-
-let export_lambda_function_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_member_accounts =
-       option_of_yojson
-         (value_for_key include_member_accounts_of_yojson "includeMemberAccounts")
-         _list path;
-     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
-     s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
-     fields_to_export =
-       option_of_yojson
-         (value_for_key exportable_lambda_function_fields_of_yojson "fieldsToExport")
-         _list path;
-     filters =
-       option_of_yojson
-         (value_for_key lambda_function_recommendation_filters_of_yojson "filters")
-         _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-   }
-    : export_lambda_function_recommendations_request)
 
 let export_idle_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4320,26 +2999,6 @@ let export_idle_recommendations_response_of_yojson tree path =
    }
     : export_idle_recommendations_response)
 
-let export_idle_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_member_accounts =
-       option_of_yojson
-         (value_for_key include_member_accounts_of_yojson "includeMemberAccounts")
-         _list path;
-     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
-     s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
-     fields_to_export =
-       option_of_yojson (value_for_key exportable_idle_fields_of_yojson "fieldsToExport") _list path;
-     filters =
-       option_of_yojson (value_for_key idle_recommendation_filters_of_yojson "filters") _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-   }
-    : export_idle_recommendations_request)
-
 let export_ecs_service_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4348,30 +3007,6 @@ let export_ecs_service_recommendations_response_of_yojson tree path =
      job_id = option_of_yojson (value_for_key job_id_of_yojson "jobId") _list path;
    }
     : export_ecs_service_recommendations_response)
-
-let export_ecs_service_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_member_accounts =
-       option_of_yojson
-         (value_for_key include_member_accounts_of_yojson "includeMemberAccounts")
-         _list path;
-     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
-     s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
-     fields_to_export =
-       option_of_yojson
-         (value_for_key exportable_ecs_service_fields_of_yojson "fieldsToExport")
-         _list path;
-     filters =
-       option_of_yojson
-         (value_for_key ecs_service_recommendation_filters_of_yojson "filters")
-         _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-   }
-    : export_ecs_service_recommendations_request)
 
 let export_ec2_instance_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4382,31 +3017,6 @@ let export_ec2_instance_recommendations_response_of_yojson tree path =
    }
     : export_ec2_instance_recommendations_response)
 
-let export_ec2_instance_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_preferences =
-       option_of_yojson
-         (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
-         _list path;
-     include_member_accounts =
-       option_of_yojson
-         (value_for_key include_member_accounts_of_yojson "includeMemberAccounts")
-         _list path;
-     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
-     s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
-     fields_to_export =
-       option_of_yojson
-         (value_for_key exportable_instance_fields_of_yojson "fieldsToExport")
-         _list path;
-     filters = option_of_yojson (value_for_key filters_of_yojson "filters") _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-   }
-    : export_ec2_instance_recommendations_request)
-
 let export_ebs_volume_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4416,27 +3026,6 @@ let export_ebs_volume_recommendations_response_of_yojson tree path =
    }
     : export_ebs_volume_recommendations_response)
 
-let export_ebs_volume_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_member_accounts =
-       option_of_yojson
-         (value_for_key include_member_accounts_of_yojson "includeMemberAccounts")
-         _list path;
-     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
-     s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
-     fields_to_export =
-       option_of_yojson
-         (value_for_key exportable_volume_fields_of_yojson "fieldsToExport")
-         _list path;
-     filters = option_of_yojson (value_for_key ebs_filters_of_yojson "filters") _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-   }
-    : export_ebs_volume_recommendations_request)
-
 let export_auto_scaling_group_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4445,31 +3034,6 @@ let export_auto_scaling_group_recommendations_response_of_yojson tree path =
      job_id = option_of_yojson (value_for_key job_id_of_yojson "jobId") _list path;
    }
     : export_auto_scaling_group_recommendations_response)
-
-let export_auto_scaling_group_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_preferences =
-       option_of_yojson
-         (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
-         _list path;
-     include_member_accounts =
-       option_of_yojson
-         (value_for_key include_member_accounts_of_yojson "includeMemberAccounts")
-         _list path;
-     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
-     s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
-     fields_to_export =
-       option_of_yojson
-         (value_for_key exportable_auto_scaling_group_fields_of_yojson "fieldsToExport")
-         _list path;
-     filters = option_of_yojson (value_for_key filters_of_yojson "filters") _list path;
-     account_ids = option_of_yojson (value_for_key account_ids_of_yojson "accountIds") _list path;
-   }
-    : export_auto_scaling_group_recommendations_request)
 
 let describe_recommendation_export_jobs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4482,30 +3046,6 @@ let describe_recommendation_export_jobs_response_of_yojson tree path =
    }
     : describe_recommendation_export_jobs_response)
 
-let describe_recommendation_export_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     filters = option_of_yojson (value_for_key job_filters_of_yojson "filters") _list path;
-     job_ids = option_of_yojson (value_for_key job_ids_of_yojson "jobIds") _list path;
-   }
-    : describe_recommendation_export_jobs_request)
-
 let delete_recommendation_preferences_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_recommendation_preferences_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_preference_names =
-       value_for_key_or ~default:[] recommendation_preference_names_of_yojson
-         "recommendationPreferenceNames" _list path;
-     scope = option_of_yojson (value_for_key scope_of_yojson "scope") _list path;
-     resource_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : resource_type)
-         resource_type_of_yojson "resourceType" _list path;
-   }
-    : delete_recommendation_preferences_request)

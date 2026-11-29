@@ -48,32 +48,6 @@ let connection_authorization_type_of_yojson (tree : t) path =
     : connection_authorization_type)
 
 let auth_header_parameters_of_yojson = string_of_yojson
-let auth_header_parameters_sensitive_of_yojson = string_of_yojson
-
-let update_connection_basic_auth_request_parameters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     password =
-       option_of_yojson
-         (value_for_key auth_header_parameters_sensitive_of_yojson "Password")
-         _list path;
-     username =
-       option_of_yojson (value_for_key auth_header_parameters_of_yojson "Username") _list path;
-   }
-    : update_connection_basic_auth_request_parameters)
-
-let update_connection_o_auth_client_request_parameters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_secret =
-       option_of_yojson
-         (value_for_key auth_header_parameters_sensitive_of_yojson "ClientSecret")
-         _list path;
-     client_i_d =
-       option_of_yojson (value_for_key auth_header_parameters_of_yojson "ClientID") _list path;
-   }
-    : update_connection_o_auth_client_request_parameters)
-
 let https_endpoint_of_yojson = string_of_yojson
 
 let connection_o_auth_http_method_of_yojson (tree : t) path =
@@ -154,80 +128,6 @@ let connection_http_parameters_of_yojson tree path =
    }
     : connection_http_parameters)
 
-let update_connection_o_auth_request_parameters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     o_auth_http_parameters =
-       option_of_yojson
-         (value_for_key connection_http_parameters_of_yojson "OAuthHttpParameters")
-         _list path;
-     http_method =
-       option_of_yojson
-         (value_for_key connection_o_auth_http_method_of_yojson "HttpMethod")
-         _list path;
-     authorization_endpoint =
-       option_of_yojson (value_for_key https_endpoint_of_yojson "AuthorizationEndpoint") _list path;
-     client_parameters =
-       option_of_yojson
-         (value_for_key update_connection_o_auth_client_request_parameters_of_yojson
-            "ClientParameters")
-         _list path;
-   }
-    : update_connection_o_auth_request_parameters)
-
-let update_connection_api_key_auth_request_parameters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     api_key_value =
-       option_of_yojson
-         (value_for_key auth_header_parameters_sensitive_of_yojson "ApiKeyValue")
-         _list path;
-     api_key_name =
-       option_of_yojson (value_for_key auth_header_parameters_of_yojson "ApiKeyName") _list path;
-   }
-    : update_connection_api_key_auth_request_parameters)
-
-let update_connection_auth_request_parameters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     invocation_http_parameters =
-       option_of_yojson
-         (value_for_key connection_http_parameters_of_yojson "InvocationHttpParameters")
-         _list path;
-     api_key_auth_parameters =
-       option_of_yojson
-         (value_for_key update_connection_api_key_auth_request_parameters_of_yojson
-            "ApiKeyAuthParameters")
-         _list path;
-     o_auth_parameters =
-       option_of_yojson
-         (value_for_key update_connection_o_auth_request_parameters_of_yojson "OAuthParameters")
-         _list path;
-     basic_auth_parameters =
-       option_of_yojson
-         (value_for_key update_connection_basic_auth_request_parameters_of_yojson
-            "BasicAuthParameters")
-         _list path;
-   }
-    : update_connection_auth_request_parameters)
-
-let update_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     auth_parameters =
-       option_of_yojson
-         (value_for_key update_connection_auth_request_parameters_of_yojson "AuthParameters")
-         _list path;
-     authorization_type =
-       option_of_yojson
-         (value_for_key connection_authorization_type_of_yojson "AuthorizationType")
-         _list path;
-     description =
-       option_of_yojson (value_for_key connection_description_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" connection_name_of_yojson "Name" _list path;
-   }
-    : update_connection_request)
-
 let error_message_of_yojson = string_of_yojson
 
 let resource_not_found_exception_of_yojson tree path =
@@ -283,19 +183,6 @@ let archive_description_of_yojson = string_of_yojson
 let event_pattern_of_yojson = string_of_yojson
 let retention_days_of_yojson = int_of_yojson
 
-let update_archive_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     retention_days =
-       option_of_yojson (value_for_key retention_days_of_yojson "RetentionDays") _list path;
-     event_pattern =
-       option_of_yojson (value_for_key event_pattern_of_yojson "EventPattern") _list path;
-     description =
-       option_of_yojson (value_for_key archive_description_of_yojson "Description") _list path;
-     archive_name = value_for_key_or ~default:"" archive_name_of_yojson "ArchiveName" _list path;
-   }
-    : update_archive_request)
-
 let invalid_event_pattern_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -346,45 +233,12 @@ let api_destination_http_method_of_yojson (tree : t) path =
 
 let api_destination_invocation_rate_limit_per_second_of_yojson = int_of_yojson
 
-let update_api_destination_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     invocation_rate_limit_per_second =
-       option_of_yojson
-         (value_for_key api_destination_invocation_rate_limit_per_second_of_yojson
-            "InvocationRateLimitPerSecond")
-         _list path;
-     http_method =
-       option_of_yojson
-         (value_for_key api_destination_http_method_of_yojson "HttpMethod")
-         _list path;
-     invocation_endpoint =
-       option_of_yojson (value_for_key https_endpoint_of_yojson "InvocationEndpoint") _list path;
-     connection_arn =
-       option_of_yojson (value_for_key connection_arn_of_yojson "ConnectionArn") _list path;
-     description =
-       option_of_yojson
-         (value_for_key api_destination_description_of_yojson "Description")
-         _list path;
-     name = value_for_key_or ~default:"" api_destination_name_of_yojson "Name" _list path;
-   }
-    : update_api_destination_request)
-
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let arn_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n = value_for_key_or ~default:"" arn_of_yojson "ResourceARN" _list path;
-   }
-    : untag_resource_request)
 
 let managed_rule_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -398,20 +252,11 @@ let transformer_paths_of_yojson tree path =
   map_of_yojson input_transformer_path_key_of_yojson target_input_path_of_yojson tree path
 
 let transformer_input_of_yojson = string_of_yojson
-let trace_header_of_yojson = string_of_yojson
 
 let test_event_pattern_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ result_ = Some (value_for_key_or ~default:false boolean__of_yojson "Result" _list path) }
     : test_event_pattern_response)
-
-let test_event_pattern_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event = value_for_key_or ~default:"" string__of_yojson "Event" _list path;
-     event_pattern = value_for_key_or ~default:"" event_pattern_of_yojson "EventPattern" _list path;
-   }
-    : test_event_pattern_request)
 
 let target_partition_key_path_of_yojson = string_of_yojson
 let target_id_of_yojson = string_of_yojson
@@ -811,21 +656,11 @@ let target_of_yojson tree path =
     : target)
 
 let target_list_of_yojson tree path = list_of_yojson target_of_yojson tree path
-let target_id_list_of_yojson tree path = list_of_yojson target_id_of_yojson tree path
 
 let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_ar_n = value_for_key_or ~default:"" arn_of_yojson "ResourceARN" _list path;
-   }
-    : tag_resource_request)
-
-let statement_id_of_yojson = string_of_yojson
 let replay_arn_of_yojson = string_of_yojson
 
 let replay_state_of_yojson (tree : t) path =
@@ -867,28 +702,6 @@ let replay_destination_of_yojson tree path =
      arn = value_for_key_or ~default:"" arn_of_yojson "Arn" _list path;
    }
     : replay_destination)
-
-let start_replay_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     destination =
-       value_for_key_or
-         ~default:({ filter_arns = None; arn = "" } : replay_destination)
-         replay_destination_of_yojson "Destination" _list path;
-     event_end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "EventEndTime" _list path;
-     event_start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "EventStartTime" _list path;
-     event_source_arn = value_for_key_or ~default:"" arn_of_yojson "EventSourceArn" _list path;
-     description =
-       option_of_yojson (value_for_key replay_description_of_yojson "Description") _list path;
-     replay_name = value_for_key_or ~default:"" replay_name_of_yojson "ReplayName" _list path;
-   }
-    : start_replay_request)
 
 let resource_already_exists_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -985,34 +798,6 @@ let remove_targets_response_of_yojson tree path =
    }
     : remove_targets_response)
 
-let event_bus_name_or_arn_of_yojson = string_of_yojson
-
-let remove_targets_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     force = option_of_yojson (value_for_key boolean__of_yojson "Force") _list path;
-     ids = value_for_key_or ~default:[] target_id_list_of_yojson "Ids" _list path;
-     event_bus_name =
-       option_of_yojson (value_for_key event_bus_name_or_arn_of_yojson "EventBusName") _list path;
-     rule = value_for_key_or ~default:"" rule_name_of_yojson "Rule" _list path;
-   }
-    : remove_targets_request)
-
-let non_partner_event_bus_name_of_yojson = string_of_yojson
-
-let remove_permission_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_bus_name =
-       option_of_yojson
-         (value_for_key non_partner_event_bus_name_of_yojson "EventBusName")
-         _list path;
-     remove_all_permissions =
-       option_of_yojson (value_for_key boolean__of_yojson "RemoveAllPermissions") _list path;
-     statement_id = option_of_yojson (value_for_key statement_id_of_yojson "StatementId") _list path;
-   }
-    : remove_permission_request)
-
 let operation_disabled_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -1043,67 +828,10 @@ let put_targets_response_of_yojson tree path =
    }
     : put_targets_response)
 
-let put_targets_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     targets = value_for_key_or ~default:[] target_list_of_yojson "Targets" _list path;
-     event_bus_name =
-       option_of_yojson (value_for_key event_bus_name_or_arn_of_yojson "EventBusName") _list path;
-     rule = value_for_key_or ~default:"" rule_name_of_yojson "Rule" _list path;
-   }
-    : put_targets_request)
-
 let put_rule_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ rule_arn = option_of_yojson (value_for_key rule_arn_of_yojson "RuleArn") _list path }
     : put_rule_response)
-
-let put_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_bus_name =
-       option_of_yojson (value_for_key event_bus_name_or_arn_of_yojson "EventBusName") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
-     description =
-       option_of_yojson (value_for_key rule_description_of_yojson "Description") _list path;
-     state = option_of_yojson (value_for_key rule_state_of_yojson "State") _list path;
-     event_pattern =
-       option_of_yojson (value_for_key event_pattern_of_yojson "EventPattern") _list path;
-     schedule_expression =
-       option_of_yojson
-         (value_for_key schedule_expression_of_yojson "ScheduleExpression")
-         _list path;
-     name = value_for_key_or ~default:"" rule_name_of_yojson "Name" _list path;
-   }
-    : put_rule_request)
-
-let action_of_yojson = string_of_yojson
-let principal_of_yojson = string_of_yojson
-
-let condition_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     value = value_for_key_or ~default:"" string__of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" string__of_yojson "Key" _list path;
-     type_ = value_for_key_or ~default:"" string__of_yojson "Type" _list path;
-   }
-    : condition)
-
-let put_permission_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policy = option_of_yojson (value_for_key string__of_yojson "Policy") _list path;
-     condition = option_of_yojson (value_for_key condition_of_yojson "Condition") _list path;
-     statement_id = option_of_yojson (value_for_key statement_id_of_yojson "StatementId") _list path;
-     principal = option_of_yojson (value_for_key principal_of_yojson "Principal") _list path;
-     action = option_of_yojson (value_for_key action_of_yojson "Action") _list path;
-     event_bus_name =
-       option_of_yojson
-         (value_for_key non_partner_event_bus_name_of_yojson "EventBusName")
-         _list path;
-   }
-    : put_permission_request)
 
 let policy_length_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1137,35 +865,6 @@ let put_partner_events_response_of_yojson tree path =
    }
     : put_partner_events_response)
 
-let event_time_of_yojson = timestamp_epoch_seconds_of_yojson
-let event_source_name_of_yojson = string_of_yojson
-let event_resource_of_yojson = string_of_yojson
-let event_resource_list_of_yojson tree path = list_of_yojson event_resource_of_yojson tree path
-
-let put_partner_events_request_entry_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     detail = option_of_yojson (value_for_key string__of_yojson "Detail") _list path;
-     detail_type = option_of_yojson (value_for_key string__of_yojson "DetailType") _list path;
-     resources =
-       option_of_yojson (value_for_key event_resource_list_of_yojson "Resources") _list path;
-     source = option_of_yojson (value_for_key event_source_name_of_yojson "Source") _list path;
-     time = option_of_yojson (value_for_key event_time_of_yojson "Time") _list path;
-   }
-    : put_partner_events_request_entry)
-
-let put_partner_events_request_entry_list_of_yojson tree path =
-  list_of_yojson put_partner_events_request_entry_of_yojson tree path
-
-let put_partner_events_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     entries =
-       value_for_key_or ~default:[] put_partner_events_request_entry_list_of_yojson "Entries" _list
-         path;
-   }
-    : put_partner_events_request)
-
 let put_events_result_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1188,38 +887,6 @@ let put_events_response_of_yojson tree path =
        Some (value_for_key_or ~default:0 integer_of_yojson "FailedEntryCount" _list path);
    }
     : put_events_response)
-
-let non_partner_event_bus_name_or_arn_of_yojson = string_of_yojson
-
-let put_events_request_entry_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     trace_header = option_of_yojson (value_for_key trace_header_of_yojson "TraceHeader") _list path;
-     event_bus_name =
-       option_of_yojson
-         (value_for_key non_partner_event_bus_name_or_arn_of_yojson "EventBusName")
-         _list path;
-     detail = option_of_yojson (value_for_key string__of_yojson "Detail") _list path;
-     detail_type = option_of_yojson (value_for_key string__of_yojson "DetailType") _list path;
-     resources =
-       option_of_yojson (value_for_key event_resource_list_of_yojson "Resources") _list path;
-     source = option_of_yojson (value_for_key string__of_yojson "Source") _list path;
-     time = option_of_yojson (value_for_key event_time_of_yojson "Time") _list path;
-   }
-    : put_events_request_entry)
-
-let put_events_request_entry_list_of_yojson tree path =
-  list_of_yojson put_events_request_entry_of_yojson tree path
-
-let put_events_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     entries =
-       value_for_key_or ~default:[] put_events_request_entry_list_of_yojson "Entries" _list path;
-   }
-    : put_events_request)
-
-let partner_event_source_name_prefix_of_yojson = string_of_yojson
 
 let partner_event_source_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1269,28 +936,10 @@ let list_targets_by_rule_response_of_yojson tree path =
    }
     : list_targets_by_rule_response)
 
-let limit_max100_of_yojson = int_of_yojson
-
-let list_targets_by_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_max100_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     event_bus_name =
-       option_of_yojson (value_for_key event_bus_name_or_arn_of_yojson "EventBusName") _list path;
-     rule = value_for_key_or ~default:"" rule_name_of_yojson "Rule" _list path;
-   }
-    : list_targets_by_rule_request)
-
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_ar_n = value_for_key_or ~default:"" arn_of_yojson "ResourceARN" _list path }
-    : list_tags_for_resource_request)
 
 let list_rules_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1300,17 +949,6 @@ let list_rules_response_of_yojson tree path =
    }
     : list_rules_response)
 
-let list_rules_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_max100_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     event_bus_name =
-       option_of_yojson (value_for_key event_bus_name_or_arn_of_yojson "EventBusName") _list path;
-     name_prefix = option_of_yojson (value_for_key rule_name_of_yojson "NamePrefix") _list path;
-   }
-    : list_rules_request)
-
 let list_rule_names_by_target_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1319,17 +957,6 @@ let list_rule_names_by_target_response_of_yojson tree path =
    }
     : list_rule_names_by_target_response)
 
-let list_rule_names_by_target_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_max100_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     event_bus_name =
-       option_of_yojson (value_for_key event_bus_name_or_arn_of_yojson "EventBusName") _list path;
-     target_arn = value_for_key_or ~default:"" target_arn_of_yojson "TargetArn" _list path;
-   }
-    : list_rule_names_by_target_request)
-
 let list_replays_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1337,17 +964,6 @@ let list_replays_response_of_yojson tree path =
      replays = option_of_yojson (value_for_key replay_list_of_yojson "Replays") _list path;
    }
     : list_replays_response)
-
-let list_replays_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_max100_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     event_source_arn = option_of_yojson (value_for_key arn_of_yojson "EventSourceArn") _list path;
-     state = option_of_yojson (value_for_key replay_state_of_yojson "State") _list path;
-     name_prefix = option_of_yojson (value_for_key replay_name_of_yojson "NamePrefix") _list path;
-   }
-    : list_replays_request)
 
 let list_partner_event_sources_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1360,17 +976,6 @@ let list_partner_event_sources_response_of_yojson tree path =
    }
     : list_partner_event_sources_response)
 
-let list_partner_event_sources_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_max100_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     name_prefix =
-       value_for_key_or ~default:"" partner_event_source_name_prefix_of_yojson "NamePrefix" _list
-         path;
-   }
-    : list_partner_event_sources_request)
-
 let list_partner_event_source_accounts_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1381,16 +986,6 @@ let list_partner_event_source_accounts_response_of_yojson tree path =
          _list path;
    }
     : list_partner_event_source_accounts_response)
-
-let list_partner_event_source_accounts_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_max100_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     event_source_name =
-       value_for_key_or ~default:"" event_source_name_of_yojson "EventSourceName" _list path;
-   }
-    : list_partner_event_source_accounts_request)
 
 let event_source_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1416,18 +1011,6 @@ let list_event_sources_response_of_yojson tree path =
    }
     : list_event_sources_response)
 
-let event_source_name_prefix_of_yojson = string_of_yojson
-
-let list_event_sources_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_max100_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     name_prefix =
-       option_of_yojson (value_for_key event_source_name_prefix_of_yojson "NamePrefix") _list path;
-   }
-    : list_event_sources_request)
-
 let event_bus_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1446,15 +1029,6 @@ let list_event_buses_response_of_yojson tree path =
      event_buses = option_of_yojson (value_for_key event_bus_list_of_yojson "EventBuses") _list path;
    }
     : list_event_buses_response)
-
-let list_event_buses_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_max100_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     name_prefix = option_of_yojson (value_for_key event_bus_name_of_yojson "NamePrefix") _list path;
-   }
-    : list_event_buses_request)
 
 let connection_state_reason_of_yojson = string_of_yojson
 
@@ -1491,18 +1065,6 @@ let list_connections_response_of_yojson tree path =
    }
     : list_connections_response)
 
-let list_connections_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_max100_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     connection_state =
-       option_of_yojson (value_for_key connection_state_of_yojson "ConnectionState") _list path;
-     name_prefix =
-       option_of_yojson (value_for_key connection_name_of_yojson "NamePrefix") _list path;
-   }
-    : list_connections_request)
-
 let archive_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1529,17 +1091,6 @@ let list_archives_response_of_yojson tree path =
        option_of_yojson (value_for_key archive_response_list_of_yojson "Archives") _list path;
    }
     : list_archives_response)
-
-let list_archives_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_max100_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     state = option_of_yojson (value_for_key archive_state_of_yojson "State") _list path;
-     event_source_arn = option_of_yojson (value_for_key arn_of_yojson "EventSourceArn") _list path;
-     name_prefix = option_of_yojson (value_for_key archive_name_of_yojson "NamePrefix") _list path;
-   }
-    : list_archives_request)
 
 let api_destination_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1584,18 +1135,6 @@ let list_api_destinations_response_of_yojson tree path =
    }
     : list_api_destinations_response)
 
-let list_api_destinations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_max100_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     connection_arn =
-       option_of_yojson (value_for_key connection_arn_of_yojson "ConnectionArn") _list path;
-     name_prefix =
-       option_of_yojson (value_for_key api_destination_name_of_yojson "NamePrefix") _list path;
-   }
-    : list_api_destinations_request)
-
 let invalid_state_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -1605,24 +1144,6 @@ let illegal_status_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
     : illegal_status_exception)
-
-let enable_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_bus_name =
-       option_of_yojson (value_for_key event_bus_name_or_arn_of_yojson "EventBusName") _list path;
-     name = value_for_key_or ~default:"" rule_name_of_yojson "Name" _list path;
-   }
-    : enable_rule_request)
-
-let disable_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_bus_name =
-       option_of_yojson (value_for_key event_bus_name_or_arn_of_yojson "EventBusName") _list path;
-     name = value_for_key_or ~default:"" rule_name_of_yojson "Name" _list path;
-   }
-    : disable_rule_request)
 
 let created_by_of_yojson = string_of_yojson
 
@@ -1647,15 +1168,6 @@ let describe_rule_response_of_yojson tree path =
      name = option_of_yojson (value_for_key rule_name_of_yojson "Name") _list path;
    }
     : describe_rule_response)
-
-let describe_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_bus_name =
-       option_of_yojson (value_for_key event_bus_name_or_arn_of_yojson "EventBusName") _list path;
-     name = value_for_key_or ~default:"" rule_name_of_yojson "Name" _list path;
-   }
-    : describe_rule_request)
 
 let describe_replay_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1682,11 +1194,6 @@ let describe_replay_response_of_yojson tree path =
    }
     : describe_replay_response)
 
-let describe_replay_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ replay_name = value_for_key_or ~default:"" replay_name_of_yojson "ReplayName" _list path }
-    : describe_replay_request)
-
 let describe_partner_event_source_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1694,11 +1201,6 @@ let describe_partner_event_source_response_of_yojson tree path =
      arn = option_of_yojson (value_for_key string__of_yojson "Arn") _list path;
    }
     : describe_partner_event_source_response)
-
-let describe_partner_event_source_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" event_source_name_of_yojson "Name" _list path }
-    : describe_partner_event_source_request)
 
 let describe_event_source_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1713,11 +1215,6 @@ let describe_event_source_response_of_yojson tree path =
    }
     : describe_event_source_response)
 
-let describe_event_source_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" event_source_name_of_yojson "Name" _list path }
-    : describe_event_source_request)
-
 let describe_event_bus_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1726,11 +1223,6 @@ let describe_event_bus_response_of_yojson tree path =
      name = option_of_yojson (value_for_key string__of_yojson "Name") _list path;
    }
     : describe_event_bus_response)
-
-let describe_event_bus_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = option_of_yojson (value_for_key event_bus_name_or_arn_of_yojson "Name") _list path }
-    : describe_event_bus_request)
 
 let connection_basic_auth_response_parameters_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1828,11 +1320,6 @@ let describe_connection_response_of_yojson tree path =
    }
     : describe_connection_response)
 
-let describe_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" connection_name_of_yojson "Name" _list path }
-    : describe_connection_request)
-
 let describe_archive_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1853,11 +1340,6 @@ let describe_archive_response_of_yojson tree path =
      archive_arn = option_of_yojson (value_for_key archive_arn_of_yojson "ArchiveArn") _list path;
    }
     : describe_archive_response)
-
-let describe_archive_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ archive_name = value_for_key_or ~default:"" archive_name_of_yojson "ArchiveName" _list path }
-    : describe_archive_request)
 
 let describe_api_destination_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1892,34 +1374,6 @@ let describe_api_destination_response_of_yojson tree path =
    }
     : describe_api_destination_response)
 
-let describe_api_destination_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" api_destination_name_of_yojson "Name" _list path }
-    : describe_api_destination_request)
-
-let delete_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     force = option_of_yojson (value_for_key boolean__of_yojson "Force") _list path;
-     event_bus_name =
-       option_of_yojson (value_for_key event_bus_name_or_arn_of_yojson "EventBusName") _list path;
-     name = value_for_key_or ~default:"" rule_name_of_yojson "Name" _list path;
-   }
-    : delete_rule_request)
-
-let delete_partner_event_source_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     account = value_for_key_or ~default:"" account_id_of_yojson "Account" _list path;
-     name = value_for_key_or ~default:"" event_source_name_of_yojson "Name" _list path;
-   }
-    : delete_partner_event_source_request)
-
-let delete_event_bus_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" event_bus_name_of_yojson "Name" _list path }
-    : delete_event_bus_request)
-
 let delete_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1935,28 +1389,13 @@ let delete_connection_response_of_yojson tree path =
    }
     : delete_connection_response)
 
-let delete_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" connection_name_of_yojson "Name" _list path }
-    : delete_connection_request)
-
 let delete_archive_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_archive_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ archive_name = value_for_key_or ~default:"" archive_name_of_yojson "ArchiveName" _list path }
-    : delete_archive_request)
-
 let delete_api_destination_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_api_destination_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" api_destination_name_of_yojson "Name" _list path }
-    : delete_api_destination_request)
 
 let deauthorize_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1973,16 +1412,6 @@ let deauthorize_connection_response_of_yojson tree path =
    }
     : deauthorize_connection_response)
 
-let deauthorize_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" connection_name_of_yojson "Name" _list path }
-    : deauthorize_connection_request)
-
-let deactivate_event_source_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" event_source_name_of_yojson "Name" _list path }
-    : deactivate_event_source_request)
-
 let create_partner_event_source_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1991,28 +1420,10 @@ let create_partner_event_source_response_of_yojson tree path =
    }
     : create_partner_event_source_response)
 
-let create_partner_event_source_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     account = value_for_key_or ~default:"" account_id_of_yojson "Account" _list path;
-     name = value_for_key_or ~default:"" event_source_name_of_yojson "Name" _list path;
-   }
-    : create_partner_event_source_request)
-
 let create_event_bus_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ event_bus_arn = option_of_yojson (value_for_key string__of_yojson "EventBusArn") _list path }
     : create_event_bus_response)
-
-let create_event_bus_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     event_source_name =
-       option_of_yojson (value_for_key event_source_name_of_yojson "EventSourceName") _list path;
-     name = value_for_key_or ~default:"" event_bus_name_of_yojson "Name" _list path;
-   }
-    : create_event_bus_request)
 
 let create_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2027,107 +1438,6 @@ let create_connection_response_of_yojson tree path =
    }
     : create_connection_response)
 
-let create_connection_basic_auth_request_parameters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     password =
-       value_for_key_or ~default:"" auth_header_parameters_sensitive_of_yojson "Password" _list path;
-     username = value_for_key_or ~default:"" auth_header_parameters_of_yojson "Username" _list path;
-   }
-    : create_connection_basic_auth_request_parameters)
-
-let create_connection_o_auth_client_request_parameters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_secret =
-       value_for_key_or ~default:"" auth_header_parameters_sensitive_of_yojson "ClientSecret" _list
-         path;
-     client_i_d =
-       value_for_key_or ~default:"" auth_header_parameters_of_yojson "ClientID" _list path;
-   }
-    : create_connection_o_auth_client_request_parameters)
-
-let create_connection_o_auth_request_parameters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     o_auth_http_parameters =
-       option_of_yojson
-         (value_for_key connection_http_parameters_of_yojson "OAuthHttpParameters")
-         _list path;
-     http_method =
-       value_for_key_or
-         ~default:(Unknown_value "" : connection_o_auth_http_method)
-         connection_o_auth_http_method_of_yojson "HttpMethod" _list path;
-     authorization_endpoint =
-       value_for_key_or ~default:"" https_endpoint_of_yojson "AuthorizationEndpoint" _list path;
-     client_parameters =
-       value_for_key_or
-         ~default:
-           ({ client_secret = ""; client_i_d = "" }
-             : create_connection_o_auth_client_request_parameters)
-         create_connection_o_auth_client_request_parameters_of_yojson "ClientParameters" _list path;
-   }
-    : create_connection_o_auth_request_parameters)
-
-let create_connection_api_key_auth_request_parameters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     api_key_value =
-       value_for_key_or ~default:"" auth_header_parameters_sensitive_of_yojson "ApiKeyValue" _list
-         path;
-     api_key_name =
-       value_for_key_or ~default:"" auth_header_parameters_of_yojson "ApiKeyName" _list path;
-   }
-    : create_connection_api_key_auth_request_parameters)
-
-let create_connection_auth_request_parameters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     invocation_http_parameters =
-       option_of_yojson
-         (value_for_key connection_http_parameters_of_yojson "InvocationHttpParameters")
-         _list path;
-     api_key_auth_parameters =
-       option_of_yojson
-         (value_for_key create_connection_api_key_auth_request_parameters_of_yojson
-            "ApiKeyAuthParameters")
-         _list path;
-     o_auth_parameters =
-       option_of_yojson
-         (value_for_key create_connection_o_auth_request_parameters_of_yojson "OAuthParameters")
-         _list path;
-     basic_auth_parameters =
-       option_of_yojson
-         (value_for_key create_connection_basic_auth_request_parameters_of_yojson
-            "BasicAuthParameters")
-         _list path;
-   }
-    : create_connection_auth_request_parameters)
-
-let create_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     auth_parameters =
-       value_for_key_or
-         ~default:
-           ({
-              invocation_http_parameters = None;
-              api_key_auth_parameters = None;
-              o_auth_parameters = None;
-              basic_auth_parameters = None;
-            }
-             : create_connection_auth_request_parameters)
-         create_connection_auth_request_parameters_of_yojson "AuthParameters" _list path;
-     authorization_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : connection_authorization_type)
-         connection_authorization_type_of_yojson "AuthorizationType" _list path;
-     description =
-       option_of_yojson (value_for_key connection_description_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" connection_name_of_yojson "Name" _list path;
-   }
-    : create_connection_request)
-
 let create_archive_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2138,20 +1448,6 @@ let create_archive_response_of_yojson tree path =
      archive_arn = option_of_yojson (value_for_key archive_arn_of_yojson "ArchiveArn") _list path;
    }
     : create_archive_response)
-
-let create_archive_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     retention_days =
-       option_of_yojson (value_for_key retention_days_of_yojson "RetentionDays") _list path;
-     event_pattern =
-       option_of_yojson (value_for_key event_pattern_of_yojson "EventPattern") _list path;
-     description =
-       option_of_yojson (value_for_key archive_description_of_yojson "Description") _list path;
-     event_source_arn = value_for_key_or ~default:"" arn_of_yojson "EventSourceArn" _list path;
-     archive_name = value_for_key_or ~default:"" archive_name_of_yojson "ArchiveName" _list path;
-   }
-    : create_archive_request)
 
 let create_api_destination_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2168,30 +1464,6 @@ let create_api_destination_response_of_yojson tree path =
    }
     : create_api_destination_response)
 
-let create_api_destination_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     invocation_rate_limit_per_second =
-       option_of_yojson
-         (value_for_key api_destination_invocation_rate_limit_per_second_of_yojson
-            "InvocationRateLimitPerSecond")
-         _list path;
-     http_method =
-       value_for_key_or
-         ~default:(Unknown_value "" : api_destination_http_method)
-         api_destination_http_method_of_yojson "HttpMethod" _list path;
-     invocation_endpoint =
-       value_for_key_or ~default:"" https_endpoint_of_yojson "InvocationEndpoint" _list path;
-     connection_arn =
-       value_for_key_or ~default:"" connection_arn_of_yojson "ConnectionArn" _list path;
-     description =
-       option_of_yojson
-         (value_for_key api_destination_description_of_yojson "Description")
-         _list path;
-     name = value_for_key_or ~default:"" api_destination_name_of_yojson "Name" _list path;
-   }
-    : create_api_destination_request)
-
 let cancel_replay_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2201,13 +1473,3 @@ let cancel_replay_response_of_yojson tree path =
      replay_arn = option_of_yojson (value_for_key replay_arn_of_yojson "ReplayArn") _list path;
    }
     : cancel_replay_response)
-
-let cancel_replay_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ replay_name = value_for_key_or ~default:"" replay_name_of_yojson "ReplayName" _list path }
-    : cancel_replay_request)
-
-let activate_event_source_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" event_source_name_of_yojson "Name" _list path }
-    : activate_event_source_request)

@@ -1,7 +1,6 @@
 open Smaws_Lib.Json.SerializeHelpers
 open Types
 
-let update_application_response_to_yojson = unit_to_yojson
 let application_name_to_yojson = string_to_yojson
 let application_version_id_to_yojson = long_to_yojson
 let id_to_yojson = string_to_yojson
@@ -230,27 +229,6 @@ let update_application_request_to_yojson (x : update_application_request) =
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let error_message_to_yojson = string_to_yojson
-
-let unsupported_operation_exception_to_yojson (x : unsupported_operation_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
-
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
-
-let resource_in_use_exception_to_yojson (x : resource_in_use_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_argument_exception_to_yojson (x : invalid_argument_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
-
-let concurrent_modification_exception_to_yojson (x : concurrent_modification_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
-
-let code_validation_exception_to_yojson (x : code_validation_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
-
-let untag_resource_response_to_yojson = unit_to_yojson
 let kinesis_analytics_ar_n_to_yojson = string_to_yojson
 let tag_key_to_yojson = string_to_yojson
 let tag_keys_to_yojson tree = list_to_yojson tag_key_to_yojson tree
@@ -260,23 +238,6 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
     [
       ("TagKeys", Some (tag_keys_to_yojson x.tag_keys));
       ("ResourceARN", Some (kinesis_analytics_ar_n_to_yojson x.resource_ar_n));
-    ]
-
-let too_many_tags_exception_to_yojson (x : too_many_tags_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
-
-let raw_input_record_to_yojson = string_to_yojson
-let raw_input_records_to_yojson tree = list_to_yojson raw_input_record_to_yojson tree
-let processed_input_record_to_yojson = string_to_yojson
-let processed_input_records_to_yojson tree = list_to_yojson processed_input_record_to_yojson tree
-
-let unable_to_detect_schema_exception_to_yojson (x : unable_to_detect_schema_exception) =
-  assoc_to_yojson
-    [
-      ( "ProcessedInputRecords",
-        option_to_yojson processed_input_records_to_yojson x.processed_input_records );
-      ("RawInputRecords", option_to_yojson raw_input_records_to_yojson x.raw_input_records);
-      ("message", option_to_yojson error_message_to_yojson x.message);
     ]
 
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -290,7 +251,6 @@ let tag_to_yojson (x : tag) =
     ]
 
 let tags_to_yojson tree = list_to_yojson tag_to_yojson tree
-let tag_resource_response_to_yojson = unit_to_yojson
 
 let tag_resource_request_to_yojson (x : tag_resource_request) =
   assoc_to_yojson
@@ -299,12 +259,8 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
       ("ResourceARN", Some (kinesis_analytics_ar_n_to_yojson x.resource_ar_n));
     ]
 
-let stop_application_response_to_yojson = unit_to_yojson
-
 let stop_application_request_to_yojson (x : stop_application_request) =
   assoc_to_yojson [ ("ApplicationName", Some (application_name_to_yojson x.application_name)) ]
-
-let start_application_response_to_yojson = unit_to_yojson
 
 let input_starting_position_to_yojson (x : input_starting_position) =
   match x with
@@ -339,21 +295,6 @@ let start_application_request_to_yojson (x : start_application_request) =
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let invalid_application_configuration_exception_to_yojson
-    (x : invalid_application_configuration_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
-
-let service_unavailable_exception_to_yojson (x : service_unavailable_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
-
-let s3_reference_data_source_description_to_yojson (x : s3_reference_data_source_description) =
-  assoc_to_yojson
-    [
-      ("ReferenceRoleARN", Some (role_ar_n_to_yojson x.reference_role_ar_n));
-      ("FileKey", Some (file_key_to_yojson x.file_key));
-      ("BucketARN", Some (bucket_ar_n_to_yojson x.bucket_ar_n));
-    ]
-
 let s3_reference_data_source_to_yojson (x : s3_reference_data_source) =
   assoc_to_yojson
     [
@@ -370,24 +311,6 @@ let s3_configuration_to_yojson (x : s3_configuration) =
       ("RoleARN", Some (role_ar_n_to_yojson x.role_ar_n));
     ]
 
-let resource_provisioned_throughput_exceeded_exception_to_yojson
-    (x : resource_provisioned_throughput_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
-
-let reference_data_source_description_to_yojson (x : reference_data_source_description) =
-  assoc_to_yojson
-    [
-      ("ReferenceSchema", option_to_yojson source_schema_to_yojson x.reference_schema);
-      ( "S3ReferenceDataSourceDescription",
-        Some (s3_reference_data_source_description_to_yojson x.s3_reference_data_source_description)
-      );
-      ("TableName", Some (in_app_table_name_to_yojson x.table_name));
-      ("ReferenceId", Some (id_to_yojson x.reference_id));
-    ]
-
-let reference_data_source_descriptions_to_yojson tree =
-  list_to_yojson reference_data_source_description_to_yojson tree
-
 let reference_data_source_to_yojson (x : reference_data_source) =
   assoc_to_yojson
     [
@@ -396,10 +319,6 @@ let reference_data_source_to_yojson (x : reference_data_source) =
         option_to_yojson s3_reference_data_source_to_yojson x.s3_reference_data_source );
       ("TableName", Some (in_app_table_name_to_yojson x.table_name));
     ]
-
-let parsed_input_record_field_to_yojson = string_to_yojson
-let parsed_input_record_to_yojson tree = list_to_yojson parsed_input_record_field_to_yojson tree
-let parsed_input_records_to_yojson tree = list_to_yojson parsed_input_record_to_yojson tree
 
 let kinesis_streams_output_to_yojson (x : kinesis_streams_output) =
   assoc_to_yojson
@@ -436,78 +355,8 @@ let output_to_yojson (x : output) =
 
 let outputs_to_yojson tree = list_to_yojson output_to_yojson tree
 
-let kinesis_streams_output_description_to_yojson (x : kinesis_streams_output_description) =
-  assoc_to_yojson
-    [
-      ("RoleARN", option_to_yojson role_ar_n_to_yojson x.role_ar_n);
-      ("ResourceARN", option_to_yojson resource_ar_n_to_yojson x.resource_ar_n);
-    ]
-
-let kinesis_firehose_output_description_to_yojson (x : kinesis_firehose_output_description) =
-  assoc_to_yojson
-    [
-      ("RoleARN", option_to_yojson role_ar_n_to_yojson x.role_ar_n);
-      ("ResourceARN", option_to_yojson resource_ar_n_to_yojson x.resource_ar_n);
-    ]
-
-let lambda_output_description_to_yojson (x : lambda_output_description) =
-  assoc_to_yojson
-    [
-      ("RoleARN", option_to_yojson role_ar_n_to_yojson x.role_ar_n);
-      ("ResourceARN", option_to_yojson resource_ar_n_to_yojson x.resource_ar_n);
-    ]
-
-let output_description_to_yojson (x : output_description) =
-  assoc_to_yojson
-    [
-      ("DestinationSchema", option_to_yojson destination_schema_to_yojson x.destination_schema);
-      ( "LambdaOutputDescription",
-        option_to_yojson lambda_output_description_to_yojson x.lambda_output_description );
-      ( "KinesisFirehoseOutputDescription",
-        option_to_yojson kinesis_firehose_output_description_to_yojson
-          x.kinesis_firehose_output_description );
-      ( "KinesisStreamsOutputDescription",
-        option_to_yojson kinesis_streams_output_description_to_yojson
-          x.kinesis_streams_output_description );
-      ("Name", option_to_yojson in_app_stream_name_to_yojson x.name);
-      ("OutputId", option_to_yojson id_to_yojson x.output_id);
-    ]
-
-let output_descriptions_to_yojson tree = list_to_yojson output_description_to_yojson tree
-
-let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
-  assoc_to_yojson [ ("Tags", option_to_yojson tags_to_yojson x.tags) ]
-
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("ResourceARN", Some (kinesis_analytics_ar_n_to_yojson x.resource_ar_n)) ]
-
-let application_status_to_yojson (x : application_status) =
-  match x with
-  | UPDATING -> `String "UPDATING"
-  | RUNNING -> `String "RUNNING"
-  | READY -> `String "READY"
-  | STOPPING -> `String "STOPPING"
-  | STARTING -> `String "STARTING"
-  | DELETING -> `String "DELETING"
-  | Unknown_value v -> `String v
-
-let application_summary_to_yojson (x : application_summary) =
-  assoc_to_yojson
-    [
-      ("ApplicationStatus", Some (application_status_to_yojson x.application_status));
-      ("ApplicationARN", Some (resource_ar_n_to_yojson x.application_ar_n));
-      ("ApplicationName", Some (application_name_to_yojson x.application_name));
-    ]
-
-let application_summaries_to_yojson tree = list_to_yojson application_summary_to_yojson tree
-let boolean_object_to_yojson = bool_to_yojson
-
-let list_applications_response_to_yojson (x : list_applications_response) =
-  assoc_to_yojson
-    [
-      ("HasMoreApplications", Some (boolean_object_to_yojson x.has_more_applications));
-      ("ApplicationSummaries", Some (application_summaries_to_yojson x.application_summaries));
-    ]
 
 let list_applications_input_limit_to_yojson = int_to_yojson
 
@@ -519,16 +368,6 @@ let list_applications_request_to_yojson (x : list_applications_request) =
       ("Limit", option_to_yojson list_applications_input_limit_to_yojson x.limit);
     ]
 
-let limit_exceeded_exception_to_yojson (x : limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson error_message_to_yojson x.message) ]
-
-let kinesis_streams_input_description_to_yojson (x : kinesis_streams_input_description) =
-  assoc_to_yojson
-    [
-      ("RoleARN", option_to_yojson role_ar_n_to_yojson x.role_ar_n);
-      ("ResourceARN", option_to_yojson resource_ar_n_to_yojson x.resource_ar_n);
-    ]
-
 let kinesis_streams_input_to_yojson (x : kinesis_streams_input) =
   assoc_to_yojson
     [
@@ -536,28 +375,11 @@ let kinesis_streams_input_to_yojson (x : kinesis_streams_input) =
       ("ResourceARN", Some (resource_ar_n_to_yojson x.resource_ar_n));
     ]
 
-let kinesis_firehose_input_description_to_yojson (x : kinesis_firehose_input_description) =
-  assoc_to_yojson
-    [
-      ("RoleARN", option_to_yojson role_ar_n_to_yojson x.role_ar_n);
-      ("ResourceARN", option_to_yojson resource_ar_n_to_yojson x.resource_ar_n);
-    ]
-
 let kinesis_firehose_input_to_yojson (x : kinesis_firehose_input) =
   assoc_to_yojson
     [
       ("RoleARN", Some (role_ar_n_to_yojson x.role_ar_n));
       ("ResourceARN", Some (resource_ar_n_to_yojson x.resource_ar_n));
-    ]
-
-let discover_input_schema_response_to_yojson (x : discover_input_schema_response) =
-  assoc_to_yojson
-    [
-      ("RawInputRecords", option_to_yojson raw_input_records_to_yojson x.raw_input_records);
-      ( "ProcessedInputRecords",
-        option_to_yojson processed_input_records_to_yojson x.processed_input_records );
-      ("ParsedInputRecords", option_to_yojson parsed_input_records_to_yojson x.parsed_input_records);
-      ("InputSchema", option_to_yojson source_schema_to_yojson x.input_schema);
     ]
 
 let input_lambda_processor_to_yojson (x : input_lambda_processor) =
@@ -586,92 +408,12 @@ let discover_input_schema_request_to_yojson (x : discover_input_schema_request) 
     ]
 
 let application_description_to_yojson = string_to_yojson
-let in_app_stream_names_to_yojson tree = list_to_yojson in_app_stream_name_to_yojson tree
-
-let input_lambda_processor_description_to_yojson (x : input_lambda_processor_description) =
-  assoc_to_yojson
-    [
-      ("RoleARN", option_to_yojson role_ar_n_to_yojson x.role_ar_n);
-      ("ResourceARN", option_to_yojson resource_ar_n_to_yojson x.resource_ar_n);
-    ]
-
-let input_processing_configuration_description_to_yojson
-    (x : input_processing_configuration_description) =
-  assoc_to_yojson
-    [
-      ( "InputLambdaProcessorDescription",
-        option_to_yojson input_lambda_processor_description_to_yojson
-          x.input_lambda_processor_description );
-    ]
 
 let input_parallelism_to_yojson (x : input_parallelism) =
   assoc_to_yojson [ ("Count", option_to_yojson input_parallelism_count_to_yojson x.count) ]
 
-let input_description_to_yojson (x : input_description) =
-  assoc_to_yojson
-    [
-      ( "InputStartingPositionConfiguration",
-        option_to_yojson input_starting_position_configuration_to_yojson
-          x.input_starting_position_configuration );
-      ("InputParallelism", option_to_yojson input_parallelism_to_yojson x.input_parallelism);
-      ("InputSchema", option_to_yojson source_schema_to_yojson x.input_schema);
-      ( "KinesisFirehoseInputDescription",
-        option_to_yojson kinesis_firehose_input_description_to_yojson
-          x.kinesis_firehose_input_description );
-      ( "KinesisStreamsInputDescription",
-        option_to_yojson kinesis_streams_input_description_to_yojson
-          x.kinesis_streams_input_description );
-      ( "InputProcessingConfigurationDescription",
-        option_to_yojson input_processing_configuration_description_to_yojson
-          x.input_processing_configuration_description );
-      ("InAppStreamNames", option_to_yojson in_app_stream_names_to_yojson x.in_app_stream_names);
-      ("NamePrefix", option_to_yojson in_app_stream_name_to_yojson x.name_prefix);
-      ("InputId", option_to_yojson id_to_yojson x.input_id);
-    ]
-
-let input_descriptions_to_yojson tree = list_to_yojson input_description_to_yojson tree
-
-let cloud_watch_logging_option_description_to_yojson (x : cloud_watch_logging_option_description) =
-  assoc_to_yojson
-    [
-      ("RoleARN", Some (role_ar_n_to_yojson x.role_ar_n));
-      ("LogStreamARN", Some (log_stream_ar_n_to_yojson x.log_stream_ar_n));
-      ("CloudWatchLoggingOptionId", option_to_yojson id_to_yojson x.cloud_watch_logging_option_id);
-    ]
-
-let cloud_watch_logging_option_descriptions_to_yojson tree =
-  list_to_yojson cloud_watch_logging_option_description_to_yojson tree
-
-let application_detail_to_yojson (x : application_detail) =
-  assoc_to_yojson
-    [
-      ("ApplicationVersionId", Some (application_version_id_to_yojson x.application_version_id));
-      ("ApplicationCode", option_to_yojson application_code_to_yojson x.application_code);
-      ( "CloudWatchLoggingOptionDescriptions",
-        option_to_yojson cloud_watch_logging_option_descriptions_to_yojson
-          x.cloud_watch_logging_option_descriptions );
-      ( "ReferenceDataSourceDescriptions",
-        option_to_yojson reference_data_source_descriptions_to_yojson
-          x.reference_data_source_descriptions );
-      ("OutputDescriptions", option_to_yojson output_descriptions_to_yojson x.output_descriptions);
-      ("InputDescriptions", option_to_yojson input_descriptions_to_yojson x.input_descriptions);
-      ("LastUpdateTimestamp", option_to_yojson timestamp_to_yojson x.last_update_timestamp);
-      ("CreateTimestamp", option_to_yojson timestamp_to_yojson x.create_timestamp);
-      ("ApplicationStatus", Some (application_status_to_yojson x.application_status));
-      ("ApplicationARN", Some (resource_ar_n_to_yojson x.application_ar_n));
-      ( "ApplicationDescription",
-        option_to_yojson application_description_to_yojson x.application_description );
-      ("ApplicationName", Some (application_name_to_yojson x.application_name));
-    ]
-
-let describe_application_response_to_yojson (x : describe_application_response) =
-  assoc_to_yojson
-    [ ("ApplicationDetail", Some (application_detail_to_yojson x.application_detail)) ]
-
 let describe_application_request_to_yojson (x : describe_application_request) =
   assoc_to_yojson [ ("ApplicationName", Some (application_name_to_yojson x.application_name)) ]
-
-let delete_application_reference_data_source_response_to_yojson = unit_to_yojson
 
 let delete_application_reference_data_source_request_to_yojson
     (x : delete_application_reference_data_source_request) =
@@ -683,8 +425,6 @@ let delete_application_reference_data_source_request_to_yojson
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let delete_application_output_response_to_yojson = unit_to_yojson
-
 let delete_application_output_request_to_yojson (x : delete_application_output_request) =
   assoc_to_yojson
     [
@@ -693,8 +433,6 @@ let delete_application_output_request_to_yojson (x : delete_application_output_r
         Some (application_version_id_to_yojson x.current_application_version_id) );
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
-
-let delete_application_input_processing_configuration_response_to_yojson = unit_to_yojson
 
 let delete_application_input_processing_configuration_request_to_yojson
     (x : delete_application_input_processing_configuration_request) =
@@ -706,8 +444,6 @@ let delete_application_input_processing_configuration_request_to_yojson
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let delete_application_cloud_watch_logging_option_response_to_yojson = unit_to_yojson
-
 let delete_application_cloud_watch_logging_option_request_to_yojson
     (x : delete_application_cloud_watch_logging_option_request) =
   assoc_to_yojson
@@ -718,18 +454,12 @@ let delete_application_cloud_watch_logging_option_request_to_yojson
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let delete_application_response_to_yojson = unit_to_yojson
-
 let delete_application_request_to_yojson (x : delete_application_request) =
   assoc_to_yojson
     [
       ("CreateTimestamp", Some (timestamp_to_yojson x.create_timestamp));
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
-
-let create_application_response_to_yojson (x : create_application_response) =
-  assoc_to_yojson
-    [ ("ApplicationSummary", Some (application_summary_to_yojson x.application_summary)) ]
 
 let input_to_yojson (x : input) =
   assoc_to_yojson
@@ -772,8 +502,6 @@ let create_application_request_to_yojson (x : create_application_request) =
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let add_application_reference_data_source_response_to_yojson = unit_to_yojson
-
 let add_application_reference_data_source_request_to_yojson
     (x : add_application_reference_data_source_request) =
   assoc_to_yojson
@@ -784,8 +512,6 @@ let add_application_reference_data_source_request_to_yojson
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let add_application_output_response_to_yojson = unit_to_yojson
-
 let add_application_output_request_to_yojson (x : add_application_output_request) =
   assoc_to_yojson
     [
@@ -794,8 +520,6 @@ let add_application_output_request_to_yojson (x : add_application_output_request
         Some (application_version_id_to_yojson x.current_application_version_id) );
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
-
-let add_application_input_processing_configuration_response_to_yojson = unit_to_yojson
 
 let add_application_input_processing_configuration_request_to_yojson
     (x : add_application_input_processing_configuration_request) =
@@ -809,8 +533,6 @@ let add_application_input_processing_configuration_request_to_yojson
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let add_application_input_response_to_yojson = unit_to_yojson
-
 let add_application_input_request_to_yojson (x : add_application_input_request) =
   assoc_to_yojson
     [
@@ -819,8 +541,6 @@ let add_application_input_request_to_yojson (x : add_application_input_request) 
         Some (application_version_id_to_yojson x.current_application_version_id) );
       ("ApplicationName", Some (application_name_to_yojson x.application_name));
     ]
-
-let add_application_cloud_watch_logging_option_response_to_yojson = unit_to_yojson
 
 let add_application_cloud_watch_logging_option_request_to_yojson
     (x : add_application_cloud_watch_logging_option_request) =

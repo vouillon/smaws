@@ -590,19 +590,6 @@ let update_task_set_response_of_yojson tree path =
   ({ task_set = option_of_yojson (value_for_key task_set_of_yojson "taskSet") _list path }
     : update_task_set_response)
 
-let update_task_set_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     scale =
-       value_for_key_or
-         ~default:({ unit_ = None; value = Some 0. } : scale)
-         scale_of_yojson "scale" _list path;
-     task_set = value_for_key_or ~default:"" string__of_yojson "taskSet" _list path;
-     service = value_for_key_or ~default:"" string__of_yojson "service" _list path;
-     cluster = value_for_key_or ~default:"" string__of_yojson "cluster" _list path;
-   }
-    : update_task_set_request)
-
 let unsupported_feature_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key string__of_yojson "message") _list path }
@@ -687,18 +674,6 @@ let update_task_protection_response_of_yojson tree path =
        option_of_yojson (value_for_key protected_tasks_of_yojson "protectedTasks") _list path;
    }
     : update_task_protection_response)
-
-let update_task_protection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     expires_in_minutes =
-       option_of_yojson (value_for_key boxed_integer_of_yojson "expiresInMinutes") _list path;
-     protection_enabled =
-       value_for_key_or ~default:false boolean__of_yojson "protectionEnabled" _list path;
-     tasks = value_for_key_or ~default:[] string_list_of_yojson "tasks" _list path;
-     cluster = value_for_key_or ~default:"" string__of_yojson "cluster" _list path;
-   }
-    : update_task_protection_request)
 
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1459,91 +1434,10 @@ let monitoring_configuration_of_yojson tree path =
    }
     : monitoring_configuration)
 
-let update_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     monitoring =
-       option_of_yojson (value_for_key monitoring_configuration_of_yojson "monitoring") _list path;
-     vpc_lattice_configurations =
-       option_of_yojson
-         (value_for_key vpc_lattice_configurations_of_yojson "vpcLatticeConfigurations")
-         _list path;
-     volume_configurations =
-       option_of_yojson
-         (value_for_key service_volume_configurations_of_yojson "volumeConfigurations")
-         _list path;
-     service_connect_configuration =
-       option_of_yojson
-         (value_for_key service_connect_configuration_of_yojson "serviceConnectConfiguration")
-         _list path;
-     service_registries =
-       option_of_yojson (value_for_key service_registries_of_yojson "serviceRegistries") _list path;
-     propagate_tags =
-       option_of_yojson (value_for_key propagate_tags_of_yojson "propagateTags") _list path;
-     load_balancers =
-       option_of_yojson (value_for_key load_balancers_of_yojson "loadBalancers") _list path;
-     enable_ecs_managed_tags =
-       option_of_yojson (value_for_key boxed_boolean_of_yojson "enableECSManagedTags") _list path;
-     enable_execute_command =
-       option_of_yojson (value_for_key boxed_boolean_of_yojson "enableExecuteCommand") _list path;
-     deployment_controller =
-       option_of_yojson
-         (value_for_key deployment_controller_of_yojson "deploymentController")
-         _list path;
-     health_check_grace_period_seconds =
-       option_of_yojson
-         (value_for_key boxed_integer_of_yojson "healthCheckGracePeriodSeconds")
-         _list path;
-     force_new_deployment =
-       option_of_yojson (value_for_key boolean__of_yojson "forceNewDeployment") _list path;
-     platform_version =
-       option_of_yojson (value_for_key string__of_yojson "platformVersion") _list path;
-     placement_strategy =
-       option_of_yojson
-         (value_for_key placement_strategies_of_yojson "placementStrategy")
-         _list path;
-     placement_constraints =
-       option_of_yojson
-         (value_for_key placement_constraints_of_yojson "placementConstraints")
-         _list path;
-     network_configuration =
-       option_of_yojson
-         (value_for_key network_configuration_of_yojson "networkConfiguration")
-         _list path;
-     availability_zone_rebalancing =
-       option_of_yojson
-         (value_for_key availability_zone_rebalancing_of_yojson "availabilityZoneRebalancing")
-         _list path;
-     deployment_configuration =
-       option_of_yojson
-         (value_for_key deployment_configuration_of_yojson "deploymentConfiguration")
-         _list path;
-     capacity_provider_strategy =
-       option_of_yojson
-         (value_for_key capacity_provider_strategy_of_yojson "capacityProviderStrategy")
-         _list path;
-     task_definition =
-       option_of_yojson (value_for_key string__of_yojson "taskDefinition") _list path;
-     desired_count =
-       option_of_yojson (value_for_key boxed_integer_of_yojson "desiredCount") _list path;
-     service = value_for_key_or ~default:"" string__of_yojson "service" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : update_service_request)
-
 let update_service_primary_task_set_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ task_set = option_of_yojson (value_for_key task_set_of_yojson "taskSet") _list path }
     : update_service_primary_task_set_response)
-
-let update_service_primary_task_set_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     primary_task_set = value_for_key_or ~default:"" string__of_yojson "primaryTaskSet" _list path;
-     service = value_for_key_or ~default:"" string__of_yojson "service" _list path;
-     cluster = value_for_key_or ~default:"" string__of_yojson "cluster" _list path;
-   }
-    : update_service_primary_task_set_request)
 
 let platform_unknown_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1898,43 +1792,6 @@ let capacity_reservation_request_of_yojson tree path =
    }
     : capacity_reservation_request)
 
-let instance_launch_template_update_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     capacity_reservations =
-       option_of_yojson
-         (value_for_key capacity_reservation_request_of_yojson "capacityReservations")
-         _list path;
-     instance_requirements =
-       option_of_yojson
-         (value_for_key instance_requirements_request_of_yojson "instanceRequirements")
-         _list path;
-     monitoring =
-       option_of_yojson
-         (value_for_key managed_instances_monitoring_options_of_yojson "monitoring")
-         _list path;
-     local_storage_configuration =
-       option_of_yojson
-         (value_for_key managed_instances_local_storage_configuration_of_yojson
-            "localStorageConfiguration")
-         _list path;
-     instance_metadata_tags_propagation =
-       option_of_yojson
-         (value_for_key boxed_boolean_of_yojson "instanceMetadataTagsPropagation")
-         _list path;
-     storage_configuration =
-       option_of_yojson
-         (value_for_key managed_instances_storage_configuration_of_yojson "storageConfiguration")
-         _list path;
-     network_configuration =
-       option_of_yojson
-         (value_for_key managed_instances_network_configuration_of_yojson "networkConfiguration")
-         _list path;
-     ec2_instance_profile_arn =
-       option_of_yojson (value_for_key string__of_yojson "ec2InstanceProfileArn") _list path;
-   }
-    : instance_launch_template_update)
-
 let propagate_mi_tags_of_yojson (tree : t) path =
   ((match tree with
     | `String "NONE" -> NONE
@@ -1971,39 +1828,6 @@ let auto_repair_configuration_of_yojson tree path =
    }
     : auto_repair_configuration)
 
-let update_managed_instances_provider_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     auto_repair_configuration =
-       option_of_yojson
-         (value_for_key auto_repair_configuration_of_yojson "autoRepairConfiguration")
-         _list path;
-     infrastructure_optimization =
-       option_of_yojson
-         (value_for_key infrastructure_optimization_of_yojson "infrastructureOptimization")
-         _list path;
-     propagate_tags =
-       option_of_yojson (value_for_key propagate_mi_tags_of_yojson "propagateTags") _list path;
-     instance_launch_template =
-       value_for_key_or
-         ~default:
-           ({
-              capacity_reservations = None;
-              instance_requirements = None;
-              monitoring = None;
-              local_storage_configuration = None;
-              instance_metadata_tags_propagation = None;
-              storage_configuration = None;
-              network_configuration = None;
-              ec2_instance_profile_arn = None;
-            }
-             : instance_launch_template_update)
-         instance_launch_template_update_of_yojson "instanceLaunchTemplate" _list path;
-     infrastructure_role_arn =
-       value_for_key_or ~default:"" string__of_yojson "infrastructureRoleArn" _list path;
-   }
-    : update_managed_instances_provider_configuration)
-
 let update_in_progress_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key string__of_yojson "message") _list path }
@@ -2018,35 +1842,6 @@ let update_express_gateway_service_response_of_yojson tree path =
          _list path;
    }
     : update_express_gateway_service_response)
-
-let update_express_gateway_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task_definition_arn =
-       option_of_yojson (value_for_key string__of_yojson "taskDefinitionArn") _list path;
-     scaling_target =
-       option_of_yojson
-         (value_for_key express_gateway_scaling_target_of_yojson "scalingTarget")
-         _list path;
-     memory = option_of_yojson (value_for_key string__of_yojson "memory") _list path;
-     cpu = option_of_yojson (value_for_key string__of_yojson "cpu") _list path;
-     network_configuration =
-       option_of_yojson
-         (value_for_key express_gateway_service_network_configuration_of_yojson
-            "networkConfiguration")
-         _list path;
-     task_role_arn = option_of_yojson (value_for_key string__of_yojson "taskRoleArn") _list path;
-     primary_container =
-       option_of_yojson
-         (value_for_key express_gateway_container_of_yojson "primaryContainer")
-         _list path;
-     health_check_path =
-       option_of_yojson (value_for_key string__of_yojson "healthCheckPath") _list path;
-     execution_role_arn =
-       option_of_yojson (value_for_key string__of_yojson "executionRoleArn") _list path;
-     service_arn = value_for_key_or ~default:"" string__of_yojson "serviceArn" _list path;
-   }
-    : update_express_gateway_service_request)
 
 let daemon_status_of_yojson (tree : t) path =
   ((match tree with
@@ -2098,27 +1893,6 @@ let daemon_propagate_tags_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "DaemonPropagateTags")
      : daemon_propagate_tags)
     : daemon_propagate_tags)
-
-let update_daemon_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     enable_execute_command =
-       option_of_yojson (value_for_key boolean__of_yojson "enableExecuteCommand") _list path;
-     enable_ecs_managed_tags =
-       option_of_yojson (value_for_key boolean__of_yojson "enableECSManagedTags") _list path;
-     propagate_tags =
-       option_of_yojson (value_for_key daemon_propagate_tags_of_yojson "propagateTags") _list path;
-     deployment_configuration =
-       option_of_yojson
-         (value_for_key daemon_deployment_configuration_of_yojson "deploymentConfiguration")
-         _list path;
-     capacity_provider_arns =
-       value_for_key_or ~default:[] string_list_of_yojson "capacityProviderArns" _list path;
-     daemon_task_definition_arn =
-       value_for_key_or ~default:"" string__of_yojson "daemonTaskDefinitionArn" _list path;
-     daemon_arn = value_for_key_or ~default:"" string__of_yojson "daemonArn" _list path;
-   }
-    : update_daemon_request)
 
 let daemon_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2292,31 +2066,6 @@ let update_container_instances_state_response_of_yojson tree path =
    }
     : update_container_instances_state_response)
 
-let container_instance_status_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "REGISTRATION_FAILED" -> REGISTRATION_FAILED
-    | `String "DEREGISTERING" -> DEREGISTERING
-    | `String "REGISTERING" -> REGISTERING
-    | `String "DRAINING" -> DRAINING
-    | `String "ACTIVE" -> ACTIVE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ContainerInstanceStatus")
-     : container_instance_status)
-    : container_instance_status)
-
-let update_container_instances_state_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : container_instance_status)
-         container_instance_status_of_yojson "status" _list path;
-     container_instances =
-       value_for_key_or ~default:[] string_list_of_yojson "containerInstances" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : update_container_instances_state_request)
-
 let update_container_agent_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2324,15 +2073,6 @@ let update_container_agent_response_of_yojson tree path =
        option_of_yojson (value_for_key container_instance_of_yojson "containerInstance") _list path;
    }
     : update_container_agent_response)
-
-let update_container_agent_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     container_instance =
-       value_for_key_or ~default:"" string__of_yojson "containerInstance" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : update_container_agent_request)
 
 let no_update_available_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2475,37 +2215,10 @@ let update_cluster_settings_response_of_yojson tree path =
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "cluster") _list path }
     : update_cluster_settings_response)
 
-let update_cluster_settings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     settings = value_for_key_or ~default:[] cluster_settings_of_yojson "settings" _list path;
-     cluster = value_for_key_or ~default:"" string__of_yojson "cluster" _list path;
-   }
-    : update_cluster_settings_request)
-
 let update_cluster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "cluster") _list path }
     : update_cluster_response)
-
-let cluster_service_connect_defaults_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ namespace = value_for_key_or ~default:"" string__of_yojson "namespace" _list path }
-    : cluster_service_connect_defaults_request)
-
-let update_cluster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_connect_defaults =
-       option_of_yojson
-         (value_for_key cluster_service_connect_defaults_request_of_yojson "serviceConnectDefaults")
-         _list path;
-     configuration =
-       option_of_yojson (value_for_key cluster_configuration_of_yojson "configuration") _list path;
-     settings = option_of_yojson (value_for_key cluster_settings_of_yojson "settings") _list path;
-     cluster = value_for_key_or ~default:"" string__of_yojson "cluster" _list path;
-   }
-    : update_cluster_request)
 
 let capacity_provider_status_of_yojson (tree : t) path =
   ((match tree with
@@ -2727,50 +2440,9 @@ let update_capacity_provider_response_of_yojson tree path =
    }
     : update_capacity_provider_response)
 
-let auto_scaling_group_provider_update_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     managed_draining =
-       option_of_yojson (value_for_key managed_draining_of_yojson "managedDraining") _list path;
-     managed_termination_protection =
-       option_of_yojson
-         (value_for_key managed_termination_protection_of_yojson "managedTerminationProtection")
-         _list path;
-     managed_scaling =
-       option_of_yojson (value_for_key managed_scaling_of_yojson "managedScaling") _list path;
-   }
-    : auto_scaling_group_provider_update)
-
-let update_capacity_provider_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     managed_instances_provider =
-       option_of_yojson
-         (value_for_key update_managed_instances_provider_configuration_of_yojson
-            "managedInstancesProvider")
-         _list path;
-     auto_scaling_group_provider =
-       option_of_yojson
-         (value_for_key auto_scaling_group_provider_update_of_yojson "autoScalingGroupProvider")
-         _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "name" _list path;
-   }
-    : update_capacity_provider_request)
-
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" string__of_yojson "resourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let ulimit_name_of_yojson (tree : t) path =
   ((match tree with
@@ -3131,78 +2803,6 @@ let task_of_yojson tree path =
     : task)
 
 let tasks_of_yojson tree path = list_of_yojson task_of_yojson tree path
-
-let task_managed_ebs_volume_termination_policy_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delete_on_termination =
-       value_for_key_or ~default:false boxed_boolean_of_yojson "deleteOnTermination" _list path;
-   }
-    : task_managed_ebs_volume_termination_policy)
-
-let task_managed_ebs_volume_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     filesystem_type =
-       option_of_yojson (value_for_key task_filesystem_type_of_yojson "filesystemType") _list path;
-     termination_policy =
-       option_of_yojson
-         (value_for_key task_managed_ebs_volume_termination_policy_of_yojson "terminationPolicy")
-         _list path;
-     role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "roleArn" _list path;
-     tag_specifications =
-       option_of_yojson
-         (value_for_key ebs_tag_specifications_of_yojson "tagSpecifications")
-         _list path;
-     throughput = option_of_yojson (value_for_key boxed_integer_of_yojson "throughput") _list path;
-     iops = option_of_yojson (value_for_key boxed_integer_of_yojson "iops") _list path;
-     volume_initialization_rate =
-       option_of_yojson
-         (value_for_key boxed_integer_of_yojson "volumeInitializationRate")
-         _list path;
-     snapshot_id =
-       option_of_yojson (value_for_key ebs_snapshot_id_of_yojson "snapshotId") _list path;
-     size_in_gi_b = option_of_yojson (value_for_key boxed_integer_of_yojson "sizeInGiB") _list path;
-     volume_type =
-       option_of_yojson (value_for_key ebs_volume_type_of_yojson "volumeType") _list path;
-     kms_key_id = option_of_yojson (value_for_key ebskms_key_id_of_yojson "kmsKeyId") _list path;
-     encrypted = option_of_yojson (value_for_key boxed_boolean_of_yojson "encrypted") _list path;
-   }
-    : task_managed_ebs_volume_configuration)
-
-let task_volume_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     managed_ebs_volume =
-       option_of_yojson
-         (value_for_key task_managed_ebs_volume_configuration_of_yojson "managedEBSVolume")
-         _list path;
-     name = value_for_key_or ~default:"" ecs_volume_name_of_yojson "name" _list path;
-   }
-    : task_volume_configuration)
-
-let task_volume_configurations_of_yojson tree path =
-  list_of_yojson task_volume_configuration_of_yojson tree path
-
-let task_set_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TAGS" -> TAGS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "TaskSetField")
-     : task_set_field)
-    : task_set_field)
-
-let task_set_field_list_of_yojson tree path = list_of_yojson task_set_field_of_yojson tree path
-
-let task_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TAGS" -> TAGS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "TaskField")
-     : task_field)
-    : task_field)
-
-let task_field_list_of_yojson tree path = list_of_yojson task_field_of_yojson tree path
 
 let task_definition_status_of_yojson (tree : t) path =
   ((match tree with
@@ -3680,27 +3280,6 @@ let task_definition_of_yojson tree path =
 
 let task_definition_list_of_yojson tree path = list_of_yojson task_definition_of_yojson tree path
 
-let task_definition_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TAGS" -> TAGS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "TaskDefinitionField")
-     : task_definition_field)
-    : task_definition_field)
-
-let task_definition_field_list_of_yojson tree path =
-  list_of_yojson task_definition_field_of_yojson tree path
-
-let task_definition_family_status_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "ALL" -> ALL
-    | `String "INACTIVE" -> INACTIVE
-    | `String "ACTIVE" -> ACTIVE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "TaskDefinitionFamilyStatus")
-     : task_definition_family_status)
-    : task_definition_family_status)
-
 let target_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key string__of_yojson "message") _list path }
@@ -3715,88 +3294,12 @@ let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tags_of_yojson "tags" _list path;
-     resource_arn = value_for_key_or ~default:"" string__of_yojson "resourceArn" _list path;
-   }
-    : tag_resource_request)
-
 let submit_task_state_change_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      acknowledgment = option_of_yojson (value_for_key string__of_yojson "acknowledgment") _list path;
    }
     : submit_task_state_change_response)
-
-let container_state_change_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status = option_of_yojson (value_for_key string__of_yojson "status") _list path;
-     reason = option_of_yojson (value_for_key string__of_yojson "reason") _list path;
-     network_bindings =
-       option_of_yojson (value_for_key network_bindings_of_yojson "networkBindings") _list path;
-     exit_code = option_of_yojson (value_for_key boxed_integer_of_yojson "exitCode") _list path;
-     runtime_id = option_of_yojson (value_for_key string__of_yojson "runtimeId") _list path;
-     image_digest = option_of_yojson (value_for_key string__of_yojson "imageDigest") _list path;
-     container_name = option_of_yojson (value_for_key string__of_yojson "containerName") _list path;
-   }
-    : container_state_change)
-
-let container_state_changes_of_yojson tree path =
-  list_of_yojson container_state_change_of_yojson tree path
-
-let attachment_state_change_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status = value_for_key_or ~default:"" string__of_yojson "status" _list path;
-     attachment_arn = value_for_key_or ~default:"" string__of_yojson "attachmentArn" _list path;
-   }
-    : attachment_state_change)
-
-let attachment_state_changes_of_yojson tree path =
-  list_of_yojson attachment_state_change_of_yojson tree path
-
-let managed_agent_state_change_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     reason = option_of_yojson (value_for_key string__of_yojson "reason") _list path;
-     status = value_for_key_or ~default:"" string__of_yojson "status" _list path;
-     managed_agent_name =
-       value_for_key_or
-         ~default:(Unknown_value "" : managed_agent_name)
-         managed_agent_name_of_yojson "managedAgentName" _list path;
-     container_name = value_for_key_or ~default:"" string__of_yojson "containerName" _list path;
-   }
-    : managed_agent_state_change)
-
-let managed_agent_state_changes_of_yojson tree path =
-  list_of_yojson managed_agent_state_change_of_yojson tree path
-
-let submit_task_state_change_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     execution_stopped_at =
-       option_of_yojson (value_for_key timestamp_of_yojson "executionStoppedAt") _list path;
-     pull_stopped_at =
-       option_of_yojson (value_for_key timestamp_of_yojson "pullStoppedAt") _list path;
-     pull_started_at =
-       option_of_yojson (value_for_key timestamp_of_yojson "pullStartedAt") _list path;
-     managed_agents =
-       option_of_yojson
-         (value_for_key managed_agent_state_changes_of_yojson "managedAgents")
-         _list path;
-     attachments =
-       option_of_yojson (value_for_key attachment_state_changes_of_yojson "attachments") _list path;
-     containers =
-       option_of_yojson (value_for_key container_state_changes_of_yojson "containers") _list path;
-     reason = option_of_yojson (value_for_key string__of_yojson "reason") _list path;
-     status = option_of_yojson (value_for_key string__of_yojson "status") _list path;
-     task = option_of_yojson (value_for_key string__of_yojson "task") _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : submit_task_state_change_request)
 
 let submit_container_state_change_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3805,21 +3308,6 @@ let submit_container_state_change_response_of_yojson tree path =
    }
     : submit_container_state_change_response)
 
-let submit_container_state_change_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     network_bindings =
-       option_of_yojson (value_for_key network_bindings_of_yojson "networkBindings") _list path;
-     reason = option_of_yojson (value_for_key string__of_yojson "reason") _list path;
-     exit_code = option_of_yojson (value_for_key boxed_integer_of_yojson "exitCode") _list path;
-     status = option_of_yojson (value_for_key string__of_yojson "status") _list path;
-     runtime_id = option_of_yojson (value_for_key string__of_yojson "runtimeId") _list path;
-     container_name = option_of_yojson (value_for_key string__of_yojson "containerName") _list path;
-     task = option_of_yojson (value_for_key string__of_yojson "task") _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : submit_container_state_change_request)
-
 let submit_attachment_state_changes_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3827,37 +3315,10 @@ let submit_attachment_state_changes_response_of_yojson tree path =
    }
     : submit_attachment_state_changes_response)
 
-let submit_attachment_state_changes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attachments =
-       value_for_key_or ~default:[] attachment_state_changes_of_yojson "attachments" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : submit_attachment_state_changes_request)
-
 let stop_task_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ task = option_of_yojson (value_for_key task_of_yojson "task") _list path }
     : stop_task_response)
-
-let stop_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     reason = option_of_yojson (value_for_key string__of_yojson "reason") _list path;
-     task = value_for_key_or ~default:"" string__of_yojson "task" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : stop_task_request)
-
-let stop_service_deployment_stop_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "ROLLBACK" -> ROLLBACK
-    | `String "ABORT" -> ABORT
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "StopServiceDeploymentStopType")
-     : stop_service_deployment_stop_type)
-    : stop_service_deployment_stop_type)
 
 let stop_service_deployment_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3866,18 +3327,6 @@ let stop_service_deployment_response_of_yojson tree path =
        option_of_yojson (value_for_key string__of_yojson "serviceDeploymentArn") _list path;
    }
     : stop_service_deployment_response)
-
-let stop_service_deployment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     stop_type =
-       option_of_yojson
-         (value_for_key stop_service_deployment_stop_type_of_yojson "stopType")
-         _list path;
-     service_deployment_arn =
-       value_for_key_or ~default:"" string__of_yojson "serviceDeploymentArn" _list path;
-   }
-    : stop_service_deployment_request)
 
 let service_deployment_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3901,44 +3350,6 @@ let start_task_response_of_yojson tree path =
      tasks = option_of_yojson (value_for_key tasks_of_yojson "tasks") _list path;
    }
     : start_task_response)
-
-let start_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     volume_configurations =
-       option_of_yojson
-         (value_for_key task_volume_configurations_of_yojson "volumeConfigurations")
-         _list path;
-     task_definition = value_for_key_or ~default:"" string__of_yojson "taskDefinition" _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     started_by = option_of_yojson (value_for_key string__of_yojson "startedBy") _list path;
-     reference_id = option_of_yojson (value_for_key string__of_yojson "referenceId") _list path;
-     propagate_tags =
-       option_of_yojson (value_for_key propagate_tags_of_yojson "propagateTags") _list path;
-     overrides = option_of_yojson (value_for_key task_override_of_yojson "overrides") _list path;
-     network_configuration =
-       option_of_yojson
-         (value_for_key network_configuration_of_yojson "networkConfiguration")
-         _list path;
-     group = option_of_yojson (value_for_key string__of_yojson "group") _list path;
-     enable_execute_command =
-       option_of_yojson (value_for_key boolean__of_yojson "enableExecuteCommand") _list path;
-     enable_ecs_managed_tags =
-       option_of_yojson (value_for_key boolean__of_yojson "enableECSManagedTags") _list path;
-     container_instances =
-       value_for_key_or ~default:[] string_list_of_yojson "containerInstances" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : start_task_request)
-
-let sort_order_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "DESC" -> DESC
-    | `String "ASC" -> ASC
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SortOrder")
-     : sort_order)
-    : sort_order)
 
 let setting_name_of_yojson (tree : t) path =
   ((match tree with
@@ -4369,16 +3780,6 @@ let service_revision_of_yojson tree path =
 
 let service_revisions_of_yojson tree path = list_of_yojson service_revision_of_yojson tree path
 
-let service_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TAGS" -> TAGS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ServiceField")
-     : service_field)
-    : service_field)
-
-let service_field_list_of_yojson tree path = list_of_yojson service_field_of_yojson tree path
-
 let service_deployment_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "ROLLBACK_FAILED" -> ROLLBACK_FAILED
@@ -4562,9 +3963,6 @@ let service_deployment_of_yojson tree path =
 
 let service_deployments_of_yojson tree path = list_of_yojson service_deployment_of_yojson tree path
 
-let service_deployment_status_list_of_yojson tree path =
-  list_of_yojson service_deployment_status_of_yojson tree path
-
 let run_task_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4572,50 +3970,6 @@ let run_task_response_of_yojson tree path =
      tasks = option_of_yojson (value_for_key tasks_of_yojson "tasks") _list path;
    }
     : run_task_response)
-
-let run_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     volume_configurations =
-       option_of_yojson
-         (value_for_key task_volume_configurations_of_yojson "volumeConfigurations")
-         _list path;
-     client_token = option_of_yojson (value_for_key string__of_yojson "clientToken") _list path;
-     task_definition = value_for_key_or ~default:"" string__of_yojson "taskDefinition" _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     started_by = option_of_yojson (value_for_key string__of_yojson "startedBy") _list path;
-     reference_id = option_of_yojson (value_for_key string__of_yojson "referenceId") _list path;
-     propagate_tags =
-       option_of_yojson (value_for_key propagate_tags_of_yojson "propagateTags") _list path;
-     platform_version =
-       option_of_yojson (value_for_key string__of_yojson "platformVersion") _list path;
-     placement_strategy =
-       option_of_yojson
-         (value_for_key placement_strategies_of_yojson "placementStrategy")
-         _list path;
-     placement_constraints =
-       option_of_yojson
-         (value_for_key placement_constraints_of_yojson "placementConstraints")
-         _list path;
-     overrides = option_of_yojson (value_for_key task_override_of_yojson "overrides") _list path;
-     network_configuration =
-       option_of_yojson
-         (value_for_key network_configuration_of_yojson "networkConfiguration")
-         _list path;
-     launch_type = option_of_yojson (value_for_key launch_type_of_yojson "launchType") _list path;
-     group = option_of_yojson (value_for_key string__of_yojson "group") _list path;
-     enable_execute_command =
-       option_of_yojson (value_for_key boolean__of_yojson "enableExecuteCommand") _list path;
-     enable_ecs_managed_tags =
-       option_of_yojson (value_for_key boolean__of_yojson "enableECSManagedTags") _list path;
-     count = option_of_yojson (value_for_key boxed_integer_of_yojson "count") _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-     capacity_provider_strategy =
-       option_of_yojson
-         (value_for_key capacity_provider_strategy_of_yojson "capacityProviderStrategy")
-         _list path;
-   }
-    : run_task_request)
 
 let blocked_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4635,48 +3989,6 @@ let register_task_definition_response_of_yojson tree path =
        option_of_yojson (value_for_key task_definition_of_yojson "taskDefinition") _list path;
    }
     : register_task_definition_response)
-
-let register_task_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     enable_fault_injection =
-       option_of_yojson (value_for_key boxed_boolean_of_yojson "enableFaultInjection") _list path;
-     runtime_platform =
-       option_of_yojson (value_for_key runtime_platform_of_yojson "runtimePlatform") _list path;
-     ephemeral_storage =
-       option_of_yojson (value_for_key ephemeral_storage_of_yojson "ephemeralStorage") _list path;
-     inference_accelerators =
-       option_of_yojson
-         (value_for_key inference_accelerators_of_yojson "inferenceAccelerators")
-         _list path;
-     proxy_configuration =
-       option_of_yojson
-         (value_for_key proxy_configuration_of_yojson "proxyConfiguration")
-         _list path;
-     ipc_mode = option_of_yojson (value_for_key ipc_mode_of_yojson "ipcMode") _list path;
-     pid_mode = option_of_yojson (value_for_key pid_mode_of_yojson "pidMode") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     memory = option_of_yojson (value_for_key string__of_yojson "memory") _list path;
-     cpu = option_of_yojson (value_for_key string__of_yojson "cpu") _list path;
-     requires_compatibilities =
-       option_of_yojson
-         (value_for_key compatibility_list_of_yojson "requiresCompatibilities")
-         _list path;
-     placement_constraints =
-       option_of_yojson
-         (value_for_key task_definition_placement_constraints_of_yojson "placementConstraints")
-         _list path;
-     volumes = option_of_yojson (value_for_key volume_list_of_yojson "volumes") _list path;
-     container_definitions =
-       value_for_key_or ~default:[] container_definitions_of_yojson "containerDefinitions" _list
-         path;
-     network_mode = option_of_yojson (value_for_key network_mode_of_yojson "networkMode") _list path;
-     execution_role_arn =
-       option_of_yojson (value_for_key string__of_yojson "executionRoleArn") _list path;
-     task_role_arn = option_of_yojson (value_for_key string__of_yojson "taskRoleArn") _list path;
-     family = value_for_key_or ~default:"" string__of_yojson "family" _list path;
-   }
-    : register_task_definition_request)
 
 let register_daemon_task_definition_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4788,25 +4100,6 @@ let daemon_ipc_mode_of_yojson (tree : t) path =
      : daemon_ipc_mode)
     : daemon_ipc_mode)
 
-let register_daemon_task_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     ipc_mode = option_of_yojson (value_for_key daemon_ipc_mode_of_yojson "ipcMode") _list path;
-     pid_mode = option_of_yojson (value_for_key daemon_pid_mode_of_yojson "pidMode") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     volumes = option_of_yojson (value_for_key daemon_volume_list_of_yojson "volumes") _list path;
-     memory = option_of_yojson (value_for_key string__of_yojson "memory") _list path;
-     cpu = option_of_yojson (value_for_key string__of_yojson "cpu") _list path;
-     container_definitions =
-       value_for_key_or ~default:[] daemon_container_definition_list_of_yojson
-         "containerDefinitions" _list path;
-     execution_role_arn =
-       option_of_yojson (value_for_key string__of_yojson "executionRoleArn") _list path;
-     task_role_arn = option_of_yojson (value_for_key string__of_yojson "taskRoleArn") _list path;
-     family = value_for_key_or ~default:"" string__of_yojson "family" _list path;
-   }
-    : register_daemon_task_definition_request)
-
 let register_container_instance_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4815,79 +4108,15 @@ let register_container_instance_response_of_yojson tree path =
    }
     : register_container_instance_response)
 
-let platform_device_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "NEURON_DEVICE" -> NEURON_DEVICE
-    | `String "GPU" -> GPU
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "PlatformDeviceType")
-     : platform_device_type)
-    : platform_device_type)
-
-let platform_device_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : platform_device_type)
-         platform_device_type_of_yojson "type" _list path;
-     id = value_for_key_or ~default:"" string__of_yojson "id" _list path;
-   }
-    : platform_device)
-
-let platform_devices_of_yojson tree path = list_of_yojson platform_device_of_yojson tree path
-
-let register_container_instance_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     platform_devices =
-       option_of_yojson (value_for_key platform_devices_of_yojson "platformDevices") _list path;
-     attributes = option_of_yojson (value_for_key attributes_of_yojson "attributes") _list path;
-     container_instance_arn =
-       option_of_yojson (value_for_key string__of_yojson "containerInstanceArn") _list path;
-     version_info = option_of_yojson (value_for_key version_info_of_yojson "versionInfo") _list path;
-     total_resources =
-       option_of_yojson (value_for_key resources_of_yojson "totalResources") _list path;
-     instance_identity_document_signature =
-       option_of_yojson
-         (value_for_key string__of_yojson "instanceIdentityDocumentSignature")
-         _list path;
-     instance_identity_document =
-       option_of_yojson (value_for_key string__of_yojson "instanceIdentityDocument") _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : register_container_instance_request)
-
 let put_cluster_capacity_providers_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "cluster") _list path }
     : put_cluster_capacity_providers_response)
 
-let put_cluster_capacity_providers_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     default_capacity_provider_strategy =
-       value_for_key_or ~default:[] capacity_provider_strategy_of_yojson
-         "defaultCapacityProviderStrategy" _list path;
-     capacity_providers =
-       value_for_key_or ~default:[] string_list_of_yojson "capacityProviders" _list path;
-     cluster = value_for_key_or ~default:"" string__of_yojson "cluster" _list path;
-   }
-    : put_cluster_capacity_providers_request)
-
 let put_attributes_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ attributes = option_of_yojson (value_for_key attributes_of_yojson "attributes") _list path }
     : put_attributes_response)
-
-let put_attributes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attributes = value_for_key_or ~default:[] attributes_of_yojson "attributes" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : put_attributes_request)
 
 let attribute_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4899,33 +4128,10 @@ let put_account_setting_response_of_yojson tree path =
   ({ setting = option_of_yojson (value_for_key setting_of_yojson "setting") _list path }
     : put_account_setting_response)
 
-let put_account_setting_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     principal_arn = option_of_yojson (value_for_key string__of_yojson "principalArn") _list path;
-     value = value_for_key_or ~default:"" string__of_yojson "value" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : setting_name)
-         setting_name_of_yojson "name" _list path;
-   }
-    : put_account_setting_request)
-
 let put_account_setting_default_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ setting = option_of_yojson (value_for_key setting_of_yojson "setting") _list path }
     : put_account_setting_default_response)
-
-let put_account_setting_default_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     value = value_for_key_or ~default:"" string__of_yojson "value" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : setting_name)
-         setting_name_of_yojson "name" _list path;
-   }
-    : put_account_setting_default_request)
 
 let list_tasks_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4934,34 +4140,6 @@ let list_tasks_response_of_yojson tree path =
      task_arns = option_of_yojson (value_for_key string_list_of_yojson "taskArns") _list path;
    }
     : list_tasks_response)
-
-let desired_status_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "STOPPED" -> STOPPED
-    | `String "PENDING" -> PENDING
-    | `String "RUNNING" -> RUNNING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "DesiredStatus")
-     : desired_status)
-    : desired_status)
-
-let list_tasks_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     daemon_name = option_of_yojson (value_for_key string__of_yojson "daemonName") _list path;
-     launch_type = option_of_yojson (value_for_key launch_type_of_yojson "launchType") _list path;
-     desired_status =
-       option_of_yojson (value_for_key desired_status_of_yojson "desiredStatus") _list path;
-     service_name = option_of_yojson (value_for_key string__of_yojson "serviceName") _list path;
-     started_by = option_of_yojson (value_for_key string__of_yojson "startedBy") _list path;
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     family = option_of_yojson (value_for_key string__of_yojson "family") _list path;
-     container_instance =
-       option_of_yojson (value_for_key string__of_yojson "containerInstance") _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : list_tasks_request)
 
 let list_task_definitions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4972,17 +4150,6 @@ let list_task_definitions_response_of_yojson tree path =
    }
     : list_task_definitions_response)
 
-let list_task_definitions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     sort = option_of_yojson (value_for_key sort_order_of_yojson "sort") _list path;
-     status = option_of_yojson (value_for_key task_definition_status_of_yojson "status") _list path;
-     family_prefix = option_of_yojson (value_for_key string__of_yojson "familyPrefix") _list path;
-   }
-    : list_task_definitions_request)
-
 let list_task_definition_families_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4991,26 +4158,10 @@ let list_task_definition_families_response_of_yojson tree path =
    }
     : list_task_definition_families_response)
 
-let list_task_definition_families_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     status =
-       option_of_yojson (value_for_key task_definition_family_status_of_yojson "status") _list path;
-     family_prefix = option_of_yojson (value_for_key string__of_yojson "familyPrefix") _list path;
-   }
-    : list_task_definition_families_request)
-
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" string__of_yojson "resourceArn" _list path }
-    : list_tags_for_resource_request)
 
 let list_services_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5020,24 +4171,6 @@ let list_services_response_of_yojson tree path =
    }
     : list_services_response)
 
-let list_services_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_management_type =
-       option_of_yojson
-         (value_for_key resource_management_type_of_yojson "resourceManagementType")
-         _list path;
-     scheduling_strategy =
-       option_of_yojson
-         (value_for_key scheduling_strategy_of_yojson "schedulingStrategy")
-         _list path;
-     launch_type = option_of_yojson (value_for_key launch_type_of_yojson "launchType") _list path;
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : list_services_request)
-
 let list_services_by_namespace_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5045,15 +4178,6 @@ let list_services_by_namespace_response_of_yojson tree path =
      service_arns = option_of_yojson (value_for_key string_list_of_yojson "serviceArns") _list path;
    }
     : list_services_by_namespace_response)
-
-let list_services_by_namespace_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     namespace = value_for_key_or ~default:"" string__of_yojson "namespace" _list path;
-   }
-    : list_services_by_namespace_request)
 
 let list_service_deployments_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5065,27 +4189,6 @@ let list_service_deployments_response_of_yojson tree path =
          _list path;
    }
     : list_service_deployments_response)
-
-let created_at_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     after = option_of_yojson (value_for_key timestamp_of_yojson "after") _list path;
-     before = option_of_yojson (value_for_key timestamp_of_yojson "before") _list path;
-   }
-    : created_at)
-
-let list_service_deployments_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     created_at = option_of_yojson (value_for_key created_at_of_yojson "createdAt") _list path;
-     status =
-       option_of_yojson (value_for_key service_deployment_status_list_of_yojson "status") _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-     service = value_for_key_or ~default:"" string__of_yojson "service" _list path;
-   }
-    : list_service_deployments_request)
 
 let daemon_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5109,17 +4212,6 @@ let list_daemons_response_of_yojson tree path =
          _list path;
    }
     : list_daemons_response)
-
-let list_daemons_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     capacity_provider_arns =
-       option_of_yojson (value_for_key string_list_of_yojson "capacityProviderArns") _list path;
-     cluster_arn = option_of_yojson (value_for_key string__of_yojson "clusterArn") _list path;
-   }
-    : list_daemons_request)
 
 let daemon_task_definition_status_of_yojson (tree : t) path =
   ((match tree with
@@ -5157,43 +4249,6 @@ let list_daemon_task_definitions_response_of_yojson tree path =
          _list path;
    }
     : list_daemon_task_definitions_response)
-
-let daemon_task_definition_revision_filter_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "LAST_REGISTERED" -> LAST_REGISTERED
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "DaemonTaskDefinitionRevisionFilter")
-     : daemon_task_definition_revision_filter)
-    : daemon_task_definition_revision_filter)
-
-let daemon_task_definition_status_filter_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "ALL" -> ALL
-    | `String "DELETE_IN_PROGRESS" -> DELETE_IN_PROGRESS
-    | `String "ACTIVE" -> ACTIVE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "DaemonTaskDefinitionStatusFilter")
-     : daemon_task_definition_status_filter)
-    : daemon_task_definition_status_filter)
-
-let list_daemon_task_definitions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     sort = option_of_yojson (value_for_key sort_order_of_yojson "sort") _list path;
-     status =
-       option_of_yojson
-         (value_for_key daemon_task_definition_status_filter_of_yojson "status")
-         _list path;
-     revision =
-       option_of_yojson
-         (value_for_key daemon_task_definition_revision_filter_of_yojson "revision")
-         _list path;
-     family = option_of_yojson (value_for_key string__of_yojson "family") _list path;
-     family_prefix = option_of_yojson (value_for_key string__of_yojson "familyPrefix") _list path;
-   }
-    : list_daemon_task_definitions_request)
 
 let daemon_deployment_status_of_yojson (tree : t) path =
   ((match tree with
@@ -5243,21 +4298,6 @@ let list_daemon_deployments_response_of_yojson tree path =
    }
     : list_daemon_deployments_response)
 
-let daemon_deployment_status_list_of_yojson tree path =
-  list_of_yojson daemon_deployment_status_of_yojson tree path
-
-let list_daemon_deployments_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     created_at = option_of_yojson (value_for_key created_at_of_yojson "createdAt") _list path;
-     status =
-       option_of_yojson (value_for_key daemon_deployment_status_list_of_yojson "status") _list path;
-     daemon_arn = value_for_key_or ~default:"" string__of_yojson "daemonArn" _list path;
-   }
-    : list_daemon_deployments_request)
-
 let list_container_instances_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5267,18 +4307,6 @@ let list_container_instances_response_of_yojson tree path =
    }
     : list_container_instances_response)
 
-let list_container_instances_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status =
-       option_of_yojson (value_for_key container_instance_status_of_yojson "status") _list path;
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     filter = option_of_yojson (value_for_key string__of_yojson "filter") _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : list_container_instances_request)
-
 let list_clusters_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5286,14 +4314,6 @@ let list_clusters_response_of_yojson tree path =
      cluster_arns = option_of_yojson (value_for_key string_list_of_yojson "clusterArns") _list path;
    }
     : list_clusters_response)
-
-let list_clusters_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-   }
-    : list_clusters_request)
 
 let list_attributes_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5303,22 +4323,6 @@ let list_attributes_response_of_yojson tree path =
    }
     : list_attributes_response)
 
-let list_attributes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     attribute_value =
-       option_of_yojson (value_for_key string__of_yojson "attributeValue") _list path;
-     attribute_name = option_of_yojson (value_for_key string__of_yojson "attributeName") _list path;
-     target_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : target_type)
-         target_type_of_yojson "targetType" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : list_attributes_request)
-
 let list_account_settings_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5326,19 +4330,6 @@ let list_account_settings_response_of_yojson tree path =
      settings = option_of_yojson (value_for_key settings_of_yojson "settings") _list path;
    }
     : list_account_settings_response)
-
-let list_account_settings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key integer_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     effective_settings =
-       option_of_yojson (value_for_key boolean__of_yojson "effectiveSettings") _list path;
-     principal_arn = option_of_yojson (value_for_key string__of_yojson "principalArn") _list path;
-     value = option_of_yojson (value_for_key string__of_yojson "value") _list path;
-     name = option_of_yojson (value_for_key setting_name_of_yojson "name") _list path;
-   }
-    : list_account_settings_request)
 
 let get_task_protection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5348,25 +4339,6 @@ let get_task_protection_response_of_yojson tree path =
        option_of_yojson (value_for_key protected_tasks_of_yojson "protectedTasks") _list path;
    }
     : get_task_protection_response)
-
-let get_task_protection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tasks = option_of_yojson (value_for_key string_list_of_yojson "tasks") _list path;
-     cluster = value_for_key_or ~default:"" string__of_yojson "cluster" _list path;
-   }
-    : get_task_protection_request)
-
-let express_gateway_service_include_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TAGS" -> TAGS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ExpressGatewayServiceInclude")
-     : express_gateway_service_include)
-    : express_gateway_service_include)
-
-let express_gateway_service_include_list_of_yojson tree path =
-  list_of_yojson express_gateway_service_include_of_yojson tree path
 
 let express_gateway_service_configurations_of_yojson tree path =
   list_of_yojson express_gateway_service_configuration_of_yojson tree path
@@ -5383,17 +4355,6 @@ let execute_command_response_of_yojson tree path =
      cluster_arn = option_of_yojson (value_for_key string__of_yojson "clusterArn") _list path;
    }
     : execute_command_response)
-
-let execute_command_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task = value_for_key_or ~default:"" string__of_yojson "task" _list path;
-     interactive = value_for_key_or ~default:false boolean__of_yojson "interactive" _list path;
-     command = value_for_key_or ~default:"" string__of_yojson "command" _list path;
-     container = option_of_yojson (value_for_key string__of_yojson "container") _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : execute_command_request)
 
 let ecs_express_gateway_service_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5428,15 +4389,6 @@ let discover_poll_endpoint_response_of_yojson tree path =
    }
     : discover_poll_endpoint_response)
 
-let discover_poll_endpoint_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-     container_instance =
-       option_of_yojson (value_for_key string__of_yojson "containerInstance") _list path;
-   }
-    : discover_poll_endpoint_request)
-
 let describe_tasks_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5445,15 +4397,6 @@ let describe_tasks_response_of_yojson tree path =
    }
     : describe_tasks_response)
 
-let describe_tasks_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_ = option_of_yojson (value_for_key task_field_list_of_yojson "include") _list path;
-     tasks = value_for_key_or ~default:[] string_list_of_yojson "tasks" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : describe_tasks_request)
-
 let describe_task_sets_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5461,16 +4404,6 @@ let describe_task_sets_response_of_yojson tree path =
      task_sets = option_of_yojson (value_for_key task_sets_of_yojson "taskSets") _list path;
    }
     : describe_task_sets_response)
-
-let describe_task_sets_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_ = option_of_yojson (value_for_key task_set_field_list_of_yojson "include") _list path;
-     task_sets = option_of_yojson (value_for_key string_list_of_yojson "taskSets") _list path;
-     service = value_for_key_or ~default:"" string__of_yojson "service" _list path;
-     cluster = value_for_key_or ~default:"" string__of_yojson "cluster" _list path;
-   }
-    : describe_task_sets_request)
 
 let describe_task_definition_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5481,15 +4414,6 @@ let describe_task_definition_response_of_yojson tree path =
    }
     : describe_task_definition_response)
 
-let describe_task_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_ =
-       option_of_yojson (value_for_key task_definition_field_list_of_yojson "include") _list path;
-     task_definition = value_for_key_or ~default:"" string__of_yojson "taskDefinition" _list path;
-   }
-    : describe_task_definition_request)
-
 let describe_services_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5497,15 +4421,6 @@ let describe_services_response_of_yojson tree path =
      services = option_of_yojson (value_for_key services_of_yojson "services") _list path;
    }
     : describe_services_response)
-
-let describe_services_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_ = option_of_yojson (value_for_key service_field_list_of_yojson "include") _list path;
-     services = value_for_key_or ~default:[] string_list_of_yojson "services" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : describe_services_request)
 
 let describe_service_revisions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5515,14 +4430,6 @@ let describe_service_revisions_response_of_yojson tree path =
        option_of_yojson (value_for_key service_revisions_of_yojson "serviceRevisions") _list path;
    }
     : describe_service_revisions_response)
-
-let describe_service_revisions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_revision_arns =
-       value_for_key_or ~default:[] string_list_of_yojson "serviceRevisionArns" _list path;
-   }
-    : describe_service_revisions_request)
 
 let describe_service_deployments_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5535,14 +4442,6 @@ let describe_service_deployments_response_of_yojson tree path =
    }
     : describe_service_deployments_response)
 
-let describe_service_deployments_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_deployment_arns =
-       value_for_key_or ~default:[] string_list_of_yojson "serviceDeploymentArns" _list path;
-   }
-    : describe_service_deployments_request)
-
 let describe_express_gateway_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5550,17 +4449,6 @@ let describe_express_gateway_service_response_of_yojson tree path =
        option_of_yojson (value_for_key ecs_express_gateway_service_of_yojson "service") _list path;
    }
     : describe_express_gateway_service_response)
-
-let describe_express_gateway_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_ =
-       option_of_yojson
-         (value_for_key express_gateway_service_include_list_of_yojson "include")
-         _list path;
-     service_arn = value_for_key_or ~default:"" string__of_yojson "serviceArn" _list path;
-   }
-    : describe_express_gateway_service_request)
 
 let daemon_task_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5599,14 +4487,6 @@ let describe_daemon_task_definition_response_of_yojson tree path =
          _list path;
    }
     : describe_daemon_task_definition_response)
-
-let describe_daemon_task_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     daemon_task_definition =
-       value_for_key_or ~default:"" string__of_yojson "daemonTaskDefinition" _list path;
-   }
-    : describe_daemon_task_definition_request)
 
 let daemon_container_image_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5653,14 +4533,6 @@ let describe_daemon_revisions_response_of_yojson tree path =
        option_of_yojson (value_for_key daemon_revisions_of_yojson "daemonRevisions") _list path;
    }
     : describe_daemon_revisions_response)
-
-let describe_daemon_revisions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     daemon_revision_arns =
-       value_for_key_or ~default:[] string_list_of_yojson "daemonRevisionArns" _list path;
-   }
-    : describe_daemon_revisions_request)
 
 let daemon_capacity_provider_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5709,11 +4581,6 @@ let describe_daemon_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ daemon = option_of_yojson (value_for_key daemon_detail_of_yojson "daemon") _list path }
     : describe_daemon_response)
-
-let describe_daemon_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ daemon_arn = value_for_key_or ~default:"" string__of_yojson "daemonArn" _list path }
-    : describe_daemon_request)
 
 let daemon_deployment_capacity_provider_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5848,14 +4715,6 @@ let describe_daemon_deployments_response_of_yojson tree path =
    }
     : describe_daemon_deployments_response)
 
-let describe_daemon_deployments_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     daemon_deployment_arns =
-       value_for_key_or ~default:[] string_list_of_yojson "daemonDeploymentArns" _list path;
-   }
-    : describe_daemon_deployments_request)
-
 let describe_container_instances_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5867,29 +4726,6 @@ let describe_container_instances_response_of_yojson tree path =
    }
     : describe_container_instances_response)
 
-let container_instance_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CONTAINER_INSTANCE_HEALTH" -> CONTAINER_INSTANCE_HEALTH
-    | `String "TAGS" -> TAGS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ContainerInstanceField")
-     : container_instance_field)
-    : container_instance_field)
-
-let container_instance_field_list_of_yojson tree path =
-  list_of_yojson container_instance_field_of_yojson tree path
-
-let describe_container_instances_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_ =
-       option_of_yojson (value_for_key container_instance_field_list_of_yojson "include") _list path;
-     container_instances =
-       value_for_key_or ~default:[] string_list_of_yojson "containerInstances" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : describe_container_instances_request)
-
 let clusters_of_yojson tree path = list_of_yojson cluster_of_yojson tree path
 
 let describe_clusters_response_of_yojson tree path =
@@ -5899,28 +4735,6 @@ let describe_clusters_response_of_yojson tree path =
      clusters = option_of_yojson (value_for_key clusters_of_yojson "clusters") _list path;
    }
     : describe_clusters_response)
-
-let cluster_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TAGS" -> TAGS
-    | `String "STATISTICS" -> STATISTICS
-    | `String "SETTINGS" -> SETTINGS
-    | `String "CONFIGURATIONS" -> CONFIGURATIONS
-    | `String "ATTACHMENTS" -> ATTACHMENTS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ClusterField")
-     : cluster_field)
-    : cluster_field)
-
-let cluster_field_list_of_yojson tree path = list_of_yojson cluster_field_of_yojson tree path
-
-let describe_clusters_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_ = option_of_yojson (value_for_key cluster_field_list_of_yojson "include") _list path;
-     clusters = option_of_yojson (value_for_key string_list_of_yojson "clusters") _list path;
-   }
-    : describe_clusters_request)
 
 let capacity_providers_of_yojson tree path = list_of_yojson capacity_provider_of_yojson tree path
 
@@ -5934,30 +4748,6 @@ let describe_capacity_providers_response_of_yojson tree path =
    }
     : describe_capacity_providers_response)
 
-let capacity_provider_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TAGS" -> TAGS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "CapacityProviderField")
-     : capacity_provider_field)
-    : capacity_provider_field)
-
-let capacity_provider_field_list_of_yojson tree path =
-  list_of_yojson capacity_provider_field_of_yojson tree path
-
-let describe_capacity_providers_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "maxResults") _list path;
-     include_ =
-       option_of_yojson (value_for_key capacity_provider_field_list_of_yojson "include") _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-     capacity_providers =
-       option_of_yojson (value_for_key string_list_of_yojson "capacityProviders") _list path;
-   }
-    : describe_capacity_providers_request)
-
 let deregister_task_definition_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5965,11 +4755,6 @@ let deregister_task_definition_response_of_yojson tree path =
        option_of_yojson (value_for_key task_definition_of_yojson "taskDefinition") _list path;
    }
     : deregister_task_definition_response)
-
-let deregister_task_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ task_definition = value_for_key_or ~default:"" string__of_yojson "taskDefinition" _list path }
-    : deregister_task_definition_request)
 
 let deregister_container_instance_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5979,30 +4764,10 @@ let deregister_container_instance_response_of_yojson tree path =
    }
     : deregister_container_instance_response)
 
-let deregister_container_instance_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     force = option_of_yojson (value_for_key boxed_boolean_of_yojson "force") _list path;
-     container_instance =
-       value_for_key_or ~default:"" string__of_yojson "containerInstance" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : deregister_container_instance_request)
-
 let delete_task_set_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ task_set = option_of_yojson (value_for_key task_set_of_yojson "taskSet") _list path }
     : delete_task_set_response)
-
-let delete_task_set_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     force = option_of_yojson (value_for_key boxed_boolean_of_yojson "force") _list path;
-     task_set = value_for_key_or ~default:"" string__of_yojson "taskSet" _list path;
-     service = value_for_key_or ~default:"" string__of_yojson "service" _list path;
-     cluster = value_for_key_or ~default:"" string__of_yojson "cluster" _list path;
-   }
-    : delete_task_set_request)
 
 let delete_task_definitions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6013,27 +4778,10 @@ let delete_task_definitions_response_of_yojson tree path =
    }
     : delete_task_definitions_response)
 
-let delete_task_definitions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task_definitions =
-       value_for_key_or ~default:[] string_list_of_yojson "taskDefinitions" _list path;
-   }
-    : delete_task_definitions_request)
-
 let delete_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ service = option_of_yojson (value_for_key service_of_yojson "service") _list path }
     : delete_service_response)
-
-let delete_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     force = option_of_yojson (value_for_key boxed_boolean_of_yojson "force") _list path;
-     service = value_for_key_or ~default:"" string__of_yojson "service" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : delete_service_request)
 
 let delete_express_gateway_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6043,11 +4791,6 @@ let delete_express_gateway_service_response_of_yojson tree path =
    }
     : delete_express_gateway_service_response)
 
-let delete_express_gateway_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ service_arn = value_for_key_or ~default:"" string__of_yojson "serviceArn" _list path }
-    : delete_express_gateway_service_request)
-
 let delete_daemon_task_definition_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6055,14 +4798,6 @@ let delete_daemon_task_definition_response_of_yojson tree path =
        option_of_yojson (value_for_key string__of_yojson "daemonTaskDefinitionArn") _list path;
    }
     : delete_daemon_task_definition_response)
-
-let delete_daemon_task_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     daemon_task_definition =
-       value_for_key_or ~default:"" string__of_yojson "daemonTaskDefinition" _list path;
-   }
-    : delete_daemon_task_definition_request)
 
 let delete_daemon_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6075,20 +4810,10 @@ let delete_daemon_response_of_yojson tree path =
    }
     : delete_daemon_response)
 
-let delete_daemon_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ daemon_arn = value_for_key_or ~default:"" string__of_yojson "daemonArn" _list path }
-    : delete_daemon_request)
-
 let delete_cluster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "cluster") _list path }
     : delete_cluster_response)
-
-let delete_cluster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ cluster = value_for_key_or ~default:"" string__of_yojson "cluster" _list path }
-    : delete_cluster_request)
 
 let cluster_contains_tasks_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6118,196 +4843,25 @@ let delete_capacity_provider_response_of_yojson tree path =
    }
     : delete_capacity_provider_response)
 
-let delete_capacity_provider_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-     capacity_provider =
-       value_for_key_or ~default:"" string__of_yojson "capacityProvider" _list path;
-   }
-    : delete_capacity_provider_request)
-
 let delete_attributes_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ attributes = option_of_yojson (value_for_key attributes_of_yojson "attributes") _list path }
     : delete_attributes_response)
-
-let delete_attributes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attributes = value_for_key_or ~default:[] attributes_of_yojson "attributes" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : delete_attributes_request)
 
 let delete_account_setting_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ setting = option_of_yojson (value_for_key setting_of_yojson "setting") _list path }
     : delete_account_setting_response)
 
-let delete_account_setting_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     principal_arn = option_of_yojson (value_for_key string__of_yojson "principalArn") _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : setting_name)
-         setting_name_of_yojson "name" _list path;
-   }
-    : delete_account_setting_request)
-
 let create_task_set_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ task_set = option_of_yojson (value_for_key task_set_of_yojson "taskSet") _list path }
     : create_task_set_response)
 
-let create_task_set_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     client_token = option_of_yojson (value_for_key string__of_yojson "clientToken") _list path;
-     scale = option_of_yojson (value_for_key scale_of_yojson "scale") _list path;
-     platform_version =
-       option_of_yojson (value_for_key string__of_yojson "platformVersion") _list path;
-     capacity_provider_strategy =
-       option_of_yojson
-         (value_for_key capacity_provider_strategy_of_yojson "capacityProviderStrategy")
-         _list path;
-     launch_type = option_of_yojson (value_for_key launch_type_of_yojson "launchType") _list path;
-     service_registries =
-       option_of_yojson (value_for_key service_registries_of_yojson "serviceRegistries") _list path;
-     load_balancers =
-       option_of_yojson (value_for_key load_balancers_of_yojson "loadBalancers") _list path;
-     network_configuration =
-       option_of_yojson
-         (value_for_key network_configuration_of_yojson "networkConfiguration")
-         _list path;
-     task_definition = value_for_key_or ~default:"" string__of_yojson "taskDefinition" _list path;
-     external_id = option_of_yojson (value_for_key string__of_yojson "externalId") _list path;
-     cluster = value_for_key_or ~default:"" string__of_yojson "cluster" _list path;
-     service = value_for_key_or ~default:"" string__of_yojson "service" _list path;
-   }
-    : create_task_set_request)
-
 let create_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ service = option_of_yojson (value_for_key service_of_yojson "service") _list path }
     : create_service_response)
-
-let create_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     monitoring =
-       option_of_yojson (value_for_key monitoring_configuration_of_yojson "monitoring") _list path;
-     vpc_lattice_configurations =
-       option_of_yojson
-         (value_for_key vpc_lattice_configurations_of_yojson "vpcLatticeConfigurations")
-         _list path;
-     volume_configurations =
-       option_of_yojson
-         (value_for_key service_volume_configurations_of_yojson "volumeConfigurations")
-         _list path;
-     service_connect_configuration =
-       option_of_yojson
-         (value_for_key service_connect_configuration_of_yojson "serviceConnectConfiguration")
-         _list path;
-     enable_execute_command =
-       option_of_yojson (value_for_key boolean__of_yojson "enableExecuteCommand") _list path;
-     propagate_tags =
-       option_of_yojson (value_for_key propagate_tags_of_yojson "propagateTags") _list path;
-     enable_ecs_managed_tags =
-       option_of_yojson (value_for_key boolean__of_yojson "enableECSManagedTags") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     deployment_controller =
-       option_of_yojson
-         (value_for_key deployment_controller_of_yojson "deploymentController")
-         _list path;
-     scheduling_strategy =
-       option_of_yojson
-         (value_for_key scheduling_strategy_of_yojson "schedulingStrategy")
-         _list path;
-     health_check_grace_period_seconds =
-       option_of_yojson
-         (value_for_key boxed_integer_of_yojson "healthCheckGracePeriodSeconds")
-         _list path;
-     network_configuration =
-       option_of_yojson
-         (value_for_key network_configuration_of_yojson "networkConfiguration")
-         _list path;
-     placement_strategy =
-       option_of_yojson
-         (value_for_key placement_strategies_of_yojson "placementStrategy")
-         _list path;
-     placement_constraints =
-       option_of_yojson
-         (value_for_key placement_constraints_of_yojson "placementConstraints")
-         _list path;
-     deployment_configuration =
-       option_of_yojson
-         (value_for_key deployment_configuration_of_yojson "deploymentConfiguration")
-         _list path;
-     role = option_of_yojson (value_for_key string__of_yojson "role") _list path;
-     platform_version =
-       option_of_yojson (value_for_key string__of_yojson "platformVersion") _list path;
-     capacity_provider_strategy =
-       option_of_yojson
-         (value_for_key capacity_provider_strategy_of_yojson "capacityProviderStrategy")
-         _list path;
-     launch_type = option_of_yojson (value_for_key launch_type_of_yojson "launchType") _list path;
-     client_token = option_of_yojson (value_for_key string__of_yojson "clientToken") _list path;
-     desired_count =
-       option_of_yojson (value_for_key boxed_integer_of_yojson "desiredCount") _list path;
-     service_registries =
-       option_of_yojson (value_for_key service_registries_of_yojson "serviceRegistries") _list path;
-     load_balancers =
-       option_of_yojson (value_for_key load_balancers_of_yojson "loadBalancers") _list path;
-     availability_zone_rebalancing =
-       option_of_yojson
-         (value_for_key availability_zone_rebalancing_of_yojson "availabilityZoneRebalancing")
-         _list path;
-     task_definition =
-       option_of_yojson (value_for_key string__of_yojson "taskDefinition") _list path;
-     service_name = value_for_key_or ~default:"" string__of_yojson "serviceName" _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-   }
-    : create_service_request)
-
-let create_managed_instances_provider_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     auto_repair_configuration =
-       option_of_yojson
-         (value_for_key auto_repair_configuration_of_yojson "autoRepairConfiguration")
-         _list path;
-     infrastructure_optimization =
-       option_of_yojson
-         (value_for_key infrastructure_optimization_of_yojson "infrastructureOptimization")
-         _list path;
-     propagate_tags =
-       option_of_yojson (value_for_key propagate_mi_tags_of_yojson "propagateTags") _list path;
-     instance_launch_template =
-       value_for_key_or
-         ~default:
-           ({
-              capacity_reservations = None;
-              fips_enabled = None;
-              instance_requirements = None;
-              instance_metadata_tags_propagation = None;
-              capacity_option_type = None;
-              monitoring = None;
-              local_storage_configuration = None;
-              storage_configuration = None;
-              network_configuration =
-                ({ security_groups = None; subnets = None }
-                  : managed_instances_network_configuration);
-              ec2_instance_profile_arn = "";
-            }
-             : instance_launch_template)
-         instance_launch_template_of_yojson "instanceLaunchTemplate" _list path;
-     infrastructure_role_arn =
-       value_for_key_or ~default:"" string__of_yojson "infrastructureRoleArn" _list path;
-   }
-    : create_managed_instances_provider_configuration)
 
 let create_express_gateway_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6316,39 +4870,6 @@ let create_express_gateway_service_response_of_yojson tree path =
        option_of_yojson (value_for_key ecs_express_gateway_service_of_yojson "service") _list path;
    }
     : create_express_gateway_service_response)
-
-let create_express_gateway_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task_definition_arn =
-       option_of_yojson (value_for_key string__of_yojson "taskDefinitionArn") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     scaling_target =
-       option_of_yojson
-         (value_for_key express_gateway_scaling_target_of_yojson "scalingTarget")
-         _list path;
-     memory = option_of_yojson (value_for_key string__of_yojson "memory") _list path;
-     cpu = option_of_yojson (value_for_key string__of_yojson "cpu") _list path;
-     network_configuration =
-       option_of_yojson
-         (value_for_key express_gateway_service_network_configuration_of_yojson
-            "networkConfiguration")
-         _list path;
-     task_role_arn = option_of_yojson (value_for_key string__of_yojson "taskRoleArn") _list path;
-     primary_container =
-       option_of_yojson
-         (value_for_key express_gateway_container_of_yojson "primaryContainer")
-         _list path;
-     health_check_path =
-       option_of_yojson (value_for_key string__of_yojson "healthCheckPath") _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-     service_name = option_of_yojson (value_for_key string__of_yojson "serviceName") _list path;
-     infrastructure_role_arn =
-       value_for_key_or ~default:"" string__of_yojson "infrastructureRoleArn" _list path;
-     execution_role_arn =
-       option_of_yojson (value_for_key string__of_yojson "executionRoleArn") _list path;
-   }
-    : create_express_gateway_service_request)
 
 let create_daemon_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6360,55 +4881,10 @@ let create_daemon_response_of_yojson tree path =
    }
     : create_daemon_response)
 
-let create_daemon_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key string__of_yojson "clientToken") _list path;
-     enable_execute_command =
-       option_of_yojson (value_for_key boolean__of_yojson "enableExecuteCommand") _list path;
-     enable_ecs_managed_tags =
-       option_of_yojson (value_for_key boolean__of_yojson "enableECSManagedTags") _list path;
-     propagate_tags =
-       option_of_yojson (value_for_key daemon_propagate_tags_of_yojson "propagateTags") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     deployment_configuration =
-       option_of_yojson
-         (value_for_key daemon_deployment_configuration_of_yojson "deploymentConfiguration")
-         _list path;
-     capacity_provider_arns =
-       value_for_key_or ~default:[] string_list_of_yojson "capacityProviderArns" _list path;
-     daemon_task_definition_arn =
-       value_for_key_or ~default:"" string__of_yojson "daemonTaskDefinitionArn" _list path;
-     cluster_arn = option_of_yojson (value_for_key string__of_yojson "clusterArn") _list path;
-     daemon_name = value_for_key_or ~default:"" string__of_yojson "daemonName" _list path;
-   }
-    : create_daemon_request)
-
 let create_cluster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "cluster") _list path }
     : create_cluster_response)
-
-let create_cluster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_connect_defaults =
-       option_of_yojson
-         (value_for_key cluster_service_connect_defaults_request_of_yojson "serviceConnectDefaults")
-         _list path;
-     default_capacity_provider_strategy =
-       option_of_yojson
-         (value_for_key capacity_provider_strategy_of_yojson "defaultCapacityProviderStrategy")
-         _list path;
-     capacity_providers =
-       option_of_yojson (value_for_key string_list_of_yojson "capacityProviders") _list path;
-     configuration =
-       option_of_yojson (value_for_key cluster_configuration_of_yojson "configuration") _list path;
-     settings = option_of_yojson (value_for_key cluster_settings_of_yojson "settings") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     cluster_name = option_of_yojson (value_for_key string__of_yojson "clusterName") _list path;
-   }
-    : create_cluster_request)
 
 let create_capacity_provider_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6418,24 +4894,6 @@ let create_capacity_provider_response_of_yojson tree path =
    }
     : create_capacity_provider_response)
 
-let create_capacity_provider_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     managed_instances_provider =
-       option_of_yojson
-         (value_for_key create_managed_instances_provider_configuration_of_yojson
-            "managedInstancesProvider")
-         _list path;
-     auto_scaling_group_provider =
-       option_of_yojson
-         (value_for_key auto_scaling_group_provider_of_yojson "autoScalingGroupProvider")
-         _list path;
-     cluster = option_of_yojson (value_for_key string__of_yojson "cluster") _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "name" _list path;
-   }
-    : create_capacity_provider_request)
-
 let continue_service_deployment_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6443,16 +4901,3 @@ let continue_service_deployment_response_of_yojson tree path =
        option_of_yojson (value_for_key string__of_yojson "serviceDeploymentArn") _list path;
    }
     : continue_service_deployment_response)
-
-let continue_service_deployment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     action =
-       option_of_yojson
-         (value_for_key deployment_lifecycle_hook_action_of_yojson "action")
-         _list path;
-     hook_id = value_for_key_or ~default:"" string__of_yojson "hookId" _list path;
-     service_deployment_arn =
-       value_for_key_or ~default:"" string__of_yojson "serviceDeploymentArn" _list path;
-   }
-    : continue_service_deployment_request)

@@ -1,8 +1,6 @@
 open Smaws_Lib.Json.SerializeHelpers
 open Types
 
-let webhook_url_to_yojson = string_to_yojson
-let webhook_not_found_exception_to_yojson = unit_to_yojson
 let webhook_name_to_yojson = string_to_yojson
 let pipeline_name_to_yojson = string_to_yojson
 let action_name_to_yojson = string_to_yojson
@@ -49,10 +47,6 @@ let webhook_definition_to_yojson (x : webhook_definition) =
       ("name", Some (webhook_name_to_yojson x.name));
     ]
 
-let webhook_error_message_to_yojson = string_to_yojson
-let webhook_error_code_to_yojson = string_to_yojson
-let webhook_last_triggered_to_yojson = timestamp_epoch_seconds_to_yojson
-let webhook_arn_to_yojson = string_to_yojson
 let tag_key_to_yojson = string_to_yojson
 let tag_value_to_yojson = string_to_yojson
 
@@ -61,26 +55,8 @@ let tag_to_yojson (x : tag) =
     [ ("value", Some (tag_value_to_yojson x.value)); ("key", Some (tag_key_to_yojson x.key)) ]
 
 let tag_list_to_yojson tree = list_to_yojson tag_to_yojson tree
-
-let list_webhook_item_to_yojson (x : list_webhook_item) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("arn", option_to_yojson webhook_arn_to_yojson x.arn);
-      ("lastTriggered", option_to_yojson webhook_last_triggered_to_yojson x.last_triggered);
-      ("errorCode", option_to_yojson webhook_error_code_to_yojson x.error_code);
-      ("errorMessage", option_to_yojson webhook_error_message_to_yojson x.error_message);
-      ("url", Some (webhook_url_to_yojson x.url));
-      ("definition", Some (webhook_definition_to_yojson x.definition));
-    ]
-
-let webhook_list_to_yojson tree = list_to_yojson list_webhook_item_to_yojson tree
 let version_to_yojson = string_to_yojson
 let message_to_yojson = string_to_yojson
-
-let validation_exception_to_yojson (x : validation_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let url_template_to_yojson = string_to_yojson
 let url_to_yojson = string_to_yojson
 let role_arn_to_yojson = string_to_yojson
@@ -448,26 +424,8 @@ let pipeline_declaration_to_yojson (x : pipeline_declaration) =
       ("name", Some (pipeline_name_to_yojson x.name));
     ]
 
-let update_pipeline_output_to_yojson (x : update_pipeline_output) =
-  assoc_to_yojson [ ("pipeline", option_to_yojson pipeline_declaration_to_yojson x.pipeline) ]
-
 let update_pipeline_input_to_yojson (x : update_pipeline_input) =
   assoc_to_yojson [ ("pipeline", Some (pipeline_declaration_to_yojson x.pipeline)) ]
-
-let limit_exceeded_exception_to_yojson (x : limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_structure_exception_to_yojson (x : invalid_structure_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_stage_declaration_exception_to_yojson (x : invalid_stage_declaration_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_blocker_declaration_exception_to_yojson (x : invalid_blocker_declaration_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_action_declaration_exception_to_yojson (x : invalid_action_declaration_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
 
 let action_type_description_to_yojson = string_to_yojson
 let lambda_function_arn_to_yojson = string_to_yojson
@@ -588,13 +546,6 @@ let action_type_declaration_to_yojson (x : action_type_declaration) =
 let update_action_type_input_to_yojson (x : update_action_type_input) =
   assoc_to_yojson [ ("actionType", Some (action_type_declaration_to_yojson x.action_type)) ]
 
-let request_failed_exception_to_yojson (x : request_failed_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let action_type_not_found_exception_to_yojson (x : action_type_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let untag_resource_output_to_yojson = unit_to_yojson
 let resource_arn_to_yojson = string_to_yojson
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_to_yojson tree
 
@@ -605,168 +556,16 @@ let untag_resource_input_to_yojson (x : untag_resource_input) =
       ("resourceArn", Some (resource_arn_to_yojson x.resource_arn));
     ]
 
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_tags_exception_to_yojson (x : invalid_tags_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_arn_exception_to_yojson (x : invalid_arn_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let concurrent_modification_exception_to_yojson (x : concurrent_modification_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let string__to_yojson = string_to_yojson
-
-let unable_to_rollback_stage_exception_to_yojson (x : unable_to_rollback_stage_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let trigger_type_to_yojson (x : trigger_type) =
-  match x with
-  | AutomatedRollback -> `String "AutomatedRollback"
-  | ManualRollback -> `String "ManualRollback"
-  | WebhookV2 -> `String "WebhookV2"
-  | PutActionRevision -> `String "PutActionRevision"
-  | CloudWatchEvent -> `String "CloudWatchEvent"
-  | Webhook -> `String "Webhook"
-  | PollForSourceChanges -> `String "PollForSourceChanges"
-  | StartPipelineExecution -> `String "StartPipelineExecution"
-  | CreatePipeline -> `String "CreatePipeline"
-  | Unknown_value v -> `String v
-
-let trigger_detail_to_yojson = string_to_yojson
-let enabled_to_yojson = bool_to_yojson
-let last_changed_by_to_yojson = string_to_yojson
-let last_changed_at_to_yojson = timestamp_epoch_seconds_to_yojson
 let disabled_reason_to_yojson = string_to_yojson
-
-let transition_state_to_yojson (x : transition_state) =
-  assoc_to_yojson
-    [
-      ("disabledReason", option_to_yojson disabled_reason_to_yojson x.disabled_reason);
-      ("lastChangedAt", option_to_yojson last_changed_at_to_yojson x.last_changed_at);
-      ("lastChangedBy", option_to_yojson last_changed_by_to_yojson x.last_changed_by);
-      ("enabled", option_to_yojson enabled_to_yojson x.enabled);
-    ]
-
-let too_many_tags_exception_to_yojson (x : too_many_tags_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 let time_to_yojson = timestamp_epoch_seconds_to_yojson
-let client_id_to_yojson = string_to_yojson
 let job_id_to_yojson = string_to_yojson
-
-let third_party_job_to_yojson (x : third_party_job) =
-  assoc_to_yojson
-    [
-      ("jobId", option_to_yojson job_id_to_yojson x.job_id);
-      ("clientId", option_to_yojson client_id_to_yojson x.client_id);
-    ]
-
-let third_party_job_list_to_yojson tree = list_to_yojson third_party_job_to_yojson tree
 let third_party_job_id_to_yojson = string_to_yojson
-
-let action_configuration_to_yojson (x : action_configuration) =
-  assoc_to_yojson
-    [ ("configuration", option_to_yojson action_configuration_map_to_yojson x.configuration) ]
-
-let stage_context_to_yojson (x : stage_context) =
-  assoc_to_yojson [ ("name", option_to_yojson stage_name_to_yojson x.name) ]
-
 let action_execution_id_to_yojson = string_to_yojson
-
-let action_context_to_yojson (x : action_context) =
-  assoc_to_yojson
-    [
-      ("actionExecutionId", option_to_yojson action_execution_id_to_yojson x.action_execution_id);
-      ("name", option_to_yojson action_name_to_yojson x.name);
-    ]
-
-let pipeline_arn_to_yojson = string_to_yojson
 let pipeline_execution_id_to_yojson = string_to_yojson
-
-let pipeline_context_to_yojson (x : pipeline_context) =
-  assoc_to_yojson
-    [
-      ( "pipelineExecutionId",
-        option_to_yojson pipeline_execution_id_to_yojson x.pipeline_execution_id );
-      ("pipelineArn", option_to_yojson pipeline_arn_to_yojson x.pipeline_arn);
-      ("action", option_to_yojson action_context_to_yojson x.action);
-      ("stage", option_to_yojson stage_context_to_yojson x.stage);
-      ("pipelineName", option_to_yojson pipeline_name_to_yojson x.pipeline_name);
-    ]
-
 let revision_to_yojson = string_to_yojson
-
-let artifact_location_type_to_yojson (x : artifact_location_type) =
-  match x with S3 -> `String "S3" | Unknown_value v -> `String v
-
-let s3_bucket_name_to_yojson = string_to_yojson
-let s3_object_key_to_yojson = string_to_yojson
-
-let s3_artifact_location_to_yojson (x : s3_artifact_location) =
-  assoc_to_yojson
-    [
-      ("objectKey", Some (s3_object_key_to_yojson x.object_key));
-      ("bucketName", Some (s3_bucket_name_to_yojson x.bucket_name));
-    ]
-
-let artifact_location_to_yojson (x : artifact_location) =
-  assoc_to_yojson
-    [
-      ("s3Location", option_to_yojson s3_artifact_location_to_yojson x.s3_location);
-      ("type", option_to_yojson artifact_location_type_to_yojson x.type_);
-    ]
-
-let artifact_to_yojson (x : artifact) =
-  assoc_to_yojson
-    [
-      ("location", option_to_yojson artifact_location_to_yojson x.location);
-      ("revision", option_to_yojson revision_to_yojson x.revision);
-      ("name", option_to_yojson artifact_name_to_yojson x.name);
-    ]
-
-let artifact_list_to_yojson tree = list_to_yojson artifact_to_yojson tree
-let access_key_id_to_yojson = string_to_yojson
-let secret_access_key_to_yojson = string_to_yojson
-let session_token_to_yojson = string_to_yojson
-
-let aws_session_credentials_to_yojson (x : aws_session_credentials) =
-  assoc_to_yojson
-    [
-      ("sessionToken", Some (session_token_to_yojson x.session_token));
-      ("secretAccessKey", Some (secret_access_key_to_yojson x.secret_access_key));
-      ("accessKeyId", Some (access_key_id_to_yojson x.access_key_id));
-    ]
-
 let continuation_token_to_yojson = string_to_yojson
-
-let third_party_job_data_to_yojson (x : third_party_job_data) =
-  assoc_to_yojson
-    [
-      ("encryptionKey", option_to_yojson encryption_key_to_yojson x.encryption_key);
-      ("continuationToken", option_to_yojson continuation_token_to_yojson x.continuation_token);
-      ( "artifactCredentials",
-        option_to_yojson aws_session_credentials_to_yojson x.artifact_credentials );
-      ("outputArtifacts", option_to_yojson artifact_list_to_yojson x.output_artifacts);
-      ("inputArtifacts", option_to_yojson artifact_list_to_yojson x.input_artifacts);
-      ("pipelineContext", option_to_yojson pipeline_context_to_yojson x.pipeline_context);
-      ("actionConfiguration", option_to_yojson action_configuration_to_yojson x.action_configuration);
-      ("actionTypeId", option_to_yojson action_type_id_to_yojson x.action_type_id);
-    ]
-
 let nonce_to_yojson = string_to_yojson
-
-let third_party_job_details_to_yojson (x : third_party_job_details) =
-  assoc_to_yojson
-    [
-      ("nonce", option_to_yojson nonce_to_yojson x.nonce);
-      ("data", option_to_yojson third_party_job_data_to_yojson x.data);
-      ("id", option_to_yojson third_party_job_id_to_yojson x.id);
-    ]
-
 let target_filter_value_to_yojson = string_to_yojson
 let target_filter_value_list_to_yojson tree = list_to_yojson target_filter_value_to_yojson tree
 
@@ -781,7 +580,6 @@ let target_filter_to_yojson (x : target_filter) =
     ]
 
 let target_filter_list_to_yojson tree = list_to_yojson target_filter_to_yojson tree
-let tag_resource_output_to_yojson = unit_to_yojson
 
 let tag_resource_input_to_yojson (x : tag_resource_input) =
   assoc_to_yojson
@@ -795,13 +593,6 @@ let succeeded_in_stage_filter_to_yojson (x : succeeded_in_stage_filter) =
 
 let stop_pipeline_execution_reason_to_yojson = string_to_yojson
 
-let stop_pipeline_execution_output_to_yojson (x : stop_pipeline_execution_output) =
-  assoc_to_yojson
-    [
-      ( "pipelineExecutionId",
-        option_to_yojson pipeline_execution_id_to_yojson x.pipeline_execution_id );
-    ]
-
 let stop_pipeline_execution_input_to_yojson (x : stop_pipeline_execution_input) =
   assoc_to_yojson
     [
@@ -811,31 +602,8 @@ let stop_pipeline_execution_input_to_yojson (x : stop_pipeline_execution_input) 
       ("pipelineName", Some (pipeline_name_to_yojson x.pipeline_name));
     ]
 
-let pipeline_not_found_exception_to_yojson (x : pipeline_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let pipeline_execution_not_stoppable_exception_to_yojson
-    (x : pipeline_execution_not_stoppable_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let duplicated_stop_request_exception_to_yojson (x : duplicated_stop_request_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let conflict_exception_to_yojson (x : conflict_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let stop_execution_trigger_to_yojson (x : stop_execution_trigger) =
-  assoc_to_yojson [ ("reason", option_to_yojson stop_pipeline_execution_reason_to_yojson x.reason) ]
-
 let start_time_range_to_yojson (x : start_time_range) =
   match x with All -> `String "All" | Latest -> `String "Latest" | Unknown_value v -> `String v
-
-let start_pipeline_execution_output_to_yojson (x : start_pipeline_execution_output) =
-  assoc_to_yojson
-    [
-      ( "pipelineExecutionId",
-        option_to_yojson pipeline_execution_id_to_yojson x.pipeline_execution_id );
-    ]
 
 let pipeline_variable_to_yojson (x : pipeline_variable) =
   assoc_to_yojson
@@ -879,42 +647,12 @@ let start_pipeline_execution_input_to_yojson (x : start_pipeline_execution_input
       ("name", Some (pipeline_name_to_yojson x.name));
     ]
 
-let concurrent_pipeline_executions_limit_exceeded_exception_to_yojson
-    (x : concurrent_pipeline_executions_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let stage_transition_type_to_yojson (x : stage_transition_type) =
   match x with
   | Outbound -> `String "Outbound"
   | Inbound -> `String "Inbound"
   | Unknown_value v -> `String v
 
-let stage_execution_status_to_yojson (x : stage_execution_status) =
-  match x with
-  | Skipped -> `String "Skipped"
-  | Succeeded -> `String "Succeeded"
-  | Stopping -> `String "Stopping"
-  | Stopped -> `String "Stopped"
-  | Failed -> `String "Failed"
-  | InProgress -> `String "InProgress"
-  | Cancelled -> `String "Cancelled"
-  | Unknown_value v -> `String v
-
-let execution_type_to_yojson (x : execution_type) =
-  match x with
-  | ROLLBACK -> `String "ROLLBACK"
-  | STANDARD -> `String "STANDARD"
-  | Unknown_value v -> `String v
-
-let stage_execution_to_yojson (x : stage_execution) =
-  assoc_to_yojson
-    [
-      ("type", option_to_yojson execution_type_to_yojson x.type_);
-      ("status", Some (stage_execution_status_to_yojson x.status));
-      ("pipelineExecutionId", Some (pipeline_execution_id_to_yojson x.pipeline_execution_id));
-    ]
-
-let stage_execution_list_to_yojson tree = list_to_yojson stage_execution_to_yojson tree
 let revision_change_identifier_to_yojson = string_to_yojson
 
 let action_revision_to_yojson (x : action_revision) =
@@ -925,245 +663,11 @@ let action_revision_to_yojson (x : action_revision) =
       ("revisionId", Some (revision_to_yojson x.revision_id));
     ]
 
-let action_execution_status_to_yojson (x : action_execution_status) =
-  match x with
-  | Failed -> `String "Failed"
-  | Succeeded -> `String "Succeeded"
-  | Abandoned -> `String "Abandoned"
-  | InProgress -> `String "InProgress"
-  | Unknown_value v -> `String v
-
 let execution_summary_to_yojson = string_to_yojson
-let action_execution_token_to_yojson = string_to_yojson
-let last_updated_by_to_yojson = string_to_yojson
 let execution_id_to_yojson = string_to_yojson
 let percentage_to_yojson = int_to_yojson
-let code_to_yojson = string_to_yojson
-
-let error_details_to_yojson (x : error_details) =
-  assoc_to_yojson
-    [
-      ("message", option_to_yojson message_to_yojson x.message);
-      ("code", option_to_yojson code_to_yojson x.code);
-    ]
-
-let log_stream_ar_n_to_yojson = string_to_yojson
-
-let action_execution_to_yojson (x : action_execution) =
-  assoc_to_yojson
-    [
-      ("logStreamARN", option_to_yojson log_stream_ar_n_to_yojson x.log_stream_ar_n);
-      ("errorDetails", option_to_yojson error_details_to_yojson x.error_details);
-      ("percentComplete", option_to_yojson percentage_to_yojson x.percent_complete);
-      ("externalExecutionUrl", option_to_yojson url_to_yojson x.external_execution_url);
-      ("externalExecutionId", option_to_yojson execution_id_to_yojson x.external_execution_id);
-      ("lastUpdatedBy", option_to_yojson last_updated_by_to_yojson x.last_updated_by);
-      ("token", option_to_yojson action_execution_token_to_yojson x.token);
-      ("lastStatusChange", option_to_yojson timestamp_to_yojson x.last_status_change);
-      ("summary", option_to_yojson execution_summary_to_yojson x.summary);
-      ("status", option_to_yojson action_execution_status_to_yojson x.status);
-      ("actionExecutionId", option_to_yojson action_execution_id_to_yojson x.action_execution_id);
-    ]
-
-let action_state_to_yojson (x : action_state) =
-  assoc_to_yojson
-    [
-      ("revisionUrl", option_to_yojson url_to_yojson x.revision_url);
-      ("entityUrl", option_to_yojson url_to_yojson x.entity_url);
-      ("latestExecution", option_to_yojson action_execution_to_yojson x.latest_execution);
-      ("currentRevision", option_to_yojson action_revision_to_yojson x.current_revision);
-      ("actionName", option_to_yojson action_name_to_yojson x.action_name);
-    ]
-
-let action_state_list_to_yojson tree = list_to_yojson action_state_to_yojson tree
-
-let condition_execution_status_to_yojson (x : condition_execution_status) =
-  match x with
-  | Overridden -> `String "Overridden"
-  | Abandoned -> `String "Abandoned"
-  | Cancelled -> `String "Cancelled"
-  | Succeeded -> `String "Succeeded"
-  | Errored -> `String "Errored"
-  | Failed -> `String "Failed"
-  | InProgress -> `String "InProgress"
-  | Unknown_value v -> `String v
-
-let stage_conditions_execution_to_yojson (x : stage_conditions_execution) =
-  assoc_to_yojson
-    [
-      ("summary", option_to_yojson execution_summary_to_yojson x.summary);
-      ("status", option_to_yojson condition_execution_status_to_yojson x.status);
-    ]
-
-let condition_execution_to_yojson (x : condition_execution) =
-  assoc_to_yojson
-    [
-      ("lastStatusChange", option_to_yojson timestamp_to_yojson x.last_status_change);
-      ("summary", option_to_yojson execution_summary_to_yojson x.summary);
-      ("status", option_to_yojson condition_execution_status_to_yojson x.status);
-    ]
-
-let rule_revision_to_yojson (x : rule_revision) =
-  assoc_to_yojson
-    [
-      ("created", Some (timestamp_to_yojson x.created));
-      ("revisionChangeId", Some (revision_change_identifier_to_yojson x.revision_change_id));
-      ("revisionId", Some (revision_to_yojson x.revision_id));
-    ]
-
-let rule_execution_id_to_yojson = string_to_yojson
-
-let rule_execution_status_to_yojson (x : rule_execution_status) =
-  match x with
-  | Failed -> `String "Failed"
-  | Succeeded -> `String "Succeeded"
-  | Abandoned -> `String "Abandoned"
-  | InProgress -> `String "InProgress"
-  | Unknown_value v -> `String v
-
-let rule_execution_token_to_yojson = string_to_yojson
-
-let rule_execution_to_yojson (x : rule_execution) =
-  assoc_to_yojson
-    [
-      ("errorDetails", option_to_yojson error_details_to_yojson x.error_details);
-      ("externalExecutionUrl", option_to_yojson url_to_yojson x.external_execution_url);
-      ("externalExecutionId", option_to_yojson execution_id_to_yojson x.external_execution_id);
-      ("lastUpdatedBy", option_to_yojson last_updated_by_to_yojson x.last_updated_by);
-      ("token", option_to_yojson rule_execution_token_to_yojson x.token);
-      ("lastStatusChange", option_to_yojson timestamp_to_yojson x.last_status_change);
-      ("summary", option_to_yojson execution_summary_to_yojson x.summary);
-      ("status", option_to_yojson rule_execution_status_to_yojson x.status);
-      ("ruleExecutionId", option_to_yojson rule_execution_id_to_yojson x.rule_execution_id);
-    ]
-
-let rule_state_to_yojson (x : rule_state) =
-  assoc_to_yojson
-    [
-      ("revisionUrl", option_to_yojson url_to_yojson x.revision_url);
-      ("entityUrl", option_to_yojson url_to_yojson x.entity_url);
-      ("latestExecution", option_to_yojson rule_execution_to_yojson x.latest_execution);
-      ("currentRevision", option_to_yojson rule_revision_to_yojson x.current_revision);
-      ("ruleName", option_to_yojson rule_name_to_yojson x.rule_name);
-    ]
-
-let rule_state_list_to_yojson tree = list_to_yojson rule_state_to_yojson tree
-
-let condition_state_to_yojson (x : condition_state) =
-  assoc_to_yojson
-    [
-      ("ruleStates", option_to_yojson rule_state_list_to_yojson x.rule_states);
-      ("latestExecution", option_to_yojson condition_execution_to_yojson x.latest_execution);
-    ]
-
-let condition_state_list_to_yojson tree = list_to_yojson condition_state_to_yojson tree
-
-let stage_condition_state_to_yojson (x : stage_condition_state) =
-  assoc_to_yojson
-    [
-      ("conditionStates", option_to_yojson condition_state_list_to_yojson x.condition_states);
-      ("latestExecution", option_to_yojson stage_conditions_execution_to_yojson x.latest_execution);
-    ]
-
-let retry_attempt_to_yojson = int_to_yojson
-
-let retry_trigger_to_yojson (x : retry_trigger) =
-  match x with
-  | ManualStageRetry -> `String "ManualStageRetry"
-  | AutomatedStageRetry -> `String "AutomatedStageRetry"
-  | Unknown_value v -> `String v
-
-let retry_stage_metadata_to_yojson (x : retry_stage_metadata) =
-  assoc_to_yojson
-    [
-      ("latestRetryTrigger", option_to_yojson retry_trigger_to_yojson x.latest_retry_trigger);
-      ( "manualStageRetryAttempt",
-        option_to_yojson retry_attempt_to_yojson x.manual_stage_retry_attempt );
-      ("autoStageRetryAttempt", option_to_yojson retry_attempt_to_yojson x.auto_stage_retry_attempt);
-    ]
-
-let stage_state_to_yojson (x : stage_state) =
-  assoc_to_yojson
-    [
-      ("retryStageMetadata", option_to_yojson retry_stage_metadata_to_yojson x.retry_stage_metadata);
-      ( "onFailureConditionState",
-        option_to_yojson stage_condition_state_to_yojson x.on_failure_condition_state );
-      ( "onSuccessConditionState",
-        option_to_yojson stage_condition_state_to_yojson x.on_success_condition_state );
-      ( "beforeEntryConditionState",
-        option_to_yojson stage_condition_state_to_yojson x.before_entry_condition_state );
-      ("latestExecution", option_to_yojson stage_execution_to_yojson x.latest_execution);
-      ("actionStates", option_to_yojson action_state_list_to_yojson x.action_states);
-      ( "inboundTransitionState",
-        option_to_yojson transition_state_to_yojson x.inbound_transition_state );
-      ("inboundExecutions", option_to_yojson stage_execution_list_to_yojson x.inbound_executions);
-      ("inboundExecution", option_to_yojson stage_execution_to_yojson x.inbound_execution);
-      ("stageName", option_to_yojson stage_name_to_yojson x.stage_name);
-    ]
-
-let stage_state_list_to_yojson tree = list_to_yojson stage_state_to_yojson tree
-
-let stage_not_retryable_exception_to_yojson (x : stage_not_retryable_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let stage_not_found_exception_to_yojson (x : stage_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let revision_summary_to_yojson = string_to_yojson
-
-let source_revision_to_yojson (x : source_revision) =
-  assoc_to_yojson
-    [
-      ("revisionUrl", option_to_yojson url_to_yojson x.revision_url);
-      ("revisionSummary", option_to_yojson revision_summary_to_yojson x.revision_summary);
-      ("revisionId", option_to_yojson revision_to_yojson x.revision_id);
-      ("actionName", Some (action_name_to_yojson x.action_name));
-    ]
-
-let source_revision_list_to_yojson tree = list_to_yojson source_revision_to_yojson tree
-let s3_bucket_to_yojson = string_to_yojson
-let s3_key_to_yojson = string_to_yojson
-
-let s3_location_to_yojson (x : s3_location) =
-  assoc_to_yojson
-    [
-      ("key", option_to_yojson s3_key_to_yojson x.key);
-      ("bucket", option_to_yojson s3_bucket_to_yojson x.bucket);
-    ]
-
-let rule_type_settings_to_yojson (x : rule_type_settings) =
-  assoc_to_yojson
-    [
-      ("revisionUrlTemplate", option_to_yojson url_template_to_yojson x.revision_url_template);
-      ("executionUrlTemplate", option_to_yojson url_template_to_yojson x.execution_url_template);
-      ("entityUrlTemplate", option_to_yojson url_template_to_yojson x.entity_url_template);
-      ("thirdPartyConfigurationUrl", option_to_yojson url_to_yojson x.third_party_configuration_url);
-    ]
-
 let description_to_yojson = string_to_yojson
-
-let rule_configuration_property_type_to_yojson (x : rule_configuration_property_type) =
-  match x with
-  | Boolean -> `String "Boolean"
-  | Number -> `String "Number"
-  | String -> `String "String"
-  | Unknown_value v -> `String v
-
-let rule_configuration_property_to_yojson (x : rule_configuration_property) =
-  assoc_to_yojson
-    [
-      ("type", option_to_yojson rule_configuration_property_type_to_yojson x.type_);
-      ("description", option_to_yojson description_to_yojson x.description);
-      ("queryable", option_to_yojson boolean__to_yojson x.queryable);
-      ("secret", Some (boolean__to_yojson x.secret));
-      ("key", Some (boolean__to_yojson x.key));
-      ("required", Some (boolean__to_yojson x.required));
-      ("name", Some (rule_configuration_key_to_yojson x.name));
-    ]
-
-let rule_configuration_property_list_to_yojson tree =
-  list_to_yojson rule_configuration_property_to_yojson tree
-
 let minimum_artifact_count_to_yojson = int_to_yojson
 let maximum_artifact_count_to_yojson = int_to_yojson
 
@@ -1172,60 +676,6 @@ let artifact_details_to_yojson (x : artifact_details) =
     [
       ("maximumCount", Some (maximum_artifact_count_to_yojson x.maximum_count));
       ("minimumCount", Some (minimum_artifact_count_to_yojson x.minimum_count));
-    ]
-
-let rule_type_to_yojson (x : rule_type) =
-  assoc_to_yojson
-    [
-      ("inputArtifactDetails", Some (artifact_details_to_yojson x.input_artifact_details));
-      ( "ruleConfigurationProperties",
-        option_to_yojson rule_configuration_property_list_to_yojson x.rule_configuration_properties
-      );
-      ("settings", option_to_yojson rule_type_settings_to_yojson x.settings);
-      ("id", Some (rule_type_id_to_yojson x.id));
-    ]
-
-let rule_type_list_to_yojson tree = list_to_yojson rule_type_to_yojson tree
-let external_execution_id_to_yojson = string_to_yojson
-let external_execution_summary_to_yojson = string_to_yojson
-
-let rule_execution_result_to_yojson (x : rule_execution_result) =
-  assoc_to_yojson
-    [
-      ("errorDetails", option_to_yojson error_details_to_yojson x.error_details);
-      ("externalExecutionUrl", option_to_yojson url_to_yojson x.external_execution_url);
-      ( "externalExecutionSummary",
-        option_to_yojson external_execution_summary_to_yojson x.external_execution_summary );
-      ( "externalExecutionId",
-        option_to_yojson external_execution_id_to_yojson x.external_execution_id );
-    ]
-
-let rule_execution_output_to_yojson (x : rule_execution_output) =
-  assoc_to_yojson
-    [ ("executionResult", option_to_yojson rule_execution_result_to_yojson x.execution_result) ]
-
-let resolved_rule_configuration_map_to_yojson tree =
-  map_to_yojson string__to_yojson string__to_yojson tree
-
-let artifact_detail_to_yojson (x : artifact_detail) =
-  assoc_to_yojson
-    [
-      ("s3location", option_to_yojson s3_location_to_yojson x.s3location);
-      ("name", option_to_yojson artifact_name_to_yojson x.name);
-    ]
-
-let artifact_detail_list_to_yojson tree = list_to_yojson artifact_detail_to_yojson tree
-
-let rule_execution_input_to_yojson (x : rule_execution_input) =
-  assoc_to_yojson
-    [
-      ("inputArtifacts", option_to_yojson artifact_detail_list_to_yojson x.input_artifacts);
-      ("region", option_to_yojson aws_region_name_to_yojson x.region);
-      ("roleArn", option_to_yojson role_arn_to_yojson x.role_arn);
-      ( "resolvedConfiguration",
-        option_to_yojson resolved_rule_configuration_map_to_yojson x.resolved_configuration );
-      ("configuration", option_to_yojson rule_configuration_map_to_yojson x.configuration);
-      ("ruleTypeId", option_to_yojson rule_type_id_to_yojson x.rule_type_id);
     ]
 
 let latest_in_pipeline_execution_filter_to_yojson (x : latest_in_pipeline_execution_filter) =
@@ -1245,29 +695,6 @@ let rule_execution_filter_to_yojson (x : rule_execution_filter) =
         option_to_yojson pipeline_execution_id_to_yojson x.pipeline_execution_id );
     ]
 
-let rule_execution_detail_to_yojson (x : rule_execution_detail) =
-  assoc_to_yojson
-    [
-      ("output", option_to_yojson rule_execution_output_to_yojson x.output);
-      ("input", option_to_yojson rule_execution_input_to_yojson x.input);
-      ("status", option_to_yojson rule_execution_status_to_yojson x.status);
-      ("updatedBy", option_to_yojson last_updated_by_to_yojson x.updated_by);
-      ("lastUpdateTime", option_to_yojson timestamp_to_yojson x.last_update_time);
-      ("startTime", option_to_yojson timestamp_to_yojson x.start_time);
-      ("ruleName", option_to_yojson rule_name_to_yojson x.rule_name);
-      ("stageName", option_to_yojson stage_name_to_yojson x.stage_name);
-      ("pipelineVersion", option_to_yojson pipeline_version_to_yojson x.pipeline_version);
-      ("ruleExecutionId", option_to_yojson rule_execution_id_to_yojson x.rule_execution_id);
-      ( "pipelineExecutionId",
-        option_to_yojson pipeline_execution_id_to_yojson x.pipeline_execution_id );
-    ]
-
-let rule_execution_detail_list_to_yojson tree = list_to_yojson rule_execution_detail_to_yojson tree
-
-let rollback_stage_output_to_yojson (x : rollback_stage_output) =
-  assoc_to_yojson
-    [ ("pipelineExecutionId", Some (pipeline_execution_id_to_yojson x.pipeline_execution_id)) ]
-
 let rollback_stage_input_to_yojson (x : rollback_stage_input) =
   assoc_to_yojson
     [
@@ -1275,19 +702,6 @@ let rollback_stage_input_to_yojson (x : rollback_stage_input) =
         Some (pipeline_execution_id_to_yojson x.target_pipeline_execution_id) );
       ("stageName", Some (stage_name_to_yojson x.stage_name));
       ("pipelineName", Some (pipeline_name_to_yojson x.pipeline_name));
-    ]
-
-let pipeline_execution_outdated_exception_to_yojson (x : pipeline_execution_outdated_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let pipeline_execution_not_found_exception_to_yojson (x : pipeline_execution_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let retry_stage_execution_output_to_yojson (x : retry_stage_execution_output) =
-  assoc_to_yojson
-    [
-      ( "pipelineExecutionId",
-        option_to_yojson pipeline_execution_id_to_yojson x.pipeline_execution_id );
     ]
 
 let retry_stage_execution_input_to_yojson (x : retry_stage_execution_input) =
@@ -1299,25 +713,6 @@ let retry_stage_execution_input_to_yojson (x : retry_stage_execution_input) =
       ("pipelineName", Some (pipeline_name_to_yojson x.pipeline_name));
     ]
 
-let not_latest_pipeline_execution_exception_to_yojson (x : not_latest_pipeline_execution_exception)
-    =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let resolved_pipeline_variable_to_yojson (x : resolved_pipeline_variable) =
-  assoc_to_yojson
-    [
-      ("resolvedValue", option_to_yojson string__to_yojson x.resolved_value);
-      ("name", option_to_yojson string__to_yojson x.name);
-    ]
-
-let resolved_pipeline_variable_list_to_yojson tree =
-  list_to_yojson resolved_pipeline_variable_to_yojson tree
-
-let resolved_action_configuration_map_to_yojson tree =
-  map_to_yojson string__to_yojson string__to_yojson tree
-
-let register_webhook_with_third_party_output_to_yojson = unit_to_yojson
-
 let register_webhook_with_third_party_input_to_yojson (x : register_webhook_with_third_party_input)
     =
   assoc_to_yojson [ ("webhookName", option_to_yojson webhook_name_to_yojson x.webhook_name) ]
@@ -1328,23 +723,12 @@ let query_param_map_to_yojson tree =
   map_to_yojson action_configuration_key_to_yojson action_configuration_queryable_value_to_yojson
     tree
 
-let put_webhook_output_to_yojson (x : put_webhook_output) =
-  assoc_to_yojson [ ("webhook", option_to_yojson list_webhook_item_to_yojson x.webhook) ]
-
 let put_webhook_input_to_yojson (x : put_webhook_input) =
   assoc_to_yojson
     [
       ("tags", option_to_yojson tag_list_to_yojson x.tags);
       ("webhook", Some (webhook_definition_to_yojson x.webhook));
     ]
-
-let invalid_webhook_filter_pattern_exception_to_yojson
-    (x : invalid_webhook_filter_pattern_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_webhook_authentication_parameters_exception_to_yojson
-    (x : invalid_webhook_authentication_parameters_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
 
 let client_token_to_yojson = string_to_yojson
 
@@ -1375,15 +759,6 @@ let put_third_party_job_success_result_input_to_yojson
       ("clientToken", Some (client_token_to_yojson x.client_token));
       ("jobId", Some (third_party_job_id_to_yojson x.job_id));
     ]
-
-let job_not_found_exception_to_yojson (x : job_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_job_state_exception_to_yojson (x : invalid_job_state_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_client_token_exception_to_yojson (x : invalid_client_token_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
 
 let failure_type_to_yojson (x : failure_type) =
   match x with
@@ -1428,19 +803,12 @@ let put_job_success_result_input_to_yojson (x : put_job_success_result_input) =
       ("jobId", Some (job_id_to_yojson x.job_id));
     ]
 
-let output_variables_size_exceeded_exception_to_yojson
-    (x : output_variables_size_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let put_job_failure_result_input_to_yojson (x : put_job_failure_result_input) =
   assoc_to_yojson
     [
       ("failureDetails", Some (failure_details_to_yojson x.failure_details));
       ("jobId", Some (job_id_to_yojson x.job_id));
     ]
-
-let put_approval_result_output_to_yojson (x : put_approval_result_output) =
-  assoc_to_yojson [ ("approvedAt", option_to_yojson timestamp_to_yojson x.approved_at) ]
 
 let approval_summary_to_yojson = string_to_yojson
 
@@ -1469,23 +837,6 @@ let put_approval_result_input_to_yojson (x : put_approval_result_input) =
       ("pipelineName", Some (pipeline_name_to_yojson x.pipeline_name));
     ]
 
-let invalid_approval_token_exception_to_yojson (x : invalid_approval_token_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let approval_already_completed_exception_to_yojson (x : approval_already_completed_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let action_not_found_exception_to_yojson (x : action_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let put_action_revision_output_to_yojson (x : put_action_revision_output) =
-  assoc_to_yojson
-    [
-      ( "pipelineExecutionId",
-        option_to_yojson pipeline_execution_id_to_yojson x.pipeline_execution_id );
-      ("newRevision", option_to_yojson boolean__to_yojson x.new_revision);
-    ]
-
 let put_action_revision_input_to_yojson (x : put_action_revision_input) =
   assoc_to_yojson
     [
@@ -1494,9 +845,6 @@ let put_action_revision_input_to_yojson (x : put_action_revision_input) =
       ("stageName", Some (stage_name_to_yojson x.stage_name));
       ("pipelineName", Some (pipeline_name_to_yojson x.pipeline_name));
     ]
-
-let poll_for_third_party_jobs_output_to_yojson (x : poll_for_third_party_jobs_output) =
-  assoc_to_yojson [ ("jobs", option_to_yojson third_party_job_list_to_yojson x.jobs) ]
 
 let max_batch_size_to_yojson = int_to_yojson
 
@@ -1507,34 +855,6 @@ let poll_for_third_party_jobs_input_to_yojson (x : poll_for_third_party_jobs_inp
       ("actionTypeId", Some (action_type_id_to_yojson x.action_type_id));
     ]
 
-let job_data_to_yojson (x : job_data) =
-  assoc_to_yojson
-    [
-      ("encryptionKey", option_to_yojson encryption_key_to_yojson x.encryption_key);
-      ("continuationToken", option_to_yojson continuation_token_to_yojson x.continuation_token);
-      ( "artifactCredentials",
-        option_to_yojson aws_session_credentials_to_yojson x.artifact_credentials );
-      ("outputArtifacts", option_to_yojson artifact_list_to_yojson x.output_artifacts);
-      ("inputArtifacts", option_to_yojson artifact_list_to_yojson x.input_artifacts);
-      ("pipelineContext", option_to_yojson pipeline_context_to_yojson x.pipeline_context);
-      ("actionConfiguration", option_to_yojson action_configuration_to_yojson x.action_configuration);
-      ("actionTypeId", option_to_yojson action_type_id_to_yojson x.action_type_id);
-    ]
-
-let job_to_yojson (x : job) =
-  assoc_to_yojson
-    [
-      ("accountId", option_to_yojson account_id_to_yojson x.account_id);
-      ("nonce", option_to_yojson nonce_to_yojson x.nonce);
-      ("data", option_to_yojson job_data_to_yojson x.data);
-      ("id", option_to_yojson job_id_to_yojson x.id);
-    ]
-
-let job_list_to_yojson tree = list_to_yojson job_to_yojson tree
-
-let poll_for_jobs_output_to_yojson (x : poll_for_jobs_output) =
-  assoc_to_yojson [ ("jobs", option_to_yojson job_list_to_yojson x.jobs) ]
-
 let poll_for_jobs_input_to_yojson (x : poll_for_jobs_input) =
   assoc_to_yojson
     [
@@ -1543,118 +863,10 @@ let poll_for_jobs_input_to_yojson (x : poll_for_jobs_input) =
       ("actionTypeId", Some (action_type_id_to_yojson x.action_type_id));
     ]
 
-let pipeline_version_not_found_exception_to_yojson (x : pipeline_version_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let pipeline_summary_to_yojson (x : pipeline_summary) =
-  assoc_to_yojson
-    [
-      ("updated", option_to_yojson timestamp_to_yojson x.updated);
-      ("created", option_to_yojson timestamp_to_yojson x.created);
-      ("executionMode", option_to_yojson execution_mode_to_yojson x.execution_mode);
-      ("pipelineType", option_to_yojson pipeline_type_to_yojson x.pipeline_type);
-      ("version", option_to_yojson pipeline_version_to_yojson x.version);
-      ("name", option_to_yojson pipeline_name_to_yojson x.name);
-    ]
-
-let pipeline_rollback_metadata_to_yojson (x : pipeline_rollback_metadata) =
-  assoc_to_yojson
-    [
-      ( "rollbackTargetPipelineExecutionId",
-        option_to_yojson pipeline_execution_id_to_yojson x.rollback_target_pipeline_execution_id );
-    ]
-
-let pipeline_name_in_use_exception_to_yojson (x : pipeline_name_in_use_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let pipeline_metadata_to_yojson (x : pipeline_metadata) =
-  assoc_to_yojson
-    [
-      ("pollingDisabledAt", option_to_yojson timestamp_to_yojson x.polling_disabled_at);
-      ("updated", option_to_yojson timestamp_to_yojson x.updated);
-      ("created", option_to_yojson timestamp_to_yojson x.created);
-      ("pipelineArn", option_to_yojson pipeline_arn_to_yojson x.pipeline_arn);
-    ]
-
-let pipeline_list_to_yojson tree = list_to_yojson pipeline_summary_to_yojson tree
-
-let pipeline_execution_status_to_yojson (x : pipeline_execution_status) =
-  match x with
-  | Failed -> `String "Failed"
-  | Superseded -> `String "Superseded"
-  | Succeeded -> `String "Succeeded"
-  | Stopping -> `String "Stopping"
-  | Stopped -> `String "Stopped"
-  | InProgress -> `String "InProgress"
-  | Cancelled -> `String "Cancelled"
-  | Unknown_value v -> `String v
-
-let pipeline_execution_status_summary_to_yojson = string_to_yojson
-
-let execution_trigger_to_yojson (x : execution_trigger) =
-  assoc_to_yojson
-    [
-      ("triggerDetail", option_to_yojson trigger_detail_to_yojson x.trigger_detail);
-      ("triggerType", option_to_yojson trigger_type_to_yojson x.trigger_type);
-    ]
-
-let pipeline_execution_summary_to_yojson (x : pipeline_execution_summary) =
-  assoc_to_yojson
-    [
-      ("rollbackMetadata", option_to_yojson pipeline_rollback_metadata_to_yojson x.rollback_metadata);
-      ("executionType", option_to_yojson execution_type_to_yojson x.execution_type);
-      ("executionMode", option_to_yojson execution_mode_to_yojson x.execution_mode);
-      ("stopTrigger", option_to_yojson stop_execution_trigger_to_yojson x.stop_trigger);
-      ("trigger", option_to_yojson execution_trigger_to_yojson x.trigger);
-      ("sourceRevisions", option_to_yojson source_revision_list_to_yojson x.source_revisions);
-      ("lastUpdateTime", option_to_yojson timestamp_to_yojson x.last_update_time);
-      ("startTime", option_to_yojson timestamp_to_yojson x.start_time);
-      ( "statusSummary",
-        option_to_yojson pipeline_execution_status_summary_to_yojson x.status_summary );
-      ("status", option_to_yojson pipeline_execution_status_to_yojson x.status);
-      ( "pipelineExecutionId",
-        option_to_yojson pipeline_execution_id_to_yojson x.pipeline_execution_id );
-    ]
-
-let pipeline_execution_summary_list_to_yojson tree =
-  list_to_yojson pipeline_execution_summary_to_yojson tree
-
 let pipeline_execution_filter_to_yojson (x : pipeline_execution_filter) =
   assoc_to_yojson
     [
       ("succeededInStage", option_to_yojson succeeded_in_stage_filter_to_yojson x.succeeded_in_stage);
-    ]
-
-let artifact_revision_to_yojson (x : artifact_revision) =
-  assoc_to_yojson
-    [
-      ("revisionUrl", option_to_yojson url_to_yojson x.revision_url);
-      ("created", option_to_yojson timestamp_to_yojson x.created);
-      ("revisionSummary", option_to_yojson revision_summary_to_yojson x.revision_summary);
-      ( "revisionChangeIdentifier",
-        option_to_yojson revision_change_identifier_to_yojson x.revision_change_identifier );
-      ("revisionId", option_to_yojson revision_to_yojson x.revision_id);
-      ("name", option_to_yojson artifact_name_to_yojson x.name);
-    ]
-
-let artifact_revision_list_to_yojson tree = list_to_yojson artifact_revision_to_yojson tree
-
-let pipeline_execution_to_yojson (x : pipeline_execution) =
-  assoc_to_yojson
-    [
-      ("rollbackMetadata", option_to_yojson pipeline_rollback_metadata_to_yojson x.rollback_metadata);
-      ("executionType", option_to_yojson execution_type_to_yojson x.execution_type);
-      ("executionMode", option_to_yojson execution_mode_to_yojson x.execution_mode);
-      ("trigger", option_to_yojson execution_trigger_to_yojson x.trigger);
-      ("variables", option_to_yojson resolved_pipeline_variable_list_to_yojson x.variables);
-      ("artifactRevisions", option_to_yojson artifact_revision_list_to_yojson x.artifact_revisions);
-      ( "statusSummary",
-        option_to_yojson pipeline_execution_status_summary_to_yojson x.status_summary );
-      ("status", option_to_yojson pipeline_execution_status_to_yojson x.status);
-      ( "pipelineExecutionId",
-        option_to_yojson pipeline_execution_id_to_yojson x.pipeline_execution_id );
-      ("pipelineVersion", option_to_yojson pipeline_version_to_yojson x.pipeline_version);
-      ("pipelineName", option_to_yojson pipeline_name_to_yojson x.pipeline_name);
     ]
 
 let condition_type_to_yojson (x : condition_type) =
@@ -1672,35 +884,15 @@ let override_stage_condition_input_to_yojson (x : override_stage_condition_input
       ("pipelineName", Some (pipeline_name_to_yojson x.pipeline_name));
     ]
 
-let condition_not_overridable_exception_to_yojson (x : condition_not_overridable_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
 let next_token_to_yojson = string_to_yojson
 let max_results_to_yojson = int_to_yojson
 let max_pipelines_to_yojson = int_to_yojson
-
-let list_webhooks_output_to_yojson (x : list_webhooks_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("webhooks", option_to_yojson webhook_list_to_yojson x.webhooks);
-    ]
 
 let list_webhooks_input_to_yojson (x : list_webhooks_input) =
   assoc_to_yojson
     [
       ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-    ]
-
-let invalid_next_token_exception_to_yojson (x : invalid_next_token_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let list_tags_for_resource_output_to_yojson (x : list_tags_for_resource_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
     ]
 
 let list_tags_for_resource_input_to_yojson (x : list_tags_for_resource_input) =
@@ -1711,22 +903,11 @@ let list_tags_for_resource_input_to_yojson (x : list_tags_for_resource_input) =
       ("resourceArn", Some (resource_arn_to_yojson x.resource_arn));
     ]
 
-let list_rule_types_output_to_yojson (x : list_rule_types_output) =
-  assoc_to_yojson [ ("ruleTypes", Some (rule_type_list_to_yojson x.rule_types)) ]
-
 let list_rule_types_input_to_yojson (x : list_rule_types_input) =
   assoc_to_yojson
     [
       ("regionFilter", option_to_yojson aws_region_name_to_yojson x.region_filter);
       ("ruleOwnerFilter", option_to_yojson rule_owner_to_yojson x.rule_owner_filter);
-    ]
-
-let list_rule_executions_output_to_yojson (x : list_rule_executions_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ( "ruleExecutionDetails",
-        option_to_yojson rule_execution_detail_list_to_yojson x.rule_execution_details );
     ]
 
 let list_rule_executions_input_to_yojson (x : list_rule_executions_input) =
@@ -1738,26 +919,11 @@ let list_rule_executions_input_to_yojson (x : list_rule_executions_input) =
       ("pipelineName", Some (pipeline_name_to_yojson x.pipeline_name));
     ]
 
-let list_pipelines_output_to_yojson (x : list_pipelines_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("pipelines", option_to_yojson pipeline_list_to_yojson x.pipelines);
-    ]
-
 let list_pipelines_input_to_yojson (x : list_pipelines_input) =
   assoc_to_yojson
     [
       ("maxResults", option_to_yojson max_pipelines_to_yojson x.max_results);
       ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-    ]
-
-let list_pipeline_executions_output_to_yojson (x : list_pipeline_executions_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ( "pipelineExecutionSummaries",
-        option_to_yojson pipeline_execution_summary_list_to_yojson x.pipeline_execution_summaries );
     ]
 
 let list_pipeline_executions_input_to_yojson (x : list_pipeline_executions_input) =
@@ -1767,47 +933,6 @@ let list_pipeline_executions_input_to_yojson (x : list_pipeline_executions_input
       ("filter", option_to_yojson pipeline_execution_filter_to_yojson x.filter);
       ("maxResults", option_to_yojson max_results_to_yojson x.max_results);
       ("pipelineName", Some (pipeline_name_to_yojson x.pipeline_name));
-    ]
-
-let deploy_target_event_context_to_yojson (x : deploy_target_event_context) =
-  assoc_to_yojson
-    [
-      ("message", option_to_yojson string__to_yojson x.message);
-      ("ssmCommandId", option_to_yojson string__to_yojson x.ssm_command_id);
-    ]
-
-let deploy_target_event_to_yojson (x : deploy_target_event) =
-  assoc_to_yojson
-    [
-      ("context", option_to_yojson deploy_target_event_context_to_yojson x.context);
-      ("endTime", option_to_yojson timestamp_to_yojson x.end_time);
-      ("startTime", option_to_yojson timestamp_to_yojson x.start_time);
-      ("status", option_to_yojson string__to_yojson x.status);
-      ("name", option_to_yojson string__to_yojson x.name);
-    ]
-
-let deploy_target_event_list_to_yojson tree = list_to_yojson deploy_target_event_to_yojson tree
-
-let deploy_action_execution_target_to_yojson (x : deploy_action_execution_target) =
-  assoc_to_yojson
-    [
-      ("events", option_to_yojson deploy_target_event_list_to_yojson x.events);
-      ("endTime", option_to_yojson timestamp_to_yojson x.end_time);
-      ("startTime", option_to_yojson timestamp_to_yojson x.start_time);
-      ("status", option_to_yojson string__to_yojson x.status);
-      ("targetType", option_to_yojson string__to_yojson x.target_type);
-      ("targetId", option_to_yojson string__to_yojson x.target_id);
-    ]
-
-let deploy_action_execution_target_list_to_yojson tree =
-  list_to_yojson deploy_action_execution_target_to_yojson tree
-
-let list_deploy_action_execution_targets_output_to_yojson
-    (x : list_deploy_action_execution_targets_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("targets", option_to_yojson deploy_action_execution_target_list_to_yojson x.targets);
     ]
 
 let list_deploy_action_execution_targets_input_to_yojson
@@ -1820,9 +945,6 @@ let list_deploy_action_execution_targets_input_to_yojson
       ("actionExecutionId", Some (action_execution_id_to_yojson x.action_execution_id));
       ("pipelineName", option_to_yojson pipeline_name_to_yojson x.pipeline_name);
     ]
-
-let action_execution_not_found_exception_to_yojson (x : action_execution_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
 
 let action_type_settings_to_yojson (x : action_type_settings) =
   assoc_to_yojson
@@ -1855,94 +977,12 @@ let action_configuration_property_to_yojson (x : action_configuration_property) 
 let action_configuration_property_list_to_yojson tree =
   list_to_yojson action_configuration_property_to_yojson tree
 
-let action_type_to_yojson (x : action_type) =
-  assoc_to_yojson
-    [
-      ("outputArtifactDetails", Some (artifact_details_to_yojson x.output_artifact_details));
-      ("inputArtifactDetails", Some (artifact_details_to_yojson x.input_artifact_details));
-      ( "actionConfigurationProperties",
-        option_to_yojson action_configuration_property_list_to_yojson
-          x.action_configuration_properties );
-      ("settings", option_to_yojson action_type_settings_to_yojson x.settings);
-      ("id", Some (action_type_id_to_yojson x.id));
-    ]
-
-let action_type_list_to_yojson tree = list_to_yojson action_type_to_yojson tree
-
-let list_action_types_output_to_yojson (x : list_action_types_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("actionTypes", Some (action_type_list_to_yojson x.action_types));
-    ]
-
 let list_action_types_input_to_yojson (x : list_action_types_input) =
   assoc_to_yojson
     [
       ("regionFilter", option_to_yojson aws_region_name_to_yojson x.region_filter);
       ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
       ("actionOwnerFilter", option_to_yojson action_owner_to_yojson x.action_owner_filter);
-    ]
-
-let action_execution_input_to_yojson (x : action_execution_input) =
-  assoc_to_yojson
-    [
-      ("namespace", option_to_yojson action_namespace_to_yojson x.namespace);
-      ("inputArtifacts", option_to_yojson artifact_detail_list_to_yojson x.input_artifacts);
-      ("region", option_to_yojson aws_region_name_to_yojson x.region);
-      ("roleArn", option_to_yojson role_arn_to_yojson x.role_arn);
-      ( "resolvedConfiguration",
-        option_to_yojson resolved_action_configuration_map_to_yojson x.resolved_configuration );
-      ("configuration", option_to_yojson action_configuration_map_to_yojson x.configuration);
-      ("actionTypeId", option_to_yojson action_type_id_to_yojson x.action_type_id);
-    ]
-
-let action_execution_result_to_yojson (x : action_execution_result) =
-  assoc_to_yojson
-    [
-      ("logStreamARN", option_to_yojson log_stream_ar_n_to_yojson x.log_stream_ar_n);
-      ("errorDetails", option_to_yojson error_details_to_yojson x.error_details);
-      ("externalExecutionUrl", option_to_yojson url_to_yojson x.external_execution_url);
-      ( "externalExecutionSummary",
-        option_to_yojson external_execution_summary_to_yojson x.external_execution_summary );
-      ( "externalExecutionId",
-        option_to_yojson external_execution_id_to_yojson x.external_execution_id );
-    ]
-
-let action_execution_output_to_yojson (x : action_execution_output) =
-  assoc_to_yojson
-    [
-      ("outputVariables", option_to_yojson output_variables_map_to_yojson x.output_variables);
-      ("executionResult", option_to_yojson action_execution_result_to_yojson x.execution_result);
-      ("outputArtifacts", option_to_yojson artifact_detail_list_to_yojson x.output_artifacts);
-    ]
-
-let action_execution_detail_to_yojson (x : action_execution_detail) =
-  assoc_to_yojson
-    [
-      ("output", option_to_yojson action_execution_output_to_yojson x.output);
-      ("input", option_to_yojson action_execution_input_to_yojson x.input);
-      ("status", option_to_yojson action_execution_status_to_yojson x.status);
-      ("updatedBy", option_to_yojson last_updated_by_to_yojson x.updated_by);
-      ("lastUpdateTime", option_to_yojson timestamp_to_yojson x.last_update_time);
-      ("startTime", option_to_yojson timestamp_to_yojson x.start_time);
-      ("actionName", option_to_yojson action_name_to_yojson x.action_name);
-      ("stageName", option_to_yojson stage_name_to_yojson x.stage_name);
-      ("pipelineVersion", option_to_yojson pipeline_version_to_yojson x.pipeline_version);
-      ("actionExecutionId", option_to_yojson action_execution_id_to_yojson x.action_execution_id);
-      ( "pipelineExecutionId",
-        option_to_yojson pipeline_execution_id_to_yojson x.pipeline_execution_id );
-    ]
-
-let action_execution_detail_list_to_yojson tree =
-  list_to_yojson action_execution_detail_to_yojson tree
-
-let list_action_executions_output_to_yojson (x : list_action_executions_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ( "actionExecutionDetails",
-        option_to_yojson action_execution_detail_list_to_yojson x.action_execution_details );
     ]
 
 let action_execution_filter_to_yojson (x : action_execution_filter) =
@@ -1964,35 +1004,6 @@ let list_action_executions_input_to_yojson (x : list_action_executions_input) =
       ("pipelineName", Some (pipeline_name_to_yojson x.pipeline_name));
     ]
 
-let job_status_to_yojson (x : job_status) =
-  match x with
-  | Failed -> `String "Failed"
-  | Succeeded -> `String "Succeeded"
-  | TimedOut -> `String "TimedOut"
-  | InProgress -> `String "InProgress"
-  | Dispatched -> `String "Dispatched"
-  | Queued -> `String "Queued"
-  | Created -> `String "Created"
-  | Unknown_value v -> `String v
-
-let job_details_to_yojson (x : job_details) =
-  assoc_to_yojson
-    [
-      ("accountId", option_to_yojson account_id_to_yojson x.account_id);
-      ("data", option_to_yojson job_data_to_yojson x.data);
-      ("id", option_to_yojson job_id_to_yojson x.id);
-    ]
-
-let invalid_nonce_exception_to_yojson (x : invalid_nonce_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_job_exception_to_yojson (x : invalid_job_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let get_third_party_job_details_output_to_yojson (x : get_third_party_job_details_output) =
-  assoc_to_yojson
-    [ ("jobDetails", option_to_yojson third_party_job_details_to_yojson x.job_details) ]
-
 let get_third_party_job_details_input_to_yojson (x : get_third_party_job_details_input) =
   assoc_to_yojson
     [
@@ -2000,25 +1011,8 @@ let get_third_party_job_details_input_to_yojson (x : get_third_party_job_details
       ("jobId", Some (third_party_job_id_to_yojson x.job_id));
     ]
 
-let get_pipeline_state_output_to_yojson (x : get_pipeline_state_output) =
-  assoc_to_yojson
-    [
-      ("updated", option_to_yojson timestamp_to_yojson x.updated);
-      ("created", option_to_yojson timestamp_to_yojson x.created);
-      ("stageStates", option_to_yojson stage_state_list_to_yojson x.stage_states);
-      ("pipelineVersion", option_to_yojson pipeline_version_to_yojson x.pipeline_version);
-      ("pipelineName", option_to_yojson pipeline_name_to_yojson x.pipeline_name);
-    ]
-
 let get_pipeline_state_input_to_yojson (x : get_pipeline_state_input) =
   assoc_to_yojson [ ("name", Some (pipeline_name_to_yojson x.name)) ]
-
-let get_pipeline_output_to_yojson (x : get_pipeline_output) =
-  assoc_to_yojson
-    [
-      ("metadata", option_to_yojson pipeline_metadata_to_yojson x.metadata);
-      ("pipeline", option_to_yojson pipeline_declaration_to_yojson x.pipeline);
-    ]
 
 let get_pipeline_input_to_yojson (x : get_pipeline_input) =
   assoc_to_yojson
@@ -2027,10 +1021,6 @@ let get_pipeline_input_to_yojson (x : get_pipeline_input) =
       ("name", Some (pipeline_name_to_yojson x.name));
     ]
 
-let get_pipeline_execution_output_to_yojson (x : get_pipeline_execution_output) =
-  assoc_to_yojson
-    [ ("pipelineExecution", option_to_yojson pipeline_execution_to_yojson x.pipeline_execution) ]
-
 let get_pipeline_execution_input_to_yojson (x : get_pipeline_execution_input) =
   assoc_to_yojson
     [
@@ -2038,15 +1028,8 @@ let get_pipeline_execution_input_to_yojson (x : get_pipeline_execution_input) =
       ("pipelineName", Some (pipeline_name_to_yojson x.pipeline_name));
     ]
 
-let get_job_details_output_to_yojson (x : get_job_details_output) =
-  assoc_to_yojson [ ("jobDetails", option_to_yojson job_details_to_yojson x.job_details) ]
-
 let get_job_details_input_to_yojson (x : get_job_details_input) =
   assoc_to_yojson [ ("jobId", Some (job_id_to_yojson x.job_id)) ]
-
-let get_action_type_output_to_yojson (x : get_action_type_output) =
-  assoc_to_yojson
-    [ ("actionType", option_to_yojson action_type_declaration_to_yojson x.action_type) ]
 
 let get_action_type_input_to_yojson (x : get_action_type_input) =
   assoc_to_yojson
@@ -2074,13 +1057,9 @@ let disable_stage_transition_input_to_yojson (x : disable_stage_transition_input
       ("pipelineName", Some (pipeline_name_to_yojson x.pipeline_name));
     ]
 
-let deregister_webhook_with_third_party_output_to_yojson = unit_to_yojson
-
 let deregister_webhook_with_third_party_input_to_yojson
     (x : deregister_webhook_with_third_party_input) =
   assoc_to_yojson [ ("webhookName", option_to_yojson webhook_name_to_yojson x.webhook_name) ]
-
-let delete_webhook_output_to_yojson = unit_to_yojson
 
 let delete_webhook_input_to_yojson (x : delete_webhook_input) =
   assoc_to_yojson [ ("name", Some (webhook_name_to_yojson x.name)) ]
@@ -2096,25 +1075,11 @@ let delete_custom_action_type_input_to_yojson (x : delete_custom_action_type_inp
       ("category", Some (action_category_to_yojson x.category));
     ]
 
-let create_pipeline_output_to_yojson (x : create_pipeline_output) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("pipeline", option_to_yojson pipeline_declaration_to_yojson x.pipeline);
-    ]
-
 let create_pipeline_input_to_yojson (x : create_pipeline_input) =
   assoc_to_yojson
     [
       ("tags", option_to_yojson tag_list_to_yojson x.tags);
       ("pipeline", Some (pipeline_declaration_to_yojson x.pipeline));
-    ]
-
-let create_custom_action_type_output_to_yojson (x : create_custom_action_type_output) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("actionType", Some (action_type_to_yojson x.action_type));
     ]
 
 let create_custom_action_type_input_to_yojson (x : create_custom_action_type_input) =
@@ -2131,9 +1096,6 @@ let create_custom_action_type_input_to_yojson (x : create_custom_action_type_inp
       ("category", Some (action_category_to_yojson x.category));
     ]
 
-let acknowledge_third_party_job_output_to_yojson (x : acknowledge_third_party_job_output) =
-  assoc_to_yojson [ ("status", option_to_yojson job_status_to_yojson x.status) ]
-
 let acknowledge_third_party_job_input_to_yojson (x : acknowledge_third_party_job_input) =
   assoc_to_yojson
     [
@@ -2141,9 +1103,6 @@ let acknowledge_third_party_job_input_to_yojson (x : acknowledge_third_party_job
       ("nonce", Some (nonce_to_yojson x.nonce));
       ("jobId", Some (third_party_job_id_to_yojson x.job_id));
     ]
-
-let acknowledge_job_output_to_yojson (x : acknowledge_job_output) =
-  assoc_to_yojson [ ("status", option_to_yojson job_status_to_yojson x.status) ]
 
 let acknowledge_job_input_to_yojson (x : acknowledge_job_input) =
   assoc_to_yojson

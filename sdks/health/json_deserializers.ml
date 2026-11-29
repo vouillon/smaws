@@ -5,21 +5,13 @@ let timestamp_of_yojson = timestamp_epoch_seconds_of_yojson
 let tag_value_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
 let tag_set_of_yojson tree path = map_of_yojson tag_key_of_yojson tag_value_of_yojson tree path
-let tag_filter_of_yojson tree path = list_of_yojson tag_set_of_yojson tree path
 let string__of_yojson = string_of_yojson
 let service_of_yojson = string_of_yojson
-let service_list_of_yojson tree path = list_of_yojson service_of_yojson tree path
 let region_of_yojson = string_of_yojson
-let region_list_of_yojson tree path = list_of_yojson region_of_yojson tree path
 let next_token_of_yojson = string_of_yojson
 let metadata_value_of_yojson = string_of_yojson
 let metadata_key_of_yojson = string_of_yojson
-let max_results_lower_range_of_yojson = int_of_yojson
-let max_results_of_yojson = int_of_yojson
-let locale_of_yojson = string_of_yojson
 let health_service_access_status_for_organization_of_yojson = string_of_yojson
-let event_type2_of_yojson = string_of_yojson
-let event_type_list2_of_yojson tree path = list_of_yojson event_type2_of_yojson tree path
 let event_type_code_of_yojson = string_of_yojson
 
 let event_type_category_of_yojson (tree : t) path =
@@ -33,9 +25,6 @@ let event_type_category_of_yojson (tree : t) path =
      : event_type_category)
     : event_type_category)
 
-let event_type_category_list2_of_yojson tree path =
-  list_of_yojson event_type_category_of_yojson tree path
-
 let event_status_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "upcoming" -> UPCOMING
@@ -45,9 +34,6 @@ let event_status_code_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "eventStatusCode")
      : event_status_code)
     : event_status_code)
-
-let event_status_code_list_of_yojson tree path =
-  list_of_yojson event_status_code_of_yojson tree path
 
 let event_scope_code_of_yojson (tree : t) path =
   ((match tree with
@@ -63,18 +49,7 @@ let event_metadata_of_yojson tree path =
   map_of_yojson metadata_key_of_yojson metadata_value_of_yojson tree path
 
 let event_arn_of_yojson = string_of_yojson
-let event_arn_list_of_yojson tree path = list_of_yojson event_arn_of_yojson tree path
-
-let event_aggregate_field_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "eventTypeCategory" -> EventTypeCategory
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "eventAggregateField")
-     : event_aggregate_field)
-    : event_aggregate_field)
-
 let entity_value_of_yojson = string_of_yojson
-let entity_value_list_of_yojson tree path = list_of_yojson entity_value_of_yojson tree path
 let entity_url_of_yojson = string_of_yojson
 let count_of_yojson = int_of_yojson
 
@@ -93,9 +68,6 @@ let entity_status_code_of_yojson (tree : t) path =
 let entity_statuses_of_yojson tree path =
   map_of_yojson entity_status_code_of_yojson count_of_yojson tree path
 
-let entity_status_code_list_of_yojson tree path =
-  list_of_yojson entity_status_code_of_yojson tree path
-
 let entity_metadata_value_of_yojson = string_of_yojson
 let entity_metadata_key_of_yojson = string_of_yojson
 
@@ -103,21 +75,8 @@ let entity_metadata_of_yojson tree path =
   map_of_yojson entity_metadata_key_of_yojson entity_metadata_value_of_yojson tree path
 
 let entity_arn_of_yojson = string_of_yojson
-let entity_arn_list_of_yojson tree path = list_of_yojson entity_arn_of_yojson tree path
-
-let date_time_range_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     to_ = option_of_yojson (value_for_key timestamp_of_yojson "to") _list path;
-     from_ = option_of_yojson (value_for_key timestamp_of_yojson "from") _list path;
-   }
-    : date_time_range)
-
-let date_time_range_list_of_yojson tree path = list_of_yojson date_time_range_of_yojson tree path
 let account_id_of_yojson = string_of_yojson
-let aws_account_ids_list_of_yojson tree path = list_of_yojson account_id_of_yojson tree path
 let availability_zone_of_yojson = string_of_yojson
-let availability_zones_of_yojson tree path = list_of_yojson availability_zone_of_yojson tree path
 let aggregate_value_of_yojson = string_of_yojson
 let affected_accounts_list_of_yojson tree path = list_of_yojson account_id_of_yojson tree path
 
@@ -174,42 +133,6 @@ let organization_event_of_yojson tree path =
 
 let organization_event_list_of_yojson tree path =
   list_of_yojson organization_event_of_yojson tree path
-
-let event_actionability_list_of_yojson tree path =
-  list_of_yojson event_actionability_of_yojson tree path
-
-let organization_event_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     personas = option_of_yojson (value_for_key event_persona_list_of_yojson "personas") _list path;
-     event_status_codes =
-       option_of_yojson
-         (value_for_key event_status_code_list_of_yojson "eventStatusCodes")
-         _list path;
-     event_type_categories =
-       option_of_yojson
-         (value_for_key event_type_category_list2_of_yojson "eventTypeCategories")
-         _list path;
-     entity_values =
-       option_of_yojson (value_for_key entity_value_list_of_yojson "entityValues") _list path;
-     entity_arns =
-       option_of_yojson (value_for_key entity_arn_list_of_yojson "entityArns") _list path;
-     last_updated_time =
-       option_of_yojson (value_for_key date_time_range_of_yojson "lastUpdatedTime") _list path;
-     end_time = option_of_yojson (value_for_key date_time_range_of_yojson "endTime") _list path;
-     start_time = option_of_yojson (value_for_key date_time_range_of_yojson "startTime") _list path;
-     regions = option_of_yojson (value_for_key region_list_of_yojson "regions") _list path;
-     services = option_of_yojson (value_for_key service_list_of_yojson "services") _list path;
-     aws_account_ids =
-       option_of_yojson (value_for_key aws_account_ids_list_of_yojson "awsAccountIds") _list path;
-     event_type_codes =
-       option_of_yojson (value_for_key event_type_list2_of_yojson "eventTypeCodes") _list path;
-     actionabilities =
-       option_of_yojson
-         (value_for_key event_actionability_list_of_yojson "actionabilities")
-         _list path;
-   }
-    : organization_event_filter)
 
 let organization_event_details_error_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -271,23 +194,6 @@ let organization_event_details_of_yojson tree path =
    }
     : organization_event_details)
 
-let event_account_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     aws_account_id =
-       option_of_yojson (value_for_key account_id_of_yojson "awsAccountId") _list path;
-     event_arn = value_for_key_or ~default:"" event_arn_of_yojson "eventArn" _list path;
-   }
-    : event_account_filter)
-
-let organization_event_detail_filters_list_of_yojson tree path =
-  list_of_yojson event_account_filter_of_yojson tree path
-
-let organization_event_arns_list_of_yojson tree path = list_of_yojson event_arn_of_yojson tree path
-
-let organization_entity_filters_list_of_yojson tree path =
-  list_of_yojson event_account_filter_of_yojson tree path
-
 let account_entity_aggregate_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -316,20 +222,6 @@ let organization_entity_aggregate_of_yojson tree path =
 let organization_entity_aggregates_list_of_yojson tree path =
   list_of_yojson organization_entity_aggregate_of_yojson tree path
 
-let entity_account_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status_codes =
-       option_of_yojson (value_for_key entity_status_code_list_of_yojson "statusCodes") _list path;
-     aws_account_id =
-       option_of_yojson (value_for_key account_id_of_yojson "awsAccountId") _list path;
-     event_arn = value_for_key_or ~default:"" event_arn_of_yojson "eventArn" _list path;
-   }
-    : entity_account_filter)
-
-let organization_entity_account_filters_list_of_yojson tree path =
-  list_of_yojson entity_account_filter_of_yojson tree path
-
 let organization_affected_entities_error_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -340,9 +232,6 @@ let organization_affected_entities_error_item_of_yojson tree path =
        option_of_yojson (value_for_key account_id_of_yojson "awsAccountId") _list path;
    }
     : organization_affected_entities_error_item)
-
-let organization_account_ids_list_of_yojson tree path =
-  list_of_yojson account_id_of_yojson tree path
 
 let invalid_pagination_token_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -388,71 +277,7 @@ let event_type_of_yojson tree path =
     : event_type)
 
 let event_type_list_of_yojson tree path = list_of_yojson event_type_of_yojson tree path
-let event_type_code_list_of_yojson tree path = list_of_yojson event_type_code_of_yojson tree path
-
-let event_type_category_list_of_yojson tree path =
-  list_of_yojson event_type_category_of_yojson tree path
-
-let event_type_actionability_list_of_yojson tree path =
-  list_of_yojson event_type_actionability_of_yojson tree path
-
-let event_type_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     personas =
-       option_of_yojson (value_for_key event_type_persona_list_of_yojson "personas") _list path;
-     actionabilities =
-       option_of_yojson
-         (value_for_key event_type_actionability_list_of_yojson "actionabilities")
-         _list path;
-     event_type_categories =
-       option_of_yojson
-         (value_for_key event_type_category_list_of_yojson "eventTypeCategories")
-         _list path;
-     services = option_of_yojson (value_for_key service_list_of_yojson "services") _list path;
-     event_type_codes =
-       option_of_yojson (value_for_key event_type_code_list_of_yojson "eventTypeCodes") _list path;
-   }
-    : event_type_filter)
-
 let event_list_of_yojson tree path = list_of_yojson event_of_yojson tree path
-
-let event_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     personas = option_of_yojson (value_for_key event_persona_list_of_yojson "personas") _list path;
-     event_status_codes =
-       option_of_yojson
-         (value_for_key event_status_code_list_of_yojson "eventStatusCodes")
-         _list path;
-     tags = option_of_yojson (value_for_key tag_filter_of_yojson "tags") _list path;
-     event_type_categories =
-       option_of_yojson
-         (value_for_key event_type_category_list2_of_yojson "eventTypeCategories")
-         _list path;
-     entity_values =
-       option_of_yojson (value_for_key entity_value_list_of_yojson "entityValues") _list path;
-     entity_arns =
-       option_of_yojson (value_for_key entity_arn_list_of_yojson "entityArns") _list path;
-     last_updated_times =
-       option_of_yojson (value_for_key date_time_range_list_of_yojson "lastUpdatedTimes") _list path;
-     end_times =
-       option_of_yojson (value_for_key date_time_range_list_of_yojson "endTimes") _list path;
-     start_times =
-       option_of_yojson (value_for_key date_time_range_list_of_yojson "startTimes") _list path;
-     availability_zones =
-       option_of_yojson (value_for_key availability_zones_of_yojson "availabilityZones") _list path;
-     regions = option_of_yojson (value_for_key region_list_of_yojson "regions") _list path;
-     services = option_of_yojson (value_for_key service_list_of_yojson "services") _list path;
-     event_type_codes =
-       option_of_yojson (value_for_key event_type_list2_of_yojson "eventTypeCodes") _list path;
-     event_arns = option_of_yojson (value_for_key event_arn_list_of_yojson "eventArns") _list path;
-     actionabilities =
-       option_of_yojson
-         (value_for_key event_actionability_list_of_yojson "actionabilities")
-         _list path;
-   }
-    : event_filter)
 
 let event_details_error_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -473,8 +298,6 @@ let event_details_of_yojson tree path =
      event = option_of_yojson (value_for_key event_of_yojson "event") _list path;
    }
     : event_details)
-
-let event_arns_list_of_yojson tree path = list_of_yojson event_arn_of_yojson tree path
 
 let event_aggregate_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -507,22 +330,6 @@ let affected_entity_of_yojson tree path =
     : affected_entity)
 
 let entity_list_of_yojson tree path = list_of_yojson affected_entity_of_yojson tree path
-
-let entity_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status_codes =
-       option_of_yojson (value_for_key entity_status_code_list_of_yojson "statusCodes") _list path;
-     tags = option_of_yojson (value_for_key tag_filter_of_yojson "tags") _list path;
-     last_updated_times =
-       option_of_yojson (value_for_key date_time_range_list_of_yojson "lastUpdatedTimes") _list path;
-     entity_values =
-       option_of_yojson (value_for_key entity_value_list_of_yojson "entityValues") _list path;
-     entity_arns =
-       option_of_yojson (value_for_key entity_arn_list_of_yojson "entityArns") _list path;
-     event_arns = value_for_key_or ~default:[] event_arn_list_of_yojson "eventArns" _list path;
-   }
-    : entity_filter)
 
 let entity_aggregate_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -559,17 +366,6 @@ let describe_events_response_of_yojson tree path =
    }
     : describe_events_response)
 
-let describe_events_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     locale = option_of_yojson (value_for_key locale_of_yojson "locale") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_results_lower_range_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     filter = option_of_yojson (value_for_key event_filter_of_yojson "filter") _list path;
-   }
-    : describe_events_request)
-
 let describe_events_for_organization_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -577,18 +373,6 @@ let describe_events_for_organization_response_of_yojson tree path =
      events = option_of_yojson (value_for_key organization_event_list_of_yojson "events") _list path;
    }
     : describe_events_for_organization_response)
-
-let describe_events_for_organization_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     locale = option_of_yojson (value_for_key locale_of_yojson "locale") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_results_lower_range_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     filter =
-       option_of_yojson (value_for_key organization_event_filter_of_yojson "filter") _list path;
-   }
-    : describe_events_for_organization_request)
 
 let describe_event_types_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -598,16 +382,6 @@ let describe_event_types_response_of_yojson tree path =
        option_of_yojson (value_for_key event_type_list_of_yojson "eventTypes") _list path;
    }
     : describe_event_types_response)
-
-let describe_event_types_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     locale = option_of_yojson (value_for_key locale_of_yojson "locale") _list path;
-     filter = option_of_yojson (value_for_key event_type_filter_of_yojson "filter") _list path;
-   }
-    : describe_event_types_request)
 
 let describe_event_details_successful_set_of_yojson tree path =
   list_of_yojson event_details_of_yojson tree path
@@ -628,14 +402,6 @@ let describe_event_details_response_of_yojson tree path =
          _list path;
    }
     : describe_event_details_response)
-
-let describe_event_details_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     locale = option_of_yojson (value_for_key locale_of_yojson "locale") _list path;
-     event_arns = value_for_key_or ~default:[] event_arn_list_of_yojson "eventArns" _list path;
-   }
-    : describe_event_details_request)
 
 let describe_event_details_for_organization_successful_set_of_yojson tree path =
   list_of_yojson organization_event_details_of_yojson tree path
@@ -658,16 +424,6 @@ let describe_event_details_for_organization_response_of_yojson tree path =
    }
     : describe_event_details_for_organization_response)
 
-let describe_event_details_for_organization_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     locale = option_of_yojson (value_for_key locale_of_yojson "locale") _list path;
-     organization_event_detail_filters =
-       value_for_key_or ~default:[] organization_event_detail_filters_list_of_yojson
-         "organizationEventDetailFilters" _list path;
-   }
-    : describe_event_details_for_organization_request)
-
 let describe_event_aggregates_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -676,19 +432,6 @@ let describe_event_aggregates_response_of_yojson tree path =
        option_of_yojson (value_for_key event_aggregate_list_of_yojson "eventAggregates") _list path;
    }
     : describe_event_aggregates_response)
-
-let describe_event_aggregates_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     aggregate_field =
-       value_for_key_or
-         ~default:(Unknown_value "" : event_aggregate_field)
-         event_aggregate_field_of_yojson "aggregateField" _list path;
-     filter = option_of_yojson (value_for_key event_filter_of_yojson "filter") _list path;
-   }
-    : describe_event_aggregates_request)
 
 let describe_entity_aggregates_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -700,13 +443,6 @@ let describe_entity_aggregates_response_of_yojson tree path =
    }
     : describe_entity_aggregates_response)
 
-let describe_entity_aggregates_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_arns = option_of_yojson (value_for_key event_arns_list_of_yojson "eventArns") _list path;
-   }
-    : describe_entity_aggregates_request)
-
 let describe_entity_aggregates_for_organization_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -717,18 +453,6 @@ let describe_entity_aggregates_for_organization_response_of_yojson tree path =
    }
     : describe_entity_aggregates_for_organization_response)
 
-let describe_entity_aggregates_for_organization_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     aws_account_ids =
-       option_of_yojson
-         (value_for_key organization_account_ids_list_of_yojson "awsAccountIds")
-         _list path;
-     event_arns =
-       value_for_key_or ~default:[] organization_event_arns_list_of_yojson "eventArns" _list path;
-   }
-    : describe_entity_aggregates_for_organization_request)
-
 let describe_affected_entities_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -736,29 +460,6 @@ let describe_affected_entities_response_of_yojson tree path =
      entities = option_of_yojson (value_for_key entity_list_of_yojson "entities") _list path;
    }
     : describe_affected_entities_response)
-
-let describe_affected_entities_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key max_results_lower_range_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     locale = option_of_yojson (value_for_key locale_of_yojson "locale") _list path;
-     filter =
-       value_for_key_or
-         ~default:
-           ({
-              status_codes = None;
-              tags = None;
-              last_updated_times = None;
-              entity_values = None;
-              entity_arns = None;
-              event_arns = [];
-            }
-             : entity_filter)
-         entity_filter_of_yojson "filter" _list path;
-   }
-    : describe_affected_entities_request)
 
 let describe_affected_entities_for_organization_failed_set_of_yojson tree path =
   list_of_yojson organization_affected_entities_error_item_of_yojson tree path
@@ -775,25 +476,6 @@ let describe_affected_entities_for_organization_response_of_yojson tree path =
    }
     : describe_affected_entities_for_organization_response)
 
-let describe_affected_entities_for_organization_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     organization_entity_account_filters =
-       option_of_yojson
-         (value_for_key organization_entity_account_filters_list_of_yojson
-            "organizationEntityAccountFilters")
-         _list path;
-     max_results =
-       option_of_yojson (value_for_key max_results_lower_range_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     locale = option_of_yojson (value_for_key locale_of_yojson "locale") _list path;
-     organization_entity_filters =
-       option_of_yojson
-         (value_for_key organization_entity_filters_list_of_yojson "organizationEntityFilters")
-         _list path;
-   }
-    : describe_affected_entities_for_organization_request)
-
 let describe_affected_accounts_for_organization_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -806,12 +488,3 @@ let describe_affected_accounts_for_organization_response_of_yojson tree path =
          _list path;
    }
     : describe_affected_accounts_for_organization_response)
-
-let describe_affected_accounts_for_organization_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     event_arn = value_for_key_or ~default:"" event_arn_of_yojson "eventArn" _list path;
-   }
-    : describe_affected_accounts_for_organization_request)

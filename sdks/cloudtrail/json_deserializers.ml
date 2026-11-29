@@ -53,29 +53,6 @@ let update_trail_response_of_yojson tree path =
    }
     : update_trail_response)
 
-let update_trail_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     is_organization_trail =
-       option_of_yojson (value_for_key boolean__of_yojson "IsOrganizationTrail") _list path;
-     kms_key_id = option_of_yojson (value_for_key string__of_yojson "KmsKeyId") _list path;
-     cloud_watch_logs_role_arn =
-       option_of_yojson (value_for_key string__of_yojson "CloudWatchLogsRoleArn") _list path;
-     cloud_watch_logs_log_group_arn =
-       option_of_yojson (value_for_key string__of_yojson "CloudWatchLogsLogGroupArn") _list path;
-     enable_log_file_validation =
-       option_of_yojson (value_for_key boolean__of_yojson "EnableLogFileValidation") _list path;
-     is_multi_region_trail =
-       option_of_yojson (value_for_key boolean__of_yojson "IsMultiRegionTrail") _list path;
-     include_global_service_events =
-       option_of_yojson (value_for_key boolean__of_yojson "IncludeGlobalServiceEvents") _list path;
-     sns_topic_name = option_of_yojson (value_for_key string__of_yojson "SnsTopicName") _list path;
-     s3_key_prefix = option_of_yojson (value_for_key string__of_yojson "S3KeyPrefix") _list path;
-     s3_bucket_name = option_of_yojson (value_for_key string__of_yojson "S3BucketName") _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
-   }
-    : update_trail_request)
-
 let error_message_of_yojson = string_of_yojson
 
 let unsupported_operation_exception_of_yojson tree path =
@@ -357,32 +334,6 @@ let update_event_data_store_response_of_yojson tree path =
    }
     : update_event_data_store_response)
 
-let update_event_data_store_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     billing_mode = option_of_yojson (value_for_key billing_mode_of_yojson "BillingMode") _list path;
-     kms_key_id =
-       option_of_yojson (value_for_key event_data_store_kms_key_id_of_yojson "KmsKeyId") _list path;
-     termination_protection_enabled =
-       option_of_yojson
-         (value_for_key termination_protection_enabled_of_yojson "TerminationProtectionEnabled")
-         _list path;
-     retention_period =
-       option_of_yojson (value_for_key retention_period_of_yojson "RetentionPeriod") _list path;
-     organization_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "OrganizationEnabled") _list path;
-     multi_region_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "MultiRegionEnabled") _list path;
-     advanced_event_selectors =
-       option_of_yojson
-         (value_for_key advanced_event_selectors_of_yojson "AdvancedEventSelectors")
-         _list path;
-     name = option_of_yojson (value_for_key event_data_store_name_of_yojson "Name") _list path;
-     event_data_store =
-       value_for_key_or ~default:"" event_data_store_arn_of_yojson "EventDataStore" _list path;
-   }
-    : update_event_data_store_request)
-
 let invalid_insight_selectors_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -490,34 +441,6 @@ let update_dashboard_response_of_yojson tree path =
    }
     : update_dashboard_response)
 
-let request_widget_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     view_properties =
-       value_for_key_or ~default:[] view_properties_map_of_yojson "ViewProperties" _list path;
-     query_parameters =
-       option_of_yojson (value_for_key query_parameters_of_yojson "QueryParameters") _list path;
-     query_statement =
-       value_for_key_or ~default:"" query_statement_of_yojson "QueryStatement" _list path;
-   }
-    : request_widget)
-
-let request_widget_list_of_yojson tree path = list_of_yojson request_widget_of_yojson tree path
-
-let update_dashboard_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     termination_protection_enabled =
-       option_of_yojson
-         (value_for_key termination_protection_enabled_of_yojson "TerminationProtectionEnabled")
-         _list path;
-     refresh_schedule =
-       option_of_yojson (value_for_key refresh_schedule_of_yojson "RefreshSchedule") _list path;
-     widgets = option_of_yojson (value_for_key request_widget_list_of_yojson "Widgets") _list path;
-     dashboard_id = value_for_key_or ~default:"" dashboard_arn_of_yojson "DashboardId" _list path;
-   }
-    : update_dashboard_request)
-
 let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -572,16 +495,6 @@ let update_channel_response_of_yojson tree path =
    }
     : update_channel_response)
 
-let update_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     name = option_of_yojson (value_for_key channel_name_of_yojson "Name") _list path;
-     destinations =
-       option_of_yojson (value_for_key destinations_of_yojson "Destinations") _list path;
-     channel = value_for_key_or ~default:"" channel_arn_of_yojson "Channel" _list path;
-   }
-    : update_channel_request)
-
 let invalid_event_data_store_category_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -623,7 +536,6 @@ let trail_info_of_yojson tree path =
     : trail_info)
 
 let trails_of_yojson tree path = list_of_yojson trail_info_of_yojson tree path
-let trail_name_list_of_yojson tree path = list_of_yojson string__of_yojson tree path
 
 let trail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -697,11 +609,6 @@ let stop_logging_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let stop_logging_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" string__of_yojson "Name" _list path }
-    : stop_logging_request)
-
 let s3_import_source_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -774,11 +681,6 @@ let stop_import_response_of_yojson tree path =
    }
     : stop_import_response)
 
-let stop_import_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ import_id = value_for_key_or ~default:"" uui_d_of_yojson "ImportId" _list path }
-    : stop_import_request)
-
 let import_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -787,14 +689,6 @@ let import_not_found_exception_of_yojson tree path =
 let stop_event_data_store_ingestion_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let stop_event_data_store_ingestion_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store =
-       value_for_key_or ~default:"" event_data_store_arn_of_yojson "EventDataStore" _list path;
-   }
-    : stop_event_data_store_ingestion_request)
 
 let invalid_event_data_store_status_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -816,23 +710,6 @@ let start_query_response_of_yojson tree path =
 
 let delivery_s3_uri_of_yojson = string_of_yojson
 
-let start_query_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store_owner_account_id =
-       option_of_yojson
-         (value_for_key account_id_of_yojson "EventDataStoreOwnerAccountId")
-         _list path;
-     query_parameters =
-       option_of_yojson (value_for_key query_parameters_of_yojson "QueryParameters") _list path;
-     query_alias = option_of_yojson (value_for_key query_alias_of_yojson "QueryAlias") _list path;
-     delivery_s3_uri =
-       option_of_yojson (value_for_key delivery_s3_uri_of_yojson "DeliveryS3Uri") _list path;
-     query_statement =
-       option_of_yojson (value_for_key query_statement_of_yojson "QueryStatement") _list path;
-   }
-    : start_query_request)
-
 let max_concurrent_queries_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -841,11 +718,6 @@ let max_concurrent_queries_exception_of_yojson tree path =
 let start_logging_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let start_logging_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" string__of_yojson "Name" _list path }
-    : start_logging_request)
 
 let start_import_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -866,19 +738,6 @@ let start_import_response_of_yojson tree path =
    }
     : start_import_response)
 
-let start_import_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     import_id = option_of_yojson (value_for_key uui_d_of_yojson "ImportId") _list path;
-     end_event_time = option_of_yojson (value_for_key date_of_yojson "EndEventTime") _list path;
-     start_event_time = option_of_yojson (value_for_key date_of_yojson "StartEventTime") _list path;
-     import_source =
-       option_of_yojson (value_for_key import_source_of_yojson "ImportSource") _list path;
-     destinations =
-       option_of_yojson (value_for_key import_destinations_of_yojson "Destinations") _list path;
-   }
-    : start_import_request)
-
 let invalid_import_source_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -893,37 +752,12 @@ let start_event_data_store_ingestion_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let start_event_data_store_ingestion_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store =
-       value_for_key_or ~default:"" event_data_store_arn_of_yojson "EventDataStore" _list path;
-   }
-    : start_event_data_store_ingestion_request)
-
 let refresh_id_of_yojson = string_of_yojson
 
 let start_dashboard_refresh_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ refresh_id = option_of_yojson (value_for_key refresh_id_of_yojson "RefreshId") _list path }
     : start_dashboard_refresh_response)
-
-let query_parameter_value_of_yojson = string_of_yojson
-let query_parameter_key_of_yojson = string_of_yojson
-
-let query_parameter_values_of_yojson tree path =
-  map_of_yojson query_parameter_key_of_yojson query_parameter_value_of_yojson tree path
-
-let start_dashboard_refresh_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     query_parameter_values =
-       option_of_yojson
-         (value_for_key query_parameter_values_of_yojson "QueryParameterValues")
-         _list path;
-     dashboard_id = value_for_key_or ~default:"" dashboard_arn_of_yojson "DashboardId" _list path;
-   }
-    : start_dashboard_refresh_request)
 
 let source_event_category_of_yojson (tree : t) path =
   ((match tree with
@@ -969,7 +803,6 @@ let search_sample_queries_search_result_of_yojson tree path =
 let search_sample_queries_search_results_of_yojson tree path =
   list_of_yojson search_sample_queries_search_result_of_yojson tree path
 
-let search_sample_queries_search_phrase_of_yojson = string_of_yojson
 let pagination_token_of_yojson = string_of_yojson
 
 let search_sample_queries_response_of_yojson tree path =
@@ -982,22 +815,6 @@ let search_sample_queries_response_of_yojson tree path =
          _list path;
    }
     : search_sample_queries_response)
-
-let search_sample_queries_max_results_of_yojson = int_of_yojson
-
-let search_sample_queries_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key search_sample_queries_max_results_of_yojson "MaxResults")
-         _list path;
-     search_phrase =
-       value_for_key_or ~default:"" search_sample_queries_search_phrase_of_yojson "SearchPhrase"
-         _list path;
-   }
-    : search_sample_queries_request)
 
 let restore_event_data_store_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1031,14 +848,6 @@ let restore_event_data_store_response_of_yojson tree path =
          _list path;
    }
     : restore_event_data_store_response)
-
-let restore_event_data_store_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store =
-       value_for_key_or ~default:"" event_data_store_arn_of_yojson "EventDataStore" _list path;
-   }
-    : restore_event_data_store_request)
 
 let event_data_store_max_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1081,7 +890,6 @@ let resource_of_yojson tree path =
     : resource)
 
 let resource_list_of_yojson tree path = list_of_yojson resource_of_yojson tree path
-let resource_id_list_of_yojson tree path = list_of_yojson string__of_yojson tree path
 let resource_arn_of_yojson = string_of_yojson
 
 let resource_arn_not_valid_exception_of_yojson tree path =
@@ -1093,14 +901,6 @@ let remove_tags_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let remove_tags_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags_list = value_for_key_or ~default:[] tags_list_of_yojson "TagsList" _list path;
-     resource_id = value_for_key_or ~default:"" string__of_yojson "ResourceId" _list path;
-   }
-    : remove_tags_request)
-
 let invalid_tag_parameter_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -1109,14 +909,6 @@ let invalid_tag_parameter_exception_of_yojson tree path =
 let register_organization_delegated_admin_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let register_organization_delegated_admin_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     member_account_id =
-       value_for_key_or ~default:"" account_id_of_yojson "MemberAccountId" _list path;
-   }
-    : register_organization_delegated_admin_request)
 
 let not_organization_management_account_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1233,15 +1025,6 @@ let put_resource_policy_response_of_yojson tree path =
    }
     : put_resource_policy_response)
 
-let put_resource_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_policy =
-       value_for_key_or ~default:"" resource_policy_of_yojson "ResourcePolicy" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : put_resource_policy_request)
-
 let insight_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "ApiErrorRateInsight" -> ApiErrorRateInsight
@@ -1280,21 +1063,6 @@ let put_insight_selectors_response_of_yojson tree path =
      trail_ar_n = option_of_yojson (value_for_key string__of_yojson "TrailARN") _list path;
    }
     : put_insight_selectors_response)
-
-let put_insight_selectors_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     insights_destination =
-       option_of_yojson
-         (value_for_key event_data_store_arn_of_yojson "InsightsDestination")
-         _list path;
-     event_data_store =
-       option_of_yojson (value_for_key event_data_store_arn_of_yojson "EventDataStore") _list path;
-     insight_selectors =
-       value_for_key_or ~default:[] insight_selectors_of_yojson "InsightSelectors" _list path;
-     trail_name = option_of_yojson (value_for_key string__of_yojson "TrailName") _list path;
-   }
-    : put_insight_selectors_request)
 
 let data_resource_values_of_yojson tree path = list_of_yojson string__of_yojson tree path
 
@@ -1341,19 +1109,6 @@ let put_event_selectors_response_of_yojson tree path =
      trail_ar_n = option_of_yojson (value_for_key string__of_yojson "TrailARN") _list path;
    }
     : put_event_selectors_response)
-
-let put_event_selectors_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     advanced_event_selectors =
-       option_of_yojson
-         (value_for_key advanced_event_selectors_of_yojson "AdvancedEventSelectors")
-         _list path;
-     event_selectors =
-       option_of_yojson (value_for_key event_selectors_of_yojson "EventSelectors") _list path;
-     trail_name = value_for_key_or ~default:"" string__of_yojson "TrailName" _list path;
-   }
-    : put_event_selectors_request)
 
 let max_event_size_of_yojson (tree : t) path =
   ((match tree with
@@ -1423,25 +1178,6 @@ let put_event_configuration_response_of_yojson tree path =
    }
     : put_event_configuration_response)
 
-let put_event_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     aggregation_configurations =
-       option_of_yojson
-         (value_for_key aggregation_configurations_of_yojson "AggregationConfigurations")
-         _list path;
-     context_key_selectors =
-       option_of_yojson
-         (value_for_key context_key_selectors_of_yojson "ContextKeySelectors")
-         _list path;
-     max_event_size =
-       option_of_yojson (value_for_key max_event_size_of_yojson "MaxEventSize") _list path;
-     event_data_store =
-       option_of_yojson (value_for_key string__of_yojson "EventDataStore") _list path;
-     trail_name = option_of_yojson (value_for_key string__of_yojson "TrailName") _list path;
-   }
-    : put_event_configuration_request)
-
 let byte_buffer_of_yojson = blob_of_yojson
 
 let public_key_of_yojson tree path =
@@ -1477,9 +1213,6 @@ let maximum_number_of_trails_exceeded_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
     : maximum_number_of_trails_exceeded_exception)
 
-let max_results_of_yojson = int_of_yojson
-let max_query_results_of_yojson = int_of_yojson
-
 let event_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1505,61 +1238,6 @@ let lookup_events_response_of_yojson tree path =
      events = option_of_yojson (value_for_key events_list_of_yojson "Events") _list path;
    }
     : lookup_events_response)
-
-let lookup_attribute_key_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "AccessKeyId" -> ACCESS_KEY_ID
-    | `String "EventSource" -> EVENT_SOURCE
-    | `String "ResourceName" -> RESOURCE_NAME
-    | `String "ResourceType" -> RESOURCE_TYPE
-    | `String "Username" -> USERNAME
-    | `String "ReadOnly" -> READ_ONLY
-    | `String "EventName" -> EVENT_NAME
-    | `String "EventId" -> EVENT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "LookupAttributeKey")
-     : lookup_attribute_key)
-    : lookup_attribute_key)
-
-let lookup_attribute_value_of_yojson = string_of_yojson
-
-let lookup_attribute_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attribute_value =
-       value_for_key_or ~default:"" lookup_attribute_value_of_yojson "AttributeValue" _list path;
-     attribute_key =
-       value_for_key_or
-         ~default:(Unknown_value "" : lookup_attribute_key)
-         lookup_attribute_key_of_yojson "AttributeKey" _list path;
-   }
-    : lookup_attribute)
-
-let lookup_attributes_list_of_yojson tree path = list_of_yojson lookup_attribute_of_yojson tree path
-
-let event_category_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "insight" -> Insight
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "EventCategory")
-     : event_category)
-    : event_category)
-
-let lookup_events_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     event_category =
-       option_of_yojson (value_for_key event_category_of_yojson "EventCategory") _list path;
-     end_time = option_of_yojson (value_for_key date_of_yojson "EndTime") _list path;
-     start_time = option_of_yojson (value_for_key date_of_yojson "StartTime") _list path;
-     lookup_attributes =
-       option_of_yojson
-         (value_for_key lookup_attributes_list_of_yojson "LookupAttributes")
-         _list path;
-   }
-    : lookup_events_request)
 
 let invalid_time_range_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1594,11 +1272,6 @@ let list_trails_response_of_yojson tree path =
    }
     : list_trails_response)
 
-let list_trails_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path }
-    : list_trails_request)
-
 let list_tags_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1607,15 +1280,6 @@ let list_tags_response_of_yojson tree path =
        option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTagList") _list path;
    }
     : list_tags_response)
-
-let list_tags_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     resource_id_list =
-       value_for_key_or ~default:[] resource_id_list_of_yojson "ResourceIdList" _list path;
-   }
-    : list_tags_request)
 
 let invalid_token_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1629,24 +1293,6 @@ let list_queries_response_of_yojson tree path =
      queries = option_of_yojson (value_for_key queries_of_yojson "Queries") _list path;
    }
     : list_queries_response)
-
-let list_queries_max_results_count_of_yojson = int_of_yojson
-
-let list_queries_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     query_status = option_of_yojson (value_for_key query_status_of_yojson "QueryStatus") _list path;
-     end_time = option_of_yojson (value_for_key date_of_yojson "EndTime") _list path;
-     start_time = option_of_yojson (value_for_key date_of_yojson "StartTime") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key list_queries_max_results_count_of_yojson "MaxResults")
-         _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     event_data_store =
-       value_for_key_or ~default:"" event_data_store_arn_of_yojson "EventDataStore" _list path;
-   }
-    : list_queries_request)
 
 let invalid_query_status_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1666,15 +1312,6 @@ let list_public_keys_response_of_yojson tree path =
        option_of_yojson (value_for_key public_key_list_of_yojson "PublicKeyList") _list path;
    }
     : list_public_keys_response)
-
-let list_public_keys_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     end_time = option_of_yojson (value_for_key date_of_yojson "EndTime") _list path;
-     start_time = option_of_yojson (value_for_key date_of_yojson "StartTime") _list path;
-   }
-    : list_public_keys_request)
 
 let event_source_of_yojson = string_of_yojson
 let event_name_of_yojson = string_of_yojson
@@ -1698,52 +1335,6 @@ let list_insights_metric_data_response_of_yojson tree path =
    }
     : list_insights_metric_data_response)
 
-let insights_metric_period_of_yojson = int_of_yojson
-
-let insights_metric_data_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "NonZeroData" -> NON_ZERO_DATA
-    | `String "FillWithZeros" -> FILL_WITH_ZEROS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "InsightsMetricDataType")
-     : insights_metric_data_type)
-    : insights_metric_data_type)
-
-let insights_metric_max_results_of_yojson = int_of_yojson
-
-let list_insights_metric_data_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key insights_metric_next_token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key insights_metric_max_results_of_yojson "MaxResults")
-         _list path;
-     data_type =
-       option_of_yojson (value_for_key insights_metric_data_type_of_yojson "DataType") _list path;
-     period = option_of_yojson (value_for_key insights_metric_period_of_yojson "Period") _list path;
-     end_time = option_of_yojson (value_for_key date_of_yojson "EndTime") _list path;
-     start_time = option_of_yojson (value_for_key date_of_yojson "StartTime") _list path;
-     error_code = option_of_yojson (value_for_key error_code_of_yojson "ErrorCode") _list path;
-     insight_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : insight_type)
-         insight_type_of_yojson "InsightType" _list path;
-     event_name = value_for_key_or ~default:"" event_name_of_yojson "EventName" _list path;
-     event_source = value_for_key_or ~default:"" event_source_of_yojson "EventSource" _list path;
-     trail_name = option_of_yojson (value_for_key string__of_yojson "TrailName") _list path;
-   }
-    : list_insights_metric_data_request)
-
-let list_insights_data_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "InsightsEvents" -> INSIGHTS_EVENTS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ListInsightsDataType")
-     : list_insights_data_type)
-    : list_insights_data_type)
-
 let list_insights_data_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1751,46 +1342,6 @@ let list_insights_data_response_of_yojson tree path =
      events = option_of_yojson (value_for_key events_list_of_yojson "Events") _list path;
    }
     : list_insights_data_response)
-
-let list_insights_data_dimension_value_of_yojson = string_of_yojson
-
-let list_insights_data_dimension_key_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "EventSource" -> EVENT_SOURCE
-    | `String "EventName" -> EVENT_NAME
-    | `String "EventId" -> EVENT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ListInsightsDataDimensionKey")
-     : list_insights_data_dimension_key)
-    : list_insights_data_dimension_key)
-
-let list_insights_data_dimensions_of_yojson tree path =
-  map_of_yojson list_insights_data_dimension_key_of_yojson
-    list_insights_data_dimension_value_of_yojson tree path
-
-let list_insights_data_max_results_count_of_yojson = int_of_yojson
-
-let list_insights_data_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key list_insights_data_max_results_count_of_yojson "MaxResults")
-         _list path;
-     end_time = option_of_yojson (value_for_key date_of_yojson "EndTime") _list path;
-     start_time = option_of_yojson (value_for_key date_of_yojson "StartTime") _list path;
-     dimensions =
-       option_of_yojson
-         (value_for_key list_insights_data_dimensions_of_yojson "Dimensions")
-         _list path;
-     data_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : list_insights_data_type)
-         list_insights_data_type_of_yojson "DataType" _list path;
-     insight_source = value_for_key_or ~default:"" resource_arn_of_yojson "InsightSource" _list path;
-   }
-    : list_insights_data_request)
 
 let imports_list_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1816,23 +1367,6 @@ let list_imports_response_of_yojson tree path =
      imports = option_of_yojson (value_for_key imports_list_of_yojson "Imports") _list path;
    }
     : list_imports_response)
-
-let list_imports_max_results_count_of_yojson = int_of_yojson
-
-let list_imports_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     import_status =
-       option_of_yojson (value_for_key import_status_of_yojson "ImportStatus") _list path;
-     destination =
-       option_of_yojson (value_for_key event_data_store_arn_of_yojson "Destination") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key list_imports_max_results_count_of_yojson "MaxResults")
-         _list path;
-   }
-    : list_imports_request)
 
 let import_failure_status_of_yojson (tree : t) path =
   ((match tree with
@@ -1866,20 +1400,6 @@ let list_import_failures_response_of_yojson tree path =
      failures = option_of_yojson (value_for_key import_failure_list_of_yojson "Failures") _list path;
    }
     : list_import_failures_response)
-
-let list_import_failures_max_results_count_of_yojson = int_of_yojson
-
-let list_import_failures_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key list_import_failures_max_results_count_of_yojson "MaxResults")
-         _list path;
-     import_id = value_for_key_or ~default:"" uui_d_of_yojson "ImportId" _list path;
-   }
-    : list_import_failures_request)
 
 let event_data_store_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1922,19 +1442,6 @@ let list_event_data_stores_response_of_yojson tree path =
    }
     : list_event_data_stores_response)
 
-let list_event_data_stores_max_results_count_of_yojson = int_of_yojson
-
-let list_event_data_stores_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson
-         (value_for_key list_event_data_stores_max_results_count_of_yojson "MaxResults")
-         _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-   }
-    : list_event_data_stores_request)
-
 let dashboard_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1954,21 +1461,6 @@ let list_dashboards_response_of_yojson tree path =
    }
     : list_dashboards_response)
 
-let list_dashboards_max_results_count_of_yojson = int_of_yojson
-
-let list_dashboards_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson
-         (value_for_key list_dashboards_max_results_count_of_yojson "MaxResults")
-         _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     type_ = option_of_yojson (value_for_key dashboard_type_of_yojson "Type") _list path;
-     name_prefix = option_of_yojson (value_for_key dashboard_name_of_yojson "NamePrefix") _list path;
-   }
-    : list_dashboards_request)
-
 let channel_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1986,19 +1478,6 @@ let list_channels_response_of_yojson tree path =
      channels = option_of_yojson (value_for_key channels_of_yojson "Channels") _list path;
    }
     : list_channels_response)
-
-let list_channels_max_results_count_of_yojson = int_of_yojson
-
-let list_channels_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key list_channels_max_results_count_of_yojson "MaxResults")
-         _list path;
-   }
-    : list_channels_request)
 
 let invalid_source_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2078,19 +1557,10 @@ let get_trail_status_response_of_yojson tree path =
    }
     : get_trail_status_response)
 
-let get_trail_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" string__of_yojson "Name" _list path }
-    : get_trail_status_request)
-
 let get_trail_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ trail = option_of_yojson (value_for_key trail_of_yojson "Trail") _list path }
     : get_trail_response)
-
-let get_trail_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" string__of_yojson "Name" _list path } : get_trail_request)
 
 let get_resource_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2105,11 +1575,6 @@ let get_resource_policy_response_of_yojson tree path =
    }
     : get_resource_policy_response)
 
-let get_resource_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path }
-    : get_resource_policy_request)
-
 let get_query_results_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2123,22 +1588,6 @@ let get_query_results_response_of_yojson tree path =
      query_status = option_of_yojson (value_for_key query_status_of_yojson "QueryStatus") _list path;
    }
     : get_query_results_response)
-
-let get_query_results_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store_owner_account_id =
-       option_of_yojson
-         (value_for_key account_id_of_yojson "EventDataStoreOwnerAccountId")
-         _list path;
-     max_query_results =
-       option_of_yojson (value_for_key max_query_results_of_yojson "MaxQueryResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     query_id = value_for_key_or ~default:"" uui_d_of_yojson "QueryId" _list path;
-     event_data_store =
-       option_of_yojson (value_for_key event_data_store_arn_of_yojson "EventDataStore") _list path;
-   }
-    : get_query_results_request)
 
 let get_insight_selectors_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2156,15 +1605,6 @@ let get_insight_selectors_response_of_yojson tree path =
      trail_ar_n = option_of_yojson (value_for_key string__of_yojson "TrailARN") _list path;
    }
     : get_insight_selectors_response)
-
-let get_insight_selectors_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store =
-       option_of_yojson (value_for_key event_data_store_arn_of_yojson "EventDataStore") _list path;
-     trail_name = option_of_yojson (value_for_key string__of_yojson "TrailName") _list path;
-   }
-    : get_insight_selectors_request)
 
 let get_import_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2187,11 +1627,6 @@ let get_import_response_of_yojson tree path =
    }
     : get_import_response)
 
-let get_import_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ import_id = value_for_key_or ~default:"" uui_d_of_yojson "ImportId" _list path }
-    : get_import_request)
-
 let get_event_selectors_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2204,11 +1639,6 @@ let get_event_selectors_response_of_yojson tree path =
      trail_ar_n = option_of_yojson (value_for_key string__of_yojson "TrailARN") _list path;
    }
     : get_event_selectors_response)
-
-let get_event_selectors_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ trail_name = value_for_key_or ~default:"" string__of_yojson "TrailName" _list path }
-    : get_event_selectors_request)
 
 let get_event_data_store_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2249,14 +1679,6 @@ let get_event_data_store_response_of_yojson tree path =
    }
     : get_event_data_store_response)
 
-let get_event_data_store_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store =
-       value_for_key_or ~default:"" event_data_store_arn_of_yojson "EventDataStore" _list path;
-   }
-    : get_event_data_store_request)
-
 let get_event_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2277,15 +1699,6 @@ let get_event_configuration_response_of_yojson tree path =
      trail_ar_n = option_of_yojson (value_for_key string__of_yojson "TrailARN") _list path;
    }
     : get_event_configuration_response)
-
-let get_event_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store =
-       option_of_yojson (value_for_key string__of_yojson "EventDataStore") _list path;
-     trail_name = option_of_yojson (value_for_key string__of_yojson "TrailName") _list path;
-   }
-    : get_event_configuration_request)
 
 let dashboard_status_of_yojson (tree : t) path =
   ((match tree with
@@ -2326,11 +1739,6 @@ let get_dashboard_response_of_yojson tree path =
    }
     : get_dashboard_response)
 
-let get_dashboard_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ dashboard_id = value_for_key_or ~default:"" dashboard_arn_of_yojson "DashboardId" _list path }
-    : get_dashboard_request)
-
 let get_channel_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2345,11 +1753,6 @@ let get_channel_response_of_yojson tree path =
      channel_arn = option_of_yojson (value_for_key channel_arn_of_yojson "ChannelArn") _list path;
    }
     : get_channel_response)
-
-let get_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ channel = value_for_key_or ~default:"" channel_arn_of_yojson "Channel" _list path }
-    : get_channel_request)
 
 let generate_response_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2368,18 +1771,6 @@ let generate_query_response_of_yojson tree path =
        option_of_yojson (value_for_key query_statement_of_yojson "QueryStatement") _list path;
    }
     : generate_query_response)
-
-let event_data_store_list_of_yojson tree path =
-  list_of_yojson event_data_store_arn_of_yojson tree path
-
-let generate_query_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     prompt = value_for_key_or ~default:"" prompt_of_yojson "Prompt" _list path;
-     event_data_stores =
-       value_for_key_or ~default:[] event_data_store_list_of_yojson "EventDataStores" _list path;
-   }
-    : generate_query_request)
 
 let event_data_store_termination_protected_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2405,16 +1796,6 @@ let enable_federation_response_of_yojson tree path =
    }
     : enable_federation_response)
 
-let enable_federation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     federation_role_arn =
-       value_for_key_or ~default:"" federation_role_arn_of_yojson "FederationRoleArn" _list path;
-     event_data_store =
-       value_for_key_or ~default:"" event_data_store_arn_of_yojson "EventDataStore" _list path;
-   }
-    : enable_federation_request)
-
 let concurrent_modification_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -2437,28 +1818,10 @@ let disable_federation_response_of_yojson tree path =
    }
     : disable_federation_response)
 
-let disable_federation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store =
-       value_for_key_or ~default:"" event_data_store_arn_of_yojson "EventDataStore" _list path;
-   }
-    : disable_federation_request)
-
 let describe_trails_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ trail_list = option_of_yojson (value_for_key trail_list_of_yojson "trailList") _list path }
     : describe_trails_response)
-
-let describe_trails_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_shadow_trails =
-       option_of_yojson (value_for_key boolean__of_yojson "includeShadowTrails") _list path;
-     trail_name_list =
-       option_of_yojson (value_for_key trail_name_list_of_yojson "trailNameList") _list path;
-   }
-    : describe_trails_request)
 
 let delivery_status_of_yojson (tree : t) path =
   ((match tree with
@@ -2501,32 +1864,9 @@ let describe_query_response_of_yojson tree path =
    }
     : describe_query_response)
 
-let describe_query_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store_owner_account_id =
-       option_of_yojson
-         (value_for_key account_id_of_yojson "EventDataStoreOwnerAccountId")
-         _list path;
-     refresh_id = option_of_yojson (value_for_key refresh_id_of_yojson "RefreshId") _list path;
-     query_alias = option_of_yojson (value_for_key query_alias_of_yojson "QueryAlias") _list path;
-     query_id = option_of_yojson (value_for_key uui_d_of_yojson "QueryId") _list path;
-     event_data_store =
-       option_of_yojson (value_for_key event_data_store_arn_of_yojson "EventDataStore") _list path;
-   }
-    : describe_query_request)
-
 let deregister_organization_delegated_admin_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let deregister_organization_delegated_admin_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delegated_admin_account_id =
-       value_for_key_or ~default:"" account_id_of_yojson "DelegatedAdminAccountId" _list path;
-   }
-    : deregister_organization_delegated_admin_request)
 
 let account_not_registered_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2537,31 +1877,13 @@ let delete_trail_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_trail_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" string__of_yojson "Name" _list path }
-    : delete_trail_request)
-
 let delete_resource_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_resource_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path }
-    : delete_resource_policy_request)
-
 let delete_event_data_store_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_event_data_store_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store =
-       value_for_key_or ~default:"" event_data_store_arn_of_yojson "EventDataStore" _list path;
-   }
-    : delete_event_data_store_request)
 
 let channel_exists_for_eds_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2572,19 +1894,9 @@ let delete_dashboard_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_dashboard_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ dashboard_id = value_for_key_or ~default:"" dashboard_arn_of_yojson "DashboardId" _list path }
-    : delete_dashboard_request)
-
 let delete_channel_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ channel = value_for_key_or ~default:"" channel_arn_of_yojson "Channel" _list path }
-    : delete_channel_request)
 
 let create_trail_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2610,30 +1922,6 @@ let create_trail_response_of_yojson tree path =
      name = option_of_yojson (value_for_key string__of_yojson "Name") _list path;
    }
     : create_trail_response)
-
-let create_trail_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags_list = option_of_yojson (value_for_key tags_list_of_yojson "TagsList") _list path;
-     is_organization_trail =
-       option_of_yojson (value_for_key boolean__of_yojson "IsOrganizationTrail") _list path;
-     kms_key_id = option_of_yojson (value_for_key string__of_yojson "KmsKeyId") _list path;
-     cloud_watch_logs_role_arn =
-       option_of_yojson (value_for_key string__of_yojson "CloudWatchLogsRoleArn") _list path;
-     cloud_watch_logs_log_group_arn =
-       option_of_yojson (value_for_key string__of_yojson "CloudWatchLogsLogGroupArn") _list path;
-     enable_log_file_validation =
-       option_of_yojson (value_for_key boolean__of_yojson "EnableLogFileValidation") _list path;
-     is_multi_region_trail =
-       option_of_yojson (value_for_key boolean__of_yojson "IsMultiRegionTrail") _list path;
-     include_global_service_events =
-       option_of_yojson (value_for_key boolean__of_yojson "IncludeGlobalServiceEvents") _list path;
-     sns_topic_name = option_of_yojson (value_for_key string__of_yojson "SnsTopicName") _list path;
-     s3_key_prefix = option_of_yojson (value_for_key string__of_yojson "S3KeyPrefix") _list path;
-     s3_bucket_name = value_for_key_or ~default:"" string__of_yojson "S3BucketName" _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
-   }
-    : create_trail_request)
 
 let create_event_data_store_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2669,33 +1957,6 @@ let create_event_data_store_response_of_yojson tree path =
    }
     : create_event_data_store_response)
 
-let create_event_data_store_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     billing_mode = option_of_yojson (value_for_key billing_mode_of_yojson "BillingMode") _list path;
-     start_ingestion =
-       option_of_yojson (value_for_key boolean__of_yojson "StartIngestion") _list path;
-     kms_key_id =
-       option_of_yojson (value_for_key event_data_store_kms_key_id_of_yojson "KmsKeyId") _list path;
-     tags_list = option_of_yojson (value_for_key tags_list_of_yojson "TagsList") _list path;
-     termination_protection_enabled =
-       option_of_yojson
-         (value_for_key termination_protection_enabled_of_yojson "TerminationProtectionEnabled")
-         _list path;
-     retention_period =
-       option_of_yojson (value_for_key retention_period_of_yojson "RetentionPeriod") _list path;
-     organization_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "OrganizationEnabled") _list path;
-     multi_region_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "MultiRegionEnabled") _list path;
-     advanced_event_selectors =
-       option_of_yojson
-         (value_for_key advanced_event_selectors_of_yojson "AdvancedEventSelectors")
-         _list path;
-     name = value_for_key_or ~default:"" event_data_store_name_of_yojson "Name" _list path;
-   }
-    : create_event_data_store_request)
-
 let create_dashboard_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2714,21 +1975,6 @@ let create_dashboard_response_of_yojson tree path =
    }
     : create_dashboard_response)
 
-let create_dashboard_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     widgets = option_of_yojson (value_for_key request_widget_list_of_yojson "Widgets") _list path;
-     termination_protection_enabled =
-       option_of_yojson
-         (value_for_key termination_protection_enabled_of_yojson "TerminationProtectionEnabled")
-         _list path;
-     tags_list = option_of_yojson (value_for_key tags_list_of_yojson "TagsList") _list path;
-     refresh_schedule =
-       option_of_yojson (value_for_key refresh_schedule_of_yojson "RefreshSchedule") _list path;
-     name = value_for_key_or ~default:"" dashboard_name_of_yojson "Name" _list path;
-   }
-    : create_dashboard_request)
-
 let create_channel_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2740,16 +1986,6 @@ let create_channel_response_of_yojson tree path =
      channel_arn = option_of_yojson (value_for_key channel_arn_of_yojson "ChannelArn") _list path;
    }
     : create_channel_response)
-
-let create_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     destinations = value_for_key_or ~default:[] destinations_of_yojson "Destinations" _list path;
-     source = value_for_key_or ~default:"" source_of_yojson "Source" _list path;
-     name = value_for_key_or ~default:"" channel_name_of_yojson "Name" _list path;
-   }
-    : create_channel_request)
 
 let channel_max_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2771,27 +2007,6 @@ let cancel_query_response_of_yojson tree path =
    }
     : cancel_query_response)
 
-let cancel_query_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_data_store_owner_account_id =
-       option_of_yojson
-         (value_for_key account_id_of_yojson "EventDataStoreOwnerAccountId")
-         _list path;
-     query_id = value_for_key_or ~default:"" uui_d_of_yojson "QueryId" _list path;
-     event_data_store =
-       option_of_yojson (value_for_key event_data_store_arn_of_yojson "EventDataStore") _list path;
-   }
-    : cancel_query_request)
-
 let add_tags_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let add_tags_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags_list = value_for_key_or ~default:[] tags_list_of_yojson "TagsList" _list path;
-     resource_id = value_for_key_or ~default:"" string__of_yojson "ResourceId" _list path;
-   }
-    : add_tags_request)

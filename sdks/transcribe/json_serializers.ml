@@ -134,29 +134,7 @@ let language_code_to_yojson (x : language_code) =
   | AF_ZA -> `String "af-ZA"
   | Unknown_value v -> `String v
 
-let date_time_to_yojson = timestamp_epoch_seconds_to_yojson
-
-let vocabulary_info_to_yojson (x : vocabulary_info) =
-  assoc_to_yojson
-    [
-      ("VocabularyState", option_to_yojson vocabulary_state_to_yojson x.vocabulary_state);
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ("VocabularyName", option_to_yojson vocabulary_name_to_yojson x.vocabulary_name);
-    ]
-
 let vocabulary_filter_name_to_yojson = string_to_yojson
-
-let vocabulary_filter_info_to_yojson (x : vocabulary_filter_info) =
-  assoc_to_yojson
-    [
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ( "VocabularyFilterName",
-        option_to_yojson vocabulary_filter_name_to_yojson x.vocabulary_filter_name );
-    ]
-
-let vocabulary_filters_to_yojson tree = list_to_yojson vocabulary_filter_info_to_yojson tree
 
 let vocabulary_filter_method_to_yojson (x : vocabulary_filter_method) =
   match x with
@@ -165,18 +143,7 @@ let vocabulary_filter_method_to_yojson (x : vocabulary_filter_method) =
   | REMOVE -> `String "remove"
   | Unknown_value v -> `String v
 
-let vocabularies_to_yojson tree = list_to_yojson vocabulary_info_to_yojson tree
 let uri_to_yojson = string_to_yojson
-
-let update_vocabulary_response_to_yojson (x : update_vocabulary_response) =
-  assoc_to_yojson
-    [
-      ("VocabularyState", option_to_yojson vocabulary_state_to_yojson x.vocabulary_state);
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ("VocabularyName", option_to_yojson vocabulary_name_to_yojson x.vocabulary_name);
-    ]
-
 let phrase_to_yojson = string_to_yojson
 let phrases_to_yojson tree = list_to_yojson phrase_to_yojson tree
 let data_access_role_arn_to_yojson = string_to_yojson
@@ -191,15 +158,6 @@ let update_vocabulary_request_to_yojson (x : update_vocabulary_request) =
       ("VocabularyName", Some (vocabulary_name_to_yojson x.vocabulary_name));
     ]
 
-let update_vocabulary_filter_response_to_yojson (x : update_vocabulary_filter_response) =
-  assoc_to_yojson
-    [
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ( "VocabularyFilterName",
-        option_to_yojson vocabulary_filter_name_to_yojson x.vocabulary_filter_name );
-    ]
-
 let update_vocabulary_filter_request_to_yojson (x : update_vocabulary_filter_request) =
   assoc_to_yojson
     [
@@ -207,34 +165,6 @@ let update_vocabulary_filter_request_to_yojson (x : update_vocabulary_filter_req
       ("VocabularyFilterFileUri", option_to_yojson uri_to_yojson x.vocabulary_filter_file_uri);
       ("Words", option_to_yojson words_to_yojson x.words);
       ("VocabularyFilterName", Some (vocabulary_filter_name_to_yojson x.vocabulary_filter_name));
-    ]
-
-let string__to_yojson = string_to_yojson
-
-let not_found_exception_to_yojson (x : not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson string__to_yojson x.message) ]
-
-let limit_exceeded_exception_to_yojson (x : limit_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson string__to_yojson x.message) ]
-
-let internal_failure_exception_to_yojson (x : internal_failure_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson string__to_yojson x.message) ]
-
-let failure_reason_to_yojson = string_to_yojson
-
-let bad_request_exception_to_yojson (x : bad_request_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson failure_reason_to_yojson x.message) ]
-
-let conflict_exception_to_yojson (x : conflict_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson string__to_yojson x.message) ]
-
-let update_medical_vocabulary_response_to_yojson (x : update_medical_vocabulary_response) =
-  assoc_to_yojson
-    [
-      ("VocabularyState", option_to_yojson vocabulary_state_to_yojson x.vocabulary_state);
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ("VocabularyName", option_to_yojson vocabulary_name_to_yojson x.vocabulary_name);
     ]
 
 let update_medical_vocabulary_request_to_yojson (x : update_medical_vocabulary_request) =
@@ -360,22 +290,6 @@ let input_type_to_yojson (x : input_type) =
   | REAL_TIME -> `String "REAL_TIME"
   | Unknown_value v -> `String v
 
-let category_properties_to_yojson (x : category_properties) =
-  assoc_to_yojson
-    [
-      ("InputType", option_to_yojson input_type_to_yojson x.input_type);
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("LastUpdateTime", option_to_yojson date_time_to_yojson x.last_update_time);
-      ("CreateTime", option_to_yojson date_time_to_yojson x.create_time);
-      ("Rules", option_to_yojson rule_list_to_yojson x.rules);
-      ("CategoryName", option_to_yojson category_name_to_yojson x.category_name);
-    ]
-
-let update_call_analytics_category_response_to_yojson (x : update_call_analytics_category_response)
-    =
-  assoc_to_yojson
-    [ ("CategoryProperties", option_to_yojson category_properties_to_yojson x.category_properties) ]
-
 let update_call_analytics_category_request_to_yojson (x : update_call_analytics_category_request) =
   assoc_to_yojson
     [
@@ -384,7 +298,6 @@ let update_call_analytics_category_request_to_yojson (x : update_call_analytics_
       ("CategoryName", Some (category_name_to_yojson x.category_name));
     ]
 
-let untag_resource_response_to_yojson = unit_to_yojson
 let transcribe_arn_to_yojson = string_to_yojson
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_to_yojson tree
 
@@ -409,12 +322,6 @@ let transcription_job_status_to_yojson (x : transcription_job_status) =
   | FAILED -> `String "FAILED"
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | QUEUED -> `String "QUEUED"
-  | Unknown_value v -> `String v
-
-let output_location_type_to_yojson (x : output_location_type) =
-  match x with
-  | SERVICE_BUCKET -> `String "SERVICE_BUCKET"
-  | CUSTOMER_BUCKET -> `String "CUSTOMER_BUCKET"
   | Unknown_value v -> `String v
 
 let redaction_type_to_yojson (x : redaction_type) =
@@ -458,18 +365,6 @@ let model_settings_to_yojson (x : model_settings) =
   assoc_to_yojson
     [ ("LanguageModelName", option_to_yojson model_name_to_yojson x.language_model_name) ]
 
-let identified_language_score_to_yojson = float_to_yojson
-let duration_in_seconds_to_yojson = float_to_yojson
-
-let language_code_item_to_yojson (x : language_code_item) =
-  assoc_to_yojson
-    [
-      ("DurationInSeconds", option_to_yojson duration_in_seconds_to_yojson x.duration_in_seconds);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-    ]
-
-let language_code_list_to_yojson tree = list_to_yojson language_code_item_to_yojson tree
-
 let toxicity_category_to_yojson (x : toxicity_category) =
   match x with ALL -> `String "ALL" | Unknown_value v -> `String v
 
@@ -480,34 +375,6 @@ let toxicity_detection_settings_to_yojson (x : toxicity_detection_settings) =
     [ ("ToxicityCategories", Some (toxicity_categories_to_yojson x.toxicity_categories)) ]
 
 let toxicity_detection_to_yojson tree = list_to_yojson toxicity_detection_settings_to_yojson tree
-
-let transcription_job_summary_to_yojson (x : transcription_job_summary) =
-  assoc_to_yojson
-    [
-      ("ToxicityDetection", option_to_yojson toxicity_detection_to_yojson x.toxicity_detection);
-      ("LanguageCodes", option_to_yojson language_code_list_to_yojson x.language_codes);
-      ( "IdentifiedLanguageScore",
-        option_to_yojson identified_language_score_to_yojson x.identified_language_score );
-      ( "IdentifyMultipleLanguages",
-        option_to_yojson boolean__to_yojson x.identify_multiple_languages );
-      ("IdentifyLanguage", option_to_yojson boolean__to_yojson x.identify_language);
-      ("ModelSettings", option_to_yojson model_settings_to_yojson x.model_settings);
-      ("ContentRedaction", option_to_yojson content_redaction_to_yojson x.content_redaction);
-      ("OutputLocationType", option_to_yojson output_location_type_to_yojson x.output_location_type);
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ( "TranscriptionJobStatus",
-        option_to_yojson transcription_job_status_to_yojson x.transcription_job_status );
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ("CompletionTime", option_to_yojson date_time_to_yojson x.completion_time);
-      ("StartTime", option_to_yojson date_time_to_yojson x.start_time);
-      ("CreationTime", option_to_yojson date_time_to_yojson x.creation_time);
-      ( "TranscriptionJobName",
-        option_to_yojson transcription_job_name_to_yojson x.transcription_job_name );
-    ]
-
-let transcription_job_summaries_to_yojson tree =
-  list_to_yojson transcription_job_summary_to_yojson tree
-
 let media_sample_rate_hertz_to_yojson = int_to_yojson
 
 let media_format_to_yojson (x : media_format) =
@@ -527,13 +394,6 @@ let media_to_yojson (x : media) =
     [
       ("RedactedMediaFileUri", option_to_yojson uri_to_yojson x.redacted_media_file_uri);
       ("MediaFileUri", option_to_yojson uri_to_yojson x.media_file_uri);
-    ]
-
-let transcript_to_yojson (x : transcript) =
-  assoc_to_yojson
-    [
-      ("RedactedTranscriptFileUri", option_to_yojson uri_to_yojson x.redacted_transcript_file_uri);
-      ("TranscriptFileUri", option_to_yojson uri_to_yojson x.transcript_file_uri);
     ]
 
 let max_speakers_to_yojson = int_to_yojson
@@ -567,17 +427,7 @@ let subtitle_format_to_yojson (x : subtitle_format) =
   match x with SRT -> `String "srt" | VTT -> `String "vtt" | Unknown_value v -> `String v
 
 let subtitle_formats_to_yojson tree = list_to_yojson subtitle_format_to_yojson tree
-let subtitle_file_uris_to_yojson tree = list_to_yojson uri_to_yojson tree
 let subtitle_output_start_index_to_yojson = int_to_yojson
-
-let subtitles_output_to_yojson (x : subtitles_output) =
-  assoc_to_yojson
-    [
-      ( "OutputStartIndex",
-        option_to_yojson subtitle_output_start_index_to_yojson x.output_start_index );
-      ("SubtitleFileUris", option_to_yojson subtitle_file_uris_to_yojson x.subtitle_file_uris);
-      ("Formats", option_to_yojson subtitle_formats_to_yojson x.formats);
-    ]
 
 let language_id_settings_to_yojson (x : language_id_settings) =
   assoc_to_yojson
@@ -591,54 +441,12 @@ let language_id_settings_to_yojson (x : language_id_settings) =
 let language_id_settings_map_to_yojson tree =
   map_to_yojson language_code_to_yojson language_id_settings_to_yojson tree
 
-let transcription_job_to_yojson (x : transcription_job) =
-  assoc_to_yojson
-    [
-      ("ToxicityDetection", option_to_yojson toxicity_detection_to_yojson x.toxicity_detection);
-      ( "LanguageIdSettings",
-        option_to_yojson language_id_settings_map_to_yojson x.language_id_settings );
-      ("Subtitles", option_to_yojson subtitles_output_to_yojson x.subtitles);
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("LanguageCodes", option_to_yojson language_code_list_to_yojson x.language_codes);
-      ( "IdentifiedLanguageScore",
-        option_to_yojson identified_language_score_to_yojson x.identified_language_score );
-      ("LanguageOptions", option_to_yojson language_options_to_yojson x.language_options);
-      ( "IdentifyMultipleLanguages",
-        option_to_yojson boolean__to_yojson x.identify_multiple_languages );
-      ("IdentifyLanguage", option_to_yojson boolean__to_yojson x.identify_language);
-      ("ContentRedaction", option_to_yojson content_redaction_to_yojson x.content_redaction);
-      ( "JobExecutionSettings",
-        option_to_yojson job_execution_settings_to_yojson x.job_execution_settings );
-      ("ModelSettings", option_to_yojson model_settings_to_yojson x.model_settings);
-      ("Settings", option_to_yojson settings_to_yojson x.settings);
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ("CompletionTime", option_to_yojson date_time_to_yojson x.completion_time);
-      ("CreationTime", option_to_yojson date_time_to_yojson x.creation_time);
-      ("StartTime", option_to_yojson date_time_to_yojson x.start_time);
-      ("Transcript", option_to_yojson transcript_to_yojson x.transcript);
-      ("Media", option_to_yojson media_to_yojson x.media);
-      ("MediaFormat", option_to_yojson media_format_to_yojson x.media_format);
-      ( "MediaSampleRateHertz",
-        option_to_yojson media_sample_rate_hertz_to_yojson x.media_sample_rate_hertz );
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ( "TranscriptionJobStatus",
-        option_to_yojson transcription_job_status_to_yojson x.transcription_job_status );
-      ( "TranscriptionJobName",
-        option_to_yojson transcription_job_name_to_yojson x.transcription_job_name );
-    ]
-
-let tag_resource_response_to_yojson = unit_to_yojson
-
 let tag_resource_request_to_yojson (x : tag_resource_request) =
   assoc_to_yojson
     [
       ("Tags", Some (tag_list_to_yojson x.tags));
       ("ResourceArn", Some (transcribe_arn_to_yojson x.resource_arn));
     ]
-
-let start_transcription_job_response_to_yojson (x : start_transcription_job_response) =
-  assoc_to_yojson
-    [ ("TranscriptionJob", option_to_yojson transcription_job_to_yojson x.transcription_job) ]
 
 let output_bucket_name_to_yojson = string_to_yojson
 let output_key_to_yojson = string_to_yojson
@@ -688,9 +496,6 @@ let start_transcription_job_request_to_yojson (x : start_transcription_job_reque
 
 let medical_media_sample_rate_hertz_to_yojson = int_to_yojson
 
-let medical_transcript_to_yojson (x : medical_transcript) =
-  assoc_to_yojson [ ("TranscriptFileUri", option_to_yojson uri_to_yojson x.transcript_file_uri) ]
-
 let medical_transcription_setting_to_yojson (x : medical_transcription_setting) =
   assoc_to_yojson
     [
@@ -707,40 +512,6 @@ let medical_content_identification_type_to_yojson (x : medical_content_identific
 
 let specialty_to_yojson (x : specialty) =
   match x with PRIMARYCARE -> `String "PRIMARYCARE" | Unknown_value v -> `String v
-
-let medical_transcription_job_to_yojson (x : medical_transcription_job) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("Type", option_to_yojson type__to_yojson x.type_);
-      ("Specialty", option_to_yojson specialty_to_yojson x.specialty);
-      ( "ContentIdentificationType",
-        option_to_yojson medical_content_identification_type_to_yojson x.content_identification_type
-      );
-      ("Settings", option_to_yojson medical_transcription_setting_to_yojson x.settings);
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ("CompletionTime", option_to_yojson date_time_to_yojson x.completion_time);
-      ("CreationTime", option_to_yojson date_time_to_yojson x.creation_time);
-      ("StartTime", option_to_yojson date_time_to_yojson x.start_time);
-      ("Transcript", option_to_yojson medical_transcript_to_yojson x.transcript);
-      ("Media", option_to_yojson media_to_yojson x.media);
-      ("MediaFormat", option_to_yojson media_format_to_yojson x.media_format);
-      ( "MediaSampleRateHertz",
-        option_to_yojson medical_media_sample_rate_hertz_to_yojson x.media_sample_rate_hertz );
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ( "TranscriptionJobStatus",
-        option_to_yojson transcription_job_status_to_yojson x.transcription_job_status );
-      ( "MedicalTranscriptionJobName",
-        option_to_yojson transcription_job_name_to_yojson x.medical_transcription_job_name );
-    ]
-
-let start_medical_transcription_job_response_to_yojson
-    (x : start_medical_transcription_job_response) =
-  assoc_to_yojson
-    [
-      ( "MedicalTranscriptionJob",
-        option_to_yojson medical_transcription_job_to_yojson x.medical_transcription_job );
-    ]
 
 let start_medical_transcription_job_request_to_yojson (x : start_medical_transcription_job_request)
     =
@@ -775,16 +546,6 @@ let medical_scribe_job_status_to_yojson (x : medical_scribe_job_status) =
   | IN_PROGRESS -> `String "IN_PROGRESS"
   | QUEUED -> `String "QUEUED"
   | Unknown_value v -> `String v
-
-let medical_scribe_language_code_to_yojson (x : medical_scribe_language_code) =
-  match x with EN_US -> `String "en-US" | Unknown_value v -> `String v
-
-let medical_scribe_output_to_yojson (x : medical_scribe_output) =
-  assoc_to_yojson
-    [
-      ("ClinicalDocumentUri", Some (uri_to_yojson x.clinical_document_uri));
-      ("TranscriptFileUri", Some (uri_to_yojson x.transcript_file_uri));
-    ]
 
 let medical_scribe_note_template_to_yojson (x : medical_scribe_note_template) =
   match x with
@@ -835,34 +596,6 @@ let medical_scribe_channel_definition_to_yojson (x : medical_scribe_channel_defi
 let medical_scribe_channel_definitions_to_yojson tree =
   list_to_yojson medical_scribe_channel_definition_to_yojson tree
 
-let medical_scribe_job_to_yojson (x : medical_scribe_job) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "MedicalScribeContextProvided",
-        option_to_yojson boolean__to_yojson x.medical_scribe_context_provided );
-      ( "ChannelDefinitions",
-        option_to_yojson medical_scribe_channel_definitions_to_yojson x.channel_definitions );
-      ("DataAccessRoleArn", option_to_yojson data_access_role_arn_to_yojson x.data_access_role_arn);
-      ("Settings", option_to_yojson medical_scribe_settings_to_yojson x.settings);
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ("CompletionTime", option_to_yojson date_time_to_yojson x.completion_time);
-      ("CreationTime", option_to_yojson date_time_to_yojson x.creation_time);
-      ("StartTime", option_to_yojson date_time_to_yojson x.start_time);
-      ( "MedicalScribeOutput",
-        option_to_yojson medical_scribe_output_to_yojson x.medical_scribe_output );
-      ("Media", option_to_yojson media_to_yojson x.media);
-      ("LanguageCode", option_to_yojson medical_scribe_language_code_to_yojson x.language_code);
-      ( "MedicalScribeJobStatus",
-        option_to_yojson medical_scribe_job_status_to_yojson x.medical_scribe_job_status );
-      ( "MedicalScribeJobName",
-        option_to_yojson transcription_job_name_to_yojson x.medical_scribe_job_name );
-    ]
-
-let start_medical_scribe_job_response_to_yojson (x : start_medical_scribe_job_response) =
-  assoc_to_yojson
-    [ ("MedicalScribeJob", option_to_yojson medical_scribe_job_to_yojson x.medical_scribe_job) ]
-
 let pronouns_to_yojson (x : pronouns) =
   match x with
   | THEY_THEM -> `String "THEY_THEM"
@@ -908,32 +641,6 @@ let call_analytics_job_status_to_yojson (x : call_analytics_job_status) =
   | QUEUED -> `String "QUEUED"
   | Unknown_value v -> `String v
 
-let call_analytics_feature_to_yojson (x : call_analytics_feature) =
-  match x with
-  | GENERATIVE_SUMMARIZATION -> `String "GENERATIVE_SUMMARIZATION"
-  | Unknown_value v -> `String v
-
-let call_analytics_skipped_reason_code_to_yojson (x : call_analytics_skipped_reason_code) =
-  match x with
-  | FAILED_SAFETY_GUIDELINES -> `String "FAILED_SAFETY_GUIDELINES"
-  | INSUFFICIENT_CONVERSATION_CONTENT -> `String "INSUFFICIENT_CONVERSATION_CONTENT"
-  | Unknown_value v -> `String v
-
-let call_analytics_skipped_feature_to_yojson (x : call_analytics_skipped_feature) =
-  assoc_to_yojson
-    [
-      ("Message", option_to_yojson string__to_yojson x.message);
-      ("ReasonCode", option_to_yojson call_analytics_skipped_reason_code_to_yojson x.reason_code);
-      ("Feature", option_to_yojson call_analytics_feature_to_yojson x.feature);
-    ]
-
-let call_analytics_skipped_feature_list_to_yojson tree =
-  list_to_yojson call_analytics_skipped_feature_to_yojson tree
-
-let call_analytics_job_details_to_yojson (x : call_analytics_job_details) =
-  assoc_to_yojson
-    [ ("Skipped", option_to_yojson call_analytics_skipped_feature_list_to_yojson x.skipped) ]
-
 let summarization_to_yojson (x : summarization) =
   assoc_to_yojson
     [ ("GenerateAbstractiveSummary", Some (boolean__to_yojson x.generate_abstractive_summary)) ]
@@ -965,37 +672,6 @@ let channel_definition_to_yojson (x : channel_definition) =
 
 let channel_definitions_to_yojson tree = list_to_yojson channel_definition_to_yojson tree
 
-let call_analytics_job_to_yojson (x : call_analytics_job) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("ChannelDefinitions", option_to_yojson channel_definitions_to_yojson x.channel_definitions);
-      ("Settings", option_to_yojson call_analytics_job_settings_to_yojson x.settings);
-      ( "IdentifiedLanguageScore",
-        option_to_yojson identified_language_score_to_yojson x.identified_language_score );
-      ("DataAccessRoleArn", option_to_yojson data_access_role_arn_to_yojson x.data_access_role_arn);
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ("CompletionTime", option_to_yojson date_time_to_yojson x.completion_time);
-      ("CreationTime", option_to_yojson date_time_to_yojson x.creation_time);
-      ("StartTime", option_to_yojson date_time_to_yojson x.start_time);
-      ("Transcript", option_to_yojson transcript_to_yojson x.transcript);
-      ("Media", option_to_yojson media_to_yojson x.media);
-      ("MediaFormat", option_to_yojson media_format_to_yojson x.media_format);
-      ( "MediaSampleRateHertz",
-        option_to_yojson media_sample_rate_hertz_to_yojson x.media_sample_rate_hertz );
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ( "CallAnalyticsJobDetails",
-        option_to_yojson call_analytics_job_details_to_yojson x.call_analytics_job_details );
-      ( "CallAnalyticsJobStatus",
-        option_to_yojson call_analytics_job_status_to_yojson x.call_analytics_job_status );
-      ( "CallAnalyticsJobName",
-        option_to_yojson call_analytics_job_name_to_yojson x.call_analytics_job_name );
-    ]
-
-let start_call_analytics_job_response_to_yojson (x : start_call_analytics_job_response) =
-  assoc_to_yojson
-    [ ("CallAnalyticsJob", option_to_yojson call_analytics_job_to_yojson x.call_analytics_job) ]
-
 let start_call_analytics_job_request_to_yojson (x : start_call_analytics_job_request) =
   assoc_to_yojson
     [
@@ -1011,14 +687,6 @@ let start_call_analytics_job_request_to_yojson (x : start_call_analytics_job_req
     ]
 
 let next_token_to_yojson = string_to_yojson
-
-let list_vocabulary_filters_response_to_yojson (x : list_vocabulary_filters_response) =
-  assoc_to_yojson
-    [
-      ("VocabularyFilters", option_to_yojson vocabulary_filters_to_yojson x.vocabulary_filters);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-    ]
-
 let max_results_to_yojson = int_to_yojson
 
 let list_vocabulary_filters_request_to_yojson (x : list_vocabulary_filters_request) =
@@ -1027,14 +695,6 @@ let list_vocabulary_filters_request_to_yojson (x : list_vocabulary_filters_reque
       ("NameContains", option_to_yojson vocabulary_filter_name_to_yojson x.name_contains);
       ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-    ]
-
-let list_vocabularies_response_to_yojson (x : list_vocabularies_response) =
-  assoc_to_yojson
-    [
-      ("Vocabularies", option_to_yojson vocabularies_to_yojson x.vocabularies);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Status", option_to_yojson vocabulary_state_to_yojson x.status);
     ]
 
 let list_vocabularies_request_to_yojson (x : list_vocabularies_request) =
@@ -1046,15 +706,6 @@ let list_vocabularies_request_to_yojson (x : list_vocabularies_request) =
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
     ]
 
-let list_transcription_jobs_response_to_yojson (x : list_transcription_jobs_response) =
-  assoc_to_yojson
-    [
-      ( "TranscriptionJobSummaries",
-        option_to_yojson transcription_job_summaries_to_yojson x.transcription_job_summaries );
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Status", option_to_yojson transcription_job_status_to_yojson x.status);
-    ]
-
 let list_transcription_jobs_request_to_yojson (x : list_transcription_jobs_request) =
   assoc_to_yojson
     [
@@ -1064,23 +715,8 @@ let list_transcription_jobs_request_to_yojson (x : list_transcription_jobs_reque
       ("Status", option_to_yojson transcription_job_status_to_yojson x.status);
     ]
 
-let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("ResourceArn", option_to_yojson transcribe_arn_to_yojson x.resource_arn);
-    ]
-
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("ResourceArn", Some (transcribe_arn_to_yojson x.resource_arn)) ]
-
-let list_medical_vocabularies_response_to_yojson (x : list_medical_vocabularies_response) =
-  assoc_to_yojson
-    [
-      ("Vocabularies", option_to_yojson vocabularies_to_yojson x.vocabularies);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Status", option_to_yojson vocabulary_state_to_yojson x.status);
-    ]
 
 let list_medical_vocabularies_request_to_yojson (x : list_medical_vocabularies_request) =
   assoc_to_yojson
@@ -1091,40 +727,6 @@ let list_medical_vocabularies_request_to_yojson (x : list_medical_vocabularies_r
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
     ]
 
-let medical_transcription_job_summary_to_yojson (x : medical_transcription_job_summary) =
-  assoc_to_yojson
-    [
-      ("Type", option_to_yojson type__to_yojson x.type_);
-      ( "ContentIdentificationType",
-        option_to_yojson medical_content_identification_type_to_yojson x.content_identification_type
-      );
-      ("Specialty", option_to_yojson specialty_to_yojson x.specialty);
-      ("OutputLocationType", option_to_yojson output_location_type_to_yojson x.output_location_type);
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ( "TranscriptionJobStatus",
-        option_to_yojson transcription_job_status_to_yojson x.transcription_job_status );
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ("CompletionTime", option_to_yojson date_time_to_yojson x.completion_time);
-      ("StartTime", option_to_yojson date_time_to_yojson x.start_time);
-      ("CreationTime", option_to_yojson date_time_to_yojson x.creation_time);
-      ( "MedicalTranscriptionJobName",
-        option_to_yojson transcription_job_name_to_yojson x.medical_transcription_job_name );
-    ]
-
-let medical_transcription_job_summaries_to_yojson tree =
-  list_to_yojson medical_transcription_job_summary_to_yojson tree
-
-let list_medical_transcription_jobs_response_to_yojson
-    (x : list_medical_transcription_jobs_response) =
-  assoc_to_yojson
-    [
-      ( "MedicalTranscriptionJobSummaries",
-        option_to_yojson medical_transcription_job_summaries_to_yojson
-          x.medical_transcription_job_summaries );
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Status", option_to_yojson transcription_job_status_to_yojson x.status);
-    ]
-
 let list_medical_transcription_jobs_request_to_yojson (x : list_medical_transcription_jobs_request)
     =
   assoc_to_yojson
@@ -1133,32 +735,6 @@ let list_medical_transcription_jobs_request_to_yojson (x : list_medical_transcri
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
       ("JobNameContains", option_to_yojson transcription_job_name_to_yojson x.job_name_contains);
       ("Status", option_to_yojson transcription_job_status_to_yojson x.status);
-    ]
-
-let medical_scribe_job_summary_to_yojson (x : medical_scribe_job_summary) =
-  assoc_to_yojson
-    [
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ( "MedicalScribeJobStatus",
-        option_to_yojson medical_scribe_job_status_to_yojson x.medical_scribe_job_status );
-      ("LanguageCode", option_to_yojson medical_scribe_language_code_to_yojson x.language_code);
-      ("CompletionTime", option_to_yojson date_time_to_yojson x.completion_time);
-      ("StartTime", option_to_yojson date_time_to_yojson x.start_time);
-      ("CreationTime", option_to_yojson date_time_to_yojson x.creation_time);
-      ( "MedicalScribeJobName",
-        option_to_yojson transcription_job_name_to_yojson x.medical_scribe_job_name );
-    ]
-
-let medical_scribe_job_summaries_to_yojson tree =
-  list_to_yojson medical_scribe_job_summary_to_yojson tree
-
-let list_medical_scribe_jobs_response_to_yojson (x : list_medical_scribe_jobs_response) =
-  assoc_to_yojson
-    [
-      ( "MedicalScribeJobSummaries",
-        option_to_yojson medical_scribe_job_summaries_to_yojson x.medical_scribe_job_summaries );
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Status", option_to_yojson medical_scribe_job_status_to_yojson x.status);
     ]
 
 let list_medical_scribe_jobs_request_to_yojson (x : list_medical_scribe_jobs_request) =
@@ -1202,29 +778,6 @@ let input_data_config_to_yojson (x : input_data_config) =
       ("S3Uri", Some (uri_to_yojson x.s3_uri));
     ]
 
-let language_model_to_yojson (x : language_model) =
-  assoc_to_yojson
-    [
-      ("InputDataConfig", option_to_yojson input_data_config_to_yojson x.input_data_config);
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ("UpgradeAvailability", option_to_yojson boolean__to_yojson x.upgrade_availability);
-      ("ModelStatus", option_to_yojson model_status_to_yojson x.model_status);
-      ("BaseModelName", option_to_yojson base_model_name_to_yojson x.base_model_name);
-      ("LanguageCode", option_to_yojson clm_language_code_to_yojson x.language_code);
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("CreateTime", option_to_yojson date_time_to_yojson x.create_time);
-      ("ModelName", option_to_yojson model_name_to_yojson x.model_name);
-    ]
-
-let models_to_yojson tree = list_to_yojson language_model_to_yojson tree
-
-let list_language_models_response_to_yojson (x : list_language_models_response) =
-  assoc_to_yojson
-    [
-      ("Models", option_to_yojson models_to_yojson x.models);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-    ]
-
 let list_language_models_request_to_yojson (x : list_language_models_request) =
   assoc_to_yojson
     [
@@ -1232,34 +785,6 @@ let list_language_models_request_to_yojson (x : list_language_models_request) =
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
       ("NameContains", option_to_yojson model_name_to_yojson x.name_contains);
       ("StatusEquals", option_to_yojson model_status_to_yojson x.status_equals);
-    ]
-
-let call_analytics_job_summary_to_yojson (x : call_analytics_job_summary) =
-  assoc_to_yojson
-    [
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ( "CallAnalyticsJobDetails",
-        option_to_yojson call_analytics_job_details_to_yojson x.call_analytics_job_details );
-      ( "CallAnalyticsJobStatus",
-        option_to_yojson call_analytics_job_status_to_yojson x.call_analytics_job_status );
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ("CompletionTime", option_to_yojson date_time_to_yojson x.completion_time);
-      ("StartTime", option_to_yojson date_time_to_yojson x.start_time);
-      ("CreationTime", option_to_yojson date_time_to_yojson x.creation_time);
-      ( "CallAnalyticsJobName",
-        option_to_yojson call_analytics_job_name_to_yojson x.call_analytics_job_name );
-    ]
-
-let call_analytics_job_summaries_to_yojson tree =
-  list_to_yojson call_analytics_job_summary_to_yojson tree
-
-let list_call_analytics_jobs_response_to_yojson (x : list_call_analytics_jobs_response) =
-  assoc_to_yojson
-    [
-      ( "CallAnalyticsJobSummaries",
-        option_to_yojson call_analytics_job_summaries_to_yojson x.call_analytics_job_summaries );
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Status", option_to_yojson call_analytics_job_status_to_yojson x.status);
     ]
 
 let list_call_analytics_jobs_request_to_yojson (x : list_call_analytics_jobs_request) =
@@ -1271,16 +796,6 @@ let list_call_analytics_jobs_request_to_yojson (x : list_call_analytics_jobs_req
       ("Status", option_to_yojson call_analytics_job_status_to_yojson x.status);
     ]
 
-let category_properties_list_to_yojson tree = list_to_yojson category_properties_to_yojson tree
-
-let list_call_analytics_categories_response_to_yojson (x : list_call_analytics_categories_response)
-    =
-  assoc_to_yojson
-    [
-      ("Categories", option_to_yojson category_properties_list_to_yojson x.categories);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-    ]
-
 let list_call_analytics_categories_request_to_yojson (x : list_call_analytics_categories_request) =
   assoc_to_yojson
     [
@@ -1288,62 +803,19 @@ let list_call_analytics_categories_request_to_yojson (x : list_call_analytics_ca
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
     ]
 
-let get_vocabulary_filter_response_to_yojson (x : get_vocabulary_filter_response) =
-  assoc_to_yojson
-    [
-      ("DownloadUri", option_to_yojson uri_to_yojson x.download_uri);
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ( "VocabularyFilterName",
-        option_to_yojson vocabulary_filter_name_to_yojson x.vocabulary_filter_name );
-    ]
-
 let get_vocabulary_filter_request_to_yojson (x : get_vocabulary_filter_request) =
   assoc_to_yojson
     [ ("VocabularyFilterName", Some (vocabulary_filter_name_to_yojson x.vocabulary_filter_name)) ]
 
-let get_vocabulary_response_to_yojson (x : get_vocabulary_response) =
-  assoc_to_yojson
-    [
-      ("DownloadUri", option_to_yojson uri_to_yojson x.download_uri);
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("VocabularyState", option_to_yojson vocabulary_state_to_yojson x.vocabulary_state);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ("VocabularyName", option_to_yojson vocabulary_name_to_yojson x.vocabulary_name);
-    ]
-
 let get_vocabulary_request_to_yojson (x : get_vocabulary_request) =
   assoc_to_yojson [ ("VocabularyName", Some (vocabulary_name_to_yojson x.vocabulary_name)) ]
-
-let get_transcription_job_response_to_yojson (x : get_transcription_job_response) =
-  assoc_to_yojson
-    [ ("TranscriptionJob", option_to_yojson transcription_job_to_yojson x.transcription_job) ]
 
 let get_transcription_job_request_to_yojson (x : get_transcription_job_request) =
   assoc_to_yojson
     [ ("TranscriptionJobName", Some (transcription_job_name_to_yojson x.transcription_job_name)) ]
 
-let get_medical_vocabulary_response_to_yojson (x : get_medical_vocabulary_response) =
-  assoc_to_yojson
-    [
-      ("DownloadUri", option_to_yojson uri_to_yojson x.download_uri);
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("VocabularyState", option_to_yojson vocabulary_state_to_yojson x.vocabulary_state);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ("VocabularyName", option_to_yojson vocabulary_name_to_yojson x.vocabulary_name);
-    ]
-
 let get_medical_vocabulary_request_to_yojson (x : get_medical_vocabulary_request) =
   assoc_to_yojson [ ("VocabularyName", Some (vocabulary_name_to_yojson x.vocabulary_name)) ]
-
-let get_medical_transcription_job_response_to_yojson (x : get_medical_transcription_job_response) =
-  assoc_to_yojson
-    [
-      ( "MedicalTranscriptionJob",
-        option_to_yojson medical_transcription_job_to_yojson x.medical_transcription_job );
-    ]
 
 let get_medical_transcription_job_request_to_yojson (x : get_medical_transcription_job_request) =
   assoc_to_yojson
@@ -1352,31 +824,16 @@ let get_medical_transcription_job_request_to_yojson (x : get_medical_transcripti
         Some (transcription_job_name_to_yojson x.medical_transcription_job_name) );
     ]
 
-let get_medical_scribe_job_response_to_yojson (x : get_medical_scribe_job_response) =
-  assoc_to_yojson
-    [ ("MedicalScribeJob", option_to_yojson medical_scribe_job_to_yojson x.medical_scribe_job) ]
-
 let get_medical_scribe_job_request_to_yojson (x : get_medical_scribe_job_request) =
   assoc_to_yojson
     [ ("MedicalScribeJobName", Some (transcription_job_name_to_yojson x.medical_scribe_job_name)) ]
-
-let get_call_analytics_job_response_to_yojson (x : get_call_analytics_job_response) =
-  assoc_to_yojson
-    [ ("CallAnalyticsJob", option_to_yojson call_analytics_job_to_yojson x.call_analytics_job) ]
 
 let get_call_analytics_job_request_to_yojson (x : get_call_analytics_job_request) =
   assoc_to_yojson
     [ ("CallAnalyticsJobName", Some (call_analytics_job_name_to_yojson x.call_analytics_job_name)) ]
 
-let get_call_analytics_category_response_to_yojson (x : get_call_analytics_category_response) =
-  assoc_to_yojson
-    [ ("CategoryProperties", option_to_yojson category_properties_to_yojson x.category_properties) ]
-
 let get_call_analytics_category_request_to_yojson (x : get_call_analytics_category_request) =
   assoc_to_yojson [ ("CategoryName", Some (category_name_to_yojson x.category_name)) ]
-
-let describe_language_model_response_to_yojson (x : describe_language_model_response) =
-  assoc_to_yojson [ ("LanguageModel", option_to_yojson language_model_to_yojson x.language_model) ]
 
 let describe_language_model_request_to_yojson (x : describe_language_model_request) =
   assoc_to_yojson [ ("ModelName", Some (model_name_to_yojson x.model_name)) ]
@@ -1410,25 +867,12 @@ let delete_medical_scribe_job_request_to_yojson (x : delete_medical_scribe_job_r
 let delete_language_model_request_to_yojson (x : delete_language_model_request) =
   assoc_to_yojson [ ("ModelName", Some (model_name_to_yojson x.model_name)) ]
 
-let delete_call_analytics_job_response_to_yojson = unit_to_yojson
-
 let delete_call_analytics_job_request_to_yojson (x : delete_call_analytics_job_request) =
   assoc_to_yojson
     [ ("CallAnalyticsJobName", Some (call_analytics_job_name_to_yojson x.call_analytics_job_name)) ]
 
-let delete_call_analytics_category_response_to_yojson = unit_to_yojson
-
 let delete_call_analytics_category_request_to_yojson (x : delete_call_analytics_category_request) =
   assoc_to_yojson [ ("CategoryName", Some (category_name_to_yojson x.category_name)) ]
-
-let create_vocabulary_filter_response_to_yojson (x : create_vocabulary_filter_response) =
-  assoc_to_yojson
-    [
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ( "VocabularyFilterName",
-        option_to_yojson vocabulary_filter_name_to_yojson x.vocabulary_filter_name );
-    ]
 
 let create_vocabulary_filter_request_to_yojson (x : create_vocabulary_filter_request) =
   assoc_to_yojson
@@ -1439,16 +883,6 @@ let create_vocabulary_filter_request_to_yojson (x : create_vocabulary_filter_req
       ("Words", option_to_yojson words_to_yojson x.words);
       ("LanguageCode", Some (language_code_to_yojson x.language_code));
       ("VocabularyFilterName", Some (vocabulary_filter_name_to_yojson x.vocabulary_filter_name));
-    ]
-
-let create_vocabulary_response_to_yojson (x : create_vocabulary_response) =
-  assoc_to_yojson
-    [
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("VocabularyState", option_to_yojson vocabulary_state_to_yojson x.vocabulary_state);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ("VocabularyName", option_to_yojson vocabulary_name_to_yojson x.vocabulary_name);
     ]
 
 let create_vocabulary_request_to_yojson (x : create_vocabulary_request) =
@@ -1462,16 +896,6 @@ let create_vocabulary_request_to_yojson (x : create_vocabulary_request) =
       ("VocabularyName", Some (vocabulary_name_to_yojson x.vocabulary_name));
     ]
 
-let create_medical_vocabulary_response_to_yojson (x : create_medical_vocabulary_response) =
-  assoc_to_yojson
-    [
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ("LastModifiedTime", option_to_yojson date_time_to_yojson x.last_modified_time);
-      ("VocabularyState", option_to_yojson vocabulary_state_to_yojson x.vocabulary_state);
-      ("LanguageCode", option_to_yojson language_code_to_yojson x.language_code);
-      ("VocabularyName", option_to_yojson vocabulary_name_to_yojson x.vocabulary_name);
-    ]
-
 let create_medical_vocabulary_request_to_yojson (x : create_medical_vocabulary_request) =
   assoc_to_yojson
     [
@@ -1479,16 +903,6 @@ let create_medical_vocabulary_request_to_yojson (x : create_medical_vocabulary_r
       ("VocabularyFileUri", Some (uri_to_yojson x.vocabulary_file_uri));
       ("LanguageCode", Some (language_code_to_yojson x.language_code));
       ("VocabularyName", Some (vocabulary_name_to_yojson x.vocabulary_name));
-    ]
-
-let create_language_model_response_to_yojson (x : create_language_model_response) =
-  assoc_to_yojson
-    [
-      ("ModelStatus", option_to_yojson model_status_to_yojson x.model_status);
-      ("InputDataConfig", option_to_yojson input_data_config_to_yojson x.input_data_config);
-      ("ModelName", option_to_yojson model_name_to_yojson x.model_name);
-      ("BaseModelName", option_to_yojson base_model_name_to_yojson x.base_model_name);
-      ("LanguageCode", option_to_yojson clm_language_code_to_yojson x.language_code);
     ]
 
 let create_language_model_request_to_yojson (x : create_language_model_request) =
@@ -1500,11 +914,6 @@ let create_language_model_request_to_yojson (x : create_language_model_request) 
       ("BaseModelName", Some (base_model_name_to_yojson x.base_model_name));
       ("LanguageCode", Some (clm_language_code_to_yojson x.language_code));
     ]
-
-let create_call_analytics_category_response_to_yojson (x : create_call_analytics_category_response)
-    =
-  assoc_to_yojson
-    [ ("CategoryProperties", option_to_yojson category_properties_to_yojson x.category_properties) ]
 
 let create_call_analytics_category_request_to_yojson (x : create_call_analytics_category_request) =
   assoc_to_yojson

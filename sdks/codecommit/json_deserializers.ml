@@ -16,15 +16,6 @@ let user_info_of_yojson tree path =
     : user_info)
 
 let repository_name_of_yojson = string_of_yojson
-
-let update_repository_name_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_name = value_for_key_or ~default:"" repository_name_of_yojson "newName" _list path;
-     old_name = value_for_key_or ~default:"" repository_name_of_yojson "oldName" _list path;
-   }
-    : update_repository_name_input)
-
 let message_of_yojson = string_of_yojson
 
 let repository_name_required_exception_of_yojson tree path =
@@ -60,15 +51,6 @@ let update_repository_encryption_key_output_of_yojson tree path =
        option_of_yojson (value_for_key repository_id_of_yojson "repositoryId") _list path;
    }
     : update_repository_encryption_key_output)
-
-let update_repository_encryption_key_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     kms_key_id = value_for_key_or ~default:"" kms_key_id_of_yojson "kmsKeyId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : update_repository_encryption_key_input)
 
 let encryption_key_unavailable_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -111,18 +93,6 @@ let encryption_integrity_checks_failed_exception_of_yojson tree path =
     : encryption_integrity_checks_failed_exception)
 
 let repository_description_of_yojson = string_of_yojson
-
-let update_repository_description_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository_description =
-       option_of_yojson
-         (value_for_key repository_description_of_yojson "repositoryDescription")
-         _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : update_repository_description_input)
 
 let invalid_repository_description_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -297,15 +267,6 @@ let update_pull_request_title_output_of_yojson tree path =
    }
     : update_pull_request_title_output)
 
-let update_pull_request_title_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     title = value_for_key_or ~default:"" title_of_yojson "title" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : update_pull_request_title_input)
-
 let title_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -360,18 +321,6 @@ let update_pull_request_status_output_of_yojson tree path =
    }
     : update_pull_request_status_output)
 
-let update_pull_request_status_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     pull_request_status =
-       value_for_key_or
-         ~default:(Unknown_value "" : pull_request_status_enum)
-         pull_request_status_enum_of_yojson "pullRequestStatus" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : update_pull_request_status_input)
-
 let pull_request_status_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -411,15 +360,6 @@ let update_pull_request_description_output_of_yojson tree path =
    }
     : update_pull_request_description_output)
 
-let update_pull_request_description_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     description = value_for_key_or ~default:"" description_of_yojson "description" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : update_pull_request_description_input)
-
 let invalid_description_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -433,19 +373,6 @@ let approval_state_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "ApprovalState")
      : approval_state)
     : approval_state)
-
-let update_pull_request_approval_state_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     approval_state =
-       value_for_key_or
-         ~default:(Unknown_value "" : approval_state)
-         approval_state_of_yojson "approvalState" _list path;
-     revision_id = value_for_key_or ~default:"" revision_id_of_yojson "revisionId" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : update_pull_request_approval_state_input)
 
 let revision_not_current_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -503,22 +430,6 @@ let update_pull_request_approval_rule_content_output_of_yojson tree path =
    }
     : update_pull_request_approval_rule_content_output)
 
-let update_pull_request_approval_rule_content_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_rule_content =
-       value_for_key_or ~default:"" approval_rule_content_of_yojson "newRuleContent" _list path;
-     existing_rule_content_sha256 =
-       option_of_yojson
-         (value_for_key rule_content_sha256_of_yojson "existingRuleContentSha256")
-         _list path;
-     approval_rule_name =
-       value_for_key_or ~default:"" approval_rule_name_of_yojson "approvalRuleName" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : update_pull_request_approval_rule_content_input)
-
 let invalid_rule_content_sha256_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -555,16 +466,6 @@ let approval_rule_content_required_exception_of_yojson tree path =
     : approval_rule_content_required_exception)
 
 let branch_name_of_yojson = string_of_yojson
-
-let update_default_branch_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     default_branch_name =
-       value_for_key_or ~default:"" branch_name_of_yojson "defaultBranchName" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : update_default_branch_input)
 
 let invalid_branch_name_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -619,14 +520,6 @@ let update_comment_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ comment = option_of_yojson (value_for_key comment_of_yojson "comment") _list path }
     : update_comment_output)
-
-let update_comment_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     content = value_for_key_or ~default:"" content_of_yojson "content" _list path;
-     comment_id = value_for_key_or ~default:"" comment_id_of_yojson "commentId" _list path;
-   }
-    : update_comment_input)
 
 let invalid_comment_id_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -718,18 +611,6 @@ let update_approval_rule_template_name_output_of_yojson tree path =
    }
     : update_approval_rule_template_name_output)
 
-let update_approval_rule_template_name_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson
-         "newApprovalRuleTemplateName" _list path;
-     old_approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson
-         "oldApprovalRuleTemplateName" _list path;
-   }
-    : update_approval_rule_template_name_input)
-
 let invalid_approval_rule_template_name_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -771,18 +652,6 @@ let update_approval_rule_template_description_output_of_yojson tree path =
    }
     : update_approval_rule_template_description_output)
 
-let update_approval_rule_template_description_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     approval_rule_template_description =
-       value_for_key_or ~default:"" approval_rule_template_description_of_yojson
-         "approvalRuleTemplateDescription" _list path;
-     approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson "approvalRuleTemplateName"
-         _list path;
-   }
-    : update_approval_rule_template_description_input)
-
 let invalid_approval_rule_template_description_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -809,22 +678,6 @@ let update_approval_rule_template_content_output_of_yojson tree path =
    }
     : update_approval_rule_template_content_output)
 
-let update_approval_rule_template_content_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     existing_rule_content_sha256 =
-       option_of_yojson
-         (value_for_key rule_content_sha256_of_yojson "existingRuleContentSha256")
-         _list path;
-     new_rule_content =
-       value_for_key_or ~default:"" approval_rule_template_content_of_yojson "newRuleContent" _list
-         path;
-     approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson "approvalRuleTemplateName"
-         _list path;
-   }
-    : update_approval_rule_template_content_input)
-
 let invalid_approval_rule_template_content_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -835,17 +688,7 @@ let approval_rule_template_content_required_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : approval_rule_template_content_required_exception)
 
-let resource_arn_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_keys_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_keys_list_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : untag_resource_input)
 
 let too_many_tags_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -963,16 +806,6 @@ let repository_trigger_of_yojson tree path =
 let repository_triggers_list_of_yojson tree path =
   list_of_yojson repository_trigger_of_yojson tree path
 
-let test_repository_triggers_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     triggers =
-       value_for_key_or ~default:[] repository_triggers_list_of_yojson "triggers" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : test_repository_triggers_input)
-
 let repository_triggers_list_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -1048,20 +881,6 @@ let target_required_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : target_required_exception)
 
-let target_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     destination_reference =
-       option_of_yojson (value_for_key reference_name_of_yojson "destinationReference") _list path;
-     source_reference =
-       value_for_key_or ~default:"" reference_name_of_yojson "sourceReference" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : target)
-
-let target_list_of_yojson tree path = list_of_yojson target_of_yojson tree path
-
 let tags_map_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -1069,14 +888,6 @@ let tags_map_required_exception_of_yojson tree path =
 
 let tag_value_of_yojson = string_of_yojson
 let tags_map_of_yojson tree path = map_of_yojson tag_key_of_yojson tag_value_of_yojson tree path
-
-let tag_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tags_map_of_yojson "tags" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : tag_resource_input)
 
 let invalid_tags_map_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1119,15 +930,6 @@ let sub_module_of_yojson tree path =
     : sub_module)
 
 let sub_module_list_of_yojson tree path = list_of_yojson sub_module_of_yojson tree path
-let is_move_of_yojson = bool_of_yojson
-
-let source_file_specifier_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     is_move = Some (value_for_key_or ~default:false is_move_of_yojson "isMove" _list path);
-     file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
-   }
-    : source_file_specifier)
 
 let source_file_or_content_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1138,29 +940,6 @@ let source_and_destination_are_same_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : source_and_destination_are_same_exception)
-
-let sort_by_enum_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "lastModifiedDate" -> MODIFIED_DATE
-    | `String "repositoryName" -> REPOSITORY_NAME
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SortByEnum")
-     : sort_by_enum)
-    : sort_by_enum)
-
-let set_file_mode_entry_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     file_mode =
-       value_for_key_or
-         ~default:(Unknown_value "" : file_mode_type_enum)
-         file_mode_type_enum_of_yojson "fileMode" _list path;
-     file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
-   }
-    : set_file_mode_entry)
-
-let set_file_mode_entries_of_yojson tree path =
-  list_of_yojson set_file_mode_entry_of_yojson tree path
 
 let same_path_request_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1283,40 +1062,12 @@ let replacement_type_required_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : replacement_type_required_exception)
 
-let replacement_type_enum_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "USE_NEW_CONTENT" -> USE_NEW_CONTENT
-    | `String "KEEP_DESTINATION" -> KEEP_DESTINATION
-    | `String "KEEP_SOURCE" -> KEEP_SOURCE
-    | `String "KEEP_BASE" -> KEEP_BASE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ReplacementTypeEnum")
-     : replacement_type_enum)
-    : replacement_type_enum)
-
 let replacement_content_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : replacement_content_required_exception)
 
 let file_content_of_yojson = blob_of_yojson
-
-let replace_content_entry_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     file_mode =
-       option_of_yojson (value_for_key file_mode_type_enum_of_yojson "fileMode") _list path;
-     content = option_of_yojson (value_for_key file_content_of_yojson "content") _list path;
-     replacement_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : replacement_type_enum)
-         replacement_type_enum_of_yojson "replacementType" _list path;
-     file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
-   }
-    : replace_content_entry)
-
-let replace_content_entries_of_yojson tree path =
-  list_of_yojson replace_content_entry_of_yojson tree path
 
 let relative_file_version_enum_of_yojson (tree : t) path =
   ((match tree with
@@ -1393,16 +1144,6 @@ let put_repository_triggers_output_of_yojson tree path =
    }
     : put_repository_triggers_output)
 
-let put_repository_triggers_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     triggers =
-       value_for_key_or ~default:[] repository_triggers_list_of_yojson "triggers" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : put_repository_triggers_input)
-
 let put_file_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1412,43 +1153,10 @@ let put_file_output_of_yojson tree path =
    }
     : put_file_output)
 
-let put_file_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     commit_message = option_of_yojson (value_for_key message_of_yojson "commitMessage") _list path;
-     parent_commit_id =
-       option_of_yojson (value_for_key commit_id_of_yojson "parentCommitId") _list path;
-     file_mode =
-       option_of_yojson (value_for_key file_mode_type_enum_of_yojson "fileMode") _list path;
-     file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
-     file_content =
-       value_for_key_or ~default:Stdlib.Bytes.empty file_content_of_yojson "fileContent" _list path;
-     branch_name = value_for_key_or ~default:"" branch_name_of_yojson "branchName" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : put_file_input)
-
 let put_file_entry_conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : put_file_entry_conflict_exception)
-
-let put_file_entry_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     source_file =
-       option_of_yojson (value_for_key source_file_specifier_of_yojson "sourceFile") _list path;
-     file_content = option_of_yojson (value_for_key file_content_of_yojson "fileContent") _list path;
-     file_mode =
-       option_of_yojson (value_for_key file_mode_type_enum_of_yojson "fileMode") _list path;
-     file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
-   }
-    : put_file_entry)
-
-let put_file_entries_of_yojson tree path = list_of_yojson put_file_entry_of_yojson tree path
 
 let path_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1539,15 +1247,6 @@ let branch_name_is_tag_name_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : branch_name_is_tag_name_exception)
-
-let put_comment_reaction_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     reaction_value =
-       value_for_key_or ~default:"" reaction_value_of_yojson "reactionValue" _list path;
-     comment_id = value_for_key_or ~default:"" comment_id_of_yojson "commentId" _list path;
-   }
-    : put_comment_reaction_input)
 
 let invalid_reaction_value_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1724,18 +1423,6 @@ let post_comment_reply_output_of_yojson tree path =
   ({ comment = option_of_yojson (value_for_key comment_of_yojson "comment") _list path }
     : post_comment_reply_output)
 
-let post_comment_reply_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     content = value_for_key_or ~default:"" content_of_yojson "content" _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_of_yojson "clientRequestToken")
-         _list path;
-     in_reply_to = value_for_key_or ~default:"" comment_id_of_yojson "inReplyTo" _list path;
-   }
-    : post_comment_reply_input)
-
 let invalid_client_request_token_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -1782,24 +1469,6 @@ let post_comment_for_pull_request_output_of_yojson tree path =
        option_of_yojson (value_for_key repository_name_of_yojson "repositoryName") _list path;
    }
     : post_comment_for_pull_request_output)
-
-let post_comment_for_pull_request_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_of_yojson "clientRequestToken")
-         _list path;
-     content = value_for_key_or ~default:"" content_of_yojson "content" _list path;
-     location = option_of_yojson (value_for_key location_of_yojson "location") _list path;
-     after_commit_id = value_for_key_or ~default:"" commit_id_of_yojson "afterCommitId" _list path;
-     before_commit_id = value_for_key_or ~default:"" commit_id_of_yojson "beforeCommitId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : post_comment_for_pull_request_input)
 
 let path_does_not_exist_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1857,40 +1526,10 @@ let post_comment_for_compared_commit_output_of_yojson tree path =
    }
     : post_comment_for_compared_commit_output)
 
-let post_comment_for_compared_commit_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_of_yojson "clientRequestToken")
-         _list path;
-     content = value_for_key_or ~default:"" content_of_yojson "content" _list path;
-     location = option_of_yojson (value_for_key location_of_yojson "location") _list path;
-     after_commit_id = value_for_key_or ~default:"" commit_id_of_yojson "afterCommitId" _list path;
-     before_commit_id =
-       option_of_yojson (value_for_key commit_id_of_yojson "beforeCommitId") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : post_comment_for_compared_commit_input)
-
 let override_status_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : override_status_required_exception)
-
-let override_pull_request_approval_rules_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     override_status =
-       value_for_key_or
-         ~default:(Unknown_value "" : override_status)
-         override_status_of_yojson "overrideStatus" _list path;
-     revision_id = value_for_key_or ~default:"" revision_id_of_yojson "revisionId" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : override_pull_request_approval_rules_input)
 
 let override_already_set_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1903,15 +1542,6 @@ let invalid_override_status_exception_of_yojson tree path =
     : invalid_override_status_exception)
 
 let overridden_of_yojson = bool_of_yojson
-
-let order_enum_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "descending" -> DESCENDING
-    | `String "ascending" -> ASCENDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "OrderEnum")
-     : order_enum)
-    : order_enum)
 
 let operation_not_allowed_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1979,79 +1609,6 @@ let merge_pull_request_by_three_way_output_of_yojson tree path =
    }
     : merge_pull_request_by_three_way_output)
 
-let conflict_detail_level_type_enum_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "LINE_LEVEL" -> LINE_LEVEL
-    | `String "FILE_LEVEL" -> FILE_LEVEL
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ConflictDetailLevelTypeEnum")
-     : conflict_detail_level_type_enum)
-    : conflict_detail_level_type_enum)
-
-let conflict_resolution_strategy_type_enum_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "AUTOMERGE" -> AUTOMERGE
-    | `String "ACCEPT_DESTINATION" -> ACCEPT_DESTINATION
-    | `String "ACCEPT_SOURCE" -> ACCEPT_SOURCE
-    | `String "NONE" -> NONE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ConflictResolutionStrategyTypeEnum")
-     : conflict_resolution_strategy_type_enum)
-    : conflict_resolution_strategy_type_enum)
-
-let keep_empty_folders_of_yojson = bool_of_yojson
-
-let delete_file_entry_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path }
-    : delete_file_entry)
-
-let delete_file_entries_of_yojson tree path = list_of_yojson delete_file_entry_of_yojson tree path
-
-let conflict_resolution_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     set_file_modes =
-       option_of_yojson (value_for_key set_file_mode_entries_of_yojson "setFileModes") _list path;
-     delete_files =
-       option_of_yojson (value_for_key delete_file_entries_of_yojson "deleteFiles") _list path;
-     replace_contents =
-       option_of_yojson
-         (value_for_key replace_content_entries_of_yojson "replaceContents")
-         _list path;
-   }
-    : conflict_resolution)
-
-let merge_pull_request_by_three_way_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     conflict_resolution =
-       option_of_yojson
-         (value_for_key conflict_resolution_of_yojson "conflictResolution")
-         _list path;
-     keep_empty_folders =
-       option_of_yojson (value_for_key keep_empty_folders_of_yojson "keepEmptyFolders") _list path;
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     author_name = option_of_yojson (value_for_key name_of_yojson "authorName") _list path;
-     commit_message = option_of_yojson (value_for_key message_of_yojson "commitMessage") _list path;
-     conflict_resolution_strategy =
-       option_of_yojson
-         (value_for_key conflict_resolution_strategy_type_enum_of_yojson
-            "conflictResolutionStrategy")
-         _list path;
-     conflict_detail_level =
-       option_of_yojson
-         (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
-         _list path;
-     source_commit_id =
-       option_of_yojson (value_for_key object_id_of_yojson "sourceCommitId") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : merge_pull_request_by_three_way_input)
-
 let maximum_items_to_compare_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -2109,54 +1666,12 @@ let merge_pull_request_by_squash_output_of_yojson tree path =
    }
     : merge_pull_request_by_squash_output)
 
-let merge_pull_request_by_squash_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     conflict_resolution =
-       option_of_yojson
-         (value_for_key conflict_resolution_of_yojson "conflictResolution")
-         _list path;
-     keep_empty_folders =
-       option_of_yojson (value_for_key keep_empty_folders_of_yojson "keepEmptyFolders") _list path;
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     author_name = option_of_yojson (value_for_key name_of_yojson "authorName") _list path;
-     commit_message = option_of_yojson (value_for_key message_of_yojson "commitMessage") _list path;
-     conflict_resolution_strategy =
-       option_of_yojson
-         (value_for_key conflict_resolution_strategy_type_enum_of_yojson
-            "conflictResolutionStrategy")
-         _list path;
-     conflict_detail_level =
-       option_of_yojson
-         (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
-         _list path;
-     source_commit_id =
-       option_of_yojson (value_for_key object_id_of_yojson "sourceCommitId") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : merge_pull_request_by_squash_input)
-
 let merge_pull_request_by_fast_forward_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      pull_request = option_of_yojson (value_for_key pull_request_of_yojson "pullRequest") _list path;
    }
     : merge_pull_request_by_fast_forward_output)
-
-let merge_pull_request_by_fast_forward_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     source_commit_id =
-       option_of_yojson (value_for_key object_id_of_yojson "sourceCommitId") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : merge_pull_request_by_fast_forward_input)
 
 let merge_options_of_yojson tree path = list_of_yojson merge_option_type_enum_of_yojson tree path
 
@@ -2219,40 +1734,6 @@ let merge_branches_by_three_way_output_of_yojson tree path =
    }
     : merge_branches_by_three_way_output)
 
-let commit_name_of_yojson = string_of_yojson
-
-let merge_branches_by_three_way_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     conflict_resolution =
-       option_of_yojson
-         (value_for_key conflict_resolution_of_yojson "conflictResolution")
-         _list path;
-     keep_empty_folders =
-       option_of_yojson (value_for_key keep_empty_folders_of_yojson "keepEmptyFolders") _list path;
-     commit_message = option_of_yojson (value_for_key message_of_yojson "commitMessage") _list path;
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     author_name = option_of_yojson (value_for_key name_of_yojson "authorName") _list path;
-     conflict_resolution_strategy =
-       option_of_yojson
-         (value_for_key conflict_resolution_strategy_type_enum_of_yojson
-            "conflictResolutionStrategy")
-         _list path;
-     conflict_detail_level =
-       option_of_yojson
-         (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
-         _list path;
-     target_branch =
-       option_of_yojson (value_for_key branch_name_of_yojson "targetBranch") _list path;
-     destination_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "destinationCommitSpecifier" _list path;
-     source_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : merge_branches_by_three_way_input)
-
 let invalid_target_branch_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -2281,38 +1762,6 @@ let merge_branches_by_squash_output_of_yojson tree path =
    }
     : merge_branches_by_squash_output)
 
-let merge_branches_by_squash_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     conflict_resolution =
-       option_of_yojson
-         (value_for_key conflict_resolution_of_yojson "conflictResolution")
-         _list path;
-     keep_empty_folders =
-       option_of_yojson (value_for_key keep_empty_folders_of_yojson "keepEmptyFolders") _list path;
-     commit_message = option_of_yojson (value_for_key message_of_yojson "commitMessage") _list path;
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     author_name = option_of_yojson (value_for_key name_of_yojson "authorName") _list path;
-     conflict_resolution_strategy =
-       option_of_yojson
-         (value_for_key conflict_resolution_strategy_type_enum_of_yojson
-            "conflictResolutionStrategy")
-         _list path;
-     conflict_detail_level =
-       option_of_yojson
-         (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
-         _list path;
-     target_branch =
-       option_of_yojson (value_for_key branch_name_of_yojson "targetBranch") _list path;
-     destination_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "destinationCommitSpecifier" _list path;
-     source_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : merge_branches_by_squash_input)
-
 let merge_branches_by_fast_forward_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2320,20 +1769,6 @@ let merge_branches_by_fast_forward_output_of_yojson tree path =
      commit_id = option_of_yojson (value_for_key object_id_of_yojson "commitId") _list path;
    }
     : merge_branches_by_fast_forward_output)
-
-let merge_branches_by_fast_forward_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     target_branch =
-       option_of_yojson (value_for_key branch_name_of_yojson "targetBranch") _list path;
-     destination_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "destinationCommitSpecifier" _list path;
-     source_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : merge_branches_by_fast_forward_input)
 
 let maximum_rule_templates_associated_with_repository_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2355,8 +1790,6 @@ let maximum_file_entries_exceeded_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : maximum_file_entries_exceeded_exception)
 
-let max_results_of_yojson = int_of_yojson
-
 let list_tags_for_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2364,14 +1797,6 @@ let list_tags_for_resource_output_of_yojson tree path =
      tags = option_of_yojson (value_for_key tags_map_of_yojson "tags") _list path;
    }
     : list_tags_for_resource_output)
-
-let list_tags_for_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : list_tags_for_resource_input)
 
 let list_repositories_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2384,15 +1809,6 @@ let list_repositories_output_of_yojson tree path =
    }
     : list_repositories_output)
 
-let list_repositories_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     order = option_of_yojson (value_for_key order_enum_of_yojson "order") _list path;
-     sort_by = option_of_yojson (value_for_key sort_by_enum_of_yojson "sortBy") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_repositories_input)
-
 let list_repositories_for_approval_rule_template_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2401,17 +1817,6 @@ let list_repositories_for_approval_rule_template_output_of_yojson tree path =
        option_of_yojson (value_for_key repository_name_list_of_yojson "repositoryNames") _list path;
    }
     : list_repositories_for_approval_rule_template_output)
-
-let list_repositories_for_approval_rule_template_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson "approvalRuleTemplateName"
-         _list path;
-   }
-    : list_repositories_for_approval_rule_template_input)
 
 let invalid_max_results_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2442,21 +1847,6 @@ let list_pull_requests_output_of_yojson tree path =
    }
     : list_pull_requests_output)
 
-let list_pull_requests_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     pull_request_status =
-       option_of_yojson
-         (value_for_key pull_request_status_enum_of_yojson "pullRequestStatus")
-         _list path;
-     author_arn = option_of_yojson (value_for_key arn_of_yojson "authorArn") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : list_pull_requests_input)
-
 let invalid_author_arn_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -2475,21 +1865,6 @@ let list_file_commit_history_response_of_yojson tree path =
    }
     : list_file_commit_history_response)
 
-let limit_of_yojson = int_of_yojson
-
-let list_file_commit_history_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     max_results = option_of_yojson (value_for_key limit_of_yojson "maxResults") _list path;
-     file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
-     commit_specifier =
-       option_of_yojson (value_for_key commit_name_of_yojson "commitSpecifier") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : list_file_commit_history_request)
-
 let list_branches_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2497,15 +1872,6 @@ let list_branches_output_of_yojson tree path =
      branches = option_of_yojson (value_for_key branch_name_list_of_yojson "branches") _list path;
    }
     : list_branches_output)
-
-let list_branches_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : list_branches_input)
 
 let approval_rule_template_name_list_of_yojson tree path =
   list_of_yojson approval_rule_template_name_of_yojson tree path
@@ -2521,16 +1887,6 @@ let list_associated_approval_rule_templates_for_repository_output_of_yojson tree
    }
     : list_associated_approval_rule_templates_for_repository_output)
 
-let list_associated_approval_rule_templates_for_repository_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : list_associated_approval_rule_templates_for_repository_input)
-
 let list_approval_rule_templates_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2541,14 +1897,6 @@ let list_approval_rule_templates_output_of_yojson tree path =
          _list path;
    }
     : list_approval_rule_templates_output)
-
-let list_approval_rule_templates_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_approval_rule_templates_input)
 
 let is_object_type_conflict_of_yojson = bool_of_yojson
 let is_mergeable_of_yojson = bool_of_yojson
@@ -2638,14 +1986,6 @@ let get_repository_triggers_output_of_yojson tree path =
    }
     : get_repository_triggers_output)
 
-let get_repository_triggers_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : get_repository_triggers_input)
-
 let get_repository_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2656,14 +1996,6 @@ let get_repository_output_of_yojson tree path =
    }
     : get_repository_output)
 
-let get_repository_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : get_repository_input)
-
 let get_pull_request_override_state_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2672,15 +2004,6 @@ let get_pull_request_override_state_output_of_yojson tree path =
        Some (value_for_key_or ~default:false overridden_of_yojson "overridden" _list path);
    }
     : get_pull_request_override_state_output)
-
-let get_pull_request_override_state_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     revision_id = value_for_key_or ~default:"" revision_id_of_yojson "revisionId" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : get_pull_request_override_state_input)
 
 let get_pull_request_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2706,14 +2029,6 @@ let get_pull_request_output_of_yojson tree path =
    }
     : get_pull_request_output)
 
-let get_pull_request_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : get_pull_request_input)
-
 let approval_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2730,15 +2045,6 @@ let get_pull_request_approval_states_output_of_yojson tree path =
   ({ approvals = option_of_yojson (value_for_key approval_list_of_yojson "approvals") _list path }
     : get_pull_request_approval_states_output)
 
-let get_pull_request_approval_states_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     revision_id = value_for_key_or ~default:"" revision_id_of_yojson "revisionId" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : get_pull_request_approval_states_input)
-
 let get_merge_options_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2749,27 +2055,6 @@ let get_merge_options_output_of_yojson tree path =
      merge_options = value_for_key_or ~default:[] merge_options_of_yojson "mergeOptions" _list path;
    }
     : get_merge_options_output)
-
-let get_merge_options_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     conflict_resolution_strategy =
-       option_of_yojson
-         (value_for_key conflict_resolution_strategy_type_enum_of_yojson
-            "conflictResolutionStrategy")
-         _list path;
-     conflict_detail_level =
-       option_of_yojson
-         (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
-         _list path;
-     destination_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "destinationCommitSpecifier" _list path;
-     source_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : get_merge_options_input)
 
 let file_size_of_yojson = long_of_yojson
 
@@ -2838,34 +2123,6 @@ let get_merge_conflicts_output_of_yojson tree path =
    }
     : get_merge_conflicts_output)
 
-let get_merge_conflicts_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     conflict_resolution_strategy =
-       option_of_yojson
-         (value_for_key conflict_resolution_strategy_type_enum_of_yojson
-            "conflictResolutionStrategy")
-         _list path;
-     max_conflict_files =
-       option_of_yojson (value_for_key max_results_of_yojson "maxConflictFiles") _list path;
-     conflict_detail_level =
-       option_of_yojson
-         (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
-         _list path;
-     merge_option =
-       value_for_key_or
-         ~default:(Unknown_value "" : merge_option_type_enum)
-         merge_option_type_enum_of_yojson "mergeOption" _list path;
-     source_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
-     destination_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "destinationCommitSpecifier" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : get_merge_conflicts_input)
-
 let get_merge_commit_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2878,27 +2135,6 @@ let get_merge_commit_output_of_yojson tree path =
        option_of_yojson (value_for_key object_id_of_yojson "sourceCommitId") _list path;
    }
     : get_merge_commit_output)
-
-let get_merge_commit_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     conflict_resolution_strategy =
-       option_of_yojson
-         (value_for_key conflict_resolution_strategy_type_enum_of_yojson
-            "conflictResolutionStrategy")
-         _list path;
-     conflict_detail_level =
-       option_of_yojson
-         (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
-         _list path;
-     destination_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "destinationCommitSpecifier" _list path;
-     source_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : get_merge_commit_input)
 
 let folder_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2939,17 +2175,6 @@ let get_folder_output_of_yojson tree path =
    }
     : get_folder_output)
 
-let get_folder_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     folder_path = value_for_key_or ~default:"" path_of_yojson "folderPath" _list path;
-     commit_specifier =
-       option_of_yojson (value_for_key commit_name_of_yojson "commitSpecifier") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : get_folder_input)
-
 let folder_does_not_exist_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -2970,17 +2195,6 @@ let get_file_output_of_yojson tree path =
      commit_id = value_for_key_or ~default:"" object_id_of_yojson "commitId" _list path;
    }
     : get_file_output)
-
-let get_file_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
-     commit_specifier =
-       option_of_yojson (value_for_key commit_name_of_yojson "commitSpecifier") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : get_file_input)
 
 let file_too_large_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3022,22 +2236,6 @@ let get_differences_output_of_yojson tree path =
    }
     : get_differences_output)
 
-let get_differences_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key limit_of_yojson "MaxResults") _list path;
-     after_path = option_of_yojson (value_for_key path_of_yojson "afterPath") _list path;
-     before_path = option_of_yojson (value_for_key path_of_yojson "beforePath") _list path;
-     after_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "afterCommitSpecifier" _list path;
-     before_commit_specifier =
-       option_of_yojson (value_for_key commit_name_of_yojson "beforeCommitSpecifier") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : get_differences_input)
-
 let get_commit_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3057,15 +2255,6 @@ let get_commit_output_of_yojson tree path =
          commit_of_yojson "commit" _list path;
    }
     : get_commit_output)
-
-let get_commit_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     commit_id = value_for_key_or ~default:"" object_id_of_yojson "commitId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : get_commit_input)
 
 let commit_id_does_not_exist_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3106,22 +2295,6 @@ let get_comments_for_pull_request_output_of_yojson tree path =
    }
     : get_comments_for_pull_request_output)
 
-let get_comments_for_pull_request_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     after_commit_id =
-       option_of_yojson (value_for_key commit_id_of_yojson "afterCommitId") _list path;
-     before_commit_id =
-       option_of_yojson (value_for_key commit_id_of_yojson "beforeCommitId") _list path;
-     repository_name =
-       option_of_yojson (value_for_key repository_name_of_yojson "repositoryName") _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : get_comments_for_pull_request_input)
-
 let comments_for_compared_commit_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3152,19 +2325,6 @@ let get_comments_for_compared_commit_output_of_yojson tree path =
    }
     : get_comments_for_compared_commit_output)
 
-let get_comments_for_compared_commit_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     after_commit_id = value_for_key_or ~default:"" commit_id_of_yojson "afterCommitId" _list path;
-     before_commit_id =
-       option_of_yojson (value_for_key commit_id_of_yojson "beforeCommitId") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : get_comments_for_compared_commit_input)
-
 let get_comment_reactions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3175,25 +2335,10 @@ let get_comment_reactions_output_of_yojson tree path =
    }
     : get_comment_reactions_output)
 
-let get_comment_reactions_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     reaction_user_arn = option_of_yojson (value_for_key arn_of_yojson "reactionUserArn") _list path;
-     comment_id = value_for_key_or ~default:"" comment_id_of_yojson "commentId" _list path;
-   }
-    : get_comment_reactions_input)
-
 let get_comment_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ comment = option_of_yojson (value_for_key comment_of_yojson "comment") _list path }
     : get_comment_output)
-
-let get_comment_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ comment_id = value_for_key_or ~default:"" comment_id_of_yojson "commentId" _list path }
-    : get_comment_input)
 
 let branch_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3208,28 +2353,10 @@ let get_branch_output_of_yojson tree path =
   ({ branch = option_of_yojson (value_for_key branch_info_of_yojson "branch") _list path }
     : get_branch_output)
 
-let get_branch_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     branch_name = option_of_yojson (value_for_key branch_name_of_yojson "branchName") _list path;
-     repository_name =
-       option_of_yojson (value_for_key repository_name_of_yojson "repositoryName") _list path;
-   }
-    : get_branch_input)
-
 let get_blob_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ content = value_for_key_or ~default:Stdlib.Bytes.empty blob_of_yojson "content" _list path }
     : get_blob_output)
-
-let get_blob_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     blob_id = value_for_key_or ~default:"" object_id_of_yojson "blobId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : get_blob_input)
 
 let blob_id_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3262,15 +2389,6 @@ let get_approval_rule_template_output_of_yojson tree path =
    }
     : get_approval_rule_template_output)
 
-let get_approval_rule_template_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson "approvalRuleTemplateName"
-         _list path;
-   }
-    : get_approval_rule_template_input)
-
 let file_metadata_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3282,7 +2400,6 @@ let file_metadata_of_yojson tree path =
     : file_metadata)
 
 let files_metadata_of_yojson tree path = list_of_yojson file_metadata_of_yojson tree path
-let file_paths_of_yojson tree path = list_of_yojson path_of_yojson tree path
 
 let file_entry_required_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3337,28 +2454,8 @@ let evaluate_pull_request_approval_rules_output_of_yojson tree path =
    }
     : evaluate_pull_request_approval_rules_output)
 
-let evaluate_pull_request_approval_rules_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     revision_id = value_for_key_or ~default:"" revision_id_of_yojson "revisionId" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : evaluate_pull_request_approval_rules_input)
-
 let error_message_of_yojson = string_of_yojson
 let error_code_of_yojson = string_of_yojson
-
-let disassociate_approval_rule_template_from_repository_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-     approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson "approvalRuleTemplateName"
-         _list path;
-   }
-    : disassociate_approval_rule_template_from_repository_input)
 
 let describe_pull_request_events_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3368,21 +2465,6 @@ let describe_pull_request_events_output_of_yojson tree path =
        value_for_key_or ~default:[] pull_request_event_list_of_yojson "pullRequestEvents" _list path;
    }
     : describe_pull_request_events_output)
-
-let describe_pull_request_events_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     actor_arn = option_of_yojson (value_for_key arn_of_yojson "actorArn") _list path;
-     pull_request_event_type =
-       option_of_yojson
-         (value_for_key pull_request_event_type_of_yojson "pullRequestEventType")
-         _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : describe_pull_request_events_input)
 
 let actor_does_not_exist_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3418,35 +2500,6 @@ let describe_merge_conflicts_output_of_yojson tree path =
    }
     : describe_merge_conflicts_output)
 
-let describe_merge_conflicts_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     conflict_resolution_strategy =
-       option_of_yojson
-         (value_for_key conflict_resolution_strategy_type_enum_of_yojson
-            "conflictResolutionStrategy")
-         _list path;
-     conflict_detail_level =
-       option_of_yojson
-         (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
-         _list path;
-     file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
-     max_merge_hunks =
-       option_of_yojson (value_for_key max_results_of_yojson "maxMergeHunks") _list path;
-     merge_option =
-       value_for_key_or
-         ~default:(Unknown_value "" : merge_option_type_enum)
-         merge_option_type_enum_of_yojson "mergeOption" _list path;
-     source_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
-     destination_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "destinationCommitSpecifier" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : describe_merge_conflicts_input)
-
 let delete_repository_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3455,14 +2508,6 @@ let delete_repository_output_of_yojson tree path =
    }
     : delete_repository_output)
 
-let delete_repository_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : delete_repository_input)
-
 let delete_pull_request_approval_rule_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3470,16 +2515,6 @@ let delete_pull_request_approval_rule_output_of_yojson tree path =
        value_for_key_or ~default:"" approval_rule_id_of_yojson "approvalRuleId" _list path;
    }
     : delete_pull_request_approval_rule_output)
-
-let delete_pull_request_approval_rule_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     approval_rule_name =
-       value_for_key_or ~default:"" approval_rule_name_of_yojson "approvalRuleName" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : delete_pull_request_approval_rule_input)
 
 let cannot_delete_approval_rule_from_template_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3496,31 +2531,10 @@ let delete_file_output_of_yojson tree path =
    }
     : delete_file_output)
 
-let delete_file_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     commit_message = option_of_yojson (value_for_key message_of_yojson "commitMessage") _list path;
-     keep_empty_folders =
-       option_of_yojson (value_for_key keep_empty_folders_of_yojson "keepEmptyFolders") _list path;
-     parent_commit_id = value_for_key_or ~default:"" commit_id_of_yojson "parentCommitId" _list path;
-     file_path = value_for_key_or ~default:"" path_of_yojson "filePath" _list path;
-     branch_name = value_for_key_or ~default:"" branch_name_of_yojson "branchName" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : delete_file_input)
-
 let delete_comment_content_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ comment = option_of_yojson (value_for_key comment_of_yojson "comment") _list path }
     : delete_comment_content_output)
-
-let delete_comment_content_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ comment_id = value_for_key_or ~default:"" comment_id_of_yojson "commentId" _list path }
-    : delete_comment_content_input)
 
 let delete_branch_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3529,15 +2543,6 @@ let delete_branch_output_of_yojson tree path =
        option_of_yojson (value_for_key branch_info_of_yojson "deletedBranch") _list path;
    }
     : delete_branch_output)
-
-let delete_branch_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     branch_name = value_for_key_or ~default:"" branch_name_of_yojson "branchName" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : delete_branch_input)
 
 let default_branch_cannot_be_deleted_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3553,15 +2558,6 @@ let delete_approval_rule_template_output_of_yojson tree path =
    }
     : delete_approval_rule_template_output)
 
-let delete_approval_rule_template_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson "approvalRuleTemplateName"
-         _list path;
-   }
-    : delete_approval_rule_template_input)
-
 let approval_rule_template_in_use_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -3575,40 +2571,6 @@ let create_unreferenced_merge_commit_output_of_yojson tree path =
    }
     : create_unreferenced_merge_commit_output)
 
-let create_unreferenced_merge_commit_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     conflict_resolution =
-       option_of_yojson
-         (value_for_key conflict_resolution_of_yojson "conflictResolution")
-         _list path;
-     keep_empty_folders =
-       option_of_yojson (value_for_key keep_empty_folders_of_yojson "keepEmptyFolders") _list path;
-     commit_message = option_of_yojson (value_for_key message_of_yojson "commitMessage") _list path;
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     author_name = option_of_yojson (value_for_key name_of_yojson "authorName") _list path;
-     conflict_resolution_strategy =
-       option_of_yojson
-         (value_for_key conflict_resolution_strategy_type_enum_of_yojson
-            "conflictResolutionStrategy")
-         _list path;
-     conflict_detail_level =
-       option_of_yojson
-         (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
-         _list path;
-     merge_option =
-       value_for_key_or
-         ~default:(Unknown_value "" : merge_option_type_enum)
-         merge_option_type_enum_of_yojson "mergeOption" _list path;
-     destination_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "destinationCommitSpecifier" _list path;
-     source_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : create_unreferenced_merge_commit_input)
-
 let create_repository_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3618,20 +2580,6 @@ let create_repository_output_of_yojson tree path =
          _list path;
    }
     : create_repository_output)
-
-let create_repository_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "kmsKeyId") _list path;
-     tags = option_of_yojson (value_for_key tags_map_of_yojson "tags") _list path;
-     repository_description =
-       option_of_yojson
-         (value_for_key repository_description_of_yojson "repositoryDescription")
-         _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : create_repository_input)
 
 let create_pull_request_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3657,19 +2605,6 @@ let create_pull_request_output_of_yojson tree path =
    }
     : create_pull_request_output)
 
-let create_pull_request_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_of_yojson "clientRequestToken")
-         _list path;
-     targets = value_for_key_or ~default:[] target_list_of_yojson "targets" _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     title = value_for_key_or ~default:"" title_of_yojson "title" _list path;
-   }
-    : create_pull_request_input)
-
 let create_pull_request_approval_rule_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3691,18 +2626,6 @@ let create_pull_request_approval_rule_output_of_yojson tree path =
    }
     : create_pull_request_approval_rule_output)
 
-let create_pull_request_approval_rule_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     approval_rule_content =
-       value_for_key_or ~default:"" approval_rule_content_of_yojson "approvalRuleContent" _list path;
-     approval_rule_name =
-       value_for_key_or ~default:"" approval_rule_name_of_yojson "approvalRuleName" _list path;
-     pull_request_id =
-       value_for_key_or ~default:"" pull_request_id_of_yojson "pullRequestId" _list path;
-   }
-    : create_pull_request_approval_rule_input)
-
 let approval_rule_name_already_exists_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
@@ -3720,37 +2643,6 @@ let create_commit_output_of_yojson tree path =
      commit_id = option_of_yojson (value_for_key object_id_of_yojson "commitId") _list path;
    }
     : create_commit_output)
-
-let create_commit_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     set_file_modes =
-       option_of_yojson (value_for_key set_file_mode_entries_of_yojson "setFileModes") _list path;
-     delete_files =
-       option_of_yojson (value_for_key delete_file_entries_of_yojson "deleteFiles") _list path;
-     put_files = option_of_yojson (value_for_key put_file_entries_of_yojson "putFiles") _list path;
-     keep_empty_folders =
-       option_of_yojson (value_for_key keep_empty_folders_of_yojson "keepEmptyFolders") _list path;
-     commit_message = option_of_yojson (value_for_key message_of_yojson "commitMessage") _list path;
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     author_name = option_of_yojson (value_for_key name_of_yojson "authorName") _list path;
-     parent_commit_id =
-       option_of_yojson (value_for_key commit_id_of_yojson "parentCommitId") _list path;
-     branch_name = value_for_key_or ~default:"" branch_name_of_yojson "branchName" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : create_commit_input)
-
-let create_branch_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     commit_id = value_for_key_or ~default:"" commit_id_of_yojson "commitId" _list path;
-     branch_name = value_for_key_or ~default:"" branch_name_of_yojson "branchName" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : create_branch_input)
 
 let branch_name_exists_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3778,23 +2670,6 @@ let create_approval_rule_template_output_of_yojson tree path =
    }
     : create_approval_rule_template_output)
 
-let create_approval_rule_template_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     approval_rule_template_description =
-       option_of_yojson
-         (value_for_key approval_rule_template_description_of_yojson
-            "approvalRuleTemplateDescription")
-         _list path;
-     approval_rule_template_content =
-       value_for_key_or ~default:"" approval_rule_template_content_of_yojson
-         "approvalRuleTemplateContent" _list path;
-     approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson "approvalRuleTemplateName"
-         _list path;
-   }
-    : create_approval_rule_template_input)
-
 let conflict_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3816,8 +2691,6 @@ let commit_ids_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key message_of_yojson "message") _list path }
     : commit_ids_limit_exceeded_exception)
-
-let commit_ids_input_list_of_yojson tree path = list_of_yojson object_id_of_yojson tree path
 
 let batch_get_repositories_error_code_enum_of_yojson (tree : t) path =
   ((match tree with
@@ -3868,14 +2741,6 @@ let batch_get_repositories_output_of_yojson tree path =
    }
     : batch_get_repositories_output)
 
-let batch_get_repositories_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository_names =
-       value_for_key_or ~default:[] repository_name_list_of_yojson "repositoryNames" _list path;
-   }
-    : batch_get_repositories_input)
-
 let batch_get_commits_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3897,16 +2762,6 @@ let batch_get_commits_output_of_yojson tree path =
      commits = option_of_yojson (value_for_key commit_objects_list_of_yojson "commits") _list path;
    }
     : batch_get_commits_output)
-
-let batch_get_commits_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-     commit_ids =
-       value_for_key_or ~default:[] commit_ids_input_list_of_yojson "commitIds" _list path;
-   }
-    : batch_get_commits_input)
 
 let batch_disassociate_approval_rule_template_from_repositories_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3935,17 +2790,6 @@ let batch_disassociate_approval_rule_template_from_repositories_output_of_yojson
          _list path;
    }
     : batch_disassociate_approval_rule_template_from_repositories_output)
-
-let batch_disassociate_approval_rule_template_from_repositories_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository_names =
-       value_for_key_or ~default:[] repository_name_list_of_yojson "repositoryNames" _list path;
-     approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson "approvalRuleTemplateName"
-         _list path;
-   }
-    : batch_disassociate_approval_rule_template_from_repositories_input)
 
 let batch_describe_merge_conflicts_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3976,37 +2820,6 @@ let batch_describe_merge_conflicts_output_of_yojson tree path =
    }
     : batch_describe_merge_conflicts_output)
 
-let batch_describe_merge_conflicts_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     conflict_resolution_strategy =
-       option_of_yojson
-         (value_for_key conflict_resolution_strategy_type_enum_of_yojson
-            "conflictResolutionStrategy")
-         _list path;
-     conflict_detail_level =
-       option_of_yojson
-         (value_for_key conflict_detail_level_type_enum_of_yojson "conflictDetailLevel")
-         _list path;
-     file_paths = option_of_yojson (value_for_key file_paths_of_yojson "filePaths") _list path;
-     max_conflict_files =
-       option_of_yojson (value_for_key max_results_of_yojson "maxConflictFiles") _list path;
-     max_merge_hunks =
-       option_of_yojson (value_for_key max_results_of_yojson "maxMergeHunks") _list path;
-     merge_option =
-       value_for_key_or
-         ~default:(Unknown_value "" : merge_option_type_enum)
-         merge_option_type_enum_of_yojson "mergeOption" _list path;
-     source_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "sourceCommitSpecifier" _list path;
-     destination_commit_specifier =
-       value_for_key_or ~default:"" commit_name_of_yojson "destinationCommitSpecifier" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-   }
-    : batch_describe_merge_conflicts_input)
-
 let batch_associate_approval_rule_template_with_repositories_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4033,25 +2846,3 @@ let batch_associate_approval_rule_template_with_repositories_output_of_yojson tr
          path;
    }
     : batch_associate_approval_rule_template_with_repositories_output)
-
-let batch_associate_approval_rule_template_with_repositories_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository_names =
-       value_for_key_or ~default:[] repository_name_list_of_yojson "repositoryNames" _list path;
-     approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson "approvalRuleTemplateName"
-         _list path;
-   }
-    : batch_associate_approval_rule_template_with_repositories_input)
-
-let associate_approval_rule_template_with_repository_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
-     approval_rule_template_name =
-       value_for_key_or ~default:"" approval_rule_template_name_of_yojson "approvalRuleTemplateName"
-         _list path;
-   }
-    : associate_approval_rule_template_with_repository_input)

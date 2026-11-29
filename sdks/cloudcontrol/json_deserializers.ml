@@ -87,24 +87,6 @@ let update_resource_output_of_yojson tree path =
     : update_resource_output)
 
 let type_version_id_of_yojson = string_of_yojson
-let role_arn_of_yojson = string_of_yojson
-let client_token_of_yojson = string_of_yojson
-let patch_document_of_yojson = string_of_yojson
-
-let update_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     patch_document =
-       value_for_key_or ~default:"" patch_document_of_yojson "PatchDocument" _list path;
-     identifier = value_for_key_or ~default:"" identifier_of_yojson "Identifier" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
-     type_version_id =
-       option_of_yojson (value_for_key type_version_id_of_yojson "TypeVersionId") _list path;
-     type_name = value_for_key_or ~default:"" type_name_of_yojson "TypeName" _list path;
-   }
-    : update_resource_input)
-
 let error_message_of_yojson = string_of_yojson
 
 let unsupported_action_exception_of_yojson tree path =
@@ -205,18 +187,6 @@ let already_exists_exception_of_yojson tree path =
 let resource_request_status_summaries_of_yojson tree path =
   list_of_yojson progress_event_of_yojson tree path
 
-let operations_of_yojson tree path = list_of_yojson operation_of_yojson tree path
-let operation_statuses_of_yojson tree path = list_of_yojson operation_status_of_yojson tree path
-
-let resource_request_status_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     operation_statuses =
-       option_of_yojson (value_for_key operation_statuses_of_yojson "OperationStatuses") _list path;
-     operations = option_of_yojson (value_for_key operations_of_yojson "Operations") _list path;
-   }
-    : resource_request_status_filter)
-
 let resource_description_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -234,7 +204,6 @@ let request_token_not_found_exception_of_yojson tree path =
     : request_token_not_found_exception)
 
 let next_token_of_yojson = string_of_yojson
-let max_results_of_yojson = int_of_yojson
 let handler_next_token_of_yojson = string_of_yojson
 
 let list_resources_output_of_yojson tree path =
@@ -250,21 +219,6 @@ let list_resources_output_of_yojson tree path =
    }
     : list_resources_output)
 
-let list_resources_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_model =
-       option_of_yojson (value_for_key properties_of_yojson "ResourceModel") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token =
-       option_of_yojson (value_for_key handler_next_token_of_yojson "NextToken") _list path;
-     role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
-     type_version_id =
-       option_of_yojson (value_for_key type_version_id_of_yojson "TypeVersionId") _list path;
-     type_name = value_for_key_or ~default:"" type_name_of_yojson "TypeName" _list path;
-   }
-    : list_resources_input)
-
 let list_resource_requests_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -275,18 +229,6 @@ let list_resource_requests_output_of_yojson tree path =
          _list path;
    }
     : list_resource_requests_output)
-
-let list_resource_requests_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_request_status_filter =
-       option_of_yojson
-         (value_for_key resource_request_status_filter_of_yojson "ResourceRequestStatusFilter")
-         _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-   }
-    : list_resource_requests_input)
 
 let hook_type_arn_of_yojson = string_of_yojson
 let hook_invocation_point_of_yojson = string_of_yojson
@@ -328,13 +270,6 @@ let get_resource_request_status_output_of_yojson tree path =
    }
     : get_resource_request_status_output)
 
-let get_resource_request_status_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     request_token = value_for_key_or ~default:"" request_token_of_yojson "RequestToken" _list path;
-   }
-    : get_resource_request_status_input)
-
 let get_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -346,17 +281,6 @@ let get_resource_output_of_yojson tree path =
    }
     : get_resource_output)
 
-let get_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier = value_for_key_or ~default:"" identifier_of_yojson "Identifier" _list path;
-     role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
-     type_version_id =
-       option_of_yojson (value_for_key type_version_id_of_yojson "TypeVersionId") _list path;
-     type_name = value_for_key_or ~default:"" type_name_of_yojson "TypeName" _list path;
-   }
-    : get_resource_input)
-
 let delete_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -365,18 +289,6 @@ let delete_resource_output_of_yojson tree path =
    }
     : delete_resource_output)
 
-let delete_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identifier = value_for_key_or ~default:"" identifier_of_yojson "Identifier" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
-     type_version_id =
-       option_of_yojson (value_for_key type_version_id_of_yojson "TypeVersionId") _list path;
-     type_name = value_for_key_or ~default:"" type_name_of_yojson "TypeName" _list path;
-   }
-    : delete_resource_input)
-
 let create_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -384,18 +296,6 @@ let create_resource_output_of_yojson tree path =
        option_of_yojson (value_for_key progress_event_of_yojson "ProgressEvent") _list path;
    }
     : create_resource_output)
-
-let create_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     desired_state = value_for_key_or ~default:"" properties_of_yojson "DesiredState" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
-     type_version_id =
-       option_of_yojson (value_for_key type_version_id_of_yojson "TypeVersionId") _list path;
-     type_name = value_for_key_or ~default:"" type_name_of_yojson "TypeName" _list path;
-   }
-    : create_resource_input)
 
 let concurrent_modification_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -409,10 +309,3 @@ let cancel_resource_request_output_of_yojson tree path =
        option_of_yojson (value_for_key progress_event_of_yojson "ProgressEvent") _list path;
    }
     : cancel_resource_request_output)
-
-let cancel_resource_request_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     request_token = value_for_key_or ~default:"" request_token_of_yojson "RequestToken" _list path;
-   }
-    : cancel_resource_request_input)

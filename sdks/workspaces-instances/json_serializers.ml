@@ -13,36 +13,6 @@ let provision_state_enum_to_yojson (x : provision_state_enum) =
 
 let workspace_instance_id_to_yojson = string_to_yojson
 
-let ec2_managed_instance_to_yojson (x : ec2_managed_instance) =
-  assoc_to_yojson
-    [
-      ( "InstanceId",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.instance_id );
-    ]
-
-let workspace_instance_to_yojson (x : workspace_instance) =
-  assoc_to_yojson
-    [
-      ("EC2ManagedInstance", option_to_yojson ec2_managed_instance_to_yojson x.ec2_managed_instance);
-      ( "WorkspaceInstanceId",
-        option_to_yojson workspace_instance_id_to_yojson x.workspace_instance_id );
-      ("ProvisionState", option_to_yojson provision_state_enum_to_yojson x.provision_state);
-    ]
-
-let workspace_instances_to_yojson tree = list_to_yojson workspace_instance_to_yojson tree
-
-let workspace_instance_error_to_yojson (x : workspace_instance_error) =
-  assoc_to_yojson
-    [
-      ( "ErrorMessage",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.error_message );
-      ( "ErrorCode",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.error_code );
-    ]
-
-let workspace_instance_errors_to_yojson tree =
-  list_to_yojson workspace_instance_error_to_yojson tree
-
 let volume_type_enum_to_yojson (x : volume_type_enum) =
   match x with
   | GP3 -> `String "gp3"
@@ -56,38 +26,7 @@ let volume_type_enum_to_yojson (x : volume_type_enum) =
 
 let volume_id_to_yojson = string_to_yojson
 let virtual_name_to_yojson = string_to_yojson
-
-let validation_exception_reason_to_yojson (x : validation_exception_reason) =
-  match x with
-  | OTHER -> `String "OTHER"
-  | DEPENDENCY_FAILURE -> `String "DEPENDENCY_FAILURE"
-  | FIELD_VALIDATION_FAILED -> `String "FIELD_VALIDATION_FAILED"
-  | CANNOT_PARSE -> `String "CANNOT_PARSE"
-  | UNSUPPORTED_OPERATION -> `String "UNSUPPORTED_OPERATION"
-  | UNKNOWN_OPERATION -> `String "UNKNOWN_OPERATION"
-  | Unknown_value v -> `String v
-
-let validation_exception_field_to_yojson (x : validation_exception_field) =
-  assoc_to_yojson
-    [
-      ("Message", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message));
-      ("Reason", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.reason));
-      ("Name", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.name));
-    ]
-
-let validation_exception_field_list_to_yojson tree =
-  list_to_yojson validation_exception_field_to_yojson tree
-
-let validation_exception_to_yojson (x : validation_exception) =
-  assoc_to_yojson
-    [
-      ("FieldList", option_to_yojson validation_exception_field_list_to_yojson x.field_list);
-      ("Reason", Some (validation_exception_reason_to_yojson x.reason));
-      ("Message", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message));
-    ]
-
 let user_data_to_yojson = string_to_yojson
-let untag_resource_response_to_yojson = unit_to_yojson
 let tag_key_to_yojson = string_to_yojson
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_to_yojson tree
 
@@ -97,41 +36,6 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ("TagKeys", Some (tag_key_list_to_yojson x.tag_keys));
       ("WorkspaceInstanceId", Some (workspace_instance_id_to_yojson x.workspace_instance_id));
     ]
-
-let throttling_exception_to_yojson (x : throttling_exception) =
-  assoc_to_yojson
-    [
-      ( "RetryAfterSeconds",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.retry_after_seconds );
-      ( "QuotaCode",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.quota_code );
-      ( "ServiceCode",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.service_code );
-      ("Message", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message));
-    ]
-
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson
-    [
-      ( "ResourceType",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.resource_type) );
-      ("ResourceId", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.resource_id));
-      ("Message", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message));
-    ]
-
-let internal_server_exception_to_yojson (x : internal_server_exception) =
-  assoc_to_yojson
-    [
-      ( "RetryAfterSeconds",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.retry_after_seconds );
-      ("Message", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message));
-    ]
-
-let access_denied_exception_to_yojson (x : access_denied_exception) =
-  assoc_to_yojson
-    [ ("Message", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message)) ]
 
 let tenancy_enum_to_yojson (x : tenancy_enum) =
   match x with
@@ -167,7 +71,6 @@ let tag_specification_to_yojson (x : tag_specification) =
     ]
 
 let tag_specifications_to_yojson tree = list_to_yojson tag_specification_to_yojson tree
-let tag_resource_response_to_yojson = unit_to_yojson
 
 let tag_resource_request_to_yojson (x : tag_resource_request) =
   assoc_to_yojson
@@ -198,17 +101,6 @@ let instance_configuration_tenancy_enum_to_yojson (x : instance_configuration_te
   | DEDICATED -> `String "DEDICATED"
   | SHARED -> `String "SHARED"
   | Unknown_value v -> `String v
-
-let supported_instance_configuration_to_yojson (x : supported_instance_configuration) =
-  assoc_to_yojson
-    [
-      ("Tenancy", option_to_yojson instance_configuration_tenancy_enum_to_yojson x.tenancy);
-      ("PlatformType", option_to_yojson platform_type_enum_to_yojson x.platform_type);
-      ("BillingMode", option_to_yojson billing_mode_to_yojson x.billing_mode);
-    ]
-
-let supported_instance_configurations_to_yojson tree =
-  list_to_yojson supported_instance_configuration_to_yojson tree
 
 let subnet_id_to_yojson = string_to_yojson
 let string64_to_yojson = string_to_yojson
@@ -243,18 +135,6 @@ let spot_market_options_to_yojson (x : spot_market_options) =
     ]
 
 let snapshot_id_to_yojson = string_to_yojson
-
-let service_quota_exceeded_exception_to_yojson (x : service_quota_exceeded_exception) =
-  assoc_to_yojson
-    [
-      ("QuotaCode", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.quota_code));
-      ("ServiceCode", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.service_code));
-      ( "ResourceType",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.resource_type) );
-      ("ResourceId", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.resource_id));
-      ("Message", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message));
-    ]
-
 let security_group_name_to_yojson = string_to_yojson
 let security_group_names_to_yojson tree = list_to_yojson security_group_name_to_yojson tree
 let security_group_id_to_yojson = string_to_yojson
@@ -267,12 +147,6 @@ let run_instances_monitoring_enabled_to_yojson (x : run_instances_monitoring_ena
         option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson x.enabled );
     ]
 
-let region_name_to_yojson = string_to_yojson
-
-let region_to_yojson (x : region) =
-  assoc_to_yojson [ ("RegionName", option_to_yojson region_name_to_yojson x.region_name) ]
-
-let region_list_to_yojson tree = list_to_yojson region_to_yojson tree
 let provision_states_to_yojson tree = list_to_yojson provision_state_enum_to_yojson tree
 let ipv4_address_to_yojson = string_to_yojson
 
@@ -667,13 +541,6 @@ let managed_instance_request_to_yojson (x : managed_instance_request) =
         option_to_yojson block_device_mappings_to_yojson x.block_device_mappings );
     ]
 
-let list_workspace_instances_response_to_yojson (x : list_workspace_instances_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("WorkspaceInstances", Some (workspace_instances_to_yojson x.workspace_instances));
-    ]
-
 let list_workspace_instances_request_to_yojson (x : list_workspace_instances_request) =
   assoc_to_yojson
     [
@@ -682,43 +549,15 @@ let list_workspace_instances_request_to_yojson (x : list_workspace_instances_req
       ("ProvisionStates", option_to_yojson provision_states_to_yojson x.provision_states);
     ]
 
-let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
-  assoc_to_yojson [ ("Tags", option_to_yojson tag_list_to_yojson x.tags) ]
-
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson
     [ ("WorkspaceInstanceId", Some (workspace_instance_id_to_yojson x.workspace_instance_id)) ]
-
-let list_regions_response_to_yojson (x : list_regions_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Regions", Some (region_list_to_yojson x.regions));
-    ]
 
 let list_regions_request_to_yojson (x : list_regions_request) =
   assoc_to_yojson
     [
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
       ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-    ]
-
-let instance_type_info_to_yojson (x : instance_type_info) =
-  assoc_to_yojson
-    [
-      ( "SupportedInstanceConfigurations",
-        option_to_yojson supported_instance_configurations_to_yojson
-          x.supported_instance_configurations );
-      ("InstanceType", option_to_yojson instance_type_to_yojson x.instance_type);
-    ]
-
-let instance_types_to_yojson tree = list_to_yojson instance_type_info_to_yojson tree
-
-let list_instance_types_response_to_yojson (x : list_instance_types_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("InstanceTypes", Some (instance_types_to_yojson x.instance_types));
     ]
 
 let list_instance_types_max_results_to_yojson = int_to_yojson
@@ -740,52 +579,12 @@ let list_instance_types_request_to_yojson (x : list_instance_types_request) =
       ("MaxResults", option_to_yojson list_instance_types_max_results_to_yojson x.max_results);
     ]
 
-let ec2_instance_error_to_yojson (x : ec2_instance_error) =
-  assoc_to_yojson
-    [
-      ( "EC2ErrorMessage",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.ec2_error_message
-      );
-      ( "EC2ExceptionType",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-          x.ec2_exception_type );
-      ( "EC2ErrorCode",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.ec2_error_code );
-    ]
-
-let ec2_instance_errors_to_yojson tree = list_to_yojson ec2_instance_error_to_yojson tree
-
 let billing_configuration_to_yojson (x : billing_configuration) =
   assoc_to_yojson [ ("BillingMode", Some (billing_mode_to_yojson x.billing_mode)) ]
-
-let get_workspace_instance_response_to_yojson (x : get_workspace_instance_response) =
-  assoc_to_yojson
-    [
-      ( "BillingConfiguration",
-        option_to_yojson billing_configuration_to_yojson x.billing_configuration );
-      ("EC2ManagedInstance", option_to_yojson ec2_managed_instance_to_yojson x.ec2_managed_instance);
-      ( "WorkspaceInstanceId",
-        option_to_yojson workspace_instance_id_to_yojson x.workspace_instance_id );
-      ("ProvisionState", option_to_yojson provision_state_enum_to_yojson x.provision_state);
-      ("EC2InstanceErrors", option_to_yojson ec2_instance_errors_to_yojson x.ec2_instance_errors);
-      ( "WorkspaceInstanceErrors",
-        option_to_yojson workspace_instance_errors_to_yojson x.workspace_instance_errors );
-    ]
 
 let get_workspace_instance_request_to_yojson (x : get_workspace_instance_request) =
   assoc_to_yojson
     [ ("WorkspaceInstanceId", Some (workspace_instance_id_to_yojson x.workspace_instance_id)) ]
-
-let conflict_exception_to_yojson (x : conflict_exception) =
-  assoc_to_yojson
-    [
-      ( "ResourceType",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.resource_type) );
-      ("ResourceId", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.resource_id));
-      ("Message", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message));
-    ]
-
-let disassociate_volume_response_to_yojson = unit_to_yojson
 
 let disassociate_mode_enum_to_yojson (x : disassociate_mode_enum) =
   match x with
@@ -802,23 +601,12 @@ let disassociate_volume_request_to_yojson (x : disassociate_volume_request) =
       ("WorkspaceInstanceId", Some (workspace_instance_id_to_yojson x.workspace_instance_id));
     ]
 
-let delete_workspace_instance_response_to_yojson = unit_to_yojson
-
 let delete_workspace_instance_request_to_yojson (x : delete_workspace_instance_request) =
   assoc_to_yojson
     [ ("WorkspaceInstanceId", Some (workspace_instance_id_to_yojson x.workspace_instance_id)) ]
 
-let delete_volume_response_to_yojson = unit_to_yojson
-
 let delete_volume_request_to_yojson (x : delete_volume_request) =
   assoc_to_yojson [ ("VolumeId", Some (volume_id_to_yojson x.volume_id)) ]
-
-let create_workspace_instance_response_to_yojson (x : create_workspace_instance_response) =
-  assoc_to_yojson
-    [
-      ( "WorkspaceInstanceId",
-        option_to_yojson workspace_instance_id_to_yojson x.workspace_instance_id );
-    ]
 
 let client_token_to_yojson = string_to_yojson
 
@@ -834,9 +622,6 @@ let create_workspace_instance_request_to_yojson (x : create_workspace_instance_r
           (client_token_to_yojson
              (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
     ]
-
-let create_volume_response_to_yojson (x : create_volume_response) =
-  assoc_to_yojson [ ("VolumeId", option_to_yojson volume_id_to_yojson x.volume_id) ]
 
 let create_volume_request_to_yojson (x : create_volume_request) =
   assoc_to_yojson
@@ -856,8 +641,6 @@ let create_volume_request_to_yojson (x : create_volume_request) =
              (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
       ("AvailabilityZone", Some (string64_to_yojson x.availability_zone));
     ]
-
-let associate_volume_response_to_yojson = unit_to_yojson
 
 let associate_volume_request_to_yojson (x : associate_volume_request) =
   assoc_to_yojson

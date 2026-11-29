@@ -1,31 +1,6 @@
 open Smaws_Lib.Json.DeserializeHelpers
 open Types
 
-let validity_period_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "YEARS" -> YEARS
-    | `String "MONTHS" -> MONTHS
-    | `String "DAYS" -> DAYS
-    | `String "ABSOLUTE" -> ABSOLUTE
-    | `String "END_DATE" -> END_DATE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ValidityPeriodType")
-     : validity_period_type)
-    : validity_period_type)
-
-let positive_long_of_yojson = long_of_yojson
-
-let validity_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : validity_period_type)
-         validity_period_type_of_yojson "Type" _list path;
-     value = value_for_key_or ~default:0L positive_long_of_yojson "Value" _list path;
-   }
-    : validity)
-
 let arn_of_yojson = string_of_yojson
 let boolean__of_yojson = bool_of_yojson
 let integer1_to5000_of_yojson = int_of_yojson
@@ -114,20 +89,6 @@ let certificate_authority_status_of_yojson (tree : t) path =
      : certificate_authority_status)
     : certificate_authority_status)
 
-let update_certificate_authority_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status =
-       option_of_yojson (value_for_key certificate_authority_status_of_yojson "Status") _list path;
-     revocation_configuration =
-       option_of_yojson
-         (value_for_key revocation_configuration_of_yojson "RevocationConfiguration")
-         _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : update_certificate_authority_request)
-
 let string__of_yojson = string_of_yojson
 
 let resource_not_found_exception_of_yojson tree path =
@@ -173,15 +134,6 @@ let tag_of_yojson tree path =
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 
-let untag_certificate_authority_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : untag_certificate_authority_request)
-
 let invalid_tag_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key string__of_yojson "message") _list path }
@@ -191,15 +143,6 @@ let too_many_tags_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key string__of_yojson "message") _list path }
     : too_many_tags_exception)
-
-let tag_certificate_authority_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : tag_certificate_authority_request)
 
 let t_stamp_of_yojson = timestamp_epoch_seconds_of_yojson
 let string64_of_yojson = string_of_yojson
@@ -233,35 +176,6 @@ let signing_algorithm_of_yojson (tree : t) path =
 let s3_key_of_yojson = string_of_yojson
 let s3_bucket_name_of_yojson = string_of_yojson
 
-let revocation_reason_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "A_A_COMPROMISE" -> A_A_COMPROMISE
-    | `String "PRIVILEGE_WITHDRAWN" -> PRIVILEGE_WITHDRAWN
-    | `String "CESSATION_OF_OPERATION" -> CESSATION_OF_OPERATION
-    | `String "SUPERSEDED" -> SUPERSEDED
-    | `String "AFFILIATION_CHANGED" -> AFFILIATION_CHANGED
-    | `String "CERTIFICATE_AUTHORITY_COMPROMISE" -> CERTIFICATE_AUTHORITY_COMPROMISE
-    | `String "KEY_COMPROMISE" -> KEY_COMPROMISE
-    | `String "UNSPECIFIED" -> UNSPECIFIED
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RevocationReason")
-     : revocation_reason)
-    : revocation_reason)
-
-let revoke_certificate_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     revocation_reason =
-       value_for_key_or
-         ~default:(Unknown_value "" : revocation_reason)
-         revocation_reason_of_yojson "RevocationReason" _list path;
-     certificate_serial =
-       value_for_key_or ~default:"" string128_of_yojson "CertificateSerial" _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : revoke_certificate_request)
-
 let request_in_progress_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key string__of_yojson "message") _list path }
@@ -287,36 +201,7 @@ let invalid_request_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key string__of_yojson "message") _list path }
     : invalid_request_exception)
 
-let restore_certificate_authority_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : restore_certificate_authority_request)
-
-let resource_owner_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "OTHER_ACCOUNTS" -> OTHER_ACCOUNTS
-    | `String "SELF" -> SELF
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ResourceOwner")
-     : resource_owner)
-    : resource_owner)
-
-let qualifier_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ cps_uri = value_for_key_or ~default:"" string256_of_yojson "CpsUri" _list path } : qualifier)
-
 let aws_policy_of_yojson = string_of_yojson
-
-let put_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policy = value_for_key_or ~default:"" aws_policy_of_yojson "Policy" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
-   }
-    : put_policy_request)
 
 let lockout_prevented_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -324,46 +209,7 @@ let lockout_prevented_exception_of_yojson tree path =
     : lockout_prevented_exception)
 
 let principal_of_yojson = string_of_yojson
-
-let policy_qualifier_id_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CPS" -> CPS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "PolicyQualifierId")
-     : policy_qualifier_id)
-    : policy_qualifier_id)
-
-let policy_qualifier_info_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     qualifier =
-       value_for_key_or
-         ~default:({ cps_uri = "" } : qualifier)
-         qualifier_of_yojson "Qualifier" _list path;
-     policy_qualifier_id =
-       value_for_key_or
-         ~default:(Unknown_value "" : policy_qualifier_id)
-         policy_qualifier_id_of_yojson "PolicyQualifierId" _list path;
-   }
-    : policy_qualifier_info)
-
-let policy_qualifier_info_list_of_yojson tree path =
-  list_of_yojson policy_qualifier_info_of_yojson tree path
-
 let custom_object_identifier_of_yojson = string_of_yojson
-
-let policy_information_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policy_qualifiers =
-       option_of_yojson
-         (value_for_key policy_qualifier_info_list_of_yojson "PolicyQualifiers")
-         _list path;
-     cert_policy_id =
-       value_for_key_or ~default:"" custom_object_identifier_of_yojson "CertPolicyId" _list path;
-   }
-    : policy_information)
-
 let account_id_of_yojson = string_of_yojson
 
 let action_type_of_yojson (tree : t) path =
@@ -399,8 +245,6 @@ let permission_already_exists_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key string__of_yojson "message") _list path }
     : permission_already_exists_exception)
 
-let permanent_deletion_time_in_days_of_yojson = int_of_yojson
-
 let other_name_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -410,7 +254,6 @@ let other_name_of_yojson tree path =
     : other_name)
 
 let next_token_of_yojson = string_of_yojson
-let max_results_of_yojson = int_of_yojson
 
 let malformed_certificate_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -430,16 +273,6 @@ let list_tags_response_of_yojson tree path =
    }
     : list_tags_response)
 
-let list_tags_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-   }
-    : list_tags_request)
-
 let list_permissions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -448,16 +281,6 @@ let list_permissions_response_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
    }
     : list_permissions_response)
-
-let list_permissions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-   }
-    : list_permissions_request)
 
 let invalid_next_token_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -763,147 +586,10 @@ let list_certificate_authorities_response_of_yojson tree path =
    }
     : list_certificate_authorities_response)
 
-let list_certificate_authorities_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_owner =
-       option_of_yojson (value_for_key resource_owner_of_yojson "ResourceOwner") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-   }
-    : list_certificate_authorities_request)
-
 let issue_certificate_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ certificate_arn = option_of_yojson (value_for_key arn_of_yojson "CertificateArn") _list path }
     : issue_certificate_response)
-
-let certificate_policy_list_of_yojson tree path =
-  list_of_yojson policy_information_of_yojson tree path
-
-let extended_key_usage_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CERTIFICATE_TRANSPARENCY" -> CERTIFICATE_TRANSPARENCY
-    | `String "DOCUMENT_SIGNING" -> DOCUMENT_SIGNING
-    | `String "SMART_CARD_LOGIN" -> SMART_CARD_LOGIN
-    | `String "OCSP_SIGNING" -> OCSP_SIGNING
-    | `String "TIME_STAMPING" -> TIME_STAMPING
-    | `String "EMAIL_PROTECTION" -> EMAIL_PROTECTION
-    | `String "CODE_SIGNING" -> CODE_SIGNING
-    | `String "CLIENT_AUTH" -> CLIENT_AUTH
-    | `String "SERVER_AUTH" -> SERVER_AUTH
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ExtendedKeyUsageType")
-     : extended_key_usage_type)
-    : extended_key_usage_type)
-
-let extended_key_usage_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     extended_key_usage_object_identifier =
-       option_of_yojson
-         (value_for_key custom_object_identifier_of_yojson "ExtendedKeyUsageObjectIdentifier")
-         _list path;
-     extended_key_usage_type =
-       option_of_yojson
-         (value_for_key extended_key_usage_type_of_yojson "ExtendedKeyUsageType")
-         _list path;
-   }
-    : extended_key_usage)
-
-let extended_key_usage_list_of_yojson tree path =
-  list_of_yojson extended_key_usage_of_yojson tree path
-
-let general_name_list_of_yojson tree path = list_of_yojson general_name_of_yojson tree path
-let base64_string1_to4096_of_yojson = string_of_yojson
-
-let custom_extension_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     critical = option_of_yojson (value_for_key boolean__of_yojson "Critical") _list path;
-     value = value_for_key_or ~default:"" base64_string1_to4096_of_yojson "Value" _list path;
-     object_identifier =
-       value_for_key_or ~default:"" custom_object_identifier_of_yojson "ObjectIdentifier" _list path;
-   }
-    : custom_extension)
-
-let custom_extension_list_of_yojson tree path = list_of_yojson custom_extension_of_yojson tree path
-
-let extensions_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     custom_extensions =
-       option_of_yojson
-         (value_for_key custom_extension_list_of_yojson "CustomExtensions")
-         _list path;
-     subject_alternative_names =
-       option_of_yojson
-         (value_for_key general_name_list_of_yojson "SubjectAlternativeNames")
-         _list path;
-     key_usage = option_of_yojson (value_for_key key_usage_of_yojson "KeyUsage") _list path;
-     extended_key_usage =
-       option_of_yojson
-         (value_for_key extended_key_usage_list_of_yojson "ExtendedKeyUsage")
-         _list path;
-     certificate_policies =
-       option_of_yojson
-         (value_for_key certificate_policy_list_of_yojson "CertificatePolicies")
-         _list path;
-   }
-    : extensions)
-
-let api_passthrough_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     subject = option_of_yojson (value_for_key asn1_subject_of_yojson "Subject") _list path;
-     extensions = option_of_yojson (value_for_key extensions_of_yojson "Extensions") _list path;
-   }
-    : api_passthrough)
-
-let csr_blob_of_yojson = blob_of_yojson
-let idempotency_token_of_yojson = string_of_yojson
-
-let issue_certificate_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     idempotency_token =
-       option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
-     validity_not_before =
-       option_of_yojson (value_for_key validity_of_yojson "ValidityNotBefore") _list path;
-     validity =
-       value_for_key_or
-         ~default:({ type_ = (Unknown_value "" : validity_period_type); value = 0L } : validity)
-         validity_of_yojson "Validity" _list path;
-     template_arn = option_of_yojson (value_for_key arn_of_yojson "TemplateArn") _list path;
-     signing_algorithm =
-       value_for_key_or
-         ~default:(Unknown_value "" : signing_algorithm)
-         signing_algorithm_of_yojson "SigningAlgorithm" _list path;
-     csr = value_for_key_or ~default:Stdlib.Bytes.empty csr_blob_of_yojson "Csr" _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-     api_passthrough =
-       option_of_yojson (value_for_key api_passthrough_of_yojson "ApiPassthrough") _list path;
-   }
-    : issue_certificate_request)
-
-let certificate_body_blob_of_yojson = blob_of_yojson
-let certificate_chain_blob_of_yojson = blob_of_yojson
-
-let import_certificate_authority_certificate_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     certificate_chain =
-       option_of_yojson
-         (value_for_key certificate_chain_blob_of_yojson "CertificateChain")
-         _list path;
-     certificate =
-       value_for_key_or ~default:Stdlib.Bytes.empty certificate_body_blob_of_yojson "Certificate"
-         _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : import_certificate_authority_certificate_request)
 
 let certificate_mismatch_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -914,11 +600,6 @@ let get_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ policy = option_of_yojson (value_for_key aws_policy_of_yojson "Policy") _list path }
     : get_policy_response)
-
-let get_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path }
-    : get_policy_request)
 
 let certificate_body_of_yojson = string_of_yojson
 let certificate_chain_of_yojson = string_of_yojson
@@ -933,29 +614,12 @@ let get_certificate_response_of_yojson tree path =
    }
     : get_certificate_response)
 
-let get_certificate_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : get_certificate_request)
-
 let csr_body_of_yojson = string_of_yojson
 
 let get_certificate_authority_csr_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ csr = option_of_yojson (value_for_key csr_body_of_yojson "Csr") _list path }
     : get_certificate_authority_csr_response)
-
-let get_certificate_authority_csr_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : get_certificate_authority_csr_request)
 
 let get_certificate_authority_certificate_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -967,14 +631,6 @@ let get_certificate_authority_certificate_response_of_yojson tree path =
    }
     : get_certificate_authority_certificate_response)
 
-let get_certificate_authority_certificate_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : get_certificate_authority_certificate_request)
-
 let describe_certificate_authority_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -984,14 +640,6 @@ let describe_certificate_authority_response_of_yojson tree path =
          _list path;
    }
     : describe_certificate_authority_response)
-
-let describe_certificate_authority_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : describe_certificate_authority_request)
 
 let audit_report_status_of_yojson (tree : t) path =
   ((match tree with
@@ -1017,56 +665,6 @@ let describe_certificate_authority_audit_report_response_of_yojson tree path =
 
 let audit_report_id_of_yojson = string_of_yojson
 
-let describe_certificate_authority_audit_report_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     audit_report_id =
-       value_for_key_or ~default:"" audit_report_id_of_yojson "AuditReportId" _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : describe_certificate_authority_audit_report_request)
-
-let delete_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path }
-    : delete_policy_request)
-
-let delete_permission_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     source_account =
-       option_of_yojson (value_for_key account_id_of_yojson "SourceAccount") _list path;
-     principal = value_for_key_or ~default:"" principal_of_yojson "Principal" _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : delete_permission_request)
-
-let delete_certificate_authority_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     permanent_deletion_time_in_days =
-       option_of_yojson
-         (value_for_key permanent_deletion_time_in_days_of_yojson "PermanentDeletionTimeInDays")
-         _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : delete_certificate_authority_request)
-
-let create_permission_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     actions = value_for_key_or ~default:[] action_list_of_yojson "Actions" _list path;
-     source_account =
-       option_of_yojson (value_for_key account_id_of_yojson "SourceAccount") _list path;
-     principal = value_for_key_or ~default:"" principal_of_yojson "Principal" _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : create_permission_request)
-
 let create_certificate_authority_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1074,61 +672,6 @@ let create_certificate_authority_response_of_yojson tree path =
        option_of_yojson (value_for_key arn_of_yojson "CertificateAuthorityArn") _list path;
    }
     : create_certificate_authority_response)
-
-let create_certificate_authority_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     usage_mode =
-       option_of_yojson
-         (value_for_key certificate_authority_usage_mode_of_yojson "UsageMode")
-         _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     key_storage_security_standard =
-       option_of_yojson
-         (value_for_key key_storage_security_standard_of_yojson "KeyStorageSecurityStandard")
-         _list path;
-     idempotency_token =
-       option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
-     certificate_authority_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : certificate_authority_type)
-         certificate_authority_type_of_yojson "CertificateAuthorityType" _list path;
-     revocation_configuration =
-       option_of_yojson
-         (value_for_key revocation_configuration_of_yojson "RevocationConfiguration")
-         _list path;
-     certificate_authority_configuration =
-       value_for_key_or
-         ~default:
-           ({
-              csr_extensions = None;
-              subject =
-                ({
-                   custom_attributes = None;
-                   generation_qualifier = None;
-                   pseudonym = None;
-                   initials = None;
-                   given_name = None;
-                   surname = None;
-                   title = None;
-                   locality = None;
-                   serial_number = None;
-                   common_name = None;
-                   state = None;
-                   distinguished_name_qualifier = None;
-                   organizational_unit = None;
-                   organization = None;
-                   country = None;
-                 }
-                  : asn1_subject);
-              signing_algorithm = (Unknown_value "" : signing_algorithm);
-              key_algorithm = (Unknown_value "" : key_algorithm);
-            }
-             : certificate_authority_configuration)
-         certificate_authority_configuration_of_yojson "CertificateAuthorityConfiguration" _list
-         path;
-   }
-    : create_certificate_authority_request)
 
 let create_certificate_authority_audit_report_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1138,26 +681,3 @@ let create_certificate_authority_audit_report_response_of_yojson tree path =
        option_of_yojson (value_for_key audit_report_id_of_yojson "AuditReportId") _list path;
    }
     : create_certificate_authority_audit_report_response)
-
-let audit_report_response_format_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CSV" -> CSV
-    | `String "JSON" -> JSON
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "AuditReportResponseFormat")
-     : audit_report_response_format)
-    : audit_report_response_format)
-
-let create_certificate_authority_audit_report_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     audit_report_response_format =
-       value_for_key_or
-         ~default:(Unknown_value "" : audit_report_response_format)
-         audit_report_response_format_of_yojson "AuditReportResponseFormat" _list path;
-     s3_bucket_name =
-       value_for_key_or ~default:"" s3_bucket_name_of_yojson "S3BucketName" _list path;
-     certificate_authority_arn =
-       value_for_key_or ~default:"" arn_of_yojson "CertificateAuthorityArn" _list path;
-   }
-    : create_certificate_authority_audit_report_request)

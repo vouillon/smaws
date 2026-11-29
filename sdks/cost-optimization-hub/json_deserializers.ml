@@ -194,25 +194,6 @@ let update_preferences_response_of_yojson tree path =
    }
     : update_preferences_response)
 
-let update_preferences_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     preferred_commitment =
-       option_of_yojson
-         (value_for_key preferred_commitment_of_yojson "preferredCommitment")
-         _list path;
-     member_account_discount_visibility =
-       option_of_yojson
-         (value_for_key member_account_discount_visibility_of_yojson
-            "memberAccountDiscountVisibility")
-         _list path;
-     savings_estimation_mode =
-       option_of_yojson
-         (value_for_key savings_estimation_mode_of_yojson "savingsEstimationMode")
-         _list path;
-   }
-    : update_preferences_request)
-
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -260,33 +241,6 @@ let enrollment_status_of_yojson (tree : t) path =
      : enrollment_status)
     : enrollment_status)
 
-let update_enrollment_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     include_member_accounts =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "includeMemberAccounts")
-         _list path;
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : enrollment_status)
-         enrollment_status_of_yojson "status" _list path;
-   }
-    : update_enrollment_status_request)
-
-let time_period_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     end_ =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "end"
-         _list path;
-     start =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "start" _list path;
-   }
-    : time_period)
-
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -313,16 +267,6 @@ let summary_metrics_result_of_yojson tree path =
          _list path;
    }
     : summary_metrics_result)
-
-let summary_metrics_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "SavingsPercentage" -> SAVINGS_PERCENTAGE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SummaryMetrics")
-     : summary_metrics)
-    : summary_metrics)
-
-let summary_metrics_list_of_yojson tree path = list_of_yojson summary_metrics_of_yojson tree path
 
 let storage_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -457,8 +401,6 @@ let resource_type_of_yojson (tree : t) path =
      : resource_type)
     : resource_type)
 
-let resource_type_list_of_yojson tree path = list_of_yojson resource_type_of_yojson tree path
-
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -470,9 +412,6 @@ let resource_not_found_exception_of_yojson tree path =
          "message" _list path;
    }
     : resource_not_found_exception)
-
-let resource_id_list_of_yojson tree path =
-  list_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson tree path
 
 let compute_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1547,12 +1486,6 @@ let resource_details_of_yojson (tree : t) path =
    | unknown -> Unknown_value unknown
     : resource_details)
 
-let resource_arn_list_of_yojson tree path =
-  list_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson tree path
-
-let region_list_of_yojson tree path =
-  list_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson tree path
-
 let recommendation_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1672,29 +1605,6 @@ let recommendation_of_yojson tree path =
 
 let recommendation_list_of_yojson tree path = list_of_yojson recommendation_of_yojson tree path
 
-let recommendation_id_list_of_yojson tree path =
-  list_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson tree path
-
-let order_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Desc" -> DESC
-    | `String "Asc" -> ASC
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "Order")
-     : order)
-    : order)
-
-let order_by_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     order = option_of_yojson (value_for_key order_of_yojson "order") _list path;
-     dimension =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "dimension")
-         _list path;
-   }
-    : order_by)
-
 let metrics_by_time_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1718,7 +1628,6 @@ let metrics_by_time_of_yojson tree path =
     : metrics_by_time)
 
 let metrics_by_time_list_of_yojson tree path = list_of_yojson metrics_by_time_of_yojson tree path
-let max_results_of_yojson = int_of_yojson
 
 let list_recommendations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1743,11 +1652,7 @@ let implementation_effort_of_yojson (tree : t) path =
      : implementation_effort)
     : implementation_effort)
 
-let implementation_effort_list_of_yojson tree path =
-  list_of_yojson implementation_effort_of_yojson tree path
-
 let account_id_of_yojson = string_of_yojson
-let account_id_list_of_yojson tree path = list_of_yojson account_id_of_yojson tree path
 
 let action_type_of_yojson (tree : t) path =
   ((match tree with
@@ -1763,61 +1668,6 @@ let action_type_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "ActionType")
      : action_type)
     : action_type)
-
-let action_type_list_of_yojson tree path = list_of_yojson action_type_of_yojson tree path
-
-let filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_ids =
-       option_of_yojson
-         (value_for_key recommendation_id_list_of_yojson "recommendationIds")
-         _list path;
-     resource_arns =
-       option_of_yojson (value_for_key resource_arn_list_of_yojson "resourceArns") _list path;
-     resource_ids =
-       option_of_yojson (value_for_key resource_id_list_of_yojson "resourceIds") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     action_types =
-       option_of_yojson (value_for_key action_type_list_of_yojson "actionTypes") _list path;
-     resource_types =
-       option_of_yojson (value_for_key resource_type_list_of_yojson "resourceTypes") _list path;
-     regions = option_of_yojson (value_for_key region_list_of_yojson "regions") _list path;
-     account_ids =
-       option_of_yojson (value_for_key account_id_list_of_yojson "accountIds") _list path;
-     implementation_efforts =
-       option_of_yojson
-         (value_for_key implementation_effort_list_of_yojson "implementationEfforts")
-         _list path;
-     rollback_possible =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "rollbackPossible")
-         _list path;
-     restart_needed =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "restartNeeded")
-         _list path;
-   }
-    : filter)
-
-let list_recommendations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     include_all_recommendations =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "includeAllRecommendations")
-         _list path;
-     order_by = option_of_yojson (value_for_key order_by_of_yojson "orderBy") _list path;
-     filter = option_of_yojson (value_for_key filter_of_yojson "filter") _list path;
-   }
-    : list_recommendations_request)
 
 let list_recommendation_summaries_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1845,22 +1695,6 @@ let list_recommendation_summaries_response_of_yojson tree path =
          _list path;
    }
     : list_recommendation_summaries_response)
-
-let list_recommendation_summaries_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     metrics = option_of_yojson (value_for_key summary_metrics_list_of_yojson "metrics") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     group_by =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "groupBy" _list path;
-     filter = option_of_yojson (value_for_key filter_of_yojson "filter") _list path;
-   }
-    : list_recommendation_summaries_request)
 
 let account_enrollment_status_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1900,23 +1734,6 @@ let list_enrollment_statuses_response_of_yojson tree path =
    }
     : list_enrollment_statuses_response)
 
-let list_enrollment_statuses_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     account_id = option_of_yojson (value_for_key account_id_of_yojson "accountId") _list path;
-     include_organization_info =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "includeOrganizationInfo")
-         _list path;
-   }
-    : list_enrollment_statuses_request)
-
 let efficiency_metrics_by_group_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1949,39 +1766,6 @@ let list_efficiency_metrics_response_of_yojson tree path =
          _list path;
    }
     : list_efficiency_metrics_response)
-
-let granularity_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Monthly" -> MONTHLY
-    | `String "Daily" -> DAILY
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "GranularityType")
-     : granularity_type)
-    : granularity_type)
-
-let list_efficiency_metrics_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     order_by = option_of_yojson (value_for_key order_by_of_yojson "orderBy") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : time_period)
-         time_period_of_yojson "timePeriod" _list path;
-     granularity =
-       value_for_key_or
-         ~default:(Unknown_value "" : granularity_type)
-         granularity_type_of_yojson "granularity" _list path;
-     group_by =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "groupBy")
-         _list path;
-   }
-    : list_efficiency_metrics_request)
 
 let get_recommendation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2073,15 +1857,6 @@ let get_recommendation_response_of_yojson tree path =
    }
     : get_recommendation_response)
 
-let get_recommendation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_id =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "recommendationId" _list path;
-   }
-    : get_recommendation_request)
-
 let get_preferences_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2100,7 +1875,3 @@ let get_preferences_response_of_yojson tree path =
          _list path;
    }
     : get_preferences_response)
-
-let get_preferences_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)

@@ -11,7 +11,6 @@ let throttling_exception_of_yojson tree path =
 
 let string__of_yojson = string_of_yojson
 let product_code_of_yojson = string_of_yojson
-let page_size_integer_of_yojson = int_of_yojson
 let non_empty_string_of_yojson = string_of_yojson
 
 let invalid_parameter_exception_of_yojson tree path =
@@ -64,31 +63,3 @@ let get_entitlements_result_of_yojson tree path =
        option_of_yojson (value_for_key entitlement_list_of_yojson "Entitlements") _list path;
    }
     : get_entitlements_result)
-
-let filter_value_of_yojson = string_of_yojson
-let filter_value_list_of_yojson tree path = list_of_yojson filter_value_of_yojson tree path
-
-let get_entitlement_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "LICENSE_ARN" -> LICENSE_ARN
-    | `String "CUSTOMER_AWS_ACCOUNT_ID" -> CUSTOMER_AWS_ACCOUNT_ID
-    | `String "DIMENSION" -> DIMENSION
-    | `String "CUSTOMER_IDENTIFIER" -> CUSTOMER_IDENTIFIER
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "GetEntitlementFilterName")
-     : get_entitlement_filter_name)
-    : get_entitlement_filter_name)
-
-let get_entitlement_filters_of_yojson tree path =
-  map_of_yojson get_entitlement_filter_name_of_yojson filter_value_list_of_yojson tree path
-
-let get_entitlements_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key page_size_integer_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key non_empty_string_of_yojson "NextToken") _list path;
-     filter = option_of_yojson (value_for_key get_entitlement_filters_of_yojson "Filter") _list path;
-     product_code = value_for_key_or ~default:"" product_code_of_yojson "ProductCode" _list path;
-   }
-    : get_entitlements_request)

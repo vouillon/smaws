@@ -7,9 +7,6 @@ let version_label_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let version_labels_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> version_label_of_xml i) ()
 
-let version_labels_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> version_label_of_xml i) ()
-
 let validation_severity_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
   (match s with "warning" -> Warning | "error" -> Error_ | _ -> Unknown_value s
@@ -115,50 +112,6 @@ let configuration_option_settings_list_of_xml i =
     (fun i _ -> configuration_option_setting_of_xml i)
     ()
 
-let validate_configuration_settings_message_of_xml i =
-  let r_option_settings = ref None in
-  let r_environment_name = ref None in
-  let r_template_name = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "OptionSettings"; "EnvironmentName"; "TemplateName"; "ApplicationName" ] (fun tag _ ->
-      match tag with
-      | "OptionSettings" ->
-          r_option_settings :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OptionSettings"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> configuration_option_setting_of_xml i)
-                     ())
-                 ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> configuration_template_name_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     option_settings = Stdlib.Option.value (( ! ) r_option_settings) ~default:[];
-     environment_name = ( ! ) r_environment_name;
-     template_name = ( ! ) r_template_name;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : validate_configuration_settings_message)
-
 let exception_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let too_many_buckets_exception_of_xml i =
@@ -225,44 +178,6 @@ let tag_of_xml i =
 
 let tag_list_of_xml i = Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ()
 
-let tag_key_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_key_of_xml i) ()
-
-let update_tags_for_resource_message_of_xml i =
-  let r_tags_to_remove = ref None in
-  let r_tags_to_add = ref None in
-  let r_resource_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TagsToRemove"; "TagsToAdd"; "ResourceArn" ]
-    (fun tag _ ->
-      match tag with
-      | "TagsToRemove" ->
-          r_tags_to_remove :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TagsToRemove"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_key_of_xml i) ())
-                 ())
-      | "TagsToAdd" ->
-          r_tags_to_add :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TagsToAdd"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "ResourceArn" ->
-          r_resource_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceArn"
-                 (fun i _ -> resource_arn_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tags_to_remove = ( ! ) r_tags_to_remove;
-     tags_to_add = ( ! ) r_tags_to_add;
-     resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"";
-   }
-    : update_tags_for_resource_message)
-
 let too_many_tags_exception_of_xml i =
   let r_message = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "message" ] (fun tag _ ->
@@ -316,7 +231,6 @@ let operation_in_progress_exception_of_xml i =
   ({ message = ( ! ) r_message } : operation_in_progress_exception)
 
 let environment_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let group_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let description_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let string__of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -340,163 +254,6 @@ let environment_tier_of_xml i =
 
 let solution_stack_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let platform_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let option_specification_of_xml i =
-  let r_option_name = ref None in
-  let r_namespace = ref None in
-  let r_resource_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "OptionName"; "Namespace"; "ResourceName" ]
-    (fun tag _ ->
-      match tag with
-      | "OptionName" ->
-          r_option_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OptionName"
-                 (fun i _ -> configuration_option_name_of_xml i)
-                 ())
-      | "Namespace" ->
-          r_namespace :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Namespace"
-                 (fun i _ -> option_namespace_of_xml i)
-                 ())
-      | "ResourceName" ->
-          r_resource_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceName"
-                 (fun i _ -> resource_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     option_name = ( ! ) r_option_name;
-     namespace = ( ! ) r_namespace;
-     resource_name = ( ! ) r_resource_name;
-   }
-    : option_specification)
-
-let options_specifier_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> option_specification_of_xml i) ()
-
-let update_environment_message_of_xml i =
-  let r_options_to_remove = ref None in
-  let r_option_settings = ref None in
-  let r_platform_arn = ref None in
-  let r_solution_stack_name = ref None in
-  let r_template_name = ref None in
-  let r_version_label = ref None in
-  let r_tier = ref None in
-  let r_description = ref None in
-  let r_group_name = ref None in
-  let r_environment_name = ref None in
-  let r_environment_id = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "OptionsToRemove";
-      "OptionSettings";
-      "PlatformArn";
-      "SolutionStackName";
-      "TemplateName";
-      "VersionLabel";
-      "Tier";
-      "Description";
-      "GroupName";
-      "EnvironmentName";
-      "EnvironmentId";
-      "ApplicationName";
-    ] (fun tag _ ->
-      match tag with
-      | "OptionsToRemove" ->
-          r_options_to_remove :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OptionsToRemove"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> option_specification_of_xml i)
-                     ())
-                 ())
-      | "OptionSettings" ->
-          r_option_settings :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OptionSettings"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> configuration_option_setting_of_xml i)
-                     ())
-                 ())
-      | "PlatformArn" ->
-          r_platform_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformArn"
-                 (fun i _ -> platform_arn_of_xml i)
-                 ())
-      | "SolutionStackName" ->
-          r_solution_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SolutionStackName"
-                 (fun i _ -> solution_stack_name_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> configuration_template_name_of_xml i)
-                 ())
-      | "VersionLabel" ->
-          r_version_label :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionLabel"
-                 (fun i _ -> version_label_of_xml i)
-                 ())
-      | "Tier" ->
-          r_tier :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tier" (fun i _ -> environment_tier_of_xml i) ())
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | "GroupName" ->
-          r_group_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "GroupName" (fun i _ -> group_name_of_xml i) ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     options_to_remove = ( ! ) r_options_to_remove;
-     option_settings = ( ! ) r_option_settings;
-     platform_arn = ( ! ) r_platform_arn;
-     solution_stack_name = ( ! ) r_solution_stack_name;
-     template_name = ( ! ) r_template_name;
-     version_label = ( ! ) r_version_label;
-     tier = ( ! ) r_tier;
-     description = ( ! ) r_description;
-     group_name = ( ! ) r_group_name;
-     environment_name = ( ! ) r_environment_name;
-     environment_id = ( ! ) r_environment_id;
-     application_name = ( ! ) r_application_name;
-   }
-    : update_environment_message)
-
 let endpoint_ur_l_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let dns_cname_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -834,62 +591,6 @@ let environment_description_of_xml i =
    }
     : environment_description)
 
-let update_configuration_template_message_of_xml i =
-  let r_options_to_remove = ref None in
-  let r_option_settings = ref None in
-  let r_description = ref None in
-  let r_template_name = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "OptionsToRemove"; "OptionSettings"; "Description"; "TemplateName"; "ApplicationName" ]
-    (fun tag _ ->
-      match tag with
-      | "OptionsToRemove" ->
-          r_options_to_remove :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OptionsToRemove"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> option_specification_of_xml i)
-                     ())
-                 ())
-      | "OptionSettings" ->
-          r_option_settings :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OptionSettings"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> configuration_option_setting_of_xml i)
-                     ())
-                 ())
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> configuration_template_name_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     options_to_remove = ( ! ) r_options_to_remove;
-     option_settings = ( ! ) r_option_settings;
-     description = ( ! ) r_description;
-     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : update_configuration_template_message)
-
 let configuration_deployment_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
   (match s with
@@ -1001,39 +702,6 @@ let configuration_settings_description_of_xml i =
      solution_stack_name = ( ! ) r_solution_stack_name;
    }
     : configuration_settings_description)
-
-let update_application_version_message_of_xml i =
-  let r_description = ref None in
-  let r_version_label = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Description"; "VersionLabel"; "ApplicationName" ]
-    (fun tag _ ->
-      match tag with
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | "VersionLabel" ->
-          r_version_label :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionLabel"
-                 (fun i _ -> version_label_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     description = ( ! ) r_description;
-     version_label = Stdlib.Option.value (( ! ) r_version_label) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : update_application_version_message)
 
 let application_version_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -1331,36 +999,6 @@ let application_resource_lifecycle_config_of_xml i =
    }
     : application_resource_lifecycle_config)
 
-let update_application_resource_lifecycle_message_of_xml i =
-  let r_resource_lifecycle_config = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ResourceLifecycleConfig"; "ApplicationName" ]
-    (fun tag _ ->
-      match tag with
-      | "ResourceLifecycleConfig" ->
-          r_resource_lifecycle_config :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceLifecycleConfig"
-                 (fun i _ -> application_resource_lifecycle_config_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     resource_lifecycle_config =
-       Stdlib.Option.value
-         (( ! ) r_resource_lifecycle_config)
-         ~default:
-           ({ version_lifecycle_config = None; service_role = None }
-             : application_resource_lifecycle_config);
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : update_application_resource_lifecycle_message)
-
 let application_resource_lifecycle_description_message_of_xml i =
   let r_resource_lifecycle_config = ref None in
   let r_application_name = ref None in
@@ -1385,30 +1023,6 @@ let application_resource_lifecycle_description_message_of_xml i =
      application_name = ( ! ) r_application_name;
    }
     : application_resource_lifecycle_description_message)
-
-let update_application_message_of_xml i =
-  let r_description = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Description"; "ApplicationName" ] (fun tag _ ->
-      match tag with
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     description = ( ! ) r_description;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : update_application_message)
 
 let application_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -1601,64 +1215,6 @@ let token_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let timestamp_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.timestamp_iso_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
-let time_filter_start_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.timestamp_iso_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let time_filter_end_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.timestamp_iso_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let terminate_environment_resources_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let force_terminate_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let terminate_environment_message_of_xml i =
-  let r_force_terminate = ref None in
-  let r_terminate_resources = ref None in
-  let r_environment_name = ref None in
-  let r_environment_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "ForceTerminate"; "TerminateResources"; "EnvironmentName"; "EnvironmentId" ] (fun tag _ ->
-      match tag with
-      | "ForceTerminate" ->
-          r_force_terminate :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ForceTerminate"
-                 (fun i _ -> force_terminate_of_xml i)
-                 ())
-      | "TerminateResources" ->
-          r_terminate_resources :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TerminateResources"
-                 (fun i _ -> terminate_environment_resources_of_xml i)
-                 ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     force_terminate = ( ! ) r_force_terminate;
-     terminate_resources = ( ! ) r_terminate_resources;
-     environment_name = ( ! ) r_environment_name;
-     environment_id = ( ! ) r_environment_id;
-   }
-    : terminate_environment_message)
-
-let terminate_env_force_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let tags_of_xml i = Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ()
-
 let nullable_double_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.float_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
@@ -1757,52 +1313,6 @@ let system_status_of_xml i =
   ({ load_average = ( ! ) r_load_average; cpu_utilization = ( ! ) r_cpu_utilization }
     : system_status)
 
-let swap_environment_cnam_es_message_of_xml i =
-  let r_destination_environment_name = ref None in
-  let r_destination_environment_id = ref None in
-  let r_source_environment_name = ref None in
-  let r_source_environment_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "DestinationEnvironmentName";
-      "DestinationEnvironmentId";
-      "SourceEnvironmentName";
-      "SourceEnvironmentId";
-    ] (fun tag _ ->
-      match tag with
-      | "DestinationEnvironmentName" ->
-          r_destination_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DestinationEnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "DestinationEnvironmentId" ->
-          r_destination_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DestinationEnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | "SourceEnvironmentName" ->
-          r_source_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SourceEnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "SourceEnvironmentId" ->
-          r_source_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SourceEnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     destination_environment_name = ( ! ) r_destination_environment_name;
-     destination_environment_id = ( ! ) r_destination_environment_id;
-     source_environment_name = ( ! ) r_source_environment_name;
-     source_environment_id = ( ! ) r_source_environment_id;
-   }
-    : swap_environment_cnam_es_message)
-
 let supported_tier_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let supported_tier_list_of_xml i =
@@ -1856,27 +1366,6 @@ let status_codes_of_xml i =
      status2xx = ( ! ) r_status2xx;
    }
     : status_codes)
-
-let source_configuration_of_xml i =
-  let r_template_name = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TemplateName"; "ApplicationName" ] (fun tag _ ->
-      match tag with
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> configuration_template_name_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ template_name = ( ! ) r_template_name; application_name = ( ! ) r_application_name }
-    : source_configuration)
 
 let source_bundle_deletion_exception_of_xml i =
   let r_message = ref None in
@@ -2161,47 +1650,6 @@ let single_instance_health_of_xml i =
    }
     : single_instance_health)
 
-let search_filter_attribute_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let search_filter_operator_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let search_filter_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let search_filter_values_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> search_filter_value_of_xml i) ()
-
-let search_filter_of_xml i =
-  let r_values = ref None in
-  let r_operator = ref None in
-  let r_attribute = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Values"; "Operator"; "Attribute" ] (fun tag _ ->
-      match tag with
-      | "Values" ->
-          r_values :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Values"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> search_filter_value_of_xml i)
-                     ())
-                 ())
-      | "Operator" ->
-          r_operator :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Operator"
-                 (fun i _ -> search_filter_operator_of_xml i)
-                 ())
-      | "Attribute" ->
-          r_attribute :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Attribute"
-                 (fun i _ -> search_filter_attribute_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ values = ( ! ) r_values; operator = ( ! ) r_operator; attribute = ( ! ) r_attribute }
-    : search_filter)
-
-let search_filters_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> search_filter_of_xml i) ()
-
 let sample_timestamp_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.timestamp_iso_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
@@ -2298,61 +1746,6 @@ let retrieve_environment_info_result_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ environment_info = ( ! ) r_environment_info } : retrieve_environment_info_result_message)
 
-let retrieve_environment_info_message_of_xml i =
-  let r_info_type = ref None in
-  let r_environment_name = ref None in
-  let r_environment_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "InfoType"; "EnvironmentName"; "EnvironmentId" ]
-    (fun tag _ ->
-      match tag with
-      | "InfoType" ->
-          r_info_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "InfoType"
-                 (fun i _ -> environment_info_type_of_xml i)
-                 ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     info_type =
-       Stdlib.Option.value (( ! ) r_info_type) ~default:(Unknown_value "" : environment_info_type);
-     environment_name = ( ! ) r_environment_name;
-     environment_id = ( ! ) r_environment_id;
-   }
-    : retrieve_environment_info_message)
-
-let restart_app_server_message_of_xml i =
-  let r_environment_name = ref None in
-  let r_environment_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EnvironmentName"; "EnvironmentId" ] (fun tag _ ->
-      match tag with
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ environment_name = ( ! ) r_environment_name; environment_id = ( ! ) r_environment_id }
-    : restart_app_server_message)
-
 let resource_tags_description_message_of_xml i =
   let r_resource_tags = ref None in
   let r_resource_arn = ref None in
@@ -2441,67 +1834,11 @@ let resource_quotas_of_xml i =
     : resource_quotas)
 
 let request_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let request_environment_info_message_of_xml i =
-  let r_info_type = ref None in
-  let r_environment_name = ref None in
-  let r_environment_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "InfoType"; "EnvironmentName"; "EnvironmentId" ]
-    (fun tag _ ->
-      match tag with
-      | "InfoType" ->
-          r_info_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "InfoType"
-                 (fun i _ -> environment_info_type_of_xml i)
-                 ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     info_type =
-       Stdlib.Option.value (( ! ) r_info_type) ~default:(Unknown_value "" : environment_info_type);
-     environment_name = ( ! ) r_environment_name;
-     environment_id = ( ! ) r_environment_id;
-   }
-    : request_environment_info_message)
-
 let regex_pattern_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let regex_label_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let refreshed_at_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.timestamp_iso_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let rebuild_environment_message_of_xml i =
-  let r_environment_name = ref None in
-  let r_environment_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EnvironmentName"; "EnvironmentId" ] (fun tag _ ->
-      match tag with
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ environment_name = ( ! ) r_environment_name; environment_id = ( ! ) r_environment_id }
-    : rebuild_environment_message)
 
 let queue_of_xml i =
   let r_ur_l = ref None in
@@ -2702,9 +2039,6 @@ let platform_programming_languages_of_xml i =
 
 let platform_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
-let platform_max_records_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
 let platform_framework_of_xml i =
   let r_version = ref None in
   let r_name = ref None in
@@ -2721,47 +2055,6 @@ let platform_framework_of_xml i =
 
 let platform_frameworks_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> platform_framework_of_xml i) ()
-
-let platform_filter_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let platform_filter_operator_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let platform_filter_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let platform_filter_value_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> platform_filter_value_of_xml i) ()
-
-let platform_filter_of_xml i =
-  let r_values = ref None in
-  let r_operator = ref None in
-  let r_type_ = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Values"; "Operator"; "Type" ] (fun tag _ ->
-      match tag with
-      | "Values" ->
-          r_values :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Values"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> platform_filter_value_of_xml i)
-                     ())
-                 ())
-      | "Operator" ->
-          r_operator :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Operator"
-                 (fun i _ -> platform_filter_operator_of_xml i)
-                 ())
-      | "Type" ->
-          r_type_ :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Type"
-                 (fun i _ -> platform_filter_type_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ values = ( ! ) r_values; operator = ( ! ) r_operator; type_ = ( ! ) r_type_ }
-    : platform_filter)
-
-let platform_filters_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> platform_filter_of_xml i) ()
 
 let maintainer_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let image_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -3055,9 +2348,6 @@ let platform_branch_summary_of_xml i =
 let platform_branch_summary_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> platform_branch_summary_of_xml i) ()
 
-let platform_branch_max_records_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
 let option_restriction_regex_of_xml i =
   let r_label = ref None in
   let r_pattern = ref None in
@@ -3082,11 +2372,7 @@ let option_restriction_max_value_of_xml i =
 let option_restriction_max_length_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
-let non_empty_string_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let next_token_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let max_records_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
 let action_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -3166,9 +2452,6 @@ let managed_action_invalid_state_exception_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : managed_action_invalid_state_exception)
-
-let managed_action_history_max_items_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
 let failure_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -3287,20 +2570,6 @@ let load_balancer_of_xml i =
 let load_balancer_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> load_balancer_of_xml i) ()
 
-let list_tags_for_resource_message_of_xml i =
-  let r_resource_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ResourceArn" ] (fun tag _ ->
-      match tag with
-      | "ResourceArn" ->
-          r_resource_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceArn"
-                 (fun i _ -> resource_arn_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"" }
-    : list_tags_for_resource_message)
-
 let list_platform_versions_result_of_xml i =
   let r_next_token = ref None in
   let r_platform_summary_list = ref None in
@@ -3321,35 +2590,6 @@ let list_platform_versions_result_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; platform_summary_list = ( ! ) r_platform_summary_list }
     : list_platform_versions_result)
-
-let list_platform_versions_request_of_xml i =
-  let r_next_token = ref None in
-  let r_max_records = ref None in
-  let r_filters = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken"; "MaxRecords"; "Filters" ]
-    (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> token_of_xml i) ())
-      | "MaxRecords" ->
-          r_max_records :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxRecords"
-                 (fun i _ -> platform_max_records_of_xml i)
-                 ())
-      | "Filters" ->
-          r_filters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Filters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> platform_filter_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ next_token = ( ! ) r_next_token; max_records = ( ! ) r_max_records; filters = ( ! ) r_filters }
-    : list_platform_versions_request)
 
 let elastic_beanstalk_service_exception_of_xml i =
   let r_message = ref None in
@@ -3388,35 +2628,6 @@ let list_platform_branches_result_of_xml i =
      platform_branch_summary_list = ( ! ) r_platform_branch_summary_list;
    }
     : list_platform_branches_result)
-
-let list_platform_branches_request_of_xml i =
-  let r_next_token = ref None in
-  let r_max_records = ref None in
-  let r_filters = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken"; "MaxRecords"; "Filters" ]
-    (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> token_of_xml i) ())
-      | "MaxRecords" ->
-          r_max_records :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxRecords"
-                 (fun i _ -> platform_branch_max_records_of_xml i)
-                 ())
-      | "Filters" ->
-          r_filters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Filters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> search_filter_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ next_token = ( ! ) r_next_token; max_records = ( ! ) r_max_records; filters = ( ! ) r_filters }
-    : list_platform_branches_request)
 
 let available_solution_stack_names_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> solution_stack_name_of_xml i) ()
@@ -3493,26 +2704,6 @@ let invalid_request_exception_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : invalid_request_exception)
-
-let instances_health_attribute_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "All" -> All
-   | "InstanceType" -> InstanceType
-   | "AvailabilityZone" -> AvailabilityZone
-   | "Deployment" -> Deployment
-   | "System" -> System
-   | "LaunchedAt" -> LaunchedAt
-   | "RefreshedAt" -> RefreshedAt
-   | "ApplicationMetrics" -> ApplicationMetrics
-   | "Causes" -> Causes
-   | "Color" -> Color
-   | "HealthStatus" -> HealthStatus
-   | _ -> Unknown_value s
-    : instances_health_attribute)
-
-let instances_health_attributes_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> instances_health_attribute_of_xml i) ()
 
 let instance_of_xml i =
   let r_id = ref None in
@@ -3598,12 +2789,6 @@ let instance_health_summary_of_xml i =
 
 let instance_health_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> single_instance_health_of_xml i) ()
-
-let include_deleted_back_to_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.timestamp_iso_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let include_deleted_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
 let event_severity_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -3854,31 +3039,6 @@ let environment_resource_descriptions_message_of_xml i =
   ({ environment_resources = ( ! ) r_environment_resources }
     : environment_resource_descriptions_message)
 
-let environment_names_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> environment_name_of_xml i) ()
-
-let environment_id_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> environment_id_of_xml i) ()
-
-let environment_health_attribute_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "RefreshedAt" -> RefreshedAt
-   | "HealthStatus" -> HealthStatus
-   | "All" -> All
-   | "InstancesHealth" -> InstancesHealth
-   | "ApplicationMetrics" -> ApplicationMetrics
-   | "Causes" -> Causes
-   | "Color" -> Color
-   | "Status" -> Status
-   | _ -> Unknown_value s
-    : environment_health_attribute)
-
-let environment_health_attributes_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member"
-    (fun i _ -> environment_health_attribute_of_xml i)
-    ()
-
 let environment_descriptions_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> environment_description_of_xml i) ()
 
@@ -3903,20 +3063,6 @@ let environment_descriptions_message_of_xml i =
   ({ next_token = ( ! ) r_next_token; environments = ( ! ) r_environments }
     : environment_descriptions_message)
 
-let disassociate_environment_operations_role_message_of_xml i =
-  let r_environment_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EnvironmentName" ] (fun tag _ ->
-      match tag with
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ environment_name = Stdlib.Option.value (( ! ) r_environment_name) ~default:"" }
-    : disassociate_environment_operations_role_message)
-
 let describe_platform_version_result_of_xml i =
   let r_platform_description = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PlatformDescription" ] (fun tag _ ->
@@ -3929,19 +3075,6 @@ let describe_platform_version_result_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ platform_description = ( ! ) r_platform_description } : describe_platform_version_result)
-
-let describe_platform_version_request_of_xml i =
-  let r_platform_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PlatformArn" ] (fun tag _ ->
-      match tag with
-      | "PlatformArn" ->
-          r_platform_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformArn"
-                 (fun i _ -> platform_arn_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ platform_arn = ( ! ) r_platform_arn } : describe_platform_version_request)
 
 let describe_instances_health_result_of_xml i =
   let r_next_token = ref None in
@@ -3977,267 +3110,6 @@ let describe_instances_health_result_of_xml i =
    }
     : describe_instances_health_result)
 
-let describe_instances_health_request_of_xml i =
-  let r_next_token = ref None in
-  let r_attribute_names = ref None in
-  let r_environment_id = ref None in
-  let r_environment_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "NextToken"; "AttributeNames"; "EnvironmentId"; "EnvironmentName" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "AttributeNames" ->
-          r_attribute_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AttributeNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> instances_health_attribute_of_xml i)
-                     ())
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     attribute_names = ( ! ) r_attribute_names;
-     environment_id = ( ! ) r_environment_id;
-     environment_name = ( ! ) r_environment_name;
-   }
-    : describe_instances_health_request)
-
-let describe_events_message_of_xml i =
-  let r_next_token = ref None in
-  let r_max_records = ref None in
-  let r_end_time = ref None in
-  let r_start_time = ref None in
-  let r_severity = ref None in
-  let r_request_id = ref None in
-  let r_platform_arn = ref None in
-  let r_environment_name = ref None in
-  let r_environment_id = ref None in
-  let r_template_name = ref None in
-  let r_version_label = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "NextToken";
-      "MaxRecords";
-      "EndTime";
-      "StartTime";
-      "Severity";
-      "RequestId";
-      "PlatformArn";
-      "EnvironmentName";
-      "EnvironmentId";
-      "TemplateName";
-      "VersionLabel";
-      "ApplicationName";
-    ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> token_of_xml i) ())
-      | "MaxRecords" ->
-          r_max_records :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxRecords"
-                 (fun i _ -> max_records_of_xml i)
-                 ())
-      | "EndTime" ->
-          r_end_time :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EndTime"
-                 (fun i _ -> time_filter_end_of_xml i)
-                 ())
-      | "StartTime" ->
-          r_start_time :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StartTime"
-                 (fun i _ -> time_filter_start_of_xml i)
-                 ())
-      | "Severity" ->
-          r_severity :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Severity"
-                 (fun i _ -> event_severity_of_xml i)
-                 ())
-      | "RequestId" ->
-          r_request_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RequestId" (fun i _ -> request_id_of_xml i) ())
-      | "PlatformArn" ->
-          r_platform_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformArn"
-                 (fun i _ -> platform_arn_of_xml i)
-                 ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> configuration_template_name_of_xml i)
-                 ())
-      | "VersionLabel" ->
-          r_version_label :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionLabel"
-                 (fun i _ -> version_label_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     max_records = ( ! ) r_max_records;
-     end_time = ( ! ) r_end_time;
-     start_time = ( ! ) r_start_time;
-     severity = ( ! ) r_severity;
-     request_id = ( ! ) r_request_id;
-     platform_arn = ( ! ) r_platform_arn;
-     environment_name = ( ! ) r_environment_name;
-     environment_id = ( ! ) r_environment_id;
-     template_name = ( ! ) r_template_name;
-     version_label = ( ! ) r_version_label;
-     application_name = ( ! ) r_application_name;
-   }
-    : describe_events_message)
-
-let describe_environments_message_of_xml i =
-  let r_next_token = ref None in
-  let r_max_records = ref None in
-  let r_included_deleted_back_to = ref None in
-  let r_include_deleted = ref None in
-  let r_environment_names = ref None in
-  let r_environment_ids = ref None in
-  let r_version_label = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "NextToken";
-      "MaxRecords";
-      "IncludedDeletedBackTo";
-      "IncludeDeleted";
-      "EnvironmentNames";
-      "EnvironmentIds";
-      "VersionLabel";
-      "ApplicationName";
-    ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> token_of_xml i) ())
-      | "MaxRecords" ->
-          r_max_records :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxRecords"
-                 (fun i _ -> max_records_of_xml i)
-                 ())
-      | "IncludedDeletedBackTo" ->
-          r_included_deleted_back_to :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "IncludedDeletedBackTo"
-                 (fun i _ -> include_deleted_back_to_of_xml i)
-                 ())
-      | "IncludeDeleted" ->
-          r_include_deleted :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "IncludeDeleted"
-                 (fun i _ -> include_deleted_of_xml i)
-                 ())
-      | "EnvironmentNames" ->
-          r_environment_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> environment_name_of_xml i)
-                     ())
-                 ())
-      | "EnvironmentIds" ->
-          r_environment_ids :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentIds"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> environment_id_of_xml i)
-                     ())
-                 ())
-      | "VersionLabel" ->
-          r_version_label :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionLabel"
-                 (fun i _ -> version_label_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     max_records = ( ! ) r_max_records;
-     included_deleted_back_to = ( ! ) r_included_deleted_back_to;
-     include_deleted = ( ! ) r_include_deleted;
-     environment_names = ( ! ) r_environment_names;
-     environment_ids = ( ! ) r_environment_ids;
-     version_label = ( ! ) r_version_label;
-     application_name = ( ! ) r_application_name;
-   }
-    : describe_environments_message)
-
-let describe_environment_resources_message_of_xml i =
-  let r_environment_name = ref None in
-  let r_environment_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EnvironmentName"; "EnvironmentId" ] (fun tag _ ->
-      match tag with
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ environment_name = ( ! ) r_environment_name; environment_id = ( ! ) r_environment_id }
-    : describe_environment_resources_message)
-
 let describe_environment_managed_actions_result_of_xml i =
   let r_managed_actions = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ManagedActions" ] (fun tag _ ->
@@ -4253,35 +3125,6 @@ let describe_environment_managed_actions_result_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ managed_actions = ( ! ) r_managed_actions } : describe_environment_managed_actions_result)
-
-let describe_environment_managed_actions_request_of_xml i =
-  let r_status = ref None in
-  let r_environment_id = ref None in
-  let r_environment_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Status"; "EnvironmentId"; "EnvironmentName" ]
-    (fun tag _ ->
-      match tag with
-      | "Status" ->
-          r_status :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Status" (fun i _ -> action_status_of_xml i) ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId" (fun i _ -> string__of_xml i) ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     status = ( ! ) r_status;
-     environment_id = ( ! ) r_environment_id;
-     environment_name = ( ! ) r_environment_name;
-   }
-    : describe_environment_managed_actions_request)
 
 let describe_environment_managed_action_history_result_of_xml i =
   let r_next_token = ref None in
@@ -4307,44 +3150,6 @@ let describe_environment_managed_action_history_result_of_xml i =
      managed_action_history_items = ( ! ) r_managed_action_history_items;
    }
     : describe_environment_managed_action_history_result)
-
-let describe_environment_managed_action_history_request_of_xml i =
-  let r_max_items = ref None in
-  let r_next_token = ref None in
-  let r_environment_name = ref None in
-  let r_environment_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "MaxItems"; "NextToken"; "EnvironmentName"; "EnvironmentId" ] (fun tag _ ->
-      match tag with
-      | "MaxItems" ->
-          r_max_items :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxItems"
-                 (fun i _ -> managed_action_history_max_items_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> string__of_xml i) ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     max_items = ( ! ) r_max_items;
-     next_token = ( ! ) r_next_token;
-     environment_name = ( ! ) r_environment_name;
-     environment_id = ( ! ) r_environment_id;
-   }
-    : describe_environment_managed_action_history_request)
 
 let describe_environment_health_result_of_xml i =
   let r_refreshed_at = ref None in
@@ -4424,75 +3229,6 @@ let describe_environment_health_result_of_xml i =
    }
     : describe_environment_health_result)
 
-let describe_environment_health_request_of_xml i =
-  let r_attribute_names = ref None in
-  let r_environment_id = ref None in
-  let r_environment_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "AttributeNames"; "EnvironmentId"; "EnvironmentName" ] (fun tag _ ->
-      match tag with
-      | "AttributeNames" ->
-          r_attribute_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AttributeNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> environment_health_attribute_of_xml i)
-                     ())
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     attribute_names = ( ! ) r_attribute_names;
-     environment_id = ( ! ) r_environment_id;
-     environment_name = ( ! ) r_environment_name;
-   }
-    : describe_environment_health_request)
-
-let describe_configuration_settings_message_of_xml i =
-  let r_environment_name = ref None in
-  let r_template_name = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "EnvironmentName"; "TemplateName"; "ApplicationName" ] (fun tag _ ->
-      match tag with
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> configuration_template_name_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     environment_name = ( ! ) r_environment_name;
-     template_name = ( ! ) r_template_name;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : describe_configuration_settings_message)
-
 let configuration_settings_description_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member"
     (fun i _ -> configuration_settings_description_of_xml i)
@@ -4514,73 +3250,6 @@ let configuration_settings_descriptions_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ configuration_settings = ( ! ) r_configuration_settings }
     : configuration_settings_descriptions)
-
-let describe_configuration_options_message_of_xml i =
-  let r_options = ref None in
-  let r_platform_arn = ref None in
-  let r_solution_stack_name = ref None in
-  let r_environment_name = ref None in
-  let r_template_name = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "Options";
-      "PlatformArn";
-      "SolutionStackName";
-      "EnvironmentName";
-      "TemplateName";
-      "ApplicationName";
-    ] (fun tag _ ->
-      match tag with
-      | "Options" ->
-          r_options :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Options"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> option_specification_of_xml i)
-                     ())
-                 ())
-      | "PlatformArn" ->
-          r_platform_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformArn"
-                 (fun i _ -> platform_arn_of_xml i)
-                 ())
-      | "SolutionStackName" ->
-          r_solution_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SolutionStackName"
-                 (fun i _ -> solution_stack_name_of_xml i)
-                 ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> configuration_template_name_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     options = ( ! ) r_options;
-     platform_arn = ( ! ) r_platform_arn;
-     solution_stack_name = ( ! ) r_solution_stack_name;
-     environment_name = ( ! ) r_environment_name;
-     template_name = ( ! ) r_template_name;
-     application_name = ( ! ) r_application_name;
-   }
-    : describe_configuration_options_message)
 
 let configuration_option_default_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let configuration_option_severity_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -4750,25 +3419,6 @@ let configuration_options_description_of_xml i =
    }
     : configuration_options_description)
 
-let application_names_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> application_name_of_xml i) ()
-
-let describe_applications_message_of_xml i =
-  let r_application_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ApplicationNames" ] (fun tag _ ->
-      match tag with
-      | "ApplicationNames" ->
-          r_application_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> application_name_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ application_names = ( ! ) r_application_names } : describe_applications_message)
-
 let application_description_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> application_description_of_xml i) ()
 
@@ -4787,47 +3437,6 @@ let application_descriptions_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ applications = ( ! ) r_applications } : application_descriptions_message)
-
-let describe_application_versions_message_of_xml i =
-  let r_next_token = ref None in
-  let r_max_records = ref None in
-  let r_version_labels = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "NextToken"; "MaxRecords"; "VersionLabels"; "ApplicationName" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> token_of_xml i) ())
-      | "MaxRecords" ->
-          r_max_records :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxRecords"
-                 (fun i _ -> max_records_of_xml i)
-                 ())
-      | "VersionLabels" ->
-          r_version_labels :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionLabels"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> version_label_of_xml i)
-                     ())
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     max_records = ( ! ) r_max_records;
-     version_labels = ( ! ) r_version_labels;
-     application_name = ( ! ) r_application_name;
-   }
-    : describe_application_versions_message)
 
 let application_version_description_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member"
@@ -4868,9 +3477,6 @@ let describe_account_attributes_result_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ resource_quotas = ( ! ) r_resource_quotas } : describe_account_attributes_result)
 
-let delete_source_bundle_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
 let delete_platform_version_result_of_xml i =
   let r_platform_summary = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PlatformSummary" ] (fun tag _ ->
@@ -4883,128 +3489,6 @@ let delete_platform_version_result_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ platform_summary = ( ! ) r_platform_summary } : delete_platform_version_result)
-
-let delete_platform_version_request_of_xml i =
-  let r_platform_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PlatformArn" ] (fun tag _ ->
-      match tag with
-      | "PlatformArn" ->
-          r_platform_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformArn"
-                 (fun i _ -> platform_arn_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ platform_arn = ( ! ) r_platform_arn } : delete_platform_version_request)
-
-let delete_environment_configuration_message_of_xml i =
-  let r_environment_name = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EnvironmentName"; "ApplicationName" ]
-    (fun tag _ ->
-      match tag with
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     environment_name = Stdlib.Option.value (( ! ) r_environment_name) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : delete_environment_configuration_message)
-
-let delete_configuration_template_message_of_xml i =
-  let r_template_name = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TemplateName"; "ApplicationName" ] (fun tag _ ->
-      match tag with
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> configuration_template_name_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : delete_configuration_template_message)
-
-let delete_application_version_message_of_xml i =
-  let r_delete_source_bundle = ref None in
-  let r_version_label = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "DeleteSourceBundle"; "VersionLabel"; "ApplicationName" ] (fun tag _ ->
-      match tag with
-      | "DeleteSourceBundle" ->
-          r_delete_source_bundle :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeleteSourceBundle"
-                 (fun i _ -> delete_source_bundle_of_xml i)
-                 ())
-      | "VersionLabel" ->
-          r_version_label :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionLabel"
-                 (fun i _ -> version_label_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     delete_source_bundle = ( ! ) r_delete_source_bundle;
-     version_label = Stdlib.Option.value (( ! ) r_version_label) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : delete_application_version_message)
-
-let delete_application_message_of_xml i =
-  let r_terminate_env_by_force = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TerminateEnvByForce"; "ApplicationName" ]
-    (fun tag _ ->
-      match tag with
-      | "TerminateEnvByForce" ->
-          r_terminate_env_by_force :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TerminateEnvByForce"
-                 (fun i _ -> terminate_env_force_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     terminate_env_by_force = ( ! ) r_terminate_env_by_force;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : delete_application_message)
-
-let dns_cname_prefix_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let create_storage_location_result_message_of_xml i =
   let r_s3_bucket = ref None in
@@ -5045,466 +3529,6 @@ let create_platform_version_result_of_xml i =
   ({ builder = ( ! ) r_builder; platform_summary = ( ! ) r_platform_summary }
     : create_platform_version_result)
 
-let create_platform_version_request_of_xml i =
-  let r_tags = ref None in
-  let r_option_settings = ref None in
-  let r_environment_name = ref None in
-  let r_platform_definition_bundle = ref None in
-  let r_platform_version = ref None in
-  let r_platform_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "Tags";
-      "OptionSettings";
-      "EnvironmentName";
-      "PlatformDefinitionBundle";
-      "PlatformVersion";
-      "PlatformName";
-    ] (fun tag _ ->
-      match tag with
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "OptionSettings" ->
-          r_option_settings :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OptionSettings"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> configuration_option_setting_of_xml i)
-                     ())
-                 ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "PlatformDefinitionBundle" ->
-          r_platform_definition_bundle :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformDefinitionBundle"
-                 (fun i _ -> s3_location_of_xml i)
-                 ())
-      | "PlatformVersion" ->
-          r_platform_version :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformVersion"
-                 (fun i _ -> platform_version_of_xml i)
-                 ())
-      | "PlatformName" ->
-          r_platform_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformName"
-                 (fun i _ -> platform_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tags = ( ! ) r_tags;
-     option_settings = ( ! ) r_option_settings;
-     environment_name = ( ! ) r_environment_name;
-     platform_definition_bundle =
-       Stdlib.Option.value
-         (( ! ) r_platform_definition_bundle)
-         ~default:({ s3_key = None; s3_bucket = None } : s3_location);
-     platform_version = Stdlib.Option.value (( ! ) r_platform_version) ~default:"";
-     platform_name = Stdlib.Option.value (( ! ) r_platform_name) ~default:"";
-   }
-    : create_platform_version_request)
-
-let create_environment_message_of_xml i =
-  let r_operations_role = ref None in
-  let r_options_to_remove = ref None in
-  let r_option_settings = ref None in
-  let r_platform_arn = ref None in
-  let r_solution_stack_name = ref None in
-  let r_template_name = ref None in
-  let r_version_label = ref None in
-  let r_tags = ref None in
-  let r_tier = ref None in
-  let r_cname_prefix = ref None in
-  let r_description = ref None in
-  let r_group_name = ref None in
-  let r_environment_name = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "OperationsRole";
-      "OptionsToRemove";
-      "OptionSettings";
-      "PlatformArn";
-      "SolutionStackName";
-      "TemplateName";
-      "VersionLabel";
-      "Tags";
-      "Tier";
-      "CNAMEPrefix";
-      "Description";
-      "GroupName";
-      "EnvironmentName";
-      "ApplicationName";
-    ] (fun tag _ ->
-      match tag with
-      | "OperationsRole" ->
-          r_operations_role :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationsRole"
-                 (fun i _ -> operations_role_of_xml i)
-                 ())
-      | "OptionsToRemove" ->
-          r_options_to_remove :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OptionsToRemove"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> option_specification_of_xml i)
-                     ())
-                 ())
-      | "OptionSettings" ->
-          r_option_settings :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OptionSettings"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> configuration_option_setting_of_xml i)
-                     ())
-                 ())
-      | "PlatformArn" ->
-          r_platform_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformArn"
-                 (fun i _ -> platform_arn_of_xml i)
-                 ())
-      | "SolutionStackName" ->
-          r_solution_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SolutionStackName"
-                 (fun i _ -> solution_stack_name_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> configuration_template_name_of_xml i)
-                 ())
-      | "VersionLabel" ->
-          r_version_label :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionLabel"
-                 (fun i _ -> version_label_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "Tier" ->
-          r_tier :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tier" (fun i _ -> environment_tier_of_xml i) ())
-      | "CNAMEPrefix" ->
-          r_cname_prefix :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "CNAMEPrefix"
-                 (fun i _ -> dns_cname_prefix_of_xml i)
-                 ())
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | "GroupName" ->
-          r_group_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "GroupName" (fun i _ -> group_name_of_xml i) ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     operations_role = ( ! ) r_operations_role;
-     options_to_remove = ( ! ) r_options_to_remove;
-     option_settings = ( ! ) r_option_settings;
-     platform_arn = ( ! ) r_platform_arn;
-     solution_stack_name = ( ! ) r_solution_stack_name;
-     template_name = ( ! ) r_template_name;
-     version_label = ( ! ) r_version_label;
-     tags = ( ! ) r_tags;
-     tier = ( ! ) r_tier;
-     cname_prefix = ( ! ) r_cname_prefix;
-     description = ( ! ) r_description;
-     group_name = ( ! ) r_group_name;
-     environment_name = ( ! ) r_environment_name;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : create_environment_message)
-
-let create_configuration_template_message_of_xml i =
-  let r_tags = ref None in
-  let r_option_settings = ref None in
-  let r_description = ref None in
-  let r_environment_id = ref None in
-  let r_source_configuration = ref None in
-  let r_platform_arn = ref None in
-  let r_solution_stack_name = ref None in
-  let r_template_name = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "Tags";
-      "OptionSettings";
-      "Description";
-      "EnvironmentId";
-      "SourceConfiguration";
-      "PlatformArn";
-      "SolutionStackName";
-      "TemplateName";
-      "ApplicationName";
-    ] (fun tag _ ->
-      match tag with
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "OptionSettings" ->
-          r_option_settings :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OptionSettings"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> configuration_option_setting_of_xml i)
-                     ())
-                 ())
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | "SourceConfiguration" ->
-          r_source_configuration :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SourceConfiguration"
-                 (fun i _ -> source_configuration_of_xml i)
-                 ())
-      | "PlatformArn" ->
-          r_platform_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformArn"
-                 (fun i _ -> platform_arn_of_xml i)
-                 ())
-      | "SolutionStackName" ->
-          r_solution_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SolutionStackName"
-                 (fun i _ -> solution_stack_name_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> configuration_template_name_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tags = ( ! ) r_tags;
-     option_settings = ( ! ) r_option_settings;
-     description = ( ! ) r_description;
-     environment_id = ( ! ) r_environment_id;
-     source_configuration = ( ! ) r_source_configuration;
-     platform_arn = ( ! ) r_platform_arn;
-     solution_stack_name = ( ! ) r_solution_stack_name;
-     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : create_configuration_template_message)
-
-let compute_type_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "BUILD_GENERAL1_LARGE" -> BUILD_GENERAL1_LARGE
-   | "BUILD_GENERAL1_MEDIUM" -> BUILD_GENERAL1_MEDIUM
-   | "BUILD_GENERAL1_SMALL" -> BUILD_GENERAL1_SMALL
-   | _ -> Unknown_value s
-    : compute_type)
-
-let build_configuration_of_xml i =
-  let r_timeout_in_minutes = ref None in
-  let r_image = ref None in
-  let r_compute_type = ref None in
-  let r_code_build_service_role = ref None in
-  let r_artifact_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "TimeoutInMinutes"; "Image"; "ComputeType"; "CodeBuildServiceRole"; "ArtifactName" ]
-    (fun tag _ ->
-      match tag with
-      | "TimeoutInMinutes" ->
-          r_timeout_in_minutes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TimeoutInMinutes"
-                 (fun i _ -> boxed_int_of_xml i)
-                 ())
-      | "Image" ->
-          r_image :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Image"
-                 (fun i _ -> non_empty_string_of_xml i)
-                 ())
-      | "ComputeType" ->
-          r_compute_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ComputeType"
-                 (fun i _ -> compute_type_of_xml i)
-                 ())
-      | "CodeBuildServiceRole" ->
-          r_code_build_service_role :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "CodeBuildServiceRole"
-                 (fun i _ -> non_empty_string_of_xml i)
-                 ())
-      | "ArtifactName" ->
-          r_artifact_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ArtifactName" (fun i _ -> string__of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     timeout_in_minutes = ( ! ) r_timeout_in_minutes;
-     image = Stdlib.Option.value (( ! ) r_image) ~default:"";
-     compute_type = ( ! ) r_compute_type;
-     code_build_service_role = Stdlib.Option.value (( ! ) r_code_build_service_role) ~default:"";
-     artifact_name = ( ! ) r_artifact_name;
-   }
-    : build_configuration)
-
-let auto_create_application_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let application_version_proccess_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let create_application_version_message_of_xml i =
-  let r_tags = ref None in
-  let r_process = ref None in
-  let r_auto_create_application = ref None in
-  let r_build_configuration = ref None in
-  let r_source_bundle = ref None in
-  let r_source_build_information = ref None in
-  let r_description = ref None in
-  let r_version_label = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "Tags";
-      "Process";
-      "AutoCreateApplication";
-      "BuildConfiguration";
-      "SourceBundle";
-      "SourceBuildInformation";
-      "Description";
-      "VersionLabel";
-      "ApplicationName";
-    ] (fun tag _ ->
-      match tag with
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "Process" ->
-          r_process :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Process"
-                 (fun i _ -> application_version_proccess_of_xml i)
-                 ())
-      | "AutoCreateApplication" ->
-          r_auto_create_application :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AutoCreateApplication"
-                 (fun i _ -> auto_create_application_of_xml i)
-                 ())
-      | "BuildConfiguration" ->
-          r_build_configuration :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "BuildConfiguration"
-                 (fun i _ -> build_configuration_of_xml i)
-                 ())
-      | "SourceBundle" ->
-          r_source_bundle :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SourceBundle"
-                 (fun i _ -> s3_location_of_xml i)
-                 ())
-      | "SourceBuildInformation" ->
-          r_source_build_information :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SourceBuildInformation"
-                 (fun i _ -> source_build_information_of_xml i)
-                 ())
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | "VersionLabel" ->
-          r_version_label :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionLabel"
-                 (fun i _ -> version_label_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tags = ( ! ) r_tags;
-     process = ( ! ) r_process;
-     auto_create_application = ( ! ) r_auto_create_application;
-     build_configuration = ( ! ) r_build_configuration;
-     source_bundle = ( ! ) r_source_bundle;
-     source_build_information = ( ! ) r_source_build_information;
-     description = ( ! ) r_description;
-     version_label = Stdlib.Option.value (( ! ) r_version_label) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : create_application_version_message)
-
 let code_build_not_in_service_region_exception_of_xml i =
   let r_message = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "message" ] (fun tag _ ->
@@ -5517,82 +3541,6 @@ let code_build_not_in_service_region_exception_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : code_build_not_in_service_region_exception)
-
-let create_application_message_of_xml i =
-  let r_tags = ref None in
-  let r_resource_lifecycle_config = ref None in
-  let r_description = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "Tags"; "ResourceLifecycleConfig"; "Description"; "ApplicationName" ] (fun tag _ ->
-      match tag with
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "ResourceLifecycleConfig" ->
-          r_resource_lifecycle_config :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceLifecycleConfig"
-                 (fun i _ -> application_resource_lifecycle_config_of_xml i)
-                 ())
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tags = ( ! ) r_tags;
-     resource_lifecycle_config = ( ! ) r_resource_lifecycle_config;
-     description = ( ! ) r_description;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
-   }
-    : create_application_message)
-
-let compose_environments_message_of_xml i =
-  let r_version_labels = ref None in
-  let r_group_name = ref None in
-  let r_application_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "VersionLabels"; "GroupName"; "ApplicationName" ]
-    (fun tag _ ->
-      match tag with
-      | "VersionLabels" ->
-          r_version_labels :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionLabels"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> version_label_of_xml i)
-                     ())
-                 ())
-      | "GroupName" ->
-          r_group_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "GroupName" (fun i _ -> group_name_of_xml i) ())
-      | "ApplicationName" ->
-          r_application_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplicationName"
-                 (fun i _ -> application_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     version_labels = ( ! ) r_version_labels;
-     group_name = ( ! ) r_group_name;
-     application_name = ( ! ) r_application_name;
-   }
-    : compose_environments_message)
 
 let cname_availability_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
@@ -5617,44 +3565,6 @@ let check_dns_availability_result_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ fully_qualified_cnam_e = ( ! ) r_fully_qualified_cnam_e; available = ( ! ) r_available }
     : check_dns_availability_result_message)
-
-let check_dns_availability_message_of_xml i =
-  let r_cname_prefix = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "CNAMEPrefix" ] (fun tag _ ->
-      match tag with
-      | "CNAMEPrefix" ->
-          r_cname_prefix :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "CNAMEPrefix"
-                 (fun i _ -> dns_cname_prefix_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ cname_prefix = Stdlib.Option.value (( ! ) r_cname_prefix) ~default:"" }
-    : check_dns_availability_message)
-
-let associate_environment_operations_role_message_of_xml i =
-  let r_operations_role = ref None in
-  let r_environment_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "OperationsRole"; "EnvironmentName" ] (fun tag _ ->
-      match tag with
-      | "OperationsRole" ->
-          r_operations_role :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationsRole"
-                 (fun i _ -> operations_role_of_xml i)
-                 ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     operations_role = Stdlib.Option.value (( ! ) r_operations_role) ~default:"";
-     environment_name = Stdlib.Option.value (( ! ) r_environment_name) ~default:"";
-   }
-    : associate_environment_operations_role_message)
 
 let apply_environment_managed_action_result_of_xml i =
   let r_status = ref None in
@@ -5690,52 +3600,3 @@ let apply_environment_managed_action_result_of_xml i =
      action_id = ( ! ) r_action_id;
    }
     : apply_environment_managed_action_result)
-
-let apply_environment_managed_action_request_of_xml i =
-  let r_action_id = ref None in
-  let r_environment_id = ref None in
-  let r_environment_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ActionId"; "EnvironmentId"; "EnvironmentName" ]
-    (fun tag _ ->
-      match tag with
-      | "ActionId" ->
-          r_action_id :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "ActionId" (fun i _ -> string__of_xml i) ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId" (fun i _ -> string__of_xml i) ())
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     action_id = Stdlib.Option.value (( ! ) r_action_id) ~default:"";
-     environment_id = ( ! ) r_environment_id;
-     environment_name = ( ! ) r_environment_name;
-   }
-    : apply_environment_managed_action_request)
-
-let abort_environment_update_message_of_xml i =
-  let r_environment_name = ref None in
-  let r_environment_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EnvironmentName"; "EnvironmentId" ] (fun tag _ ->
-      match tag with
-      | "EnvironmentName" ->
-          r_environment_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentName"
-                 (fun i _ -> environment_name_of_xml i)
-                 ())
-      | "EnvironmentId" ->
-          r_environment_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnvironmentId"
-                 (fun i _ -> environment_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ environment_name = ( ! ) r_environment_name; environment_id = ( ! ) r_environment_id }
-    : abort_environment_update_message)

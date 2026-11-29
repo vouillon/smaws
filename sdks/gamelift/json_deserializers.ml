@@ -1,8 +1,6 @@
 open Smaws_Lib.Json.DeserializeHelpers
 open Types
 
-let zip_blob_of_yojson = blob_of_yojson
-
 let zero_capacity_strategy_of_yojson (tree : t) path =
   ((match tree with
     | `String "SCALE_TO_AND_FROM_ZERO" -> SCALE_TO_AND_FROM_ZERO
@@ -15,8 +13,6 @@ let zero_capacity_strategy_of_yojson (tree : t) path =
 let whole_number_long_of_yojson = long_of_yojson
 let whole_number_of_yojson = int_of_yojson
 let weighted_capacity_of_yojson = string_of_yojson
-let vpc_subnet_of_yojson = string_of_yojson
-let vpc_subnets_of_yojson tree path = list_of_yojson vpc_subnet_of_yojson tree path
 let non_zero_and_max_string_of_yojson = string_of_yojson
 
 let vpc_peering_connection_status_of_yojson tree path =
@@ -86,12 +82,6 @@ let validate_matchmaking_rule_set_output_of_yojson tree path =
     : validate_matchmaking_rule_set_output)
 
 let rule_set_body_of_yojson = string_of_yojson
-
-let validate_matchmaking_rule_set_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ rule_set_body = value_for_key_or ~default:"" rule_set_body_of_yojson "RuleSetBody" _list path }
-    : validate_matchmaking_rule_set_input)
-
 let non_empty_string_of_yojson = string_of_yojson
 
 let unsupported_region_exception_of_yojson tree path =
@@ -147,21 +137,6 @@ let update_script_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ script = option_of_yojson (value_for_key script_of_yojson "Script") _list path }
     : update_script_output)
-
-let script_id_or_arn_of_yojson = string_of_yojson
-
-let update_script_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     zip_file = option_of_yojson (value_for_key zip_blob_of_yojson "ZipFile") _list path;
-     storage_location =
-       option_of_yojson (value_for_key s3_location_of_yojson "StorageLocation") _list path;
-     version =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Version") _list path;
-     name = option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Name") _list path;
-     script_id = value_for_key_or ~default:"" script_id_or_arn_of_yojson "ScriptId" _list path;
-   }
-    : update_script_input)
 
 let unauthorized_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -224,23 +199,6 @@ let update_runtime_configuration_output_of_yojson tree path =
     : update_runtime_configuration_output)
 
 let fleet_id_or_arn_of_yojson = string_of_yojson
-
-let update_runtime_configuration_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     runtime_configuration =
-       value_for_key_or
-         ~default:
-           ({
-              game_session_activation_timeout_seconds = None;
-              max_concurrent_game_session_activations = None;
-              server_processes = None;
-            }
-             : runtime_configuration)
-         runtime_configuration_of_yojson "RuntimeConfiguration" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : update_runtime_configuration_input)
 
 let limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -350,48 +308,6 @@ let update_matchmaking_configuration_output_of_yojson tree path =
          _list path;
    }
     : update_matchmaking_configuration_output)
-
-let matchmaking_configuration_name_of_yojson = string_of_yojson
-let matchmaking_rule_set_name_of_yojson = string_of_yojson
-
-let update_matchmaking_configuration_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     flex_match_mode =
-       option_of_yojson (value_for_key flex_match_mode_of_yojson "FlexMatchMode") _list path;
-     backfill_mode =
-       option_of_yojson (value_for_key backfill_mode_of_yojson "BackfillMode") _list path;
-     game_session_data =
-       option_of_yojson (value_for_key game_session_data_of_yojson "GameSessionData") _list path;
-     game_properties =
-       option_of_yojson (value_for_key game_property_list_of_yojson "GameProperties") _list path;
-     custom_event_data =
-       option_of_yojson (value_for_key custom_event_data_of_yojson "CustomEventData") _list path;
-     additional_player_count =
-       option_of_yojson (value_for_key whole_number_of_yojson "AdditionalPlayerCount") _list path;
-     notification_target =
-       option_of_yojson
-         (value_for_key sns_arn_string_model_of_yojson "NotificationTarget")
-         _list path;
-     rule_set_name =
-       option_of_yojson (value_for_key matchmaking_rule_set_name_of_yojson "RuleSetName") _list path;
-     acceptance_required =
-       option_of_yojson (value_for_key boolean_model_of_yojson "AcceptanceRequired") _list path;
-     acceptance_timeout_seconds =
-       option_of_yojson
-         (value_for_key matchmaking_acceptance_timeout_integer_of_yojson "AcceptanceTimeoutSeconds")
-         _list path;
-     request_timeout_seconds =
-       option_of_yojson
-         (value_for_key matchmaking_request_timeout_integer_of_yojson "RequestTimeoutSeconds")
-         _list path;
-     game_session_queue_arns =
-       option_of_yojson (value_for_key queue_arns_list_of_yojson "GameSessionQueueArns") _list path;
-     description =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" matchmaking_configuration_name_of_yojson "Name" _list path;
-   }
-    : update_matchmaking_configuration_input)
 
 let game_session_queue_name_of_yojson = string_of_yojson
 let game_session_queue_arn_of_yojson = string_of_yojson
@@ -503,41 +419,6 @@ let update_game_session_queue_output_of_yojson tree path =
        option_of_yojson (value_for_key game_session_queue_of_yojson "GameSessionQueue") _list path;
    }
     : update_game_session_queue_output)
-
-let game_session_queue_name_or_arn_of_yojson = string_of_yojson
-
-let update_game_session_queue_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     notification_target =
-       option_of_yojson
-         (value_for_key queue_sns_arn_string_model_of_yojson "NotificationTarget")
-         _list path;
-     custom_event_data =
-       option_of_yojson
-         (value_for_key queue_custom_event_data_of_yojson "CustomEventData")
-         _list path;
-     priority_configuration =
-       option_of_yojson
-         (value_for_key priority_configuration_of_yojson "PriorityConfiguration")
-         _list path;
-     filter_configuration =
-       option_of_yojson
-         (value_for_key filter_configuration_of_yojson "FilterConfiguration")
-         _list path;
-     destinations =
-       option_of_yojson
-         (value_for_key game_session_queue_destination_list_of_yojson "Destinations")
-         _list path;
-     player_latency_policies =
-       option_of_yojson
-         (value_for_key player_latency_policy_list_of_yojson "PlayerLatencyPolicies")
-         _list path;
-     timeout_in_seconds =
-       option_of_yojson (value_for_key whole_number_of_yojson "TimeoutInSeconds") _list path;
-     name = value_for_key_or ~default:"" game_session_queue_name_or_arn_of_yojson "Name" _list path;
-   }
-    : update_game_session_queue_input)
 
 let game_session_status_of_yojson (tree : t) path =
   ((match tree with
@@ -654,27 +535,6 @@ let protection_policy_of_yojson (tree : t) path =
      : protection_policy)
     : protection_policy)
 
-let update_game_session_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     game_properties =
-       option_of_yojson (value_for_key game_property_list_of_yojson "GameProperties") _list path;
-     protection_policy =
-       option_of_yojson (value_for_key protection_policy_of_yojson "ProtectionPolicy") _list path;
-     player_session_creation_policy =
-       option_of_yojson
-         (value_for_key player_session_creation_policy_of_yojson "PlayerSessionCreationPolicy")
-         _list path;
-     name = option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Name") _list path;
-     maximum_player_session_count =
-       option_of_yojson
-         (value_for_key whole_number_of_yojson "MaximumPlayerSessionCount")
-         _list path;
-     game_session_id =
-       value_for_key_or ~default:"" arn_string_model_of_yojson "GameSessionId" _list path;
-   }
-    : update_game_session_input)
-
 let not_ready_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key non_empty_string_of_yojson "Message") _list path }
@@ -754,35 +614,6 @@ let update_game_server_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ game_server = option_of_yojson (value_for_key game_server_of_yojson "GameServer") _list path }
     : update_game_server_output)
-
-let game_server_group_name_or_arn_of_yojson = string_of_yojson
-
-let game_server_health_check_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "HEALTHY" -> HEALTHY
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "GameServerHealthCheck")
-     : game_server_health_check)
-    : game_server_health_check)
-
-let update_game_server_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     health_check =
-       option_of_yojson (value_for_key game_server_health_check_of_yojson "HealthCheck") _list path;
-     utilization_status =
-       option_of_yojson
-         (value_for_key game_server_utilization_status_of_yojson "UtilizationStatus")
-         _list path;
-     game_server_data =
-       option_of_yojson (value_for_key game_server_data_of_yojson "GameServerData") _list path;
-     game_server_id =
-       value_for_key_or ~default:"" game_server_id_of_yojson "GameServerId" _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : update_game_server_input)
 
 let iam_role_arn_of_yojson = string_of_yojson
 
@@ -990,26 +821,6 @@ let update_game_server_group_output_of_yojson tree path =
    }
     : update_game_server_group_output)
 
-let update_game_server_group_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     balancing_strategy =
-       option_of_yojson (value_for_key balancing_strategy_of_yojson "BalancingStrategy") _list path;
-     game_server_protection_policy =
-       option_of_yojson
-         (value_for_key game_server_protection_policy_of_yojson "GameServerProtectionPolicy")
-         _list path;
-     instance_definitions =
-       option_of_yojson
-         (value_for_key instance_definitions_of_yojson "InstanceDefinitions")
-         _list path;
-     role_arn = option_of_yojson (value_for_key iam_role_arn_of_yojson "RoleArn") _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : update_game_server_group_input)
-
 let update_fleet_port_settings_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1043,22 +854,6 @@ let ip_permission_of_yojson tree path =
     : ip_permission)
 
 let ip_permissions_list_of_yojson tree path = list_of_yojson ip_permission_of_yojson tree path
-
-let update_fleet_port_settings_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     inbound_permission_revocations =
-       option_of_yojson
-         (value_for_key ip_permissions_list_of_yojson "InboundPermissionRevocations")
-         _list path;
-     inbound_permission_authorizations =
-       option_of_yojson
-         (value_for_key ip_permissions_list_of_yojson "InboundPermissionAuthorizations")
-         _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : update_fleet_port_settings_input)
-
 let scale_in_after_inactivity_minutes_of_yojson = int_of_yojson
 
 let managed_capacity_configuration_of_yojson tree path =
@@ -1088,23 +883,6 @@ let update_fleet_capacity_output_of_yojson tree path =
      fleet_id = option_of_yojson (value_for_key fleet_id_of_yojson "FleetId") _list path;
    }
     : update_fleet_capacity_output)
-
-let update_fleet_capacity_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     managed_capacity_configuration =
-       option_of_yojson
-         (value_for_key managed_capacity_configuration_of_yojson "ManagedCapacityConfiguration")
-         _list path;
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     max_size = option_of_yojson (value_for_key whole_number_of_yojson "MaxSize") _list path;
-     min_size = option_of_yojson (value_for_key whole_number_of_yojson "MinSize") _list path;
-     desired_instances =
-       option_of_yojson (value_for_key whole_number_of_yojson "DesiredInstances") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : update_fleet_capacity_input)
 
 let update_fleet_attributes_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1137,30 +915,6 @@ let anywhere_configuration_of_yojson tree path =
        value_for_key_or ~default:"" non_negative_limited_length_double_of_yojson "Cost" _list path;
    }
     : anywhere_configuration)
-
-let update_fleet_attributes_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     anywhere_configuration =
-       option_of_yojson
-         (value_for_key anywhere_configuration_of_yojson "AnywhereConfiguration")
-         _list path;
-     metric_groups =
-       option_of_yojson (value_for_key metric_group_list_of_yojson "MetricGroups") _list path;
-     resource_creation_limit_policy =
-       option_of_yojson
-         (value_for_key resource_creation_limit_policy_of_yojson "ResourceCreationLimitPolicy")
-         _list path;
-     new_game_session_protection_policy =
-       option_of_yojson
-         (value_for_key protection_policy_of_yojson "NewGameSessionProtectionPolicy")
-         _list path;
-     description =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Description") _list path;
-     name = option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Name") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : update_fleet_attributes_input)
 
 let container_group_definition_arn_of_yojson = string_of_yojson
 
@@ -1515,108 +1269,6 @@ let update_container_group_definition_output_of_yojson tree path =
 
 let container_group_definition_name_or_arn_of_yojson = string_of_yojson
 
-let game_server_container_definition_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     linux_capabilities =
-       option_of_yojson (value_for_key linux_capabilities_of_yojson "LinuxCapabilities") _list path;
-     server_sdk_version =
-       value_for_key_or ~default:"" server_sdk_version_of_yojson "ServerSdkVersion" _list path;
-     port_configuration =
-       value_for_key_or
-         ~default:({ container_port_ranges = [] } : container_port_configuration)
-         container_port_configuration_of_yojson "PortConfiguration" _list path;
-     image_uri = value_for_key_or ~default:"" image_uri_string_of_yojson "ImageUri" _list path;
-     environment_override =
-       option_of_yojson
-         (value_for_key container_environment_list_of_yojson "EnvironmentOverride")
-         _list path;
-     mount_points =
-       option_of_yojson
-         (value_for_key container_mount_point_list_of_yojson "MountPoints")
-         _list path;
-     depends_on =
-       option_of_yojson (value_for_key container_dependency_list_of_yojson "DependsOn") _list path;
-     container_name =
-       value_for_key_or ~default:"" non_zero_and128_max_ascii_string_of_yojson "ContainerName" _list
-         path;
-   }
-    : game_server_container_definition_input)
-
-let support_container_definition_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     linux_capabilities =
-       option_of_yojson (value_for_key linux_capabilities_of_yojson "LinuxCapabilities") _list path;
-     vcpu = option_of_yojson (value_for_key container_vcpu_of_yojson "Vcpu") _list path;
-     port_configuration =
-       option_of_yojson
-         (value_for_key container_port_configuration_of_yojson "PortConfiguration")
-         _list path;
-     memory_hard_limit_mebibytes =
-       option_of_yojson
-         (value_for_key container_memory_limit_of_yojson "MemoryHardLimitMebibytes")
-         _list path;
-     image_uri = value_for_key_or ~default:"" image_uri_string_of_yojson "ImageUri" _list path;
-     health_check =
-       option_of_yojson (value_for_key container_health_check_of_yojson "HealthCheck") _list path;
-     essential = option_of_yojson (value_for_key boolean_model_of_yojson "Essential") _list path;
-     environment_override =
-       option_of_yojson
-         (value_for_key container_environment_list_of_yojson "EnvironmentOverride")
-         _list path;
-     mount_points =
-       option_of_yojson
-         (value_for_key container_mount_point_list_of_yojson "MountPoints")
-         _list path;
-     depends_on =
-       option_of_yojson (value_for_key container_dependency_list_of_yojson "DependsOn") _list path;
-     container_name =
-       value_for_key_or ~default:"" non_zero_and128_max_ascii_string_of_yojson "ContainerName" _list
-         path;
-   }
-    : support_container_definition_input)
-
-let support_container_definition_input_list_of_yojson tree path =
-  list_of_yojson support_container_definition_input_of_yojson tree path
-
-let update_container_group_definition_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     operating_system =
-       option_of_yojson
-         (value_for_key container_operating_system_of_yojson "OperatingSystem")
-         _list path;
-     source_version_number =
-       option_of_yojson (value_for_key positive_integer_of_yojson "SourceVersionNumber") _list path;
-     version_description =
-       option_of_yojson
-         (value_for_key non_zero_and_max_string_of_yojson "VersionDescription")
-         _list path;
-     total_vcpu_limit =
-       option_of_yojson
-         (value_for_key container_total_vcpu_limit_of_yojson "TotalVcpuLimit")
-         _list path;
-     total_memory_limit_mebibytes =
-       option_of_yojson
-         (value_for_key container_total_memory_limit_of_yojson "TotalMemoryLimitMebibytes")
-         _list path;
-     support_container_definitions =
-       option_of_yojson
-         (value_for_key support_container_definition_input_list_of_yojson
-            "SupportContainerDefinitions")
-         _list path;
-     game_server_container_definition =
-       option_of_yojson
-         (value_for_key game_server_container_definition_input_of_yojson
-            "GameServerContainerDefinition")
-         _list path;
-     name =
-       value_for_key_or ~default:"" container_group_definition_name_or_arn_of_yojson "Name" _list
-         path;
-   }
-    : update_container_group_definition_input)
-
 let connection_port_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1867,74 +1519,6 @@ let deployment_configuration_of_yojson tree path =
    }
     : deployment_configuration)
 
-let container_fleet_remove_attribute_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "PER_INSTANCE_CONTAINER_GROUP_DEFINITION" -> PER_INSTANCE_CONTAINER_GROUP_DEFINITION
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ContainerFleetRemoveAttribute")
-     : container_fleet_remove_attribute)
-    : container_fleet_remove_attribute)
-
-let container_fleet_remove_attribute_list_of_yojson tree path =
-  list_of_yojson container_fleet_remove_attribute_of_yojson tree path
-
-let update_container_fleet_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     remove_attributes =
-       option_of_yojson
-         (value_for_key container_fleet_remove_attribute_list_of_yojson "RemoveAttributes")
-         _list path;
-     log_configuration =
-       option_of_yojson (value_for_key log_configuration_of_yojson "LogConfiguration") _list path;
-     game_session_creation_limit_policy =
-       option_of_yojson
-         (value_for_key game_session_creation_limit_policy_of_yojson
-            "GameSessionCreationLimitPolicy")
-         _list path;
-     new_game_session_protection_policy =
-       option_of_yojson
-         (value_for_key protection_policy_of_yojson "NewGameSessionProtectionPolicy")
-         _list path;
-     metric_groups =
-       option_of_yojson (value_for_key metric_group_list_of_yojson "MetricGroups") _list path;
-     description =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Description") _list path;
-     deployment_configuration =
-       option_of_yojson
-         (value_for_key deployment_configuration_of_yojson "DeploymentConfiguration")
-         _list path;
-     instance_inbound_permission_revocations =
-       option_of_yojson
-         (value_for_key ip_permissions_list_of_yojson "InstanceInboundPermissionRevocations")
-         _list path;
-     instance_inbound_permission_authorizations =
-       option_of_yojson
-         (value_for_key ip_permissions_list_of_yojson "InstanceInboundPermissionAuthorizations")
-         _list path;
-     instance_connection_port_range =
-       option_of_yojson
-         (value_for_key connection_port_range_of_yojson "InstanceConnectionPortRange")
-         _list path;
-     game_server_container_groups_per_instance =
-       option_of_yojson
-         (value_for_key game_server_container_groups_per_instance_of_yojson
-            "GameServerContainerGroupsPerInstance")
-         _list path;
-     per_instance_container_group_definition_name =
-       option_of_yojson
-         (value_for_key container_group_definition_name_or_arn_of_yojson
-            "PerInstanceContainerGroupDefinitionName")
-         _list path;
-     game_server_container_group_definition_name =
-       option_of_yojson
-         (value_for_key container_group_definition_name_or_arn_of_yojson
-            "GameServerContainerGroupDefinitionName")
-         _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : update_container_fleet_input)
-
 let build_id_of_yojson = string_of_yojson
 let build_arn_of_yojson = string_of_yojson
 let free_text_of_yojson = string_of_yojson
@@ -1985,18 +1569,6 @@ let update_build_output_of_yojson tree path =
   ({ build = option_of_yojson (value_for_key build_of_yojson "Build") _list path }
     : update_build_output)
 
-let build_id_or_arn_of_yojson = string_of_yojson
-
-let update_build_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     version =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Version") _list path;
-     name = option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Name") _list path;
-     build_id = value_for_key_or ~default:"" build_id_or_arn_of_yojson "BuildId" _list path;
-   }
-    : update_build_input)
-
 let alias_id_of_yojson = string_of_yojson
 let non_blank_and_length_constraint_string_of_yojson = string_of_yojson
 let alias_arn_of_yojson = string_of_yojson
@@ -2042,39 +1614,11 @@ let update_alias_output_of_yojson tree path =
   ({ alias = option_of_yojson (value_for_key alias_of_yojson "Alias") _list path }
     : update_alias_output)
 
-let alias_id_or_arn_of_yojson = string_of_yojson
-
-let update_alias_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     routing_strategy =
-       option_of_yojson (value_for_key routing_strategy_of_yojson "RoutingStrategy") _list path;
-     description =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Description") _list path;
-     name =
-       option_of_yojson
-         (value_for_key non_blank_and_length_constraint_string_of_yojson "Name")
-         _list path;
-     alias_id = value_for_key_or ~default:"" alias_id_or_arn_of_yojson "AliasId" _list path;
-   }
-    : update_alias_input)
-
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let amazon_resource_name_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : untag_resource_request)
 
 let tagging_failed_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2089,15 +1633,6 @@ let udp_endpoint_of_yojson tree path =
    }
     : udp_endpoint)
 
-let termination_mode_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "FORCE_TERMINATE" -> FORCE_TERMINATE
-    | `String "TRIGGER_ON_PROCESS_TERMINATE" -> TRIGGER_ON_PROCESS_TERMINATE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "TerminationMode")
-     : termination_mode)
-    : termination_mode)
-
 let terminate_game_session_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2105,32 +1640,10 @@ let terminate_game_session_output_of_yojson tree path =
    }
     : terminate_game_session_output)
 
-let terminate_game_session_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     termination_mode =
-       value_for_key_or
-         ~default:(Unknown_value "" : termination_mode)
-         termination_mode_of_yojson "TerminationMode" _list path;
-     game_session_id =
-       value_for_key_or ~default:"" arn_string_model_of_yojson "GameSessionId" _list path;
-   }
-    : terminate_game_session_input)
-
 let terminal_routing_strategy_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key non_empty_string_of_yojson "Message") _list path }
     : terminal_routing_strategy_exception)
-
-let non_negative_double_of_yojson = double_of_yojson
-
-let target_tracking_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     target_value =
-       value_for_key_or ~default:0. non_negative_double_of_yojson "TargetValue" _list path;
-   }
-    : target_tracking_configuration)
 
 let double_of_yojson = double_of_yojson
 
@@ -2155,15 +1668,6 @@ let tag_of_yojson tree path =
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : tag_resource_request)
-
 let suspend_game_server_group_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2172,31 +1676,12 @@ let suspend_game_server_group_output_of_yojson tree path =
    }
     : suspend_game_server_group_output)
 
-let suspend_game_server_group_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     suspend_actions =
-       value_for_key_or ~default:[] game_server_group_actions_of_yojson "SuspendActions" _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : suspend_game_server_group_input)
-
 let string_model_of_yojson = string_of_yojson
 let string_list_of_yojson tree path = list_of_yojson non_zero_and_max_string_of_yojson tree path
 
 let stop_matchmaking_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let stop_matchmaking_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     ticket_id =
-       value_for_key_or ~default:"" matchmaking_id_string_model_of_yojson "TicketId" _list path;
-   }
-    : stop_matchmaking_input)
 
 let id_string_model_of_yojson = string_of_yojson
 
@@ -2337,13 +1822,6 @@ let stop_game_session_placement_output_of_yojson tree path =
    }
     : stop_game_session_placement_output)
 
-let stop_game_session_placement_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     placement_id = value_for_key_or ~default:"" id_string_model_of_yojson "PlacementId" _list path;
-   }
-    : stop_game_session_placement_input)
-
 let stop_fleet_actions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2361,16 +1839,6 @@ let fleet_action_of_yojson (tree : t) path =
     : fleet_action)
 
 let fleet_action_list_of_yojson tree path = list_of_yojson fleet_action_of_yojson tree path
-
-let stop_fleet_actions_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     actions = value_for_key_or ~default:[] fleet_action_list_of_yojson "Actions" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : stop_fleet_actions_input)
 
 let matchmaking_configuration_status_of_yojson (tree : t) path =
   ((match tree with
@@ -2500,18 +1968,6 @@ let start_matchmaking_output_of_yojson tree path =
    }
     : start_matchmaking_output)
 
-let start_matchmaking_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     players = value_for_key_or ~default:[] player_list_of_yojson "Players" _list path;
-     configuration_name =
-       value_for_key_or ~default:"" matchmaking_configuration_name_of_yojson "ConfigurationName"
-         _list path;
-     ticket_id =
-       option_of_yojson (value_for_key matchmaking_id_string_model_of_yojson "TicketId") _list path;
-   }
-    : start_matchmaking_input)
-
 let start_match_backfill_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2519,20 +1975,6 @@ let start_match_backfill_output_of_yojson tree path =
        option_of_yojson (value_for_key matchmaking_ticket_of_yojson "MatchmakingTicket") _list path;
    }
     : start_match_backfill_output)
-
-let start_match_backfill_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     players = value_for_key_or ~default:[] player_list_of_yojson "Players" _list path;
-     game_session_arn =
-       option_of_yojson (value_for_key arn_string_model_of_yojson "GameSessionArn") _list path;
-     configuration_name =
-       value_for_key_or ~default:"" matchmaking_configuration_name_of_yojson "ConfigurationName"
-         _list path;
-     ticket_id =
-       option_of_yojson (value_for_key matchmaking_id_string_model_of_yojson "TicketId") _list path;
-   }
-    : start_match_backfill_input)
 
 let start_game_session_placement_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2546,49 +1988,6 @@ let start_game_session_placement_output_of_yojson tree path =
 
 let player_data_of_yojson = string_of_yojson
 
-let desired_player_session_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     player_data = option_of_yojson (value_for_key player_data_of_yojson "PlayerData") _list path;
-     player_id = option_of_yojson (value_for_key player_id_of_yojson "PlayerId") _list path;
-   }
-    : desired_player_session)
-
-let desired_player_session_list_of_yojson tree path =
-  list_of_yojson desired_player_session_of_yojson tree path
-
-let start_game_session_placement_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     priority_configuration_override =
-       option_of_yojson
-         (value_for_key priority_configuration_override_of_yojson "PriorityConfigurationOverride")
-         _list path;
-     game_session_data =
-       option_of_yojson
-         (value_for_key large_game_session_data_of_yojson "GameSessionData")
-         _list path;
-     desired_player_sessions =
-       option_of_yojson
-         (value_for_key desired_player_session_list_of_yojson "DesiredPlayerSessions")
-         _list path;
-     player_latencies =
-       option_of_yojson (value_for_key player_latency_list_of_yojson "PlayerLatencies") _list path;
-     game_session_name =
-       option_of_yojson
-         (value_for_key non_zero_and_max_string_of_yojson "GameSessionName")
-         _list path;
-     maximum_player_session_count =
-       value_for_key_or ~default:0 whole_number_of_yojson "MaximumPlayerSessionCount" _list path;
-     game_properties =
-       option_of_yojson (value_for_key game_property_list_of_yojson "GameProperties") _list path;
-     game_session_queue_name =
-       value_for_key_or ~default:"" game_session_queue_name_or_arn_of_yojson "GameSessionQueueName"
-         _list path;
-     placement_id = value_for_key_or ~default:"" id_string_model_of_yojson "PlacementId" _list path;
-   }
-    : start_game_session_placement_input)
-
 let start_fleet_actions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2596,25 +1995,6 @@ let start_fleet_actions_output_of_yojson tree path =
      fleet_id = option_of_yojson (value_for_key fleet_id_of_yojson "FleetId") _list path;
    }
     : start_fleet_actions_output)
-
-let start_fleet_actions_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     actions = value_for_key_or ~default:[] fleet_action_list_of_yojson "Actions" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : start_fleet_actions_input)
-
-let sort_order_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "DESCENDING" -> DESCENDING
-    | `String "ASCENDING" -> ASCENDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SortOrder")
-     : sort_order)
-    : sort_order)
 
 let session_target_of_yojson = string_of_yojson
 let game_session_list_of_yojson tree path = list_of_yojson game_session_of_yojson tree path
@@ -2628,27 +2008,6 @@ let search_game_sessions_output_of_yojson tree path =
        option_of_yojson (value_for_key game_session_list_of_yojson "GameSessions") _list path;
    }
     : search_game_sessions_output)
-
-let search_game_sessions_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     sort_expression =
-       option_of_yojson
-         (value_for_key non_zero_and_max_string_of_yojson "SortExpression")
-         _list path;
-     filter_expression =
-       option_of_yojson
-         (value_for_key non_zero_and_max_string_of_yojson "FilterExpression")
-         _list path;
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     alias_id = option_of_yojson (value_for_key alias_id_or_arn_of_yojson "AliasId") _list path;
-     fleet_id = option_of_yojson (value_for_key fleet_id_or_arn_of_yojson "FleetId") _list path;
-   }
-    : search_game_sessions_input)
 
 let script_list_of_yojson tree path = list_of_yojson script_of_yojson tree path
 
@@ -2759,7 +2118,6 @@ let scaling_policy_of_yojson tree path =
     : scaling_policy)
 
 let scaling_policy_list_of_yojson tree path = list_of_yojson scaling_policy_of_yojson tree path
-let rule_set_limit_of_yojson = int_of_yojson
 
 let resume_game_server_group_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2769,17 +2127,6 @@ let resume_game_server_group_output_of_yojson tree path =
    }
     : resume_game_server_group_output)
 
-let resume_game_server_group_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resume_actions =
-       value_for_key_or ~default:[] game_server_group_actions_of_yojson "ResumeActions" _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : resume_game_server_group_input)
-
 let resolve_alias_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2787,11 +2134,6 @@ let resolve_alias_output_of_yojson tree path =
      fleet_id = option_of_yojson (value_for_key fleet_id_of_yojson "FleetId") _list path;
    }
     : resolve_alias_output)
-
-let resolve_alias_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ alias_id = value_for_key_or ~default:"" alias_id_or_arn_of_yojson "AliasId" _list path }
-    : resolve_alias_input)
 
 let aws_credentials_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2815,34 +2157,10 @@ let request_upload_credentials_output_of_yojson tree path =
    }
     : request_upload_credentials_output)
 
-let request_upload_credentials_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ build_id = value_for_key_or ~default:"" build_id_or_arn_of_yojson "BuildId" _list path }
-    : request_upload_credentials_input)
-
 let register_game_server_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ game_server = option_of_yojson (value_for_key game_server_of_yojson "GameServer") _list path }
     : register_game_server_output)
-
-let register_game_server_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     game_server_data =
-       option_of_yojson (value_for_key game_server_data_of_yojson "GameServerData") _list path;
-     connection_info =
-       option_of_yojson
-         (value_for_key game_server_connection_info_of_yojson "ConnectionInfo")
-         _list path;
-     instance_id =
-       value_for_key_or ~default:"" game_server_instance_id_of_yojson "InstanceId" _list path;
-     game_server_id =
-       value_for_key_or ~default:"" game_server_id_of_yojson "GameServerId" _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : register_game_server_input)
 
 let compute_arn_of_yojson = string_of_yojson
 
@@ -3431,58 +2749,10 @@ let register_compute_output_of_yojson tree path =
   ({ compute = option_of_yojson (value_for_key compute_of_yojson "Compute") _list path }
     : register_compute_output)
 
-let dns_name_input_of_yojson = string_of_yojson
-
-let register_compute_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     ip_address = option_of_yojson (value_for_key ip_address_of_yojson "IpAddress") _list path;
-     dns_name = option_of_yojson (value_for_key dns_name_input_of_yojson "DnsName") _list path;
-     certificate_path =
-       option_of_yojson
-         (value_for_key non_zero_and_max_string_of_yojson "CertificatePath")
-         _list path;
-     compute_name = value_for_key_or ~default:"" compute_name_of_yojson "ComputeName" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : register_compute_input)
-
 let put_scaling_policy_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ name = option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Name") _list path }
     : put_scaling_policy_output)
-
-let put_scaling_policy_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     target_configuration =
-       option_of_yojson
-         (value_for_key target_configuration_of_yojson "TargetConfiguration")
-         _list path;
-     policy_type = option_of_yojson (value_for_key policy_type_of_yojson "PolicyType") _list path;
-     metric_name =
-       value_for_key_or
-         ~default:(Unknown_value "" : metric_name)
-         metric_name_of_yojson "MetricName" _list path;
-     evaluation_periods =
-       option_of_yojson (value_for_key positive_integer_of_yojson "EvaluationPeriods") _list path;
-     comparison_operator =
-       option_of_yojson
-         (value_for_key comparison_operator_type_of_yojson "ComparisonOperator")
-         _list path;
-     threshold = option_of_yojson (value_for_key double_of_yojson "Threshold") _list path;
-     scaling_adjustment_type =
-       option_of_yojson
-         (value_for_key scaling_adjustment_type_of_yojson "ScalingAdjustmentType")
-         _list path;
-     scaling_adjustment =
-       option_of_yojson (value_for_key integer_of_yojson "ScalingAdjustment") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-     name = value_for_key_or ~default:"" non_zero_and_max_string_of_yojson "Name" _list path;
-   }
-    : put_scaling_policy_input)
 
 let player_session_status_of_yojson (tree : t) path =
   ((match tree with
@@ -3517,8 +2787,6 @@ let player_session_of_yojson tree path =
     : player_session)
 
 let player_session_list_of_yojson tree path = list_of_yojson player_session_of_yojson tree path
-let player_ids_for_accept_match_of_yojson tree path = list_of_yojson player_id_of_yojson tree path
-let player_id_list_of_yojson tree path = list_of_yojson player_id_of_yojson tree path
 
 let game_server_ip_protocol_supported_of_yojson (tree : t) path =
   ((match tree with
@@ -3538,9 +2806,6 @@ let player_gateway_configuration_of_yojson tree path =
          _list path;
    }
     : player_gateway_configuration)
-
-let player_data_map_of_yojson tree path =
-  map_of_yojson non_zero_and_max_string_of_yojson player_data_of_yojson tree path
 
 let player_connection_endpoint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3587,9 +2852,6 @@ let out_of_capacity_exception_of_yojson tree path =
 let matchmaking_ticket_list_of_yojson tree path =
   list_of_yojson matchmaking_ticket_of_yojson tree path
 
-let matchmaking_rule_set_name_list_of_yojson tree path =
-  list_of_yojson matchmaking_rule_set_name_of_yojson tree path
-
 let matchmaking_rule_set_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3606,12 +2868,6 @@ let matchmaking_rule_set_of_yojson tree path =
 
 let matchmaking_rule_set_list_of_yojson tree path =
   list_of_yojson matchmaking_rule_set_of_yojson tree path
-
-let matchmaking_id_list_of_yojson tree path =
-  list_of_yojson matchmaking_id_string_model_of_yojson tree path
-
-let matchmaking_configuration_name_list_of_yojson tree path =
-  list_of_yojson matchmaking_configuration_name_of_yojson tree path
 
 let matchmaking_configuration_list_of_yojson tree path =
   list_of_yojson matchmaking_configuration_of_yojson tree path
@@ -3687,25 +2943,6 @@ let location_model_of_yojson tree path =
 
 let location_model_list_of_yojson tree path = list_of_yojson location_model_of_yojson tree path
 
-let location_filter_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CUSTOM" -> CUSTOM
-    | `String "AWS" -> AWS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "LocationFilter")
-     : location_filter)
-    : location_filter)
-
-let location_filter_list_of_yojson tree path = list_of_yojson location_filter_of_yojson tree path
-
-let location_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location = value_for_key_or ~default:"" location_string_model_of_yojson "Location" _list path }
-    : location_configuration)
-
-let location_configuration_list_of_yojson tree path =
-  list_of_yojson location_configuration_of_yojson tree path
-
 let location_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3726,14 +2963,6 @@ let list_tags_for_resource_response_of_yojson tree path =
   ({ tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path }
     : list_tags_for_resource_response)
 
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : list_tags_for_resource_request)
-
 let list_scripts_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3741,14 +2970,6 @@ let list_scripts_output_of_yojson tree path =
      scripts = option_of_yojson (value_for_key script_list_of_yojson "Scripts") _list path;
    }
     : list_scripts_output)
-
-let list_scripts_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key non_empty_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-   }
-    : list_scripts_input)
 
 let list_locations_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3760,18 +2981,6 @@ let list_locations_output_of_yojson tree path =
    }
     : list_locations_output)
 
-let list_locations_limit_of_yojson = int_of_yojson
-
-let list_locations_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key list_locations_limit_of_yojson "Limit") _list path;
-     filters = option_of_yojson (value_for_key location_filter_list_of_yojson "Filters") _list path;
-   }
-    : list_locations_input)
-
 let game_servers_of_yojson tree path = list_of_yojson game_server_of_yojson tree path
 
 let list_game_servers_output_of_yojson tree path =
@@ -3782,19 +2991,6 @@ let list_game_servers_output_of_yojson tree path =
      game_servers = option_of_yojson (value_for_key game_servers_of_yojson "GameServers") _list path;
    }
     : list_game_servers_output)
-
-let list_game_servers_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     sort_order = option_of_yojson (value_for_key sort_order_of_yojson "SortOrder") _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : list_game_servers_input)
 
 let game_server_groups_of_yojson tree path = list_of_yojson game_server_group_of_yojson tree path
 
@@ -3808,15 +3004,6 @@ let list_game_server_groups_output_of_yojson tree path =
    }
     : list_game_server_groups_output)
 
-let list_game_server_groups_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-   }
-    : list_game_server_groups_input)
-
 let fleet_id_list_of_yojson tree path = list_of_yojson fleet_id_of_yojson tree path
 
 let list_fleets_output_of_yojson tree path =
@@ -3827,17 +3014,6 @@ let list_fleets_output_of_yojson tree path =
      fleet_ids = option_of_yojson (value_for_key fleet_id_list_of_yojson "FleetIds") _list path;
    }
     : list_fleets_output)
-
-let list_fleets_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     script_id = option_of_yojson (value_for_key script_id_or_arn_of_yojson "ScriptId") _list path;
-     build_id = option_of_yojson (value_for_key build_id_or_arn_of_yojson "BuildId") _list path;
-   }
-    : list_fleets_input)
 
 let fleet_binary_arn_of_yojson = string_of_yojson
 
@@ -3881,16 +3057,6 @@ let list_fleet_deployments_output_of_yojson tree path =
    }
     : list_fleet_deployments_output)
 
-let list_fleet_deployments_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     fleet_id = option_of_yojson (value_for_key fleet_id_or_arn_of_yojson "FleetId") _list path;
-   }
-    : list_fleet_deployments_input)
-
 let container_group_definition_list_of_yojson tree path =
   list_of_yojson container_group_definition_of_yojson tree path
 
@@ -3906,24 +3072,6 @@ let list_container_group_definitions_output_of_yojson tree path =
    }
     : list_container_group_definitions_output)
 
-let list_container_group_definitions_limit_of_yojson = int_of_yojson
-
-let list_container_group_definitions_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit =
-       option_of_yojson
-         (value_for_key list_container_group_definitions_limit_of_yojson "Limit")
-         _list path;
-     container_group_type =
-       option_of_yojson
-         (value_for_key container_group_type_of_yojson "ContainerGroupType")
-         _list path;
-   }
-    : list_container_group_definitions_input)
-
 let list_container_group_definition_versions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3935,23 +3083,6 @@ let list_container_group_definition_versions_output_of_yojson tree path =
          _list path;
    }
     : list_container_group_definition_versions_output)
-
-let list_container_group_definition_versions_limit_of_yojson = int_of_yojson
-
-let list_container_group_definition_versions_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit =
-       option_of_yojson
-         (value_for_key list_container_group_definition_versions_limit_of_yojson "Limit")
-         _list path;
-     name =
-       value_for_key_or ~default:"" container_group_definition_name_or_arn_of_yojson "Name" _list
-         path;
-   }
-    : list_container_group_definition_versions_input)
 
 let container_fleet_list_of_yojson tree path = list_of_yojson container_fleet_of_yojson tree path
 
@@ -3965,20 +3096,6 @@ let list_container_fleets_output_of_yojson tree path =
    }
     : list_container_fleets_output)
 
-let list_container_fleets_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     container_group_definition_name =
-       option_of_yojson
-         (value_for_key container_group_definition_name_or_arn_of_yojson
-            "ContainerGroupDefinitionName")
-         _list path;
-   }
-    : list_container_fleets_input)
-
 let compute_list_of_yojson tree path = list_of_yojson compute_of_yojson tree path
 
 let list_compute_output_of_yojson tree path =
@@ -3990,36 +3107,6 @@ let list_compute_output_of_yojson tree path =
    }
     : list_compute_output)
 
-let list_compute_input_status_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "IMPAIRED" -> IMPAIRED
-    | `String "ACTIVE" -> ACTIVE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ListComputeInputStatus")
-     : list_compute_input_status)
-    : list_compute_input_status)
-
-let list_compute_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     compute_status =
-       option_of_yojson
-         (value_for_key list_compute_input_status_of_yojson "ComputeStatus")
-         _list path;
-     container_group_definition_name =
-       option_of_yojson
-         (value_for_key container_group_definition_name_or_arn_of_yojson
-            "ContainerGroupDefinitionName")
-         _list path;
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : list_compute_input)
-
 let build_list_of_yojson tree path = list_of_yojson build_of_yojson tree path
 
 let list_builds_output_of_yojson tree path =
@@ -4030,15 +3117,6 @@ let list_builds_output_of_yojson tree path =
    }
     : list_builds_output)
 
-let list_builds_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key non_empty_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     status = option_of_yojson (value_for_key build_status_of_yojson "Status") _list path;
-   }
-    : list_builds_input)
-
 let alias_list_of_yojson tree path = list_of_yojson alias_of_yojson tree path
 
 let list_aliases_output_of_yojson tree path =
@@ -4048,37 +3126,6 @@ let list_aliases_output_of_yojson tree path =
      aliases = option_of_yojson (value_for_key alias_list_of_yojson "Aliases") _list path;
    }
     : list_aliases_output)
-
-let list_aliases_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key non_empty_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     name = option_of_yojson (value_for_key non_empty_string_of_yojson "Name") _list path;
-     routing_strategy_type =
-       option_of_yojson
-         (value_for_key routing_strategy_type_of_yojson "RoutingStrategyType")
-         _list path;
-   }
-    : list_aliases_input)
-
-let launch_template_version_of_yojson = string_of_yojson
-let launch_template_id_of_yojson = string_of_yojson
-let launch_template_name_of_yojson = string_of_yojson
-
-let launch_template_specification_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     version =
-       option_of_yojson (value_for_key launch_template_version_of_yojson "Version") _list path;
-     launch_template_name =
-       option_of_yojson
-         (value_for_key launch_template_name_of_yojson "LaunchTemplateName")
-         _list path;
-     launch_template_id =
-       option_of_yojson (value_for_key launch_template_id_of_yojson "LaunchTemplateId") _list path;
-   }
-    : launch_template_specification)
 
 let instance_status_of_yojson (tree : t) path =
   ((match tree with
@@ -4156,15 +3203,6 @@ let get_player_connection_details_output_of_yojson tree path =
    }
     : get_player_connection_details_output)
 
-let get_player_connection_details_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     player_ids = value_for_key_or ~default:[] player_id_list_of_yojson "PlayerIds" _list path;
-     game_session_id =
-       value_for_key_or ~default:"" arn_string_model_of_yojson "GameSessionId" _list path;
-   }
-    : get_player_connection_details_input)
-
 let get_instance_access_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4173,14 +3211,6 @@ let get_instance_access_output_of_yojson tree path =
    }
     : get_instance_access_output)
 
-let get_instance_access_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : get_instance_access_input)
-
 let get_game_session_log_url_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4188,14 +3218,6 @@ let get_game_session_log_url_output_of_yojson tree path =
        option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "PreSignedUrl") _list path;
    }
     : get_game_session_log_url_output)
-
-let get_game_session_log_url_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     game_session_id =
-       value_for_key_or ~default:"" arn_string_model_of_yojson "GameSessionId" _list path;
-   }
-    : get_game_session_log_url_input)
 
 let compute_name_or_arn_of_yojson = string_of_yojson
 let compute_auth_token_of_yojson = string_of_yojson
@@ -4214,15 +3236,6 @@ let get_compute_auth_token_output_of_yojson tree path =
      fleet_id = option_of_yojson (value_for_key fleet_id_or_arn_of_yojson "FleetId") _list path;
    }
     : get_compute_auth_token_output)
-
-let get_compute_auth_token_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     compute_name =
-       value_for_key_or ~default:"" compute_name_or_arn_of_yojson "ComputeName" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : get_compute_auth_token_input)
 
 let container_identifier_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4256,18 +3269,6 @@ let get_compute_access_output_of_yojson tree path =
      fleet_id = option_of_yojson (value_for_key fleet_id_or_arn_of_yojson "FleetId") _list path;
    }
     : get_compute_access_output)
-
-let get_compute_access_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     compute_name =
-       value_for_key_or ~default:"" compute_name_or_arn_of_yojson "ComputeName" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : get_compute_access_input)
-
-let game_session_queue_name_or_arn_list_of_yojson tree path =
-  list_of_yojson game_session_queue_name_or_arn_of_yojson tree path
 
 let game_session_queue_list_of_yojson tree path =
   list_of_yojson game_session_queue_of_yojson tree path
@@ -4322,33 +3323,6 @@ let game_server_instance_of_yojson tree path =
 let game_server_instances_of_yojson tree path =
   list_of_yojson game_server_instance_of_yojson tree path
 
-let game_server_instance_ids_of_yojson tree path =
-  list_of_yojson game_server_instance_id_of_yojson tree path
-
-let game_server_group_delete_option_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "RETAIN" -> RETAIN
-    | `String "FORCE_DELETE" -> FORCE_DELETE
-    | `String "SAFE_DELETE" -> SAFE_DELETE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "GameServerGroupDeleteOption")
-     : game_server_group_delete_option)
-    : game_server_group_delete_option)
-
-let game_server_group_auto_scaling_policy_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     target_tracking_configuration =
-       value_for_key_or
-         ~default:({ target_value = 0. } : target_tracking_configuration)
-         target_tracking_configuration_of_yojson "TargetTrackingConfiguration" _list path;
-     estimated_instance_warmup =
-       option_of_yojson
-         (value_for_key positive_integer_of_yojson "EstimatedInstanceWarmup")
-         _list path;
-   }
-    : game_server_group_auto_scaling_policy)
-
 let game_server_container_group_counts_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4369,11 +3343,6 @@ let describe_vpc_peering_connections_output_of_yojson tree path =
    }
     : describe_vpc_peering_connections_output)
 
-let describe_vpc_peering_connections_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ fleet_id = option_of_yojson (value_for_key fleet_id_of_yojson "FleetId") _list path }
-    : describe_vpc_peering_connections_input)
-
 let describe_vpc_peering_authorizations_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4384,19 +3353,10 @@ let describe_vpc_peering_authorizations_output_of_yojson tree path =
    }
     : describe_vpc_peering_authorizations_output)
 
-let describe_vpc_peering_authorizations_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let describe_script_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ script = option_of_yojson (value_for_key script_of_yojson "Script") _list path }
     : describe_script_output)
-
-let describe_script_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ script_id = value_for_key_or ~default:"" script_id_or_arn_of_yojson "ScriptId" _list path }
-    : describe_script_input)
 
 let describe_scaling_policies_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4408,20 +3368,6 @@ let describe_scaling_policies_output_of_yojson tree path =
    }
     : describe_scaling_policies_output)
 
-let describe_scaling_policies_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     status_filter =
-       option_of_yojson (value_for_key scaling_status_type_of_yojson "StatusFilter") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : describe_scaling_policies_input)
-
 let describe_runtime_configuration_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4431,11 +3377,6 @@ let describe_runtime_configuration_output_of_yojson tree path =
          _list path;
    }
     : describe_runtime_configuration_output)
-
-let describe_runtime_configuration_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path }
-    : describe_runtime_configuration_input)
 
 let describe_player_sessions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4447,24 +3388,6 @@ let describe_player_sessions_output_of_yojson tree path =
    }
     : describe_player_sessions_output)
 
-let describe_player_sessions_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     player_session_status_filter =
-       option_of_yojson
-         (value_for_key non_zero_and_max_string_of_yojson "PlayerSessionStatusFilter")
-         _list path;
-     player_session_id =
-       option_of_yojson (value_for_key player_session_id_of_yojson "PlayerSessionId") _list path;
-     player_id = option_of_yojson (value_for_key player_id_of_yojson "PlayerId") _list path;
-     game_session_id =
-       option_of_yojson (value_for_key arn_string_model_of_yojson "GameSessionId") _list path;
-   }
-    : describe_player_sessions_input)
-
 let describe_matchmaking_rule_sets_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4474,17 +3397,6 @@ let describe_matchmaking_rule_sets_output_of_yojson tree path =
        value_for_key_or ~default:[] matchmaking_rule_set_list_of_yojson "RuleSets" _list path;
    }
     : describe_matchmaking_rule_sets_output)
-
-let describe_matchmaking_rule_sets_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key rule_set_limit_of_yojson "Limit") _list path;
-     names =
-       option_of_yojson (value_for_key matchmaking_rule_set_name_list_of_yojson "Names") _list path;
-   }
-    : describe_matchmaking_rule_sets_input)
 
 let describe_matchmaking_configurations_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4498,21 +3410,6 @@ let describe_matchmaking_configurations_output_of_yojson tree path =
    }
     : describe_matchmaking_configurations_output)
 
-let describe_matchmaking_configurations_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     rule_set_name =
-       option_of_yojson (value_for_key matchmaking_rule_set_name_of_yojson "RuleSetName") _list path;
-     names =
-       option_of_yojson
-         (value_for_key matchmaking_configuration_name_list_of_yojson "Names")
-         _list path;
-   }
-    : describe_matchmaking_configurations_input)
-
 let describe_matchmaking_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4520,13 +3417,6 @@ let describe_matchmaking_output_of_yojson tree path =
        option_of_yojson (value_for_key matchmaking_ticket_list_of_yojson "TicketList") _list path;
    }
     : describe_matchmaking_output)
-
-let describe_matchmaking_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     ticket_ids = value_for_key_or ~default:[] matchmaking_id_list_of_yojson "TicketIds" _list path;
-   }
-    : describe_matchmaking_input)
 
 let describe_instances_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4537,19 +3427,6 @@ let describe_instances_output_of_yojson tree path =
    }
     : describe_instances_output)
 
-let describe_instances_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     instance_id = option_of_yojson (value_for_key instance_id_of_yojson "InstanceId") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : describe_instances_input)
-
 let describe_game_sessions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4559,23 +3436,6 @@ let describe_game_sessions_output_of_yojson tree path =
        option_of_yojson (value_for_key game_session_list_of_yojson "GameSessions") _list path;
    }
     : describe_game_sessions_output)
-
-let describe_game_sessions_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     status_filter =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "StatusFilter") _list path;
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     alias_id = option_of_yojson (value_for_key alias_id_or_arn_of_yojson "AliasId") _list path;
-     game_session_id =
-       option_of_yojson (value_for_key arn_string_model_of_yojson "GameSessionId") _list path;
-     fleet_id = option_of_yojson (value_for_key fleet_id_or_arn_of_yojson "FleetId") _list path;
-   }
-    : describe_game_sessions_input)
 
 let describe_game_session_queues_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4589,19 +3449,6 @@ let describe_game_session_queues_output_of_yojson tree path =
    }
     : describe_game_session_queues_output)
 
-let describe_game_session_queues_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     names =
-       option_of_yojson
-         (value_for_key game_session_queue_name_or_arn_list_of_yojson "Names")
-         _list path;
-   }
-    : describe_game_session_queues_input)
-
 let describe_game_session_placement_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4611,13 +3458,6 @@ let describe_game_session_placement_output_of_yojson tree path =
          _list path;
    }
     : describe_game_session_placement_output)
-
-let describe_game_session_placement_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     placement_id = value_for_key_or ~default:"" id_string_model_of_yojson "PlacementId" _list path;
-   }
-    : describe_game_session_placement_input)
 
 let describe_game_session_details_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4631,23 +3471,6 @@ let describe_game_session_details_output_of_yojson tree path =
    }
     : describe_game_session_details_output)
 
-let describe_game_session_details_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     status_filter =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "StatusFilter") _list path;
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     alias_id = option_of_yojson (value_for_key alias_id_or_arn_of_yojson "AliasId") _list path;
-     game_session_id =
-       option_of_yojson (value_for_key arn_string_model_of_yojson "GameSessionId") _list path;
-     fleet_id = option_of_yojson (value_for_key fleet_id_or_arn_of_yojson "FleetId") _list path;
-   }
-    : describe_game_session_details_input)
-
 let describe_game_server_instances_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4660,20 +3483,6 @@ let describe_game_server_instances_output_of_yojson tree path =
    }
     : describe_game_server_instances_output)
 
-let describe_game_server_instances_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     instance_ids =
-       option_of_yojson (value_for_key game_server_instance_ids_of_yojson "InstanceIds") _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : describe_game_server_instances_input)
-
 let describe_game_server_group_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4682,30 +3491,10 @@ let describe_game_server_group_output_of_yojson tree path =
    }
     : describe_game_server_group_output)
 
-let describe_game_server_group_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : describe_game_server_group_input)
-
 let describe_game_server_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ game_server = option_of_yojson (value_for_key game_server_of_yojson "GameServer") _list path }
     : describe_game_server_output)
-
-let describe_game_server_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     game_server_id =
-       value_for_key_or ~default:"" game_server_id_of_yojson "GameServerId" _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : describe_game_server_input)
 
 let fleet_utilization_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4744,19 +3533,6 @@ let describe_fleet_utilization_output_of_yojson tree path =
    }
     : describe_fleet_utilization_output)
 
-let fleet_id_or_arn_list_of_yojson tree path = list_of_yojson fleet_id_or_arn_of_yojson tree path
-
-let describe_fleet_utilization_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     fleet_ids =
-       option_of_yojson (value_for_key fleet_id_or_arn_list_of_yojson "FleetIds") _list path;
-   }
-    : describe_fleet_utilization_input)
-
 let describe_fleet_port_settings_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4773,15 +3549,6 @@ let describe_fleet_port_settings_output_of_yojson tree path =
    }
     : describe_fleet_port_settings_output)
 
-let describe_fleet_port_settings_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : describe_fleet_port_settings_input)
-
 let describe_fleet_location_utilization_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4789,14 +3556,6 @@ let describe_fleet_location_utilization_output_of_yojson tree path =
        option_of_yojson (value_for_key fleet_utilization_of_yojson "FleetUtilization") _list path;
    }
     : describe_fleet_location_utilization_output)
-
-let describe_fleet_location_utilization_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location = value_for_key_or ~default:"" location_string_model_of_yojson "Location" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : describe_fleet_location_utilization_input)
 
 let ec2_instance_counts_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4842,14 +3601,6 @@ let describe_fleet_location_capacity_output_of_yojson tree path =
    }
     : describe_fleet_location_capacity_output)
 
-let describe_fleet_location_capacity_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location = value_for_key_or ~default:"" location_string_model_of_yojson "Location" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : describe_fleet_location_capacity_input)
-
 let describe_fleet_location_attributes_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4863,17 +3614,6 @@ let describe_fleet_location_attributes_output_of_yojson tree path =
      fleet_id = option_of_yojson (value_for_key fleet_id_or_arn_of_yojson "FleetId") _list path;
    }
     : describe_fleet_location_attributes_output)
-
-let describe_fleet_location_attributes_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     locations = option_of_yojson (value_for_key location_list_of_yojson "Locations") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : describe_fleet_location_attributes_input)
 
 let event_code_of_yojson (tree : t) path =
   ((match tree with
@@ -4974,18 +3714,6 @@ let describe_fleet_events_output_of_yojson tree path =
    }
     : describe_fleet_events_output)
 
-let describe_fleet_events_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     end_time = option_of_yojson (value_for_key timestamp_of_yojson "EndTime") _list path;
-     start_time = option_of_yojson (value_for_key timestamp_of_yojson "StartTime") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : describe_fleet_events_input)
-
 let describe_fleet_deployment_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4998,15 +3726,6 @@ let describe_fleet_deployment_output_of_yojson tree path =
    }
     : describe_fleet_deployment_output)
 
-let describe_fleet_deployment_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deployment_id =
-       option_of_yojson (value_for_key deployment_id_of_yojson "DeploymentId") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : describe_fleet_deployment_input)
-
 let fleet_capacity_list_of_yojson tree path = list_of_yojson fleet_capacity_of_yojson tree path
 
 let describe_fleet_capacity_output_of_yojson tree path =
@@ -5018,17 +3737,6 @@ let describe_fleet_capacity_output_of_yojson tree path =
        option_of_yojson (value_for_key fleet_capacity_list_of_yojson "FleetCapacity") _list path;
    }
     : describe_fleet_capacity_output)
-
-let describe_fleet_capacity_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     fleet_ids =
-       option_of_yojson (value_for_key fleet_id_or_arn_list_of_yojson "FleetIds") _list path;
-   }
-    : describe_fleet_capacity_input)
 
 let fleet_type_of_yojson (tree : t) path =
   ((match tree with
@@ -5146,17 +3854,6 @@ let describe_fleet_attributes_output_of_yojson tree path =
    }
     : describe_fleet_attributes_output)
 
-let describe_fleet_attributes_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_of_yojson "Limit") _list path;
-     fleet_ids =
-       option_of_yojson (value_for_key fleet_id_or_arn_list_of_yojson "FleetIds") _list path;
-   }
-    : describe_fleet_attributes_input)
-
 let ec2_instance_limit_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5183,16 +3880,6 @@ let describe_ec2_instance_limits_output_of_yojson tree path =
          _list path;
    }
     : describe_ec2_instance_limits_output)
-
-let describe_ec2_instance_limits_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     ec2_instance_type =
-       option_of_yojson (value_for_key ec2_instance_type_of_yojson "EC2InstanceType") _list path;
-   }
-    : describe_ec2_instance_limits_input)
 
 let container_port_mapping_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5251,24 +3938,6 @@ let describe_container_group_port_mappings_output_of_yojson tree path =
    }
     : describe_container_group_port_mappings_output)
 
-let describe_container_group_port_mappings_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     container_name =
-       option_of_yojson
-         (value_for_key non_zero_and128_max_ascii_string_of_yojson "ContainerName")
-         _list path;
-     instance_id = option_of_yojson (value_for_key instance_id_of_yojson "InstanceId") _list path;
-     compute_name =
-       option_of_yojson (value_for_key compute_name_or_arn_of_yojson "ComputeName") _list path;
-     container_group_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : container_group_type)
-         container_group_type_of_yojson "ContainerGroupType" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : describe_container_group_port_mappings_input)
-
 let describe_container_group_definition_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5279,17 +3948,6 @@ let describe_container_group_definition_output_of_yojson tree path =
    }
     : describe_container_group_definition_output)
 
-let describe_container_group_definition_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     version_number =
-       option_of_yojson (value_for_key positive_integer_of_yojson "VersionNumber") _list path;
-     name =
-       value_for_key_or ~default:"" container_group_definition_name_or_arn_of_yojson "Name" _list
-         path;
-   }
-    : describe_container_group_definition_input)
-
 let describe_container_fleet_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5298,156 +3956,48 @@ let describe_container_fleet_output_of_yojson tree path =
    }
     : describe_container_fleet_output)
 
-let describe_container_fleet_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path }
-    : describe_container_fleet_input)
-
 let describe_compute_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ compute = option_of_yojson (value_for_key compute_of_yojson "Compute") _list path }
     : describe_compute_output)
-
-let describe_compute_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     compute_name =
-       value_for_key_or ~default:"" compute_name_or_arn_of_yojson "ComputeName" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : describe_compute_input)
 
 let describe_build_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ build = option_of_yojson (value_for_key build_of_yojson "Build") _list path }
     : describe_build_output)
 
-let describe_build_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ build_id = value_for_key_or ~default:"" build_id_or_arn_of_yojson "BuildId" _list path }
-    : describe_build_input)
-
 let describe_alias_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ alias = option_of_yojson (value_for_key alias_of_yojson "Alias") _list path }
     : describe_alias_output)
 
-let describe_alias_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ alias_id = value_for_key_or ~default:"" alias_id_or_arn_of_yojson "AliasId" _list path }
-    : describe_alias_input)
-
-let deregister_game_server_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     game_server_id =
-       value_for_key_or ~default:"" game_server_id_of_yojson "GameServerId" _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : deregister_game_server_input)
-
 let deregister_compute_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let deregister_compute_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     compute_name =
-       value_for_key_or ~default:"" compute_name_or_arn_of_yojson "ComputeName" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : deregister_compute_input)
 
 let delete_vpc_peering_connection_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_vpc_peering_connection_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     vpc_peering_connection_id =
-       value_for_key_or ~default:"" non_zero_and_max_string_of_yojson "VpcPeeringConnectionId" _list
-         path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_of_yojson "FleetId" _list path;
-   }
-    : delete_vpc_peering_connection_input)
-
 let delete_vpc_peering_authorization_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_vpc_peering_authorization_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     peer_vpc_id =
-       value_for_key_or ~default:"" non_zero_and_max_string_of_yojson "PeerVpcId" _list path;
-     game_lift_aws_account_id =
-       value_for_key_or ~default:"" non_zero_and_max_string_of_yojson "GameLiftAwsAccountId" _list
-         path;
-   }
-    : delete_vpc_peering_authorization_input)
-
-let delete_script_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ script_id = value_for_key_or ~default:"" script_id_or_arn_of_yojson "ScriptId" _list path }
-    : delete_script_input)
-
-let delete_scaling_policy_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-     name = value_for_key_or ~default:"" non_zero_and_max_string_of_yojson "Name" _list path;
-   }
-    : delete_scaling_policy_input)
 
 let delete_matchmaking_rule_set_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_matchmaking_rule_set_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" matchmaking_rule_set_name_of_yojson "Name" _list path }
-    : delete_matchmaking_rule_set_input)
-
 let delete_matchmaking_configuration_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_matchmaking_configuration_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     name = value_for_key_or ~default:"" matchmaking_configuration_name_of_yojson "Name" _list path;
-   }
-    : delete_matchmaking_configuration_input)
 
 let delete_location_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let custom_location_name_or_arn_model_of_yojson = string_of_yojson
-
-let delete_location_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location_name =
-       value_for_key_or ~default:"" custom_location_name_or_arn_model_of_yojson "LocationName" _list
-         path;
-   }
-    : delete_location_input)
-
 let delete_game_session_queue_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_game_session_queue_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     name = value_for_key_or ~default:"" game_session_queue_name_or_arn_of_yojson "Name" _list path;
-   }
-    : delete_game_session_queue_input)
 
 let delete_game_server_group_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5456,19 +4006,6 @@ let delete_game_server_group_output_of_yojson tree path =
        option_of_yojson (value_for_key game_server_group_of_yojson "GameServerGroup") _list path;
    }
     : delete_game_server_group_output)
-
-let delete_game_server_group_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delete_option =
-       option_of_yojson
-         (value_for_key game_server_group_delete_option_of_yojson "DeleteOption")
-         _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : delete_game_server_group_input)
 
 let delete_fleet_locations_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5480,70 +4017,17 @@ let delete_fleet_locations_output_of_yojson tree path =
    }
     : delete_fleet_locations_output)
 
-let delete_fleet_locations_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     locations = value_for_key_or ~default:[] location_list_of_yojson "Locations" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : delete_fleet_locations_input)
-
-let delete_fleet_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path }
-    : delete_fleet_input)
-
 let delete_container_group_definition_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_container_group_definition_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     version_count_to_retain =
-       option_of_yojson (value_for_key whole_number_of_yojson "VersionCountToRetain") _list path;
-     version_number =
-       option_of_yojson (value_for_key positive_integer_of_yojson "VersionNumber") _list path;
-     name =
-       value_for_key_or ~default:"" container_group_definition_name_or_arn_of_yojson "Name" _list
-         path;
-   }
-    : delete_container_group_definition_input)
 
 let delete_container_fleet_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_container_fleet_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path }
-    : delete_container_fleet_input)
-
-let delete_build_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ build_id = value_for_key_or ~default:"" build_id_or_arn_of_yojson "BuildId" _list path }
-    : delete_build_input)
-
-let delete_alias_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ alias_id = value_for_key_or ~default:"" alias_id_or_arn_of_yojson "AliasId" _list path }
-    : delete_alias_input)
-
 let create_vpc_peering_connection_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let create_vpc_peering_connection_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     peer_vpc_id =
-       value_for_key_or ~default:"" non_zero_and_max_string_of_yojson "PeerVpcId" _list path;
-     peer_vpc_aws_account_id =
-       value_for_key_or ~default:"" non_zero_and_max_string_of_yojson "PeerVpcAwsAccountId" _list
-         path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_of_yojson "FleetId" _list path;
-   }
-    : create_vpc_peering_connection_input)
 
 let create_vpc_peering_authorization_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5555,36 +4039,10 @@ let create_vpc_peering_authorization_output_of_yojson tree path =
    }
     : create_vpc_peering_authorization_output)
 
-let create_vpc_peering_authorization_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     peer_vpc_id =
-       value_for_key_or ~default:"" non_zero_and_max_string_of_yojson "PeerVpcId" _list path;
-     game_lift_aws_account_id =
-       value_for_key_or ~default:"" non_zero_and_max_string_of_yojson "GameLiftAwsAccountId" _list
-         path;
-   }
-    : create_vpc_peering_authorization_input)
-
 let create_script_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ script = option_of_yojson (value_for_key script_of_yojson "Script") _list path }
     : create_script_output)
-
-let create_script_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     node_js_version =
-       option_of_yojson (value_for_key node_js_version_of_yojson "NodeJsVersion") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     zip_file = option_of_yojson (value_for_key zip_blob_of_yojson "ZipFile") _list path;
-     storage_location =
-       option_of_yojson (value_for_key s3_location_of_yojson "StorageLocation") _list path;
-     version =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Version") _list path;
-     name = option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Name") _list path;
-   }
-    : create_script_input)
 
 let create_player_sessions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5594,17 +4052,6 @@ let create_player_sessions_output_of_yojson tree path =
    }
     : create_player_sessions_output)
 
-let create_player_sessions_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     player_data_map =
-       option_of_yojson (value_for_key player_data_map_of_yojson "PlayerDataMap") _list path;
-     player_ids = value_for_key_or ~default:[] player_id_list_of_yojson "PlayerIds" _list path;
-     game_session_id =
-       value_for_key_or ~default:"" arn_string_model_of_yojson "GameSessionId" _list path;
-   }
-    : create_player_sessions_input)
-
 let create_player_session_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5612,16 +4059,6 @@ let create_player_session_output_of_yojson tree path =
        option_of_yojson (value_for_key player_session_of_yojson "PlayerSession") _list path;
    }
     : create_player_session_output)
-
-let create_player_session_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     player_data = option_of_yojson (value_for_key player_data_of_yojson "PlayerData") _list path;
-     player_id = value_for_key_or ~default:"" player_id_of_yojson "PlayerId" _list path;
-     game_session_id =
-       value_for_key_or ~default:"" arn_string_model_of_yojson "GameSessionId" _list path;
-   }
-    : create_player_session_input)
 
 let create_matchmaking_rule_set_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5635,15 +4072,6 @@ let create_matchmaking_rule_set_output_of_yojson tree path =
    }
     : create_matchmaking_rule_set_output)
 
-let create_matchmaking_rule_set_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     rule_set_body = value_for_key_or ~default:"" rule_set_body_of_yojson "RuleSetBody" _list path;
-     name = value_for_key_or ~default:"" matchmaking_id_string_model_of_yojson "Name" _list path;
-   }
-    : create_matchmaking_rule_set_input)
-
 let create_matchmaking_configuration_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5654,61 +4082,10 @@ let create_matchmaking_configuration_output_of_yojson tree path =
    }
     : create_matchmaking_configuration_output)
 
-let create_matchmaking_configuration_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     flex_match_mode =
-       option_of_yojson (value_for_key flex_match_mode_of_yojson "FlexMatchMode") _list path;
-     backfill_mode =
-       option_of_yojson (value_for_key backfill_mode_of_yojson "BackfillMode") _list path;
-     game_session_data =
-       option_of_yojson (value_for_key game_session_data_of_yojson "GameSessionData") _list path;
-     game_properties =
-       option_of_yojson (value_for_key game_property_list_of_yojson "GameProperties") _list path;
-     custom_event_data =
-       option_of_yojson (value_for_key custom_event_data_of_yojson "CustomEventData") _list path;
-     additional_player_count =
-       option_of_yojson (value_for_key whole_number_of_yojson "AdditionalPlayerCount") _list path;
-     notification_target =
-       option_of_yojson
-         (value_for_key sns_arn_string_model_of_yojson "NotificationTarget")
-         _list path;
-     rule_set_name =
-       value_for_key_or ~default:"" matchmaking_rule_set_name_of_yojson "RuleSetName" _list path;
-     acceptance_required =
-       value_for_key_or ~default:false boolean_model_of_yojson "AcceptanceRequired" _list path;
-     acceptance_timeout_seconds =
-       option_of_yojson
-         (value_for_key matchmaking_acceptance_timeout_integer_of_yojson "AcceptanceTimeoutSeconds")
-         _list path;
-     request_timeout_seconds =
-       value_for_key_or ~default:0 matchmaking_request_timeout_integer_of_yojson
-         "RequestTimeoutSeconds" _list path;
-     game_session_queue_arns =
-       option_of_yojson (value_for_key queue_arns_list_of_yojson "GameSessionQueueArns") _list path;
-     description =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" matchmaking_id_string_model_of_yojson "Name" _list path;
-   }
-    : create_matchmaking_configuration_input)
-
 let create_location_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ location = option_of_yojson (value_for_key location_model_of_yojson "Location") _list path }
     : create_location_output)
-
-let custom_input_location_string_model_of_yojson = string_of_yojson
-
-let create_location_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     location_name =
-       value_for_key_or ~default:"" custom_input_location_string_model_of_yojson "LocationName"
-         _list path;
-   }
-    : create_location_input)
 
 let create_game_session_queue_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5717,40 +4094,6 @@ let create_game_session_queue_output_of_yojson tree path =
        option_of_yojson (value_for_key game_session_queue_of_yojson "GameSessionQueue") _list path;
    }
     : create_game_session_queue_output)
-
-let create_game_session_queue_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     notification_target =
-       option_of_yojson
-         (value_for_key queue_sns_arn_string_model_of_yojson "NotificationTarget")
-         _list path;
-     custom_event_data =
-       option_of_yojson
-         (value_for_key queue_custom_event_data_of_yojson "CustomEventData")
-         _list path;
-     priority_configuration =
-       option_of_yojson
-         (value_for_key priority_configuration_of_yojson "PriorityConfiguration")
-         _list path;
-     filter_configuration =
-       option_of_yojson
-         (value_for_key filter_configuration_of_yojson "FilterConfiguration")
-         _list path;
-     destinations =
-       option_of_yojson
-         (value_for_key game_session_queue_destination_list_of_yojson "Destinations")
-         _list path;
-     player_latency_policies =
-       option_of_yojson
-         (value_for_key player_latency_policy_list_of_yojson "PlayerLatencyPolicies")
-         _list path;
-     timeout_in_seconds =
-       option_of_yojson (value_for_key whole_number_of_yojson "TimeoutInSeconds") _list path;
-     name = value_for_key_or ~default:"" game_session_queue_name_of_yojson "Name" _list path;
-   }
-    : create_game_session_queue_input)
 
 let fleet_capacity_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5764,31 +4107,6 @@ let create_game_session_output_of_yojson tree path =
    }
     : create_game_session_output)
 
-let create_game_session_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location =
-       option_of_yojson (value_for_key location_string_model_of_yojson "Location") _list path;
-     game_session_data =
-       option_of_yojson
-         (value_for_key large_game_session_data_of_yojson "GameSessionData")
-         _list path;
-     idempotency_token =
-       option_of_yojson (value_for_key id_string_model_of_yojson "IdempotencyToken") _list path;
-     game_session_id =
-       option_of_yojson (value_for_key id_string_model_of_yojson "GameSessionId") _list path;
-     creator_id =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "CreatorId") _list path;
-     game_properties =
-       option_of_yojson (value_for_key game_property_list_of_yojson "GameProperties") _list path;
-     name = option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Name") _list path;
-     maximum_player_session_count =
-       value_for_key_or ~default:0 whole_number_of_yojson "MaximumPlayerSessionCount" _list path;
-     alias_id = option_of_yojson (value_for_key alias_id_or_arn_of_yojson "AliasId") _list path;
-     fleet_id = option_of_yojson (value_for_key fleet_id_or_arn_of_yojson "FleetId") _list path;
-   }
-    : create_game_session_input)
-
 let create_game_server_group_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5796,38 +4114,6 @@ let create_game_server_group_output_of_yojson tree path =
        option_of_yojson (value_for_key game_server_group_of_yojson "GameServerGroup") _list path;
    }
     : create_game_server_group_output)
-
-let create_game_server_group_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     vpc_subnets = option_of_yojson (value_for_key vpc_subnets_of_yojson "VpcSubnets") _list path;
-     game_server_protection_policy =
-       option_of_yojson
-         (value_for_key game_server_protection_policy_of_yojson "GameServerProtectionPolicy")
-         _list path;
-     balancing_strategy =
-       option_of_yojson (value_for_key balancing_strategy_of_yojson "BalancingStrategy") _list path;
-     auto_scaling_policy =
-       option_of_yojson
-         (value_for_key game_server_group_auto_scaling_policy_of_yojson "AutoScalingPolicy")
-         _list path;
-     instance_definitions =
-       value_for_key_or ~default:[] instance_definitions_of_yojson "InstanceDefinitions" _list path;
-     launch_template =
-       value_for_key_or
-         ~default:
-           ({ version = None; launch_template_name = None; launch_template_id = None }
-             : launch_template_specification)
-         launch_template_specification_of_yojson "LaunchTemplate" _list path;
-     max_size = value_for_key_or ~default:0 positive_integer_of_yojson "MaxSize" _list path;
-     min_size = value_for_key_or ~default:0 whole_number_of_yojson "MinSize" _list path;
-     role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "RoleArn" _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_of_yojson "GameServerGroupName" _list
-         path;
-   }
-    : create_game_server_group_input)
 
 let create_fleet_locations_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5839,15 +4125,6 @@ let create_fleet_locations_output_of_yojson tree path =
    }
     : create_fleet_locations_output)
 
-let create_fleet_locations_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     locations =
-       value_for_key_or ~default:[] location_configuration_list_of_yojson "Locations" _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_or_arn_of_yojson "FleetId" _list path;
-   }
-    : create_fleet_locations_input)
-
 let create_fleet_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5857,78 +4134,6 @@ let create_fleet_output_of_yojson tree path =
        option_of_yojson (value_for_key fleet_attributes_of_yojson "FleetAttributes") _list path;
    }
     : create_fleet_output)
-
-let create_fleet_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     player_gateway_configuration =
-       option_of_yojson
-         (value_for_key player_gateway_configuration_of_yojson "PlayerGatewayConfiguration")
-         _list path;
-     player_gateway_mode =
-       option_of_yojson (value_for_key player_gateway_mode_of_yojson "PlayerGatewayMode") _list path;
-     instance_role_credentials_provider =
-       option_of_yojson
-         (value_for_key instance_role_credentials_provider_of_yojson
-            "InstanceRoleCredentialsProvider")
-         _list path;
-     anywhere_configuration =
-       option_of_yojson
-         (value_for_key anywhere_configuration_of_yojson "AnywhereConfiguration")
-         _list path;
-     compute_type = option_of_yojson (value_for_key compute_type_of_yojson "ComputeType") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     locations =
-       option_of_yojson (value_for_key location_configuration_list_of_yojson "Locations") _list path;
-     certificate_configuration =
-       option_of_yojson
-         (value_for_key certificate_configuration_of_yojson "CertificateConfiguration")
-         _list path;
-     instance_role_arn =
-       option_of_yojson (value_for_key non_empty_string_of_yojson "InstanceRoleArn") _list path;
-     fleet_type = option_of_yojson (value_for_key fleet_type_of_yojson "FleetType") _list path;
-     peer_vpc_id =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "PeerVpcId") _list path;
-     peer_vpc_aws_account_id =
-       option_of_yojson
-         (value_for_key non_zero_and_max_string_of_yojson "PeerVpcAwsAccountId")
-         _list path;
-     metric_groups =
-       option_of_yojson (value_for_key metric_group_list_of_yojson "MetricGroups") _list path;
-     resource_creation_limit_policy =
-       option_of_yojson
-         (value_for_key resource_creation_limit_policy_of_yojson "ResourceCreationLimitPolicy")
-         _list path;
-     runtime_configuration =
-       option_of_yojson
-         (value_for_key runtime_configuration_of_yojson "RuntimeConfiguration")
-         _list path;
-     new_game_session_protection_policy =
-       option_of_yojson
-         (value_for_key protection_policy_of_yojson "NewGameSessionProtectionPolicy")
-         _list path;
-     ec2_inbound_permissions =
-       option_of_yojson
-         (value_for_key ip_permissions_list_of_yojson "EC2InboundPermissions")
-         _list path;
-     ec2_instance_type =
-       option_of_yojson (value_for_key ec2_instance_type_of_yojson "EC2InstanceType") _list path;
-     log_paths = option_of_yojson (value_for_key string_list_of_yojson "LogPaths") _list path;
-     server_launch_parameters =
-       option_of_yojson
-         (value_for_key launch_parameters_string_model_of_yojson "ServerLaunchParameters")
-         _list path;
-     server_launch_path =
-       option_of_yojson
-         (value_for_key launch_path_string_model_of_yojson "ServerLaunchPath")
-         _list path;
-     script_id = option_of_yojson (value_for_key script_id_or_arn_of_yojson "ScriptId") _list path;
-     build_id = option_of_yojson (value_for_key build_id_or_arn_of_yojson "BuildId") _list path;
-     description =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" non_zero_and_max_string_of_yojson "Name" _list path;
-   }
-    : create_fleet_input)
 
 let create_container_group_definition_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5940,41 +4145,6 @@ let create_container_group_definition_output_of_yojson tree path =
    }
     : create_container_group_definition_output)
 
-let create_container_group_definition_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     version_description =
-       option_of_yojson
-         (value_for_key non_zero_and_max_string_of_yojson "VersionDescription")
-         _list path;
-     operating_system =
-       value_for_key_or
-         ~default:(Unknown_value "" : container_operating_system)
-         container_operating_system_of_yojson "OperatingSystem" _list path;
-     support_container_definitions =
-       option_of_yojson
-         (value_for_key support_container_definition_input_list_of_yojson
-            "SupportContainerDefinitions")
-         _list path;
-     game_server_container_definition =
-       option_of_yojson
-         (value_for_key game_server_container_definition_input_of_yojson
-            "GameServerContainerDefinition")
-         _list path;
-     total_vcpu_limit =
-       value_for_key_or ~default:0. container_total_vcpu_limit_of_yojson "TotalVcpuLimit" _list path;
-     total_memory_limit_mebibytes =
-       value_for_key_or ~default:0 container_total_memory_limit_of_yojson
-         "TotalMemoryLimitMebibytes" _list path;
-     container_group_type =
-       option_of_yojson
-         (value_for_key container_group_type_of_yojson "ContainerGroupType")
-         _list path;
-     name = value_for_key_or ~default:"" container_group_definition_name_of_yojson "Name" _list path;
-   }
-    : create_container_group_definition_input)
-
 let create_container_fleet_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5982,62 +4152,6 @@ let create_container_fleet_output_of_yojson tree path =
        option_of_yojson (value_for_key container_fleet_of_yojson "ContainerFleet") _list path;
    }
     : create_container_fleet_output)
-
-let create_container_fleet_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     player_gateway_mode =
-       option_of_yojson (value_for_key player_gateway_mode_of_yojson "PlayerGatewayMode") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     log_configuration =
-       option_of_yojson (value_for_key log_configuration_of_yojson "LogConfiguration") _list path;
-     game_session_creation_limit_policy =
-       option_of_yojson
-         (value_for_key game_session_creation_limit_policy_of_yojson
-            "GameSessionCreationLimitPolicy")
-         _list path;
-     new_game_session_protection_policy =
-       option_of_yojson
-         (value_for_key protection_policy_of_yojson "NewGameSessionProtectionPolicy")
-         _list path;
-     metric_groups =
-       option_of_yojson (value_for_key metric_group_list_of_yojson "MetricGroups") _list path;
-     locations =
-       option_of_yojson (value_for_key location_configuration_list_of_yojson "Locations") _list path;
-     billing_type =
-       option_of_yojson
-         (value_for_key container_fleet_billing_type_of_yojson "BillingType")
-         _list path;
-     instance_type =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "InstanceType") _list path;
-     game_server_container_groups_per_instance =
-       option_of_yojson
-         (value_for_key game_server_container_groups_per_instance_of_yojson
-            "GameServerContainerGroupsPerInstance")
-         _list path;
-     instance_inbound_permissions =
-       option_of_yojson
-         (value_for_key ip_permissions_list_of_yojson "InstanceInboundPermissions")
-         _list path;
-     instance_connection_port_range =
-       option_of_yojson
-         (value_for_key connection_port_range_of_yojson "InstanceConnectionPortRange")
-         _list path;
-     per_instance_container_group_definition_name =
-       option_of_yojson
-         (value_for_key container_group_definition_name_or_arn_of_yojson
-            "PerInstanceContainerGroupDefinitionName")
-         _list path;
-     game_server_container_group_definition_name =
-       option_of_yojson
-         (value_for_key container_group_definition_name_or_arn_of_yojson
-            "GameServerContainerGroupDefinitionName")
-         _list path;
-     description =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Description") _list path;
-     fleet_role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "FleetRoleArn" _list path;
-   }
-    : create_container_fleet_input)
 
 let create_build_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6050,108 +4164,16 @@ let create_build_output_of_yojson tree path =
    }
     : create_build_output)
 
-let create_build_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     server_sdk_version =
-       option_of_yojson (value_for_key server_sdk_version_of_yojson "ServerSdkVersion") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     operating_system =
-       option_of_yojson (value_for_key operating_system_of_yojson "OperatingSystem") _list path;
-     storage_location =
-       option_of_yojson (value_for_key s3_location_of_yojson "StorageLocation") _list path;
-     version =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Version") _list path;
-     name = option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Name") _list path;
-   }
-    : create_build_input)
-
 let create_alias_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ alias = option_of_yojson (value_for_key alias_of_yojson "Alias") _list path }
     : create_alias_output)
-
-let create_alias_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     routing_strategy =
-       value_for_key_or
-         ~default:({ message = None; fleet_id = None; type_ = None } : routing_strategy)
-         routing_strategy_of_yojson "RoutingStrategy" _list path;
-     description =
-       option_of_yojson (value_for_key non_zero_and_max_string_of_yojson "Description") _list path;
-     name =
-       value_for_key_or ~default:"" non_blank_and_length_constraint_string_of_yojson "Name" _list
-         path;
-   }
-    : create_alias_input)
 
 let claim_game_server_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ game_server = option_of_yojson (value_for_key game_server_of_yojson "GameServer") _list path }
     : claim_game_server_output)
 
-let filter_instance_status_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "DRAINING" -> DRAINING
-    | `String "ACTIVE" -> ACTIVE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "FilterInstanceStatus")
-     : filter_instance_status)
-    : filter_instance_status)
-
-let filter_instance_statuses_of_yojson tree path =
-  list_of_yojson filter_instance_status_of_yojson tree path
-
-let claim_filter_option_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     instance_statuses =
-       option_of_yojson
-         (value_for_key filter_instance_statuses_of_yojson "InstanceStatuses")
-         _list path;
-   }
-    : claim_filter_option)
-
-let claim_game_server_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     filter_option =
-       option_of_yojson (value_for_key claim_filter_option_of_yojson "FilterOption") _list path;
-     game_server_data =
-       option_of_yojson (value_for_key game_server_data_of_yojson "GameServerData") _list path;
-     game_server_id =
-       option_of_yojson (value_for_key game_server_id_of_yojson "GameServerId") _list path;
-     game_server_group_name =
-       value_for_key_or ~default:"" game_server_group_name_or_arn_of_yojson "GameServerGroupName"
-         _list path;
-   }
-    : claim_game_server_input)
-
 let accept_match_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let acceptance_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "REJECT" -> REJECT
-    | `String "ACCEPT" -> ACCEPT
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "AcceptanceType")
-     : acceptance_type)
-    : acceptance_type)
-
-let accept_match_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     acceptance_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : acceptance_type)
-         acceptance_type_of_yojson "AcceptanceType" _list path;
-     player_ids =
-       value_for_key_or ~default:[] player_ids_for_accept_match_of_yojson "PlayerIds" _list path;
-     ticket_id =
-       value_for_key_or ~default:"" matchmaking_id_string_model_of_yojson "TicketId" _list path;
-   }
-    : accept_match_input)

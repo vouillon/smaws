@@ -593,16 +593,7 @@ let x12_advanced_options_to_yojson (x : x12_advanced_options) =
       ("splitOptions", option_to_yojson x12_split_options_to_yojson x.split_options);
     ]
 
-let validation_messages_to_yojson tree =
-  list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
-
-let error_message_to_yojson = string_to_yojson
-
-let validation_exception_to_yojson (x : validation_exception) =
-  assoc_to_yojson [ ("Message", Some (error_message_to_yojson x.message)) ]
-
 let transformer_id_to_yojson = string_to_yojson
-let resource_arn_to_yojson = string_to_yojson
 let transformer_name_to_yojson = string_to_yojson
 
 let transformer_status_to_yojson (x : transformer_status) =
@@ -610,9 +601,6 @@ let transformer_status_to_yojson (x : transformer_status) =
   | INACTIVE -> `String "inactive"
   | ACTIVE -> `String "active"
   | Unknown_value v -> `String v
-
-let created_date_to_yojson = timestamp_iso_8601_to_yojson
-let modified_date_to_yojson = timestamp_iso_8601_to_yojson
 
 let file_format_to_yojson (x : file_format) =
   match x with
@@ -692,25 +680,6 @@ let sample_documents_to_yojson (x : sample_documents) =
       ("bucketName", Some (bucket_name_to_yojson x.bucket_name));
     ]
 
-let update_transformer_response_to_yojson (x : update_transformer_response) =
-  assoc_to_yojson
-    [
-      ("sampleDocuments", option_to_yojson sample_documents_to_yojson x.sample_documents);
-      ("outputConversion", option_to_yojson output_conversion_to_yojson x.output_conversion);
-      ("mapping", option_to_yojson mapping_to_yojson x.mapping);
-      ("inputConversion", option_to_yojson input_conversion_to_yojson x.input_conversion);
-      ("sampleDocument", option_to_yojson file_location_to_yojson x.sample_document);
-      ("ediType", option_to_yojson edi_type_to_yojson x.edi_type);
-      ("mappingTemplate", option_to_yojson mapping_template_to_yojson x.mapping_template);
-      ("fileFormat", option_to_yojson file_format_to_yojson x.file_format);
-      ("modifiedAt", Some (modified_date_to_yojson x.modified_at));
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("status", Some (transformer_status_to_yojson x.status));
-      ("name", Some (transformer_name_to_yojson x.name));
-      ("transformerArn", Some (resource_arn_to_yojson x.transformer_arn));
-      ("transformerId", Some (transformer_id_to_yojson x.transformer_id));
-    ]
-
 let update_transformer_request_to_yojson (x : update_transformer_request) =
   assoc_to_yojson
     [
@@ -727,44 +696,6 @@ let update_transformer_request_to_yojson (x : update_transformer_request) =
       ("transformerId", Some (transformer_id_to_yojson x.transformer_id));
     ]
 
-let throttling_exception_to_yojson (x : throttling_exception) =
-  assoc_to_yojson
-    [
-      ( "retryAfterSeconds",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.retry_after_seconds );
-      ("message", Some (error_message_to_yojson x.message));
-    ]
-
-let service_quota_exceeded_exception_to_yojson (x : service_quota_exceeded_exception) =
-  assoc_to_yojson
-    [
-      ("quotaCode", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.quota_code));
-      ("serviceCode", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.service_code));
-      ( "resourceType",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.resource_type) );
-      ("resourceId", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.resource_id));
-      ("message", Some (error_message_to_yojson x.message));
-    ]
-
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson [ ("message", Some (error_message_to_yojson x.message)) ]
-
-let internal_server_exception_to_yojson (x : internal_server_exception) =
-  assoc_to_yojson
-    [
-      ( "retryAfterSeconds",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.retry_after_seconds );
-      ("message", Some (error_message_to_yojson x.message));
-    ]
-
-let conflict_exception_to_yojson (x : conflict_exception) =
-  assoc_to_yojson [ ("message", Some (error_message_to_yojson x.message)) ]
-
-let access_denied_exception_to_yojson (x : access_denied_exception) =
-  assoc_to_yojson [ ("message", Some (error_message_to_yojson x.message)) ]
-
 let profile_id_to_yojson = string_to_yojson
 let profile_name_to_yojson = string_to_yojson
 let email_to_yojson = string_to_yojson
@@ -776,23 +707,6 @@ let logging_to_yojson (x : logging) =
   | DISABLED -> `String "DISABLED"
   | ENABLED -> `String "ENABLED"
   | Unknown_value v -> `String v
-
-let log_group_name_to_yojson = string_to_yojson
-
-let update_profile_response_to_yojson (x : update_profile_response) =
-  assoc_to_yojson
-    [
-      ("modifiedAt", option_to_yojson modified_date_to_yojson x.modified_at);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("logGroupName", option_to_yojson log_group_name_to_yojson x.log_group_name);
-      ("logging", option_to_yojson logging_to_yojson x.logging);
-      ("businessName", Some (business_name_to_yojson x.business_name));
-      ("phone", Some (phone_to_yojson x.phone));
-      ("email", option_to_yojson email_to_yojson x.email);
-      ("name", Some (profile_name_to_yojson x.name));
-      ("profileArn", Some (resource_arn_to_yojson x.profile_arn));
-      ("profileId", Some (profile_id_to_yojson x.profile_id));
-    ]
 
 let update_profile_request_to_yojson (x : update_profile_request) =
   assoc_to_yojson
@@ -823,24 +737,6 @@ let capability_options_to_yojson (x : capability_options) =
     [
       ("inboundEdi", option_to_yojson inbound_edi_options_to_yojson x.inbound_edi);
       ("outboundEdi", option_to_yojson outbound_edi_options_to_yojson x.outbound_edi);
-    ]
-
-let trading_partner_id_to_yojson = string_to_yojson
-
-let update_partnership_response_to_yojson (x : update_partnership_response) =
-  assoc_to_yojson
-    [
-      ("modifiedAt", option_to_yojson modified_date_to_yojson x.modified_at);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("tradingPartnerId", option_to_yojson trading_partner_id_to_yojson x.trading_partner_id);
-      ("capabilityOptions", option_to_yojson capability_options_to_yojson x.capability_options);
-      ("capabilities", option_to_yojson partnership_capabilities_to_yojson x.capabilities);
-      ("phone", option_to_yojson phone_to_yojson x.phone);
-      ("email", option_to_yojson email_to_yojson x.email);
-      ("name", option_to_yojson partner_name_to_yojson x.name);
-      ("partnershipArn", Some (resource_arn_to_yojson x.partnership_arn));
-      ("partnershipId", Some (partnership_id_to_yojson x.partnership_id));
-      ("profileId", Some (profile_id_to_yojson x.profile_id));
     ]
 
 let update_partnership_request_to_yojson (x : update_partnership_request) =
@@ -888,20 +784,6 @@ let capability_configuration_to_yojson (x : capability_configuration) =
 
 let instructions_documents_to_yojson tree = list_to_yojson s3_location_to_yojson tree
 
-let update_capability_response_to_yojson (x : update_capability_response) =
-  assoc_to_yojson
-    [
-      ("modifiedAt", option_to_yojson modified_date_to_yojson x.modified_at);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ( "instructionsDocuments",
-        option_to_yojson instructions_documents_to_yojson x.instructions_documents );
-      ("configuration", Some (capability_configuration_to_yojson x.configuration));
-      ("type", Some (capability_type_to_yojson x.type_));
-      ("name", Some (capability_name_to_yojson x.name));
-      ("capabilityArn", Some (resource_arn_to_yojson x.capability_arn));
-      ("capabilityId", Some (capability_id_to_yojson x.capability_id));
-    ]
-
 let update_capability_request_to_yojson (x : update_capability_request) =
   assoc_to_yojson
     [
@@ -923,47 +805,7 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n));
     ]
 
-let transformer_summary_to_yojson (x : transformer_summary) =
-  assoc_to_yojson
-    [
-      ("sampleDocuments", option_to_yojson sample_documents_to_yojson x.sample_documents);
-      ("outputConversion", option_to_yojson output_conversion_to_yojson x.output_conversion);
-      ("mapping", option_to_yojson mapping_to_yojson x.mapping);
-      ("inputConversion", option_to_yojson input_conversion_to_yojson x.input_conversion);
-      ("sampleDocument", option_to_yojson file_location_to_yojson x.sample_document);
-      ("ediType", option_to_yojson edi_type_to_yojson x.edi_type);
-      ("mappingTemplate", option_to_yojson mapping_template_to_yojson x.mapping_template);
-      ("fileFormat", option_to_yojson file_format_to_yojson x.file_format);
-      ("modifiedAt", option_to_yojson modified_date_to_yojson x.modified_at);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("status", Some (transformer_status_to_yojson x.status));
-      ("name", Some (transformer_name_to_yojson x.name));
-      ("transformerId", Some (transformer_id_to_yojson x.transformer_id));
-    ]
-
-let transformer_list_to_yojson tree = list_to_yojson transformer_summary_to_yojson tree
-
-let transformer_job_status_to_yojson (x : transformer_job_status) =
-  match x with
-  | FAILED -> `String "failed"
-  | SUCCEEDED -> `String "succeeded"
-  | RUNNING -> `String "running"
-  | Unknown_value v -> `String v
-
 let transformer_job_id_to_yojson = string_to_yojson
-
-let parsed_split_file_contents_list_to_yojson tree =
-  list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
-
-let test_parsing_response_to_yojson (x : test_parsing_response) =
-  assoc_to_yojson
-    [
-      ("validationMessages", option_to_yojson validation_messages_to_yojson x.validation_messages);
-      ( "parsedSplitFileContents",
-        option_to_yojson parsed_split_file_contents_list_to_yojson x.parsed_split_file_contents );
-      ( "parsedFileContent",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.parsed_file_content) );
-    ]
 
 let test_parsing_request_to_yojson (x : test_parsing_request) =
   assoc_to_yojson
@@ -974,13 +816,6 @@ let test_parsing_request_to_yojson (x : test_parsing_request) =
       ("inputFile", Some (s3_location_to_yojson x.input_file));
     ]
 
-let test_mapping_response_to_yojson (x : test_mapping_response) =
-  assoc_to_yojson
-    [
-      ( "mappedFileContent",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.mapped_file_content) );
-    ]
-
 let test_mapping_input_file_content_to_yojson = string_to_yojson
 
 let test_mapping_request_to_yojson (x : test_mapping_request) =
@@ -989,14 +824,6 @@ let test_mapping_request_to_yojson (x : test_mapping_request) =
       ("fileFormat", Some (file_format_to_yojson x.file_format));
       ("mappingTemplate", Some (mapping_template_to_yojson x.mapping_template));
       ("inputFileContent", Some (test_mapping_input_file_content_to_yojson x.input_file_content));
-    ]
-
-let test_conversion_response_to_yojson (x : test_conversion_response) =
-  assoc_to_yojson
-    [
-      ("validationMessages", option_to_yojson validation_messages_to_yojson x.validation_messages);
-      ( "convertedFileContent",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.converted_file_content) );
     ]
 
 let conversion_source_format_to_yojson (x : conversion_source_format) =
@@ -1069,9 +896,6 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
       ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n));
     ]
 
-let start_transformer_job_response_to_yojson (x : start_transformer_job_response) =
-  assoc_to_yojson [ ("transformerJobId", Some (transformer_job_id_to_yojson x.transformer_job_id)) ]
-
 let start_transformer_job_request_to_yojson (x : start_transformer_job_request) =
   assoc_to_yojson
     [
@@ -1084,36 +908,6 @@ let start_transformer_job_request_to_yojson (x : start_transformer_job_request) 
       ("inputFile", Some (s3_location_to_yojson x.input_file));
     ]
 
-let s3_location_list_to_yojson tree = list_to_yojson s3_location_to_yojson tree
-
-let profile_summary_to_yojson (x : profile_summary) =
-  assoc_to_yojson
-    [
-      ("modifiedAt", option_to_yojson modified_date_to_yojson x.modified_at);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("logGroupName", option_to_yojson log_group_name_to_yojson x.log_group_name);
-      ("logging", option_to_yojson logging_to_yojson x.logging);
-      ("businessName", Some (business_name_to_yojson x.business_name));
-      ("name", Some (profile_name_to_yojson x.name));
-      ("profileId", Some (profile_id_to_yojson x.profile_id));
-    ]
-
-let profile_list_to_yojson tree = list_to_yojson profile_summary_to_yojson tree
-
-let partnership_summary_to_yojson (x : partnership_summary) =
-  assoc_to_yojson
-    [
-      ("modifiedAt", option_to_yojson modified_date_to_yojson x.modified_at);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("tradingPartnerId", option_to_yojson trading_partner_id_to_yojson x.trading_partner_id);
-      ("capabilityOptions", option_to_yojson capability_options_to_yojson x.capability_options);
-      ("capabilities", option_to_yojson partnership_capabilities_to_yojson x.capabilities);
-      ("name", option_to_yojson partner_name_to_yojson x.name);
-      ("partnershipId", Some (partnership_id_to_yojson x.partnership_id));
-      ("profileId", Some (profile_id_to_yojson x.profile_id));
-    ]
-
-let partnership_list_to_yojson tree = list_to_yojson partnership_summary_to_yojson tree
 let page_token_to_yojson = string_to_yojson
 let max_results_to_yojson = int_to_yojson
 
@@ -1123,13 +917,6 @@ let mapping_type_to_yojson (x : mapping_type) =
   | JSONATA -> `String "JSONATA"
   | Unknown_value v -> `String v
 
-let list_transformers_response_to_yojson (x : list_transformers_response) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson page_token_to_yojson x.next_token);
-      ("transformers", Some (transformer_list_to_yojson x.transformers));
-    ]
-
 let list_transformers_request_to_yojson (x : list_transformers_request) =
   assoc_to_yojson
     [
@@ -1137,31 +924,14 @@ let list_transformers_request_to_yojson (x : list_transformers_request) =
       ("nextToken", option_to_yojson page_token_to_yojson x.next_token);
     ]
 
-let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
-  assoc_to_yojson [ ("Tags", option_to_yojson tag_list_to_yojson x.tags) ]
-
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n)) ]
-
-let list_profiles_response_to_yojson (x : list_profiles_response) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson page_token_to_yojson x.next_token);
-      ("profiles", Some (profile_list_to_yojson x.profiles));
-    ]
 
 let list_profiles_request_to_yojson (x : list_profiles_request) =
   assoc_to_yojson
     [
       ("maxResults", option_to_yojson max_results_to_yojson x.max_results);
       ("nextToken", option_to_yojson page_token_to_yojson x.next_token);
-    ]
-
-let list_partnerships_response_to_yojson (x : list_partnerships_response) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson page_token_to_yojson x.next_token);
-      ("partnerships", Some (partnership_list_to_yojson x.partnerships));
     ]
 
 let list_partnerships_request_to_yojson (x : list_partnerships_request) =
@@ -1172,25 +942,6 @@ let list_partnerships_request_to_yojson (x : list_partnerships_request) =
       ("profileId", option_to_yojson profile_id_to_yojson x.profile_id);
     ]
 
-let capability_summary_to_yojson (x : capability_summary) =
-  assoc_to_yojson
-    [
-      ("modifiedAt", option_to_yojson modified_date_to_yojson x.modified_at);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("type", Some (capability_type_to_yojson x.type_));
-      ("name", Some (capability_name_to_yojson x.name));
-      ("capabilityId", Some (capability_id_to_yojson x.capability_id));
-    ]
-
-let capability_list_to_yojson tree = list_to_yojson capability_summary_to_yojson tree
-
-let list_capabilities_response_to_yojson (x : list_capabilities_response) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson page_token_to_yojson x.next_token);
-      ("capabilities", Some (capability_list_to_yojson x.capabilities));
-    ]
-
 let list_capabilities_request_to_yojson (x : list_capabilities_request) =
   assoc_to_yojson
     [
@@ -1198,35 +949,8 @@ let list_capabilities_request_to_yojson (x : list_capabilities_request) =
       ("nextToken", option_to_yojson page_token_to_yojson x.next_token);
     ]
 
-let get_transformer_response_to_yojson (x : get_transformer_response) =
-  assoc_to_yojson
-    [
-      ("sampleDocuments", option_to_yojson sample_documents_to_yojson x.sample_documents);
-      ("outputConversion", option_to_yojson output_conversion_to_yojson x.output_conversion);
-      ("mapping", option_to_yojson mapping_to_yojson x.mapping);
-      ("inputConversion", option_to_yojson input_conversion_to_yojson x.input_conversion);
-      ("sampleDocument", option_to_yojson file_location_to_yojson x.sample_document);
-      ("ediType", option_to_yojson edi_type_to_yojson x.edi_type);
-      ("mappingTemplate", option_to_yojson mapping_template_to_yojson x.mapping_template);
-      ("fileFormat", option_to_yojson file_format_to_yojson x.file_format);
-      ("modifiedAt", option_to_yojson modified_date_to_yojson x.modified_at);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("status", Some (transformer_status_to_yojson x.status));
-      ("name", Some (transformer_name_to_yojson x.name));
-      ("transformerArn", Some (resource_arn_to_yojson x.transformer_arn));
-      ("transformerId", Some (transformer_id_to_yojson x.transformer_id));
-    ]
-
 let get_transformer_request_to_yojson (x : get_transformer_request) =
   assoc_to_yojson [ ("transformerId", Some (transformer_id_to_yojson x.transformer_id)) ]
-
-let get_transformer_job_response_to_yojson (x : get_transformer_job_response) =
-  assoc_to_yojson
-    [
-      ("message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-      ("outputFiles", option_to_yojson s3_location_list_to_yojson x.output_files);
-      ("status", Some (transformer_job_status_to_yojson x.status));
-    ]
 
 let get_transformer_job_request_to_yojson (x : get_transformer_job_request) =
   assoc_to_yojson
@@ -1235,69 +959,14 @@ let get_transformer_job_request_to_yojson (x : get_transformer_job_request) =
       ("transformerJobId", Some (transformer_job_id_to_yojson x.transformer_job_id));
     ]
 
-let get_profile_response_to_yojson (x : get_profile_response) =
-  assoc_to_yojson
-    [
-      ("modifiedAt", option_to_yojson modified_date_to_yojson x.modified_at);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("logGroupName", option_to_yojson log_group_name_to_yojson x.log_group_name);
-      ("logging", option_to_yojson logging_to_yojson x.logging);
-      ("businessName", Some (business_name_to_yojson x.business_name));
-      ("phone", Some (phone_to_yojson x.phone));
-      ("email", option_to_yojson email_to_yojson x.email);
-      ("name", Some (profile_name_to_yojson x.name));
-      ("profileArn", Some (resource_arn_to_yojson x.profile_arn));
-      ("profileId", Some (profile_id_to_yojson x.profile_id));
-    ]
-
 let get_profile_request_to_yojson (x : get_profile_request) =
   assoc_to_yojson [ ("profileId", Some (profile_id_to_yojson x.profile_id)) ]
-
-let get_partnership_response_to_yojson (x : get_partnership_response) =
-  assoc_to_yojson
-    [
-      ("modifiedAt", option_to_yojson modified_date_to_yojson x.modified_at);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("tradingPartnerId", option_to_yojson trading_partner_id_to_yojson x.trading_partner_id);
-      ("capabilityOptions", option_to_yojson capability_options_to_yojson x.capability_options);
-      ("capabilities", option_to_yojson partnership_capabilities_to_yojson x.capabilities);
-      ("phone", option_to_yojson phone_to_yojson x.phone);
-      ("email", option_to_yojson email_to_yojson x.email);
-      ("name", option_to_yojson partner_name_to_yojson x.name);
-      ("partnershipArn", Some (resource_arn_to_yojson x.partnership_arn));
-      ("partnershipId", Some (partnership_id_to_yojson x.partnership_id));
-      ("profileId", Some (profile_id_to_yojson x.profile_id));
-    ]
 
 let get_partnership_request_to_yojson (x : get_partnership_request) =
   assoc_to_yojson [ ("partnershipId", Some (partnership_id_to_yojson x.partnership_id)) ]
 
-let get_capability_response_to_yojson (x : get_capability_response) =
-  assoc_to_yojson
-    [
-      ("modifiedAt", option_to_yojson modified_date_to_yojson x.modified_at);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ( "instructionsDocuments",
-        option_to_yojson instructions_documents_to_yojson x.instructions_documents );
-      ("configuration", Some (capability_configuration_to_yojson x.configuration));
-      ("type", Some (capability_type_to_yojson x.type_));
-      ("name", Some (capability_name_to_yojson x.name));
-      ("capabilityArn", Some (resource_arn_to_yojson x.capability_arn));
-      ("capabilityId", Some (capability_id_to_yojson x.capability_id));
-    ]
-
 let get_capability_request_to_yojson (x : get_capability_request) =
   assoc_to_yojson [ ("capabilityId", Some (capability_id_to_yojson x.capability_id)) ]
-
-let generate_mapping_response_to_yojson (x : generate_mapping_response) =
-  assoc_to_yojson
-    [
-      ( "mappingAccuracy",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.float__to_yojson x.mapping_accuracy
-      );
-      ( "mappingTemplate",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.mapping_template) );
-    ]
 
 let generate_mapping_input_file_content_to_yojson = string_to_yojson
 let generate_mapping_output_file_content_to_yojson = string_to_yojson
@@ -1323,24 +992,6 @@ let delete_partnership_request_to_yojson (x : delete_partnership_request) =
 let delete_capability_request_to_yojson (x : delete_capability_request) =
   assoc_to_yojson [ ("capabilityId", Some (capability_id_to_yojson x.capability_id)) ]
 
-let create_transformer_response_to_yojson (x : create_transformer_response) =
-  assoc_to_yojson
-    [
-      ("sampleDocuments", option_to_yojson sample_documents_to_yojson x.sample_documents);
-      ("outputConversion", option_to_yojson output_conversion_to_yojson x.output_conversion);
-      ("mapping", option_to_yojson mapping_to_yojson x.mapping);
-      ("inputConversion", option_to_yojson input_conversion_to_yojson x.input_conversion);
-      ("sampleDocument", option_to_yojson file_location_to_yojson x.sample_document);
-      ("ediType", option_to_yojson edi_type_to_yojson x.edi_type);
-      ("mappingTemplate", option_to_yojson mapping_template_to_yojson x.mapping_template);
-      ("fileFormat", option_to_yojson file_format_to_yojson x.file_format);
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("status", Some (transformer_status_to_yojson x.status));
-      ("name", Some (transformer_name_to_yojson x.name));
-      ("transformerArn", Some (resource_arn_to_yojson x.transformer_arn));
-      ("transformerId", Some (transformer_id_to_yojson x.transformer_id));
-    ]
-
 let create_transformer_request_to_yojson (x : create_transformer_request) =
   assoc_to_yojson
     [
@@ -1360,14 +1011,6 @@ let create_transformer_request_to_yojson (x : create_transformer_request) =
       ("name", Some (transformer_name_to_yojson x.name));
     ]
 
-let create_starter_mapping_template_response_to_yojson
-    (x : create_starter_mapping_template_response) =
-  assoc_to_yojson
-    [
-      ( "mappingTemplate",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.mapping_template) );
-    ]
-
 let create_starter_mapping_template_request_to_yojson (x : create_starter_mapping_template_request)
     =
   assoc_to_yojson
@@ -1375,20 +1018,6 @@ let create_starter_mapping_template_request_to_yojson (x : create_starter_mappin
       ("templateDetails", Some (template_details_to_yojson x.template_details));
       ("mappingType", Some (mapping_type_to_yojson x.mapping_type));
       ("outputSampleLocation", option_to_yojson s3_location_to_yojson x.output_sample_location);
-    ]
-
-let create_profile_response_to_yojson (x : create_profile_response) =
-  assoc_to_yojson
-    [
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("logGroupName", option_to_yojson log_group_name_to_yojson x.log_group_name);
-      ("logging", option_to_yojson logging_to_yojson x.logging);
-      ("email", option_to_yojson email_to_yojson x.email);
-      ("phone", Some (phone_to_yojson x.phone));
-      ("businessName", Some (business_name_to_yojson x.business_name));
-      ("name", Some (profile_name_to_yojson x.name));
-      ("profileArn", Some (resource_arn_to_yojson x.profile_arn));
-      ("profileId", Some (profile_id_to_yojson x.profile_id));
     ]
 
 let create_profile_request_to_yojson (x : create_profile_request) =
@@ -1406,21 +1035,6 @@ let create_profile_request_to_yojson (x : create_profile_request) =
       ("name", Some (profile_name_to_yojson x.name));
     ]
 
-let create_partnership_response_to_yojson (x : create_partnership_response) =
-  assoc_to_yojson
-    [
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ("tradingPartnerId", option_to_yojson trading_partner_id_to_yojson x.trading_partner_id);
-      ("capabilityOptions", option_to_yojson capability_options_to_yojson x.capability_options);
-      ("capabilities", option_to_yojson partnership_capabilities_to_yojson x.capabilities);
-      ("phone", option_to_yojson phone_to_yojson x.phone);
-      ("email", option_to_yojson email_to_yojson x.email);
-      ("name", option_to_yojson partner_name_to_yojson x.name);
-      ("partnershipArn", Some (resource_arn_to_yojson x.partnership_arn));
-      ("partnershipId", Some (partnership_id_to_yojson x.partnership_id));
-      ("profileId", Some (profile_id_to_yojson x.profile_id));
-    ]
-
 let create_partnership_request_to_yojson (x : create_partnership_request) =
   assoc_to_yojson
     [
@@ -1435,19 +1049,6 @@ let create_partnership_request_to_yojson (x : create_partnership_request) =
       ("email", Some (email_to_yojson x.email));
       ("name", Some (partner_name_to_yojson x.name));
       ("profileId", Some (profile_id_to_yojson x.profile_id));
-    ]
-
-let create_capability_response_to_yojson (x : create_capability_response) =
-  assoc_to_yojson
-    [
-      ("createdAt", Some (created_date_to_yojson x.created_at));
-      ( "instructionsDocuments",
-        option_to_yojson instructions_documents_to_yojson x.instructions_documents );
-      ("configuration", Some (capability_configuration_to_yojson x.configuration));
-      ("type", Some (capability_type_to_yojson x.type_));
-      ("name", Some (capability_name_to_yojson x.name));
-      ("capabilityArn", Some (resource_arn_to_yojson x.capability_arn));
-      ("capabilityId", Some (capability_id_to_yojson x.capability_id));
     ]
 
 let create_capability_request_to_yojson (x : create_capability_request) =

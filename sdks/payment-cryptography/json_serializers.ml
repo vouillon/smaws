@@ -7,17 +7,8 @@ let wrapping_key_spec_to_yojson (x : wrapping_key_spec) =
   | RSA_OAEP_SHA_512 -> `String "RSA_OAEP_SHA_512"
   | Unknown_value v -> `String v
 
-let wrapped_key_material_format_to_yojson (x : wrapped_key_material_format) =
-  match x with
-  | KEY_CRYPTOGRAM -> `String "KEY_CRYPTOGRAM"
-  | TR31_KEY_BLOCK -> `String "TR31_KEY_BLOCK"
-  | TR34_KEY_BLOCK -> `String "TR34_KEY_BLOCK"
-  | Unknown_value v -> `String v
-
 let wrapped_key_cryptogram_to_yojson = string_to_yojson
 let key_arn_to_yojson = string_to_yojson
-let key_material_to_yojson = string_to_yojson
-let key_check_value_to_yojson = string_to_yojson
 
 let key_check_value_algorithm_to_yojson (x : key_check_value_algorithm) =
   match x with
@@ -27,35 +18,7 @@ let key_check_value_algorithm_to_yojson (x : key_check_value_algorithm) =
   | SHA_1 -> `String "SHA_1"
   | Unknown_value v -> `String v
 
-let wrapped_key_to_yojson (x : wrapped_key) =
-  assoc_to_yojson
-    [
-      ( "KeyCheckValueAlgorithm",
-        option_to_yojson key_check_value_algorithm_to_yojson x.key_check_value_algorithm );
-      ("KeyCheckValue", option_to_yojson key_check_value_to_yojson x.key_check_value);
-      ("KeyMaterial", Some (key_material_to_yojson x.key_material));
-      ( "WrappedKeyMaterialFormat",
-        Some (wrapped_key_material_format_to_yojson x.wrapped_key_material_format) );
-      ("WrappingKeyArn", Some (key_arn_to_yojson x.wrapping_key_arn));
-    ]
-
-let validation_exception_to_yojson (x : validation_exception) =
-  assoc_to_yojson
-    [
-      ("Message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-    ]
-
 let alias_name_to_yojson = string_to_yojson
-
-let alias_to_yojson (x : alias) =
-  assoc_to_yojson
-    [
-      ("KeyArn", option_to_yojson key_arn_to_yojson x.key_arn);
-      ("AliasName", Some (alias_name_to_yojson x.alias_name));
-    ]
-
-let update_alias_output_to_yojson (x : update_alias_output) =
-  assoc_to_yojson [ ("Alias", Some (alias_to_yojson x.alias)) ]
 
 let update_alias_input_to_yojson (x : update_alias_input) =
   assoc_to_yojson
@@ -64,44 +27,6 @@ let update_alias_input_to_yojson (x : update_alias_input) =
       ("AliasName", Some (alias_name_to_yojson x.alias_name));
     ]
 
-let throttling_exception_to_yojson (x : throttling_exception) =
-  assoc_to_yojson
-    [
-      ("Message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-    ]
-
-let service_unavailable_exception_to_yojson (x : service_unavailable_exception) =
-  assoc_to_yojson
-    [
-      ("Message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-    ]
-
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson
-    [
-      ( "ResourceId",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.resource_id );
-    ]
-
-let internal_server_exception_to_yojson (x : internal_server_exception) =
-  assoc_to_yojson
-    [
-      ("Message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-    ]
-
-let conflict_exception_to_yojson (x : conflict_exception) =
-  assoc_to_yojson
-    [
-      ("Message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-    ]
-
-let access_denied_exception_to_yojson (x : access_denied_exception) =
-  assoc_to_yojson
-    [
-      ("Message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-    ]
-
-let untag_resource_output_to_yojson = unit_to_yojson
 let resource_arn_to_yojson = string_to_yojson
 let tag_key_to_yojson = string_to_yojson
 let tag_keys_to_yojson tree = list_to_yojson tag_key_to_yojson tree
@@ -227,7 +152,6 @@ let tr34_key_block_format_to_yojson (x : tr34_key_block_format) =
   match x with X9_TR34_2012 -> `String "X9_TR34_2012" | Unknown_value v -> `String v
 
 let tr31_wrapped_key_block_to_yojson = string_to_yojson
-let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
 let tag_value_to_yojson = string_to_yojson
 
 let tag_to_yojson (x : tag) =
@@ -235,19 +159,12 @@ let tag_to_yojson (x : tag) =
     [ ("Value", Some (tag_value_to_yojson x.value)); ("Key", Some (tag_key_to_yojson x.key)) ]
 
 let tags_to_yojson tree = list_to_yojson tag_to_yojson tree
-let tag_resource_output_to_yojson = unit_to_yojson
 
 let tag_resource_input_to_yojson (x : tag_resource_input) =
   assoc_to_yojson
     [
       ("Tags", Some (tags_to_yojson x.tags));
       ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn));
-    ]
-
-let service_quota_exceeded_exception_to_yojson (x : service_quota_exceeded_exception) =
-  assoc_to_yojson
-    [
-      ("Message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
     ]
 
 let symmetric_key_algorithm_to_yojson (x : symmetric_key_algorithm) =
@@ -269,12 +186,6 @@ let key_state_to_yojson (x : key_state) =
   | CREATE_COMPLETE -> `String "CREATE_COMPLETE"
   | DELETE_PENDING -> `String "DELETE_PENDING"
   | DELETE_COMPLETE -> `String "DELETE_COMPLETE"
-  | Unknown_value v -> `String v
-
-let key_origin_to_yojson (x : key_origin) =
-  match x with
-  | EXTERNAL -> `String "EXTERNAL"
-  | AWS_PAYMENT_CRYPTOGRAPHY -> `String "AWS_PAYMENT_CRYPTOGRAPHY"
   | Unknown_value v -> `String v
 
 let derive_key_usage_to_yojson (x : derive_key_usage) =
@@ -300,90 +211,10 @@ let derive_key_usage_to_yojson (x : derive_key_usage) =
   | TR31_V2_VISA_PIN_VERIFICATION_KEY -> `String "TR31_V2_VISA_PIN_VERIFICATION_KEY"
   | Unknown_value v -> `String v
 
-let multi_region_key_type_to_yojson (x : multi_region_key_type) =
-  match x with
-  | PRIMARY -> `String "PRIMARY"
-  | REPLICA -> `String "REPLICA"
-  | Unknown_value v -> `String v
-
 let region_to_yojson = string_to_yojson
-
-let key_replication_state_to_yojson (x : key_replication_state) =
-  match x with
-  | IN_PROGRESS -> `String "IN_PROGRESS"
-  | DELETE_IN_PROGRESS -> `String "DELETE_IN_PROGRESS"
-  | FAILED -> `String "FAILED"
-  | SYNCHRONIZED -> `String "SYNCHRONIZED"
-  | Unknown_value v -> `String v
-
-let replication_status_type_to_yojson (x : replication_status_type) =
-  assoc_to_yojson
-    [
-      ( "StatusMessage",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.status_message );
-      ("Status", Some (key_replication_state_to_yojson x.status));
-    ]
-
-let replication_status_to_yojson tree =
-  map_to_yojson region_to_yojson replication_status_type_to_yojson tree
-
-let mpa_session_arn_to_yojson = string_to_yojson
-
-let session_status_to_yojson (x : session_status) =
-  match x with
-  | PENDING -> `String "PENDING"
-  | APPROVED -> `String "APPROVED"
-  | FAILED -> `String "FAILED"
-  | CANCELLED -> `String "CANCELLED"
-  | Unknown_value v -> `String v
-
-let mpa_status_message_to_yojson = string_to_yojson
-
-let mpa_status_to_yojson (x : mpa_status) =
-  assoc_to_yojson
-    [
-      ("StatusMessage", option_to_yojson mpa_status_message_to_yojson x.status_message);
-      ("InitiationDate", Some (timestamp_to_yojson x.initiation_date));
-      ("Status", Some (session_status_to_yojson x.status));
-      ("MpaSessionArn", Some (mpa_session_arn_to_yojson x.mpa_session_arn));
-    ]
-
-let key_to_yojson (x : key) =
-  assoc_to_yojson
-    [
-      ("MpaStatus", option_to_yojson mpa_status_to_yojson x.mpa_status);
-      ( "UsingDefaultReplicationRegions",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.using_default_replication_regions );
-      ("ReplicationStatus", option_to_yojson replication_status_to_yojson x.replication_status);
-      ("PrimaryRegion", option_to_yojson region_to_yojson x.primary_region);
-      ( "MultiRegionKeyType",
-        option_to_yojson multi_region_key_type_to_yojson x.multi_region_key_type );
-      ("DeriveKeyUsage", option_to_yojson derive_key_usage_to_yojson x.derive_key_usage);
-      ("DeleteTimestamp", option_to_yojson timestamp_to_yojson x.delete_timestamp);
-      ("DeletePendingTimestamp", option_to_yojson timestamp_to_yojson x.delete_pending_timestamp);
-      ("UsageStopTimestamp", option_to_yojson timestamp_to_yojson x.usage_stop_timestamp);
-      ("UsageStartTimestamp", option_to_yojson timestamp_to_yojson x.usage_start_timestamp);
-      ("CreateTimestamp", Some (timestamp_to_yojson x.create_timestamp));
-      ("KeyOrigin", Some (key_origin_to_yojson x.key_origin));
-      ("KeyState", Some (key_state_to_yojson x.key_state));
-      ("Exportable", Some (Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson x.exportable));
-      ("Enabled", Some (Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson x.enabled));
-      ( "KeyCheckValueAlgorithm",
-        Some (key_check_value_algorithm_to_yojson x.key_check_value_algorithm) );
-      ("KeyCheckValue", Some (key_check_value_to_yojson x.key_check_value));
-      ("KeyAttributes", Some (key_attributes_to_yojson x.key_attributes));
-      ("KeyArn", Some (key_arn_to_yojson x.key_arn));
-    ]
-
-let stop_key_usage_output_to_yojson (x : stop_key_usage_output) =
-  assoc_to_yojson [ ("Key", Some (key_to_yojson x.key)) ]
 
 let stop_key_usage_input_to_yojson (x : stop_key_usage_input) =
   assoc_to_yojson [ ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier)) ]
-
-let start_key_usage_output_to_yojson (x : start_key_usage_output) =
-  assoc_to_yojson [ ("Key", Some (key_to_yojson x.key)) ]
 
 let start_key_usage_input_to_yojson (x : start_key_usage_input) =
   assoc_to_yojson [ ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier)) ]
@@ -405,17 +236,10 @@ let root_certificate_public_key_to_yojson (x : root_certificate_public_key) =
       ("KeyAttributes", Some (key_attributes_to_yojson x.key_attributes));
     ]
 
-let restore_key_output_to_yojson (x : restore_key_output) =
-  assoc_to_yojson [ ("Key", Some (key_to_yojson x.key)) ]
-
 let restore_key_input_to_yojson (x : restore_key_input) =
   assoc_to_yojson [ ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier)) ]
 
 let resource_policy_to_yojson = string_to_yojson
-
-let remove_key_replication_regions_output_to_yojson (x : remove_key_replication_regions_output) =
-  assoc_to_yojson [ ("Key", Some (key_to_yojson x.key)) ]
-
 let regions_to_yojson tree = list_to_yojson region_to_yojson tree
 
 let remove_key_replication_regions_input_to_yojson (x : remove_key_replication_regions_input) =
@@ -425,13 +249,6 @@ let remove_key_replication_regions_input_to_yojson (x : remove_key_replication_r
       ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier));
     ]
 
-let put_resource_policy_output_to_yojson (x : put_resource_policy_output) =
-  assoc_to_yojson
-    [
-      ("Policy", Some (resource_policy_to_yojson x.policy));
-      ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn));
-    ]
-
 let put_resource_policy_input_to_yojson (x : put_resource_policy_input) =
   assoc_to_yojson
     [
@@ -439,21 +256,7 @@ let put_resource_policy_input_to_yojson (x : put_resource_policy_input) =
       ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn));
     ]
 
-let public_policy_exception_to_yojson (x : public_policy_exception) =
-  assoc_to_yojson
-    [
-      ("Message", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.message);
-    ]
-
 let next_token_to_yojson = string_to_yojson
-
-let list_tags_for_resource_output_to_yojson (x : list_tags_for_resource_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Tags", Some (tags_to_yojson x.tags));
-    ]
-
 let max_results_to_yojson = int_to_yojson
 
 let list_tags_for_resource_input_to_yojson (x : list_tags_for_resource_input) =
@@ -463,9 +266,6 @@ let list_tags_for_resource_input_to_yojson (x : list_tags_for_resource_input) =
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
       ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn));
     ]
-
-let import_key_output_to_yojson (x : import_key_output) =
-  assoc_to_yojson [ ("Key", Some (key_to_yojson x.key)) ]
 
 let import_tr31_key_block_to_yojson (x : import_tr31_key_block) =
   assoc_to_yojson
@@ -594,37 +394,11 @@ let import_key_input_to_yojson (x : import_key_input) =
       ("KeyMaterial", Some (import_key_material_to_yojson x.key_material));
     ]
 
-let get_resource_policy_output_to_yojson (x : get_resource_policy_output) =
-  assoc_to_yojson
-    [
-      ("Policy", Some (resource_policy_to_yojson x.policy));
-      ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn));
-    ]
-
 let get_resource_policy_input_to_yojson (x : get_resource_policy_input) =
   assoc_to_yojson [ ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
 
-let get_public_key_certificate_output_to_yojson (x : get_public_key_certificate_output) =
-  assoc_to_yojson
-    [
-      ("KeyCertificateChain", Some (certificate_type_to_yojson x.key_certificate_chain));
-      ("KeyCertificate", Some (certificate_type_to_yojson x.key_certificate));
-    ]
-
 let get_public_key_certificate_input_to_yojson (x : get_public_key_certificate_input) =
   assoc_to_yojson [ ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier)) ]
-
-let get_parameters_for_import_output_to_yojson (x : get_parameters_for_import_output) =
-  assoc_to_yojson
-    [
-      ( "ParametersValidUntilTimestamp",
-        Some (timestamp_to_yojson x.parameters_valid_until_timestamp) );
-      ("ImportToken", Some (import_token_id_to_yojson x.import_token));
-      ("WrappingKeyAlgorithm", Some (key_algorithm_to_yojson x.wrapping_key_algorithm));
-      ( "WrappingKeyCertificateChain",
-        Some (certificate_type_to_yojson x.wrapping_key_certificate_chain) );
-      ("WrappingKeyCertificate", Some (certificate_type_to_yojson x.wrapping_key_certificate));
-    ]
 
 let key_material_type_to_yojson (x : key_material_type) =
   match x with
@@ -647,18 +421,6 @@ let get_parameters_for_import_input_to_yojson (x : get_parameters_for_import_inp
 
 let export_token_id_to_yojson = string_to_yojson
 
-let get_parameters_for_export_output_to_yojson (x : get_parameters_for_export_output) =
-  assoc_to_yojson
-    [
-      ( "ParametersValidUntilTimestamp",
-        Some (timestamp_to_yojson x.parameters_valid_until_timestamp) );
-      ("ExportToken", Some (export_token_id_to_yojson x.export_token));
-      ("SigningKeyAlgorithm", Some (key_algorithm_to_yojson x.signing_key_algorithm));
-      ( "SigningKeyCertificateChain",
-        Some (certificate_type_to_yojson x.signing_key_certificate_chain) );
-      ("SigningKeyCertificate", Some (certificate_type_to_yojson x.signing_key_certificate));
-    ]
-
 let get_parameters_for_export_input_to_yojson (x : get_parameters_for_export_input) =
   assoc_to_yojson
     [
@@ -676,43 +438,10 @@ let mpa_operation_to_yojson (x : mpa_operation) =
 
 let mpa_team_arn_to_yojson = string_to_yojson
 
-let association_state_to_yojson (x : association_state) =
-  match x with
-  | ACTIVE -> `String "ACTIVE"
-  | UPDATE_PENDING -> `String "UPDATE_PENDING"
-  | DELETE_PENDING -> `String "DELETE_PENDING"
-  | Unknown_value v -> `String v
-
-let mpa_team_association_to_yojson (x : mpa_team_association) =
-  assoc_to_yojson
-    [
-      ("MpaStatus", option_to_yojson mpa_status_to_yojson x.mpa_status);
-      ("AssociationState", Some (association_state_to_yojson x.association_state));
-      ("MpaTeamArn", Some (mpa_team_arn_to_yojson x.mpa_team_arn));
-      ("Action", Some (mpa_operation_to_yojson x.action));
-    ]
-
-let get_mpa_team_association_output_to_yojson (x : get_mpa_team_association_output) =
-  assoc_to_yojson
-    [ ("MpaTeamAssociation", Some (mpa_team_association_to_yojson x.mpa_team_association)) ]
-
 let get_mpa_team_association_input_to_yojson (x : get_mpa_team_association_input) =
   assoc_to_yojson [ ("Action", Some (mpa_operation_to_yojson x.action)) ]
 
-let get_default_key_replication_regions_output_to_yojson
-    (x : get_default_key_replication_regions_output) =
-  assoc_to_yojson
-    [ ("EnabledReplicationRegions", Some (regions_to_yojson x.enabled_replication_regions)) ]
-
 let get_default_key_replication_regions_input_to_yojson = unit_to_yojson
-let certificate_signing_request_type_to_yojson = string_to_yojson
-
-let get_certificate_signing_request_output_to_yojson (x : get_certificate_signing_request_output) =
-  assoc_to_yojson
-    [
-      ( "CertificateSigningRequest",
-        Some (certificate_signing_request_type_to_yojson x.certificate_signing_request) );
-    ]
 
 let certificate_subject_type_to_yojson (x : certificate_subject_type) =
   assoc_to_yojson
@@ -739,9 +468,6 @@ let get_certificate_signing_request_input_to_yojson (x : get_certificate_signing
       ("SigningAlgorithm", Some (signing_algorithm_type_to_yojson x.signing_algorithm));
       ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier));
     ]
-
-let export_key_output_to_yojson (x : export_key_output) =
-  assoc_to_yojson [ ("WrappedKey", option_to_yojson wrapped_key_to_yojson x.wrapped_key) ]
 
 let key_exportability_to_yojson (x : key_exportability) =
   match x with
@@ -858,18 +584,9 @@ let export_key_input_to_yojson (x : export_key_input) =
       ("KeyMaterial", Some (export_key_material_to_yojson x.key_material));
     ]
 
-let enable_default_key_replication_regions_output_to_yojson
-    (x : enable_default_key_replication_regions_output) =
-  assoc_to_yojson
-    [ ("EnabledReplicationRegions", Some (regions_to_yojson x.enabled_replication_regions)) ]
-
 let enable_default_key_replication_regions_input_to_yojson
     (x : enable_default_key_replication_regions_input) =
   assoc_to_yojson [ ("ReplicationRegions", Some (regions_to_yojson x.replication_regions)) ]
-
-let disassociate_mpa_team_output_to_yojson (x : disassociate_mpa_team_output) =
-  assoc_to_yojson
-    [ ("MpaTeamAssociation", Some (mpa_team_association_to_yojson x.mpa_team_association)) ]
 
 let disassociate_mpa_team_input_to_yojson (x : disassociate_mpa_team_input) =
   assoc_to_yojson
@@ -878,23 +595,12 @@ let disassociate_mpa_team_input_to_yojson (x : disassociate_mpa_team_input) =
       ("Action", Some (mpa_operation_to_yojson x.action));
     ]
 
-let disable_default_key_replication_regions_output_to_yojson
-    (x : disable_default_key_replication_regions_output) =
-  assoc_to_yojson
-    [ ("EnabledReplicationRegions", Some (regions_to_yojson x.enabled_replication_regions)) ]
-
 let disable_default_key_replication_regions_input_to_yojson
     (x : disable_default_key_replication_regions_input) =
   assoc_to_yojson [ ("ReplicationRegions", Some (regions_to_yojson x.replication_regions)) ]
 
-let delete_resource_policy_output_to_yojson = unit_to_yojson
-
 let delete_resource_policy_input_to_yojson (x : delete_resource_policy_input) =
   assoc_to_yojson [ ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
-
-let associate_mpa_team_output_to_yojson (x : associate_mpa_team_output) =
-  assoc_to_yojson
-    [ ("MpaTeamAssociation", Some (mpa_team_association_to_yojson x.mpa_team_association)) ]
 
 let associate_mpa_team_input_to_yojson (x : associate_mpa_team_input) =
   assoc_to_yojson
@@ -902,29 +608,6 @@ let associate_mpa_team_input_to_yojson (x : associate_mpa_team_input) =
       ("RequesterComment", option_to_yojson mpa_requester_comment_to_yojson x.requester_comment);
       ("MpaTeamArn", Some (mpa_team_arn_to_yojson x.mpa_team_arn));
       ("Action", Some (mpa_operation_to_yojson x.action));
-    ]
-
-let key_summary_to_yojson (x : key_summary) =
-  assoc_to_yojson
-    [
-      ("PrimaryRegion", option_to_yojson region_to_yojson x.primary_region);
-      ( "MultiRegionKeyType",
-        option_to_yojson multi_region_key_type_to_yojson x.multi_region_key_type );
-      ("Enabled", Some (Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson x.enabled));
-      ("Exportable", Some (Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson x.exportable));
-      ("KeyCheckValue", Some (key_check_value_to_yojson x.key_check_value));
-      ("KeyAttributes", Some (key_attributes_to_yojson x.key_attributes));
-      ("KeyState", Some (key_state_to_yojson x.key_state));
-      ("KeyArn", Some (key_arn_to_yojson x.key_arn));
-    ]
-
-let key_summary_list_to_yojson tree = list_to_yojson key_summary_to_yojson tree
-
-let list_keys_output_to_yojson (x : list_keys_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Keys", Some (key_summary_list_to_yojson x.keys));
     ]
 
 let list_keys_input_to_yojson (x : list_keys_input) =
@@ -935,15 +618,6 @@ let list_keys_input_to_yojson (x : list_keys_input) =
       ("KeyState", option_to_yojson key_state_to_yojson x.key_state);
     ]
 
-let aliases_to_yojson tree = list_to_yojson alias_to_yojson tree
-
-let list_aliases_output_to_yojson (x : list_aliases_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Aliases", Some (aliases_to_yojson x.aliases));
-    ]
-
 let list_aliases_input_to_yojson (x : list_aliases_input) =
   assoc_to_yojson
     [
@@ -952,20 +626,11 @@ let list_aliases_input_to_yojson (x : list_aliases_input) =
       ("KeyArn", option_to_yojson key_arn_to_yojson x.key_arn);
     ]
 
-let get_key_output_to_yojson (x : get_key_output) =
-  assoc_to_yojson [ ("Key", Some (key_to_yojson x.key)) ]
-
 let get_key_input_to_yojson (x : get_key_input) =
   assoc_to_yojson [ ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier)) ]
 
-let get_alias_output_to_yojson (x : get_alias_output) =
-  assoc_to_yojson [ ("Alias", Some (alias_to_yojson x.alias)) ]
-
 let get_alias_input_to_yojson (x : get_alias_input) =
   assoc_to_yojson [ ("AliasName", Some (alias_name_to_yojson x.alias_name)) ]
-
-let delete_key_output_to_yojson (x : delete_key_output) =
-  assoc_to_yojson [ ("Key", Some (key_to_yojson x.key)) ]
 
 let delete_key_input_to_yojson (x : delete_key_input) =
   assoc_to_yojson
@@ -976,13 +641,8 @@ let delete_key_input_to_yojson (x : delete_key_input) =
       ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier));
     ]
 
-let delete_alias_output_to_yojson = unit_to_yojson
-
 let delete_alias_input_to_yojson (x : delete_alias_input) =
   assoc_to_yojson [ ("AliasName", Some (alias_name_to_yojson x.alias_name)) ]
-
-let create_key_output_to_yojson (x : create_key_output) =
-  assoc_to_yojson [ ("Key", Some (key_to_yojson x.key)) ]
 
 let create_key_input_to_yojson (x : create_key_input) =
   assoc_to_yojson
@@ -998,18 +658,12 @@ let create_key_input_to_yojson (x : create_key_input) =
       ("KeyAttributes", Some (key_attributes_to_yojson x.key_attributes));
     ]
 
-let create_alias_output_to_yojson (x : create_alias_output) =
-  assoc_to_yojson [ ("Alias", Some (alias_to_yojson x.alias)) ]
-
 let create_alias_input_to_yojson (x : create_alias_input) =
   assoc_to_yojson
     [
       ("KeyArn", option_to_yojson key_arn_to_yojson x.key_arn);
       ("AliasName", Some (alias_name_to_yojson x.alias_name));
     ]
-
-let add_key_replication_regions_output_to_yojson (x : add_key_replication_regions_output) =
-  assoc_to_yojson [ ("Key", Some (key_to_yojson x.key)) ]
 
 let add_key_replication_regions_input_to_yojson (x : add_key_replication_regions_input) =
   assoc_to_yojson

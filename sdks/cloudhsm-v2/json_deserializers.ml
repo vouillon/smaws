@@ -8,17 +8,7 @@ let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let resource_id_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_key_list = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeyList" _list path;
-     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
-   }
-    : untag_resource_request)
 
 let cloud_hsm_tag_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -67,23 +57,13 @@ let tag_of_yojson tree path =
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_list = value_for_key_or ~default:[] tag_list_of_yojson "TagList" _list path;
-     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
-   }
-    : tag_resource_request)
-
 let cloud_hsm_resource_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
     : cloud_hsm_resource_limit_exceeded_exception)
 
 let subnet_id_of_yojson = string_of_yojson
-let subnet_ids_of_yojson tree path = list_of_yojson subnet_id_of_yojson tree path
 let string__of_yojson = string_of_yojson
-let strings_of_yojson tree path = list_of_yojson string__of_yojson tree path
 let state_message_of_yojson = string_of_yojson
 let security_group_of_yojson = string_of_yojson
 let backup_id_of_yojson = string_of_yojson
@@ -143,11 +123,6 @@ let restore_backup_response_of_yojson tree path =
   ({ backup = option_of_yojson (value_for_key backup_of_yojson "Backup") _list path }
     : restore_backup_response)
 
-let restore_backup_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ backup_id = value_for_key_or ~default:"" backup_id_of_yojson "BackupId" _list path }
-    : restore_backup_request)
-
 let resource_policy_of_yojson = string_of_yojson
 let cloud_hsm_arn_of_yojson = string_of_yojson
 
@@ -159,15 +134,6 @@ let put_resource_policy_response_of_yojson tree path =
        option_of_yojson (value_for_key cloud_hsm_arn_of_yojson "ResourceArn") _list path;
    }
     : put_resource_policy_response)
-
-let put_resource_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policy = option_of_yojson (value_for_key resource_policy_of_yojson "Policy") _list path;
-     resource_arn =
-       option_of_yojson (value_for_key cloud_hsm_arn_of_yojson "ResourceArn") _list path;
-   }
-    : put_resource_policy_request)
 
 let pre_co_password_of_yojson = string_of_yojson
 let next_token_of_yojson = string_of_yojson
@@ -322,32 +288,10 @@ let modify_cluster_response_of_yojson tree path =
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "Cluster") _list path }
     : modify_cluster_response)
 
-let modify_cluster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
-     backup_retention_policy =
-       option_of_yojson
-         (value_for_key backup_retention_policy_of_yojson "BackupRetentionPolicy")
-         _list path;
-     hsm_type = option_of_yojson (value_for_key hsm_type_of_yojson "HsmType") _list path;
-   }
-    : modify_cluster_request)
-
 let modify_backup_attributes_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ backup = option_of_yojson (value_for_key backup_of_yojson "Backup") _list path }
     : modify_backup_attributes_response)
-
-let modify_backup_attributes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     never_expires = value_for_key_or ~default:false boolean__of_yojson "NeverExpires" _list path;
-     backup_id = value_for_key_or ~default:"" backup_id_of_yojson "BackupId" _list path;
-   }
-    : modify_backup_attributes_request)
-
-let max_size_of_yojson = int_of_yojson
 
 let list_tags_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -356,15 +300,6 @@ let list_tags_response_of_yojson tree path =
      tag_list = value_for_key_or ~default:[] tag_list_of_yojson "TagList" _list path;
    }
     : list_tags_response)
-
-let list_tags_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_size_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
-   }
-    : list_tags_request)
 
 let initialize_cluster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -375,30 +310,10 @@ let initialize_cluster_response_of_yojson tree path =
    }
     : initialize_cluster_response)
 
-let initialize_cluster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     trust_anchor = value_for_key_or ~default:"" cert_of_yojson "TrustAnchor" _list path;
-     signed_cert = value_for_key_or ~default:"" cert_of_yojson "SignedCert" _list path;
-     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
-   }
-    : initialize_cluster_request)
-
 let get_resource_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ policy = option_of_yojson (value_for_key resource_policy_of_yojson "Policy") _list path }
     : get_resource_policy_response)
-
-let get_resource_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn =
-       option_of_yojson (value_for_key cloud_hsm_arn_of_yojson "ResourceArn") _list path;
-   }
-    : get_resource_policy_request)
-
-let field_of_yojson = string_of_yojson
-let filters_of_yojson tree path = map_of_yojson field_of_yojson strings_of_yojson tree path
 
 let destination_backup_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -422,18 +337,6 @@ let describe_clusters_response_of_yojson tree path =
    }
     : describe_clusters_response)
 
-let clusters_max_size_of_yojson = int_of_yojson
-
-let describe_clusters_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key clusters_max_size_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters = option_of_yojson (value_for_key filters_of_yojson "Filters") _list path;
-   }
-    : describe_clusters_request)
-
 let backups_of_yojson tree path = list_of_yojson backup_of_yojson tree path
 
 let describe_backups_response_of_yojson tree path =
@@ -444,20 +347,6 @@ let describe_backups_response_of_yojson tree path =
    }
     : describe_backups_response)
 
-let backups_max_size_of_yojson = int_of_yojson
-
-let describe_backups_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sort_ascending = option_of_yojson (value_for_key boolean__of_yojson "SortAscending") _list path;
-     shared = option_of_yojson (value_for_key boolean__of_yojson "Shared") _list path;
-     filters = option_of_yojson (value_for_key filters_of_yojson "Filters") _list path;
-     max_results =
-       option_of_yojson (value_for_key backups_max_size_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-   }
-    : describe_backups_request)
-
 let delete_resource_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -467,84 +356,29 @@ let delete_resource_policy_response_of_yojson tree path =
    }
     : delete_resource_policy_response)
 
-let delete_resource_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn =
-       option_of_yojson (value_for_key cloud_hsm_arn_of_yojson "ResourceArn") _list path;
-   }
-    : delete_resource_policy_request)
-
 let delete_hsm_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ hsm_id = option_of_yojson (value_for_key hsm_id_of_yojson "HsmId") _list path }
     : delete_hsm_response)
-
-let delete_hsm_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     eni_ip = option_of_yojson (value_for_key ip_address_of_yojson "EniIp") _list path;
-     eni_id = option_of_yojson (value_for_key eni_id_of_yojson "EniId") _list path;
-     hsm_id = option_of_yojson (value_for_key hsm_id_of_yojson "HsmId") _list path;
-     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
-   }
-    : delete_hsm_request)
 
 let delete_cluster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "Cluster") _list path }
     : delete_cluster_response)
 
-let delete_cluster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path }
-    : delete_cluster_request)
-
 let delete_backup_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ backup = option_of_yojson (value_for_key backup_of_yojson "Backup") _list path }
     : delete_backup_response)
 
-let delete_backup_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ backup_id = value_for_key_or ~default:"" backup_id_of_yojson "BackupId" _list path }
-    : delete_backup_request)
-
 let create_hsm_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ hsm = option_of_yojson (value_for_key hsm_of_yojson "Hsm") _list path } : create_hsm_response)
-
-let create_hsm_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     ip_address = option_of_yojson (value_for_key ip_address_of_yojson "IpAddress") _list path;
-     availability_zone =
-       value_for_key_or ~default:"" external_az_of_yojson "AvailabilityZone" _list path;
-     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
-   }
-    : create_hsm_request)
 
 let create_cluster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "Cluster") _list path }
     : create_cluster_response)
-
-let create_cluster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     mode = option_of_yojson (value_for_key cluster_mode_of_yojson "Mode") _list path;
-     tag_list = option_of_yojson (value_for_key tag_list_of_yojson "TagList") _list path;
-     network_type = option_of_yojson (value_for_key network_type_of_yojson "NetworkType") _list path;
-     subnet_ids = value_for_key_or ~default:[] subnet_ids_of_yojson "SubnetIds" _list path;
-     source_backup_id =
-       option_of_yojson (value_for_key backup_arn_of_yojson "SourceBackupId") _list path;
-     hsm_type = value_for_key_or ~default:"" hsm_type_of_yojson "HsmType" _list path;
-     backup_retention_policy =
-       option_of_yojson
-         (value_for_key backup_retention_policy_of_yojson "BackupRetentionPolicy")
-         _list path;
-   }
-    : create_cluster_request)
 
 let copy_backup_to_region_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -553,13 +387,3 @@ let copy_backup_to_region_response_of_yojson tree path =
        option_of_yojson (value_for_key destination_backup_of_yojson "DestinationBackup") _list path;
    }
     : copy_backup_to_region_response)
-
-let copy_backup_to_region_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_list = option_of_yojson (value_for_key tag_list_of_yojson "TagList") _list path;
-     backup_id = value_for_key_or ~default:"" backup_id_of_yojson "BackupId" _list path;
-     destination_region =
-       value_for_key_or ~default:"" region_of_yojson "DestinationRegion" _list path;
-   }
-    : copy_backup_to_region_request)

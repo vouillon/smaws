@@ -1,20 +1,6 @@
 open Smaws_Lib.Json.SerializeHelpers
 open Types
 
-let integer_to_yojson = int_to_yojson
-
-let records_ingested_to_yojson (x : records_ingested) =
-  assoc_to_yojson
-    [
-      ("MagneticStore", option_to_yojson integer_to_yojson x.magnetic_store);
-      ("MemoryStore", option_to_yojson integer_to_yojson x.memory_store);
-      ("Total", option_to_yojson integer_to_yojson x.total);
-    ]
-
-let write_records_response_to_yojson (x : write_records_response) =
-  assoc_to_yojson
-    [ ("RecordsIngested", option_to_yojson records_ingested_to_yojson x.records_ingested) ]
-
 let resource_name_to_yojson = string_to_yojson
 let schema_name_to_yojson = string_to_yojson
 let schema_value_to_yojson = string_to_yojson
@@ -89,54 +75,7 @@ let write_records_request_to_yojson (x : write_records_request) =
       ("DatabaseName", Some (resource_name_to_yojson x.database_name));
     ]
 
-let error_message_to_yojson = string_to_yojson
-
-let validation_exception_to_yojson (x : validation_exception) =
-  assoc_to_yojson [ ("Message", Some (error_message_to_yojson x.message)) ]
-
-let throttling_exception_to_yojson (x : throttling_exception) =
-  assoc_to_yojson [ ("Message", Some (error_message_to_yojson x.message)) ]
-
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let record_index_to_yojson = int_to_yojson
-
-let rejected_record_to_yojson (x : rejected_record) =
-  assoc_to_yojson
-    [
-      ("ExistingVersion", option_to_yojson record_version_to_yojson x.existing_version);
-      ("Reason", option_to_yojson error_message_to_yojson x.reason);
-      ("RecordIndex", option_to_yojson record_index_to_yojson x.record_index);
-    ]
-
-let rejected_records_to_yojson tree = list_to_yojson rejected_record_to_yojson tree
-
-let rejected_records_exception_to_yojson (x : rejected_records_exception) =
-  assoc_to_yojson
-    [
-      ("RejectedRecords", option_to_yojson rejected_records_to_yojson x.rejected_records);
-      ("Message", option_to_yojson error_message_to_yojson x.message);
-    ]
-
-let invalid_endpoint_exception_to_yojson (x : invalid_endpoint_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let internal_server_exception_to_yojson (x : internal_server_exception) =
-  assoc_to_yojson [ ("Message", Some (error_message_to_yojson x.message)) ]
-
-let access_denied_exception_to_yojson (x : access_denied_exception) =
-  assoc_to_yojson [ ("Message", Some (error_message_to_yojson x.message)) ]
-
 let string__to_yojson = string_to_yojson
-
-let table_status_to_yojson (x : table_status) =
-  match x with
-  | RESTORING -> `String "RESTORING"
-  | DELETING -> `String "DELETING"
-  | ACTIVE -> `String "ACTIVE"
-  | Unknown_value v -> `String v
-
 let memory_store_retention_period_in_hours_to_yojson = long_to_yojson
 let magnetic_store_retention_period_in_days_to_yojson = long_to_yojson
 
@@ -153,7 +92,6 @@ let retention_properties_to_yojson (x : retention_properties) =
       );
     ]
 
-let date_to_yojson = timestamp_epoch_seconds_to_yojson
 let boolean__to_yojson = bool_to_yojson
 let s3_bucket_name_to_yojson = string_to_yojson
 let s3_object_key_prefix_to_yojson = string_to_yojson
@@ -216,25 +154,6 @@ let schema_to_yojson (x : schema) =
         option_to_yojson partition_key_list_to_yojson x.composite_partition_key );
     ]
 
-let table_to_yojson (x : table) =
-  assoc_to_yojson
-    [
-      ("Schema", option_to_yojson schema_to_yojson x.schema);
-      ( "MagneticStoreWriteProperties",
-        option_to_yojson magnetic_store_write_properties_to_yojson x.magnetic_store_write_properties
-      );
-      ("LastUpdatedTime", option_to_yojson date_to_yojson x.last_updated_time);
-      ("CreationTime", option_to_yojson date_to_yojson x.creation_time);
-      ("RetentionProperties", option_to_yojson retention_properties_to_yojson x.retention_properties);
-      ("TableStatus", option_to_yojson table_status_to_yojson x.table_status);
-      ("DatabaseName", option_to_yojson resource_name_to_yojson x.database_name);
-      ("TableName", option_to_yojson resource_name_to_yojson x.table_name);
-      ("Arn", option_to_yojson string__to_yojson x.arn);
-    ]
-
-let update_table_response_to_yojson (x : update_table_response) =
-  assoc_to_yojson [ ("Table", option_to_yojson table_to_yojson x.table) ]
-
 let update_table_request_to_yojson (x : update_table_request) =
   assoc_to_yojson
     [
@@ -247,22 +166,6 @@ let update_table_request_to_yojson (x : update_table_request) =
       ("DatabaseName", Some (resource_name_to_yojson x.database_name));
     ]
 
-let long_to_yojson = long_to_yojson
-
-let database_to_yojson (x : database) =
-  assoc_to_yojson
-    [
-      ("LastUpdatedTime", option_to_yojson date_to_yojson x.last_updated_time);
-      ("CreationTime", option_to_yojson date_to_yojson x.creation_time);
-      ("KmsKeyId", option_to_yojson string_value2048_to_yojson x.kms_key_id);
-      ("TableCount", option_to_yojson long_to_yojson x.table_count);
-      ("DatabaseName", option_to_yojson resource_name_to_yojson x.database_name);
-      ("Arn", option_to_yojson string__to_yojson x.arn);
-    ]
-
-let update_database_response_to_yojson (x : update_database_response) =
-  assoc_to_yojson [ ("Database", option_to_yojson database_to_yojson x.database) ]
-
 let update_database_request_to_yojson (x : update_database_request) =
   assoc_to_yojson
     [
@@ -270,10 +173,6 @@ let update_database_request_to_yojson (x : update_database_request) =
       ("DatabaseName", Some (resource_name_to_yojson x.database_name));
     ]
 
-let service_quota_exceeded_exception_to_yojson (x : service_quota_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let untag_resource_response_to_yojson = unit_to_yojson
 let amazon_resource_name_to_yojson = string_to_yojson
 let tag_key_to_yojson = string_to_yojson
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_to_yojson tree
@@ -285,7 +184,6 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n));
     ]
 
-let tag_resource_response_to_yojson = unit_to_yojson
 let tag_value_to_yojson = string_to_yojson
 
 let tag_to_yojson (x : tag) =
@@ -301,26 +199,13 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
       ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n));
     ]
 
-let resume_batch_load_task_response_to_yojson = unit_to_yojson
 let batch_load_task_id_to_yojson = string_to_yojson
 
 let resume_batch_load_task_request_to_yojson (x : resume_batch_load_task_request) =
   assoc_to_yojson [ ("TaskId", Some (batch_load_task_id_to_yojson x.task_id)) ]
 
-let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
-  assoc_to_yojson [ ("Tags", option_to_yojson tag_list_to_yojson x.tags) ]
-
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n)) ]
-
-let table_list_to_yojson tree = list_to_yojson table_to_yojson tree
-
-let list_tables_response_to_yojson (x : list_tables_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson string__to_yojson x.next_token);
-      ("Tables", option_to_yojson table_list_to_yojson x.tables);
-    ]
 
 let pagination_limit_to_yojson = int_to_yojson
 
@@ -330,15 +215,6 @@ let list_tables_request_to_yojson (x : list_tables_request) =
       ("MaxResults", option_to_yojson pagination_limit_to_yojson x.max_results);
       ("NextToken", option_to_yojson string__to_yojson x.next_token);
       ("DatabaseName", option_to_yojson resource_name_to_yojson x.database_name);
-    ]
-
-let database_list_to_yojson tree = list_to_yojson database_to_yojson tree
-
-let list_databases_response_to_yojson (x : list_databases_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson string__to_yojson x.next_token);
-      ("Databases", option_to_yojson database_list_to_yojson x.databases);
     ]
 
 let list_databases_request_to_yojson (x : list_databases_request) =
@@ -358,27 +234,6 @@ let batch_load_status_to_yojson (x : batch_load_status) =
   | CREATED -> `String "CREATED"
   | Unknown_value v -> `String v
 
-let batch_load_task_to_yojson (x : batch_load_task) =
-  assoc_to_yojson
-    [
-      ("ResumableUntil", option_to_yojson date_to_yojson x.resumable_until);
-      ("LastUpdatedTime", option_to_yojson date_to_yojson x.last_updated_time);
-      ("CreationTime", option_to_yojson date_to_yojson x.creation_time);
-      ("TableName", option_to_yojson resource_name_to_yojson x.table_name);
-      ("DatabaseName", option_to_yojson resource_name_to_yojson x.database_name);
-      ("TaskStatus", option_to_yojson batch_load_status_to_yojson x.task_status);
-      ("TaskId", option_to_yojson batch_load_task_id_to_yojson x.task_id);
-    ]
-
-let batch_load_task_list_to_yojson tree = list_to_yojson batch_load_task_to_yojson tree
-
-let list_batch_load_tasks_response_to_yojson (x : list_batch_load_tasks_response) =
-  assoc_to_yojson
-    [
-      ("BatchLoadTasks", option_to_yojson batch_load_task_list_to_yojson x.batch_load_tasks);
-      ("NextToken", option_to_yojson string__to_yojson x.next_token);
-    ]
-
 let page_limit_to_yojson = int_to_yojson
 
 let list_batch_load_tasks_request_to_yojson (x : list_batch_load_tasks_request) =
@@ -389,9 +244,6 @@ let list_batch_load_tasks_request_to_yojson (x : list_batch_load_tasks_request) 
       ("NextToken", option_to_yojson string__to_yojson x.next_token);
     ]
 
-let describe_table_response_to_yojson (x : describe_table_response) =
-  assoc_to_yojson [ ("Table", option_to_yojson table_to_yojson x.table) ]
-
 let describe_table_request_to_yojson (x : describe_table_request) =
   assoc_to_yojson
     [
@@ -399,22 +251,7 @@ let describe_table_request_to_yojson (x : describe_table_request) =
       ("DatabaseName", Some (resource_name_to_yojson x.database_name));
     ]
 
-let endpoint_to_yojson (x : endpoint) =
-  assoc_to_yojson
-    [
-      ("CachePeriodInMinutes", Some (long_to_yojson x.cache_period_in_minutes));
-      ("Address", Some (string__to_yojson x.address));
-    ]
-
-let endpoints_to_yojson tree = list_to_yojson endpoint_to_yojson tree
-
-let describe_endpoints_response_to_yojson (x : describe_endpoints_response) =
-  assoc_to_yojson [ ("Endpoints", Some (endpoints_to_yojson x.endpoints)) ]
-
 let describe_endpoints_request_to_yojson = unit_to_yojson
-
-let describe_database_response_to_yojson (x : describe_database_response) =
-  assoc_to_yojson [ ("Database", option_to_yojson database_to_yojson x.database) ]
 
 let describe_database_request_to_yojson (x : describe_database_request) =
   assoc_to_yojson [ ("DatabaseName", Some (resource_name_to_yojson x.database_name)) ]
@@ -450,17 +287,6 @@ let data_source_configuration_to_yojson (x : data_source_configuration) =
       ("CsvConfiguration", option_to_yojson csv_configuration_to_yojson x.csv_configuration);
       ( "DataSourceS3Configuration",
         Some (data_source_s3_configuration_to_yojson x.data_source_s3_configuration) );
-    ]
-
-let batch_load_progress_report_to_yojson (x : batch_load_progress_report) =
-  assoc_to_yojson
-    [
-      ("BytesMetered", option_to_yojson long_to_yojson x.bytes_metered);
-      ("FileFailures", option_to_yojson long_to_yojson x.file_failures);
-      ("RecordIngestionFailures", option_to_yojson long_to_yojson x.record_ingestion_failures);
-      ("ParseFailures", option_to_yojson long_to_yojson x.parse_failures);
-      ("RecordsIngested", option_to_yojson long_to_yojson x.records_ingested);
-      ("RecordsProcessed", option_to_yojson long_to_yojson x.records_processed);
     ]
 
 let report_s3_configuration_to_yojson (x : report_s3_configuration) =
@@ -559,33 +385,6 @@ let data_model_configuration_to_yojson (x : data_model_configuration) =
       ("DataModel", option_to_yojson data_model_to_yojson x.data_model);
     ]
 
-let batch_load_task_description_to_yojson (x : batch_load_task_description) =
-  assoc_to_yojson
-    [
-      ("ResumableUntil", option_to_yojson date_to_yojson x.resumable_until);
-      ("LastUpdatedTime", option_to_yojson date_to_yojson x.last_updated_time);
-      ("CreationTime", option_to_yojson date_to_yojson x.creation_time);
-      ("RecordVersion", option_to_yojson record_version_to_yojson x.record_version);
-      ("TaskStatus", option_to_yojson batch_load_status_to_yojson x.task_status);
-      ("TargetTableName", option_to_yojson resource_name_to_yojson x.target_table_name);
-      ("TargetDatabaseName", option_to_yojson resource_name_to_yojson x.target_database_name);
-      ( "DataModelConfiguration",
-        option_to_yojson data_model_configuration_to_yojson x.data_model_configuration );
-      ("ReportConfiguration", option_to_yojson report_configuration_to_yojson x.report_configuration);
-      ("ProgressReport", option_to_yojson batch_load_progress_report_to_yojson x.progress_report);
-      ( "DataSourceConfiguration",
-        option_to_yojson data_source_configuration_to_yojson x.data_source_configuration );
-      ("ErrorMessage", option_to_yojson string_value2048_to_yojson x.error_message);
-      ("TaskId", option_to_yojson batch_load_task_id_to_yojson x.task_id);
-    ]
-
-let describe_batch_load_task_response_to_yojson (x : describe_batch_load_task_response) =
-  assoc_to_yojson
-    [
-      ( "BatchLoadTaskDescription",
-        Some (batch_load_task_description_to_yojson x.batch_load_task_description) );
-    ]
-
 let describe_batch_load_task_request_to_yojson (x : describe_batch_load_task_request) =
   assoc_to_yojson [ ("TaskId", Some (batch_load_task_id_to_yojson x.task_id)) ]
 
@@ -598,12 +397,6 @@ let delete_table_request_to_yojson (x : delete_table_request) =
 
 let delete_database_request_to_yojson (x : delete_database_request) =
   assoc_to_yojson [ ("DatabaseName", Some (resource_name_to_yojson x.database_name)) ]
-
-let conflict_exception_to_yojson (x : conflict_exception) =
-  assoc_to_yojson [ ("Message", Some (error_message_to_yojson x.message)) ]
-
-let create_table_response_to_yojson (x : create_table_response) =
-  assoc_to_yojson [ ("Table", option_to_yojson table_to_yojson x.table) ]
 
 let resource_create_api_name_to_yojson = string_to_yojson
 
@@ -620,9 +413,6 @@ let create_table_request_to_yojson (x : create_table_request) =
       ("DatabaseName", Some (resource_create_api_name_to_yojson x.database_name));
     ]
 
-let create_database_response_to_yojson (x : create_database_response) =
-  assoc_to_yojson [ ("Database", option_to_yojson database_to_yojson x.database) ]
-
 let create_database_request_to_yojson (x : create_database_request) =
   assoc_to_yojson
     [
@@ -630,9 +420,6 @@ let create_database_request_to_yojson (x : create_database_request) =
       ("KmsKeyId", option_to_yojson string_value2048_to_yojson x.kms_key_id);
       ("DatabaseName", Some (resource_create_api_name_to_yojson x.database_name));
     ]
-
-let create_batch_load_task_response_to_yojson (x : create_batch_load_task_response) =
-  assoc_to_yojson [ ("TaskId", Some (batch_load_task_id_to_yojson x.task_id)) ]
 
 let client_request_token_to_yojson = string_to_yojson
 

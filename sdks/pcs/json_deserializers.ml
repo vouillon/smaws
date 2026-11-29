@@ -53,20 +53,6 @@ let slurm_rest_mode_of_yojson (tree : t) path =
      : slurm_rest_mode)
     : slurm_rest_mode)
 
-let update_slurm_rest_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ mode = option_of_yojson (value_for_key slurm_rest_mode_of_yojson "mode") _list path }
-    : update_slurm_rest_request)
-
-let update_scheduler_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     version =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "version" _list path;
-   }
-    : update_scheduler_request)
-
 let slurm_custom_setting_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -81,16 +67,6 @@ let slurm_custom_setting_of_yojson tree path =
 
 let slurm_custom_settings_of_yojson tree path =
   list_of_yojson slurm_custom_setting_of_yojson tree path
-
-let update_queue_slurm_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     slurm_custom_settings =
-       option_of_yojson
-         (value_for_key slurm_custom_settings_of_yojson "slurmCustomSettings")
-         _list path;
-   }
-    : update_queue_slurm_configuration_request)
 
 let queue_name_of_yojson = string_of_yojson
 
@@ -193,31 +169,6 @@ let update_queue_response_of_yojson tree path =
   ({ queue = option_of_yojson (value_for_key queue_of_yojson "queue") _list path }
     : update_queue_response)
 
-let cluster_identifier_of_yojson = string_of_yojson
-let queue_identifier_of_yojson = string_of_yojson
-let sb_client_token_of_yojson = string_of_yojson
-
-let update_queue_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson (value_for_key sb_client_token_of_yojson "clientToken") _list path;
-     slurm_configuration =
-       option_of_yojson
-         (value_for_key update_queue_slurm_configuration_request_of_yojson "slurmConfiguration")
-         _list path;
-     compute_node_group_configurations =
-       option_of_yojson
-         (value_for_key compute_node_group_configuration_list_of_yojson
-            "computeNodeGroupConfigurations")
-         _list path;
-     queue_identifier =
-       value_for_key_or ~default:"" queue_identifier_of_yojson "queueIdentifier" _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : update_queue_request)
-
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -303,21 +254,6 @@ let access_denied_exception_of_yojson tree path =
          "message" _list path;
    }
     : access_denied_exception)
-
-let update_compute_node_group_slurm_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     slurm_custom_settings =
-       option_of_yojson
-         (value_for_key slurm_custom_settings_of_yojson "slurmCustomSettings")
-         _list path;
-     scale_down_idle_time_in_seconds =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-            "scaleDownIdleTimeInSeconds")
-         _list path;
-   }
-    : update_compute_node_group_slurm_configuration_request)
 
 let compute_node_group_name_of_yojson = string_of_yojson
 
@@ -487,58 +423,6 @@ let update_compute_node_group_response_of_yojson tree path =
    }
     : update_compute_node_group_response)
 
-let compute_node_group_identifier_of_yojson = string_of_yojson
-
-let string_list_of_yojson tree path =
-  list_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson tree path
-
-let scaling_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_instance_count =
-       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-         "maxInstanceCount" _list path;
-     min_instance_count =
-       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-         "minInstanceCount" _list path;
-   }
-    : scaling_configuration_request)
-
-let update_compute_node_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson (value_for_key sb_client_token_of_yojson "clientToken") _list path;
-     slurm_configuration =
-       option_of_yojson
-         (value_for_key update_compute_node_group_slurm_configuration_request_of_yojson
-            "slurmConfiguration")
-         _list path;
-     iam_instance_profile_arn =
-       option_of_yojson
-         (value_for_key instance_profile_arn_of_yojson "iamInstanceProfileArn")
-         _list path;
-     scaling_configuration =
-       option_of_yojson
-         (value_for_key scaling_configuration_request_of_yojson "scalingConfiguration")
-         _list path;
-     spot_options = option_of_yojson (value_for_key spot_options_of_yojson "spotOptions") _list path;
-     purchase_option =
-       option_of_yojson (value_for_key purchase_option_of_yojson "purchaseOption") _list path;
-     custom_launch_template =
-       option_of_yojson
-         (value_for_key custom_launch_template_of_yojson "customLaunchTemplate")
-         _list path;
-     subnet_ids = option_of_yojson (value_for_key string_list_of_yojson "subnetIds") _list path;
-     ami_id = option_of_yojson (value_for_key ami_id_of_yojson "amiId") _list path;
-     compute_node_group_identifier =
-       value_for_key_or ~default:"" compute_node_group_identifier_of_yojson
-         "computeNodeGroupIdentifier" _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : update_compute_node_group_request)
-
 let slurmdbd_custom_setting_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -577,45 +461,6 @@ let accounting_mode_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "AccountingMode")
      : accounting_mode)
     : accounting_mode)
-
-let update_accounting_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     mode = option_of_yojson (value_for_key accounting_mode_of_yojson "mode") _list path;
-     default_purge_time_in_days =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-            "defaultPurgeTimeInDays")
-         _list path;
-   }
-    : update_accounting_request)
-
-let update_cluster_slurm_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     slurm_rest =
-       option_of_yojson (value_for_key update_slurm_rest_request_of_yojson "slurmRest") _list path;
-     accounting =
-       option_of_yojson (value_for_key update_accounting_request_of_yojson "accounting") _list path;
-     cgroup_custom_settings =
-       option_of_yojson
-         (value_for_key cgroup_custom_settings_of_yojson "cgroupCustomSettings")
-         _list path;
-     slurmdbd_custom_settings =
-       option_of_yojson
-         (value_for_key slurmdbd_custom_settings_of_yojson "slurmdbdCustomSettings")
-         _list path;
-     slurm_custom_settings =
-       option_of_yojson
-         (value_for_key slurm_custom_settings_of_yojson "slurmCustomSettings")
-         _list path;
-     scale_down_idle_time_in_seconds =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-            "scaleDownIdleTimeInSeconds")
-         _list path;
-   }
-    : update_cluster_slurm_configuration_request)
 
 let cluster_status_of_yojson (tree : t) path =
   ((match tree with
@@ -856,79 +701,18 @@ let update_cluster_response_of_yojson tree path =
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "cluster") _list path }
     : update_cluster_response)
 
-let update_cluster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     scheduler =
-       option_of_yojson (value_for_key update_scheduler_request_of_yojson "scheduler") _list path;
-     slurm_configuration =
-       option_of_yojson
-         (value_for_key update_cluster_slurm_configuration_request_of_yojson "slurmConfiguration")
-         _list path;
-     client_token =
-       option_of_yojson (value_for_key sb_client_token_of_yojson "clientToken") _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : update_cluster_request)
-
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let arn_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
-   }
-    : untag_resource_request)
-
 let tag_value_of_yojson = string_of_yojson
 
 let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let request_tag_map_of_yojson tree path =
-  map_of_yojson tag_key_of_yojson tag_value_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] request_tag_map_of_yojson "tags" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
-   }
-    : tag_resource_request)
-
-let slurm_rest_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     mode =
-       value_for_key_or
-         ~default:(Unknown_value "" : slurm_rest_mode)
-         slurm_rest_mode_of_yojson "mode" _list path;
-   }
-    : slurm_rest_request)
-
 let shared_secret_of_yojson = string_of_yojson
-
-let scheduler_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     version =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "version" _list path;
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : scheduler_type)
-         scheduler_type_of_yojson "type" _list path;
-   }
-    : scheduler_request)
 
 let response_tag_map_of_yojson tree path =
   map_of_yojson tag_key_of_yojson tag_value_of_yojson tree path
@@ -943,17 +727,6 @@ let register_compute_node_group_instance_response_of_yojson tree path =
          "nodeID" _list path;
    }
     : register_compute_node_group_instance_response)
-
-let bootstrap_id_of_yojson = string_of_yojson
-
-let register_compute_node_group_instance_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     bootstrap_id = value_for_key_or ~default:"" bootstrap_id_of_yojson "bootstrapId" _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : register_compute_node_group_instance_request)
 
 let queue_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -984,41 +757,12 @@ let queue_summary_of_yojson tree path =
    }
     : queue_summary)
 
-let queue_slurm_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     slurm_custom_settings =
-       option_of_yojson
-         (value_for_key slurm_custom_settings_of_yojson "slurmCustomSettings")
-         _list path;
-   }
-    : queue_slurm_configuration_request)
-
 let queue_list_of_yojson tree path = list_of_yojson queue_summary_of_yojson tree path
-
-let networking_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     network_type = option_of_yojson (value_for_key network_type_of_yojson "networkType") _list path;
-     security_group_ids =
-       option_of_yojson
-         (value_for_key security_group_id_list_of_yojson "securityGroupIds")
-         _list path;
-     subnet_ids = option_of_yojson (value_for_key subnet_id_list_of_yojson "subnetIds") _list path;
-   }
-    : networking_request)
-
-let max_results_of_yojson = int_of_yojson
 
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key response_tag_map_of_yojson "tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path }
-    : list_tags_for_resource_request)
 
 let list_queues_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1030,19 +774,6 @@ let list_queues_response_of_yojson tree path =
      queues = value_for_key_or ~default:[] queue_list_of_yojson "queues" _list path;
    }
     : list_queues_response)
-
-let list_queues_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : list_queues_request)
 
 let compute_node_group_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1088,19 +819,6 @@ let list_compute_node_groups_response_of_yojson tree path =
    }
     : list_compute_node_groups_response)
 
-let list_compute_node_groups_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : list_compute_node_groups_request)
-
 let cluster_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1142,31 +860,10 @@ let list_clusters_response_of_yojson tree path =
    }
     : list_clusters_response)
 
-let list_clusters_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-   }
-    : list_clusters_request)
-
 let get_queue_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ queue = option_of_yojson (value_for_key queue_of_yojson "queue") _list path }
     : get_queue_response)
-
-let get_queue_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     queue_identifier =
-       value_for_key_or ~default:"" queue_identifier_of_yojson "queueIdentifier" _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : get_queue_request)
 
 let get_compute_node_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1176,102 +873,27 @@ let get_compute_node_group_response_of_yojson tree path =
    }
     : get_compute_node_group_response)
 
-let get_compute_node_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     compute_node_group_identifier =
-       value_for_key_or ~default:"" compute_node_group_identifier_of_yojson
-         "computeNodeGroupIdentifier" _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : get_compute_node_group_request)
-
 let get_cluster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "cluster") _list path }
     : get_cluster_response)
 
-let get_cluster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : get_cluster_request)
-
 let delete_queue_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_queue_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson (value_for_key sb_client_token_of_yojson "clientToken") _list path;
-     queue_identifier =
-       value_for_key_or ~default:"" queue_identifier_of_yojson "queueIdentifier" _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : delete_queue_request)
 
 let delete_compute_node_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_compute_node_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson (value_for_key sb_client_token_of_yojson "clientToken") _list path;
-     compute_node_group_identifier =
-       value_for_key_or ~default:"" compute_node_group_identifier_of_yojson
-         "computeNodeGroupIdentifier" _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : delete_compute_node_group_request)
-
 let delete_cluster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_cluster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson (value_for_key sb_client_token_of_yojson "clientToken") _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : delete_cluster_request)
 
 let create_queue_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ queue = option_of_yojson (value_for_key queue_of_yojson "queue") _list path }
     : create_queue_response)
-
-let create_queue_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key request_tag_map_of_yojson "tags") _list path;
-     client_token =
-       option_of_yojson (value_for_key sb_client_token_of_yojson "clientToken") _list path;
-     slurm_configuration =
-       option_of_yojson
-         (value_for_key queue_slurm_configuration_request_of_yojson "slurmConfiguration")
-         _list path;
-     compute_node_group_configurations =
-       option_of_yojson
-         (value_for_key compute_node_group_configuration_list_of_yojson
-            "computeNodeGroupConfigurations")
-         _list path;
-     queue_name = value_for_key_or ~default:"" queue_name_of_yojson "queueName" _list path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : create_queue_request)
 
 let create_compute_node_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1281,130 +903,7 @@ let create_compute_node_group_response_of_yojson tree path =
    }
     : create_compute_node_group_response)
 
-let compute_node_group_slurm_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     slurm_custom_settings =
-       option_of_yojson
-         (value_for_key slurm_custom_settings_of_yojson "slurmCustomSettings")
-         _list path;
-     scale_down_idle_time_in_seconds =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-            "scaleDownIdleTimeInSeconds")
-         _list path;
-   }
-    : compute_node_group_slurm_configuration_request)
-
-let create_compute_node_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key request_tag_map_of_yojson "tags") _list path;
-     client_token =
-       option_of_yojson (value_for_key sb_client_token_of_yojson "clientToken") _list path;
-     slurm_configuration =
-       option_of_yojson
-         (value_for_key compute_node_group_slurm_configuration_request_of_yojson
-            "slurmConfiguration")
-         _list path;
-     spot_options = option_of_yojson (value_for_key spot_options_of_yojson "spotOptions") _list path;
-     instance_configs =
-       value_for_key_or ~default:[] instance_list_of_yojson "instanceConfigs" _list path;
-     scaling_configuration =
-       value_for_key_or
-         ~default:
-           ({ max_instance_count = 0; min_instance_count = 0 } : scaling_configuration_request)
-         scaling_configuration_request_of_yojson "scalingConfiguration" _list path;
-     iam_instance_profile_arn =
-       value_for_key_or ~default:"" instance_profile_arn_of_yojson "iamInstanceProfileArn" _list
-         path;
-     custom_launch_template =
-       value_for_key_or
-         ~default:({ version = ""; id = "" } : custom_launch_template)
-         custom_launch_template_of_yojson "customLaunchTemplate" _list path;
-     purchase_option =
-       option_of_yojson (value_for_key purchase_option_of_yojson "purchaseOption") _list path;
-     subnet_ids = value_for_key_or ~default:[] string_list_of_yojson "subnetIds" _list path;
-     ami_id = option_of_yojson (value_for_key ami_id_of_yojson "amiId") _list path;
-     compute_node_group_name =
-       value_for_key_or ~default:"" compute_node_group_name_of_yojson "computeNodeGroupName" _list
-         path;
-     cluster_identifier =
-       value_for_key_or ~default:"" cluster_identifier_of_yojson "clusterIdentifier" _list path;
-   }
-    : create_compute_node_group_request)
-
 let create_cluster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "cluster") _list path }
     : create_cluster_response)
-
-let cluster_name_of_yojson = string_of_yojson
-
-let accounting_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     mode =
-       value_for_key_or
-         ~default:(Unknown_value "" : accounting_mode)
-         accounting_mode_of_yojson "mode" _list path;
-     default_purge_time_in_days =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-            "defaultPurgeTimeInDays")
-         _list path;
-   }
-    : accounting_request)
-
-let cluster_slurm_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     slurm_rest =
-       option_of_yojson (value_for_key slurm_rest_request_of_yojson "slurmRest") _list path;
-     accounting =
-       option_of_yojson (value_for_key accounting_request_of_yojson "accounting") _list path;
-     cgroup_custom_settings =
-       option_of_yojson
-         (value_for_key cgroup_custom_settings_of_yojson "cgroupCustomSettings")
-         _list path;
-     slurmdbd_custom_settings =
-       option_of_yojson
-         (value_for_key slurmdbd_custom_settings_of_yojson "slurmdbdCustomSettings")
-         _list path;
-     slurm_custom_settings =
-       option_of_yojson
-         (value_for_key slurm_custom_settings_of_yojson "slurmCustomSettings")
-         _list path;
-     scale_down_idle_time_in_seconds =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-            "scaleDownIdleTimeInSeconds")
-         _list path;
-   }
-    : cluster_slurm_configuration_request)
-
-let create_cluster_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key request_tag_map_of_yojson "tags") _list path;
-     client_token =
-       option_of_yojson (value_for_key sb_client_token_of_yojson "clientToken") _list path;
-     slurm_configuration =
-       option_of_yojson
-         (value_for_key cluster_slurm_configuration_request_of_yojson "slurmConfiguration")
-         _list path;
-     networking =
-       value_for_key_or
-         ~default:
-           ({ network_type = None; security_group_ids = None; subnet_ids = None }
-             : networking_request)
-         networking_request_of_yojson "networking" _list path;
-     size = value_for_key_or ~default:(Unknown_value "" : size) size_of_yojson "size" _list path;
-     scheduler =
-       value_for_key_or
-         ~default:
-           ({ version = ""; type_ = (Unknown_value "" : scheduler_type) } : scheduler_request)
-         scheduler_request_of_yojson "scheduler" _list path;
-     cluster_name = value_for_key_or ~default:"" cluster_name_of_yojson "clusterName" _list path;
-   }
-    : create_cluster_request)

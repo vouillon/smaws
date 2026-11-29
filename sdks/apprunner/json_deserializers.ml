@@ -145,19 +145,6 @@ let update_vpc_ingress_connection_response_of_yojson tree path =
    }
     : update_vpc_ingress_connection_response)
 
-let update_vpc_ingress_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     ingress_vpc_configuration =
-       value_for_key_or
-         ~default:({ vpc_endpoint_id = None; vpc_id = None } : ingress_vpc_configuration)
-         ingress_vpc_configuration_of_yojson "IngressVpcConfiguration" _list path;
-     vpc_ingress_connection_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "VpcIngressConnectionArn"
-         _list path;
-   }
-    : update_vpc_ingress_connection_request)
-
 let error_message_of_yojson = string_of_yojson
 
 let resource_not_found_exception_of_yojson tree path =
@@ -679,38 +666,6 @@ let update_service_response_of_yojson tree path =
    }
     : update_service_response)
 
-let update_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     observability_configuration =
-       option_of_yojson
-         (value_for_key service_observability_configuration_of_yojson "ObservabilityConfiguration")
-         _list path;
-     network_configuration =
-       option_of_yojson
-         (value_for_key network_configuration_of_yojson "NetworkConfiguration")
-         _list path;
-     health_check_configuration =
-       option_of_yojson
-         (value_for_key health_check_configuration_of_yojson "HealthCheckConfiguration")
-         _list path;
-     auto_scaling_configuration_arn =
-       option_of_yojson
-         (value_for_key app_runner_resource_arn_of_yojson "AutoScalingConfigurationArn")
-         _list path;
-     instance_configuration =
-       option_of_yojson
-         (value_for_key instance_configuration_of_yojson "InstanceConfiguration")
-         _list path;
-     source_configuration =
-       option_of_yojson
-         (value_for_key source_configuration_of_yojson "SourceConfiguration")
-         _list path;
-     service_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
-   }
-    : update_service_request)
-
 let auto_scaling_configuration_revision_of_yojson = int_of_yojson
 let latest_of_yojson = bool_of_yojson
 let max_concurrency_of_yojson = int_of_yojson
@@ -777,30 +732,11 @@ let update_default_auto_scaling_configuration_response_of_yojson tree path =
    }
     : update_default_auto_scaling_configuration_response)
 
-let update_default_auto_scaling_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     auto_scaling_configuration_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "AutoScalingConfigurationArn"
-         _list path;
-   }
-    : update_default_auto_scaling_configuration_request)
-
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let tracing_vendor_of_yojson (tree : t) path =
   ((match tree with
@@ -836,27 +772,10 @@ let tag_of_yojson tree path =
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : tag_resource_request)
-
 let start_deployment_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ operation_id = value_for_key_or ~default:"" uui_d_of_yojson "OperationId" _list path }
     : start_deployment_response)
-
-let start_deployment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
-   }
-    : start_deployment_request)
 
 let service_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -878,8 +797,6 @@ let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
     : service_quota_exceeded_exception)
-
-let service_max_results_of_yojson = int_of_yojson
 
 let service_arn_list_of_yojson tree path =
   list_of_yojson app_runner_resource_arn_of_yojson tree path
@@ -936,14 +853,6 @@ let resume_service_response_of_yojson tree path =
          service_of_yojson "Service" _list path;
    }
     : resume_service_response)
-
-let resume_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
-   }
-    : resume_service_request)
 
 let provider_type_of_yojson (tree : t) path =
   ((match tree with
@@ -1006,14 +915,6 @@ let pause_service_response_of_yojson tree path =
          service_of_yojson "Service" _list path;
    }
     : pause_service_response)
-
-let pause_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
-   }
-    : pause_service_request)
 
 let operation_type_of_yojson (tree : t) path =
   ((match tree with
@@ -1121,7 +1022,6 @@ let observability_configuration_of_yojson tree path =
     : observability_configuration)
 
 let next_token_of_yojson = string_of_yojson
-let max_results_of_yojson = int_of_yojson
 
 let list_vpc_ingress_connections_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1133,27 +1033,6 @@ let list_vpc_ingress_connections_response_of_yojson tree path =
    }
     : list_vpc_ingress_connections_response)
 
-let list_vpc_ingress_connections_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     vpc_endpoint_id = option_of_yojson (value_for_key string__of_yojson "VpcEndpointId") _list path;
-     service_arn =
-       option_of_yojson (value_for_key app_runner_resource_arn_of_yojson "ServiceArn") _list path;
-   }
-    : list_vpc_ingress_connections_filter)
-
-let list_vpc_ingress_connections_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     filter =
-       option_of_yojson
-         (value_for_key list_vpc_ingress_connections_filter_of_yojson "Filter")
-         _list path;
-   }
-    : list_vpc_ingress_connections_request)
-
 let list_vpc_connectors_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1163,26 +1042,10 @@ let list_vpc_connectors_response_of_yojson tree path =
    }
     : list_vpc_connectors_response)
 
-let list_vpc_connectors_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-   }
-    : list_vpc_connectors_request)
-
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : list_tags_for_resource_request)
 
 let list_services_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1193,15 +1056,6 @@ let list_services_response_of_yojson tree path =
    }
     : list_services_response)
 
-let list_services_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key service_max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-   }
-    : list_services_request)
-
 let list_services_for_auto_scaling_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1210,17 +1064,6 @@ let list_services_for_auto_scaling_configuration_response_of_yojson tree path =
        value_for_key_or ~default:[] service_arn_list_of_yojson "ServiceArnList" _list path;
    }
     : list_services_for_auto_scaling_configuration_response)
-
-let list_services_for_auto_scaling_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     auto_scaling_configuration_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "AutoScalingConfigurationArn"
-         _list path;
-   }
-    : list_services_for_auto_scaling_configuration_request)
 
 let list_operations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1233,21 +1076,6 @@ let list_operations_response_of_yojson tree path =
    }
     : list_operations_response)
 
-let list_operations_max_results_of_yojson = int_of_yojson
-
-let list_operations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson
-         (value_for_key list_operations_max_results_of_yojson "MaxResults")
-         _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     service_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
-   }
-    : list_operations_request)
-
 let list_observability_configurations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1257,19 +1085,6 @@ let list_observability_configurations_response_of_yojson tree path =
          "ObservabilityConfigurationSummaryList" _list path;
    }
     : list_observability_configurations_response)
-
-let list_observability_configurations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     latest_only = option_of_yojson (value_for_key boolean__of_yojson "LatestOnly") _list path;
-     observability_configuration_name =
-       option_of_yojson
-         (value_for_key observability_configuration_name_of_yojson "ObservabilityConfigurationName")
-         _list path;
-   }
-    : list_observability_configurations_request)
 
 let connection_name_of_yojson = string_of_yojson
 
@@ -1311,16 +1126,6 @@ let list_connections_response_of_yojson tree path =
    }
     : list_connections_response)
 
-let list_connections_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     connection_name =
-       option_of_yojson (value_for_key connection_name_of_yojson "ConnectionName") _list path;
-   }
-    : list_connections_request)
-
 let auto_scaling_configuration_summary_list_of_yojson tree path =
   list_of_yojson auto_scaling_configuration_summary_of_yojson tree path
 
@@ -1333,19 +1138,6 @@ let list_auto_scaling_configurations_response_of_yojson tree path =
          "AutoScalingConfigurationSummaryList" _list path;
    }
     : list_auto_scaling_configurations_response)
-
-let list_auto_scaling_configurations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     latest_only = option_of_yojson (value_for_key boolean__of_yojson "LatestOnly") _list path;
-     auto_scaling_configuration_name =
-       option_of_yojson
-         (value_for_key auto_scaling_configuration_name_of_yojson "AutoScalingConfigurationName")
-         _list path;
-   }
-    : list_auto_scaling_configurations_request)
 
 let certificate_validation_record_status_of_yojson (tree : t) path =
   ((match tree with
@@ -1426,15 +1218,6 @@ let disassociate_custom_domain_response_of_yojson tree path =
    }
     : disassociate_custom_domain_response)
 
-let disassociate_custom_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-     service_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
-   }
-    : disassociate_custom_domain_request)
-
 let describe_vpc_ingress_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1457,15 +1240,6 @@ let describe_vpc_ingress_connection_response_of_yojson tree path =
    }
     : describe_vpc_ingress_connection_response)
 
-let describe_vpc_ingress_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     vpc_ingress_connection_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "VpcIngressConnectionArn"
-         _list path;
-   }
-    : describe_vpc_ingress_connection_request)
-
 let describe_vpc_connector_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1486,14 +1260,6 @@ let describe_vpc_connector_response_of_yojson tree path =
          vpc_connector_of_yojson "VpcConnector" _list path;
    }
     : describe_vpc_connector_response)
-
-let describe_vpc_connector_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     vpc_connector_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "VpcConnectorArn" _list path;
-   }
-    : describe_vpc_connector_request)
 
 let describe_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1547,14 +1313,6 @@ let describe_service_response_of_yojson tree path =
    }
     : describe_service_response)
 
-let describe_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
-   }
-    : describe_service_request)
-
 let describe_observability_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1576,15 +1334,6 @@ let describe_observability_configuration_response_of_yojson tree path =
    }
     : describe_observability_configuration_response)
 
-let describe_observability_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     observability_configuration_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson
-         "ObservabilityConfigurationArn" _list path;
-   }
-    : describe_observability_configuration_request)
-
 let custom_domain_list_of_yojson tree path = list_of_yojson custom_domain_of_yojson tree path
 
 let describe_custom_domains_response_of_yojson tree path =
@@ -1600,21 +1349,6 @@ let describe_custom_domains_response_of_yojson tree path =
      dns_target = value_for_key_or ~default:"" string__of_yojson "DNSTarget" _list path;
    }
     : describe_custom_domains_response)
-
-let describe_custom_domains_max_results_of_yojson = int_of_yojson
-
-let describe_custom_domains_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson
-         (value_for_key describe_custom_domains_max_results_of_yojson "MaxResults")
-         _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     service_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
-   }
-    : describe_custom_domains_request)
 
 let describe_auto_scaling_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1641,15 +1375,6 @@ let describe_auto_scaling_configuration_response_of_yojson tree path =
    }
     : describe_auto_scaling_configuration_response)
 
-let describe_auto_scaling_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     auto_scaling_configuration_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "AutoScalingConfigurationArn"
-         _list path;
-   }
-    : describe_auto_scaling_configuration_request)
-
 let delete_vpc_ingress_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1672,15 +1397,6 @@ let delete_vpc_ingress_connection_response_of_yojson tree path =
    }
     : delete_vpc_ingress_connection_response)
 
-let delete_vpc_ingress_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     vpc_ingress_connection_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "VpcIngressConnectionArn"
-         _list path;
-   }
-    : delete_vpc_ingress_connection_request)
-
 let delete_vpc_connector_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1701,14 +1417,6 @@ let delete_vpc_connector_response_of_yojson tree path =
          vpc_connector_of_yojson "VpcConnector" _list path;
    }
     : delete_vpc_connector_response)
-
-let delete_vpc_connector_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     vpc_connector_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "VpcConnectorArn" _list path;
-   }
-    : delete_vpc_connector_request)
 
 let delete_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1763,14 +1471,6 @@ let delete_service_response_of_yojson tree path =
    }
     : delete_service_response)
 
-let delete_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
-   }
-    : delete_service_request)
-
 let delete_observability_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1792,15 +1492,6 @@ let delete_observability_configuration_response_of_yojson tree path =
    }
     : delete_observability_configuration_response)
 
-let delete_observability_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     observability_configuration_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson
-         "ObservabilityConfigurationArn" _list path;
-   }
-    : delete_observability_configuration_request)
-
 let connection_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1819,14 +1510,6 @@ let delete_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ connection = option_of_yojson (value_for_key connection_of_yojson "Connection") _list path }
     : delete_connection_response)
-
-let delete_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     connection_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ConnectionArn" _list path;
-   }
-    : delete_connection_request)
 
 let delete_auto_scaling_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1853,17 +1536,6 @@ let delete_auto_scaling_configuration_response_of_yojson tree path =
    }
     : delete_auto_scaling_configuration_response)
 
-let delete_auto_scaling_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delete_all_revisions =
-       option_of_yojson (value_for_key boolean__of_yojson "DeleteAllRevisions") _list path;
-     auto_scaling_configuration_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "AutoScalingConfigurationArn"
-         _list path;
-   }
-    : delete_auto_scaling_configuration_request)
-
 let create_vpc_ingress_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1886,22 +1558,6 @@ let create_vpc_ingress_connection_response_of_yojson tree path =
    }
     : create_vpc_ingress_connection_response)
 
-let create_vpc_ingress_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     ingress_vpc_configuration =
-       value_for_key_or
-         ~default:({ vpc_endpoint_id = None; vpc_id = None } : ingress_vpc_configuration)
-         ingress_vpc_configuration_of_yojson "IngressVpcConfiguration" _list path;
-     vpc_ingress_connection_name =
-       value_for_key_or ~default:"" vpc_ingress_connection_name_of_yojson "VpcIngressConnectionName"
-         _list path;
-     service_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
-   }
-    : create_vpc_ingress_connection_request)
-
 let create_vpc_connector_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1922,18 +1578,6 @@ let create_vpc_connector_response_of_yojson tree path =
          vpc_connector_of_yojson "VpcConnector" _list path;
    }
     : create_vpc_connector_response)
-
-let create_vpc_connector_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     security_groups =
-       option_of_yojson (value_for_key string_list_of_yojson "SecurityGroups") _list path;
-     subnets = value_for_key_or ~default:[] string_list_of_yojson "Subnets" _list path;
-     vpc_connector_name =
-       value_for_key_or ~default:"" vpc_connector_name_of_yojson "VpcConnectorName" _list path;
-   }
-    : create_vpc_connector_request)
 
 let create_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1988,49 +1632,6 @@ let create_service_response_of_yojson tree path =
    }
     : create_service_response)
 
-let create_service_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     observability_configuration =
-       option_of_yojson
-         (value_for_key service_observability_configuration_of_yojson "ObservabilityConfiguration")
-         _list path;
-     network_configuration =
-       option_of_yojson
-         (value_for_key network_configuration_of_yojson "NetworkConfiguration")
-         _list path;
-     auto_scaling_configuration_arn =
-       option_of_yojson
-         (value_for_key app_runner_resource_arn_of_yojson "AutoScalingConfigurationArn")
-         _list path;
-     health_check_configuration =
-       option_of_yojson
-         (value_for_key health_check_configuration_of_yojson "HealthCheckConfiguration")
-         _list path;
-     encryption_configuration =
-       option_of_yojson
-         (value_for_key encryption_configuration_of_yojson "EncryptionConfiguration")
-         _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     instance_configuration =
-       option_of_yojson
-         (value_for_key instance_configuration_of_yojson "InstanceConfiguration")
-         _list path;
-     source_configuration =
-       value_for_key_or
-         ~default:
-           ({
-              authentication_configuration = None;
-              auto_deployments_enabled = None;
-              image_repository = None;
-              code_repository = None;
-            }
-             : source_configuration)
-         source_configuration_of_yojson "SourceConfiguration" _list path;
-     service_name = value_for_key_or ~default:"" service_name_of_yojson "ServiceName" _list path;
-   }
-    : create_service_request)
-
 let create_observability_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2052,20 +1653,6 @@ let create_observability_configuration_response_of_yojson tree path =
    }
     : create_observability_configuration_response)
 
-let create_observability_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     trace_configuration =
-       option_of_yojson
-         (value_for_key trace_configuration_of_yojson "TraceConfiguration")
-         _list path;
-     observability_configuration_name =
-       value_for_key_or ~default:"" observability_configuration_name_of_yojson
-         "ObservabilityConfigurationName" _list path;
-   }
-    : create_observability_configuration_request)
-
 let create_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2083,19 +1670,6 @@ let create_connection_response_of_yojson tree path =
          connection_of_yojson "Connection" _list path;
    }
     : create_connection_response)
-
-let create_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     provider_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : provider_type)
-         provider_type_of_yojson "ProviderType" _list path;
-     connection_name =
-       value_for_key_or ~default:"" connection_name_of_yojson "ConnectionName" _list path;
-   }
-    : create_connection_request)
 
 let create_auto_scaling_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2122,26 +1696,6 @@ let create_auto_scaling_configuration_response_of_yojson tree path =
    }
     : create_auto_scaling_configuration_response)
 
-let as_config_max_concurrency_of_yojson = int_of_yojson
-let as_config_min_size_of_yojson = int_of_yojson
-let as_config_max_size_of_yojson = int_of_yojson
-
-let create_auto_scaling_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     max_size = option_of_yojson (value_for_key as_config_max_size_of_yojson "MaxSize") _list path;
-     min_size = option_of_yojson (value_for_key as_config_min_size_of_yojson "MinSize") _list path;
-     max_concurrency =
-       option_of_yojson
-         (value_for_key as_config_max_concurrency_of_yojson "MaxConcurrency")
-         _list path;
-     auto_scaling_configuration_name =
-       value_for_key_or ~default:"" auto_scaling_configuration_name_of_yojson
-         "AutoScalingConfigurationName" _list path;
-   }
-    : create_auto_scaling_configuration_request)
-
 let associate_custom_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2163,14 +1717,3 @@ let associate_custom_domain_response_of_yojson tree path =
      dns_target = value_for_key_or ~default:"" string__of_yojson "DNSTarget" _list path;
    }
     : associate_custom_domain_response)
-
-let associate_custom_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     enable_www_subdomain =
-       option_of_yojson (value_for_key nullable_boolean_of_yojson "EnableWWWSubdomain") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-     service_arn =
-       value_for_key_or ~default:"" app_runner_resource_arn_of_yojson "ServiceArn" _list path;
-   }
-    : associate_custom_domain_request)

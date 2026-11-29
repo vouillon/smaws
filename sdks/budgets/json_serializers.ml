@@ -1,12 +1,10 @@
 open Smaws_Lib.Json.SerializeHelpers
 open Types
 
-let error_message_to_yojson = string_to_yojson
 let value_to_yojson = string_to_yojson
 let values_to_yojson tree = list_to_yojson value_to_yojson tree
 let user_to_yojson = string_to_yojson
 let users_to_yojson tree = list_to_yojson user_to_yojson tree
-let update_subscriber_response_to_yojson = unit_to_yojson
 let account_id_to_yojson = string_to_yojson
 let budget_name_to_yojson = string_to_yojson
 
@@ -66,26 +64,6 @@ let update_subscriber_request_to_yojson (x : update_subscriber_request) =
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let throttling_exception_to_yojson (x : throttling_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let not_found_exception_to_yojson (x : not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_parameter_exception_to_yojson (x : invalid_parameter_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let internal_error_exception_to_yojson (x : internal_error_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let duplicate_record_exception_to_yojson (x : duplicate_record_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let access_denied_exception_to_yojson (x : access_denied_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let update_notification_response_to_yojson = unit_to_yojson
-
 let update_notification_request_to_yojson (x : update_notification_request) =
   assoc_to_yojson
     [
@@ -95,7 +73,6 @@ let update_notification_request_to_yojson (x : update_notification_request) =
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let update_budget_response_to_yojson = unit_to_yojson
 let numeric_value_to_yojson = string_to_yojson
 let unit_value_to_yojson = string_to_yojson
 
@@ -431,45 +408,7 @@ let approval_model_to_yojson (x : approval_model) =
   | AUTO -> `String "AUTOMATIC"
   | Unknown_value v -> `String v
 
-let action_status_to_yojson (x : action_status) =
-  match x with
-  | Reset_Failure -> `String "RESET_FAILURE"
-  | Reset_In_Progress -> `String "RESET_IN_PROGRESS"
-  | Reverse_Failure -> `String "REVERSE_FAILURE"
-  | Reverse_Success -> `String "REVERSE_SUCCESS"
-  | Reverse_In_Progress -> `String "REVERSE_IN_PROGRESS"
-  | Execution_Failure -> `String "EXECUTION_FAILURE"
-  | Execution_Success -> `String "EXECUTION_SUCCESS"
-  | Execution_In_Progress -> `String "EXECUTION_IN_PROGRESS"
-  | Pending -> `String "PENDING"
-  | Standby -> `String "STANDBY"
-  | Unknown_value v -> `String v
-
 let subscribers_to_yojson tree = list_to_yojson subscriber_to_yojson tree
-
-let action_to_yojson (x : action) =
-  assoc_to_yojson
-    [
-      ("Subscribers", Some (subscribers_to_yojson x.subscribers));
-      ("Status", Some (action_status_to_yojson x.status));
-      ("ApprovalModel", Some (approval_model_to_yojson x.approval_model));
-      ("ExecutionRoleArn", Some (role_arn_to_yojson x.execution_role_arn));
-      ("Definition", Some (definition_to_yojson x.definition));
-      ("ActionThreshold", Some (action_threshold_to_yojson x.action_threshold));
-      ("ActionType", Some (action_type_to_yojson x.action_type));
-      ("NotificationType", Some (notification_type_to_yojson x.notification_type));
-      ("BudgetName", Some (budget_name_to_yojson x.budget_name));
-      ("ActionId", Some (action_id_to_yojson x.action_id));
-    ]
-
-let update_budget_action_response_to_yojson (x : update_budget_action_response) =
-  assoc_to_yojson
-    [
-      ("NewAction", Some (action_to_yojson x.new_action));
-      ("OldAction", Some (action_to_yojson x.old_action));
-      ("BudgetName", Some (budget_name_to_yojson x.budget_name));
-      ("AccountId", Some (account_id_to_yojson x.account_id));
-    ]
 
 let update_budget_action_request_to_yojson (x : update_budget_action_request) =
   assoc_to_yojson
@@ -485,16 +424,6 @@ let update_budget_action_request_to_yojson (x : update_budget_action_request) =
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let resource_locked_exception_to_yojson (x : resource_locked_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let service_quota_exceeded_exception_to_yojson (x : service_quota_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let billing_view_health_status_exception_to_yojson (x : billing_view_health_status_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let untag_resource_response_to_yojson = unit_to_yojson
 let amazon_resource_name_to_yojson = string_to_yojson
 let resource_tag_key_to_yojson = string_to_yojson
 let resource_tag_key_list_to_yojson tree = list_to_yojson resource_tag_key_to_yojson tree
@@ -506,7 +435,6 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n));
     ]
 
-let tag_resource_response_to_yojson = unit_to_yojson
 let resource_tag_value_to_yojson = string_to_yojson
 
 let resource_tag_to_yojson (x : resource_tag) =
@@ -525,8 +453,6 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
       ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n));
     ]
 
-let notifications_to_yojson tree = list_to_yojson notification_to_yojson tree
-
 let notification_with_subscribers_to_yojson (x : notification_with_subscribers) =
   assoc_to_yojson
     [
@@ -541,17 +467,8 @@ let max_results_describe_budgets_to_yojson = int_to_yojson
 let max_results_budget_notifications_to_yojson = int_to_yojson
 let max_results_to_yojson = int_to_yojson
 
-let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
-  assoc_to_yojson [ ("ResourceTags", option_to_yojson resource_tag_list_to_yojson x.resource_tags) ]
-
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n)) ]
-
-let invalid_next_token_exception_to_yojson (x : invalid_next_token_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let expired_next_token_exception_to_yojson (x : expired_next_token_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let execution_type_to_yojson (x : execution_type) =
   match x with
@@ -561,15 +478,6 @@ let execution_type_to_yojson (x : execution_type) =
   | ApproveBudgetAction -> `String "APPROVE_BUDGET_ACTION"
   | Unknown_value v -> `String v
 
-let execute_budget_action_response_to_yojson (x : execute_budget_action_response) =
-  assoc_to_yojson
-    [
-      ("ExecutionType", Some (execution_type_to_yojson x.execution_type));
-      ("ActionId", Some (action_id_to_yojson x.action_id));
-      ("BudgetName", Some (budget_name_to_yojson x.budget_name));
-      ("AccountId", Some (account_id_to_yojson x.account_id));
-    ]
-
 let execute_budget_action_request_to_yojson (x : execute_budget_action_request) =
   assoc_to_yojson
     [
@@ -577,23 +485,6 @@ let execute_budget_action_request_to_yojson (x : execute_budget_action_request) 
       ("ActionId", Some (action_id_to_yojson x.action_id));
       ("BudgetName", Some (budget_name_to_yojson x.budget_name));
       ("AccountId", Some (account_id_to_yojson x.account_id));
-    ]
-
-let event_type_to_yojson (x : event_type) =
-  match x with
-  | ExecuteAction -> `String "EXECUTE_ACTION"
-  | UpdateAction -> `String "UPDATE_ACTION"
-  | DeleteAction -> `String "DELETE_ACTION"
-  | CreateAction -> `String "CREATE_ACTION"
-  | System -> `String "SYSTEM"
-  | Unknown_value v -> `String v
-
-let describe_subscribers_for_notification_response_to_yojson
-    (x : describe_subscribers_for_notification_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson generic_string_to_yojson x.next_token);
-      ("Subscribers", option_to_yojson subscribers_to_yojson x.subscribers);
     ]
 
 let describe_subscribers_for_notification_request_to_yojson
@@ -607,14 +498,6 @@ let describe_subscribers_for_notification_request_to_yojson
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let describe_notifications_for_budget_response_to_yojson
-    (x : describe_notifications_for_budget_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson generic_string_to_yojson x.next_token);
-      ("Notifications", option_to_yojson notifications_to_yojson x.notifications);
-    ]
-
 let describe_notifications_for_budget_request_to_yojson
     (x : describe_notifications_for_budget_request) =
   assoc_to_yojson
@@ -623,15 +506,6 @@ let describe_notifications_for_budget_request_to_yojson
       ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
       ("BudgetName", Some (budget_name_to_yojson x.budget_name));
       ("AccountId", Some (account_id_to_yojson x.account_id));
-    ]
-
-let budgets_to_yojson tree = list_to_yojson budget_to_yojson tree
-
-let describe_budgets_response_to_yojson (x : describe_budgets_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson generic_string_to_yojson x.next_token);
-      ("Budgets", option_to_yojson budgets_to_yojson x.budgets);
     ]
 
 let describe_budgets_request_to_yojson (x : describe_budgets_request) =
@@ -643,51 +517,12 @@ let describe_budgets_request_to_yojson (x : describe_budgets_request) =
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let describe_budget_response_to_yojson (x : describe_budget_response) =
-  assoc_to_yojson [ ("Budget", option_to_yojson budget_to_yojson x.budget) ]
-
 let describe_budget_request_to_yojson (x : describe_budget_request) =
   assoc_to_yojson
     [
       ("ShowFilterExpression", option_to_yojson nullable_boolean_to_yojson x.show_filter_expression);
       ("BudgetName", Some (budget_name_to_yojson x.budget_name));
       ("AccountId", Some (account_id_to_yojson x.account_id));
-    ]
-
-let budgeted_and_actual_amounts_to_yojson (x : budgeted_and_actual_amounts) =
-  assoc_to_yojson
-    [
-      ("TimePeriod", option_to_yojson time_period_to_yojson x.time_period);
-      ("ActualAmount", option_to_yojson spend_to_yojson x.actual_amount);
-      ("BudgetedAmount", option_to_yojson spend_to_yojson x.budgeted_amount);
-    ]
-
-let budgeted_and_actual_amounts_list_to_yojson tree =
-  list_to_yojson budgeted_and_actual_amounts_to_yojson tree
-
-let budget_performance_history_to_yojson (x : budget_performance_history) =
-  assoc_to_yojson
-    [
-      ("Metrics", option_to_yojson metrics_to_yojson x.metrics);
-      ("FilterExpression", option_to_yojson expression_to_yojson x.filter_expression);
-      ( "BudgetedAndActualAmountsList",
-        option_to_yojson budgeted_and_actual_amounts_list_to_yojson
-          x.budgeted_and_actual_amounts_list );
-      ("BillingViewArn", option_to_yojson billing_view_arn_to_yojson x.billing_view_arn);
-      ("TimeUnit", option_to_yojson time_unit_to_yojson x.time_unit);
-      ("CostTypes", option_to_yojson cost_types_to_yojson x.cost_types);
-      ("CostFilters", option_to_yojson cost_filters_to_yojson x.cost_filters);
-      ("BudgetType", option_to_yojson budget_type_to_yojson x.budget_type);
-      ("BudgetName", option_to_yojson budget_name_to_yojson x.budget_name);
-    ]
-
-let describe_budget_performance_history_response_to_yojson
-    (x : describe_budget_performance_history_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson generic_string_to_yojson x.next_token);
-      ( "BudgetPerformanceHistory",
-        option_to_yojson budget_performance_history_to_yojson x.budget_performance_history );
     ]
 
 let describe_budget_performance_history_request_to_yojson
@@ -701,26 +536,6 @@ let describe_budget_performance_history_request_to_yojson
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let budget_notifications_for_account_to_yojson (x : budget_notifications_for_account) =
-  assoc_to_yojson
-    [
-      ("BudgetName", option_to_yojson budget_name_to_yojson x.budget_name);
-      ("Notifications", option_to_yojson notifications_to_yojson x.notifications);
-    ]
-
-let budget_notifications_for_account_list_to_yojson tree =
-  list_to_yojson budget_notifications_for_account_to_yojson tree
-
-let describe_budget_notifications_for_account_response_to_yojson
-    (x : describe_budget_notifications_for_account_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson generic_string_to_yojson x.next_token);
-      ( "BudgetNotificationsForAccount",
-        option_to_yojson budget_notifications_for_account_list_to_yojson
-          x.budget_notifications_for_account );
-    ]
-
 let describe_budget_notifications_for_account_request_to_yojson
     (x : describe_budget_notifications_for_account_request) =
   assoc_to_yojson
@@ -728,16 +543,6 @@ let describe_budget_notifications_for_account_request_to_yojson
       ("NextToken", option_to_yojson generic_string_to_yojson x.next_token);
       ("MaxResults", option_to_yojson max_results_budget_notifications_to_yojson x.max_results);
       ("AccountId", Some (account_id_to_yojson x.account_id));
-    ]
-
-let actions_to_yojson tree = list_to_yojson action_to_yojson tree
-
-let describe_budget_actions_for_budget_response_to_yojson
-    (x : describe_budget_actions_for_budget_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson generic_string_to_yojson x.next_token);
-      ("Actions", Some (actions_to_yojson x.actions));
     ]
 
 let describe_budget_actions_for_budget_request_to_yojson
@@ -750,14 +555,6 @@ let describe_budget_actions_for_budget_request_to_yojson
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let describe_budget_actions_for_account_response_to_yojson
-    (x : describe_budget_actions_for_account_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson generic_string_to_yojson x.next_token);
-      ("Actions", Some (actions_to_yojson x.actions));
-    ]
-
 let describe_budget_actions_for_account_request_to_yojson
     (x : describe_budget_actions_for_account_request) =
   assoc_to_yojson
@@ -767,46 +564,12 @@ let describe_budget_actions_for_account_request_to_yojson
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let describe_budget_action_response_to_yojson (x : describe_budget_action_response) =
-  assoc_to_yojson
-    [
-      ("Action", Some (action_to_yojson x.action));
-      ("BudgetName", Some (budget_name_to_yojson x.budget_name));
-      ("AccountId", Some (account_id_to_yojson x.account_id));
-    ]
-
 let describe_budget_action_request_to_yojson (x : describe_budget_action_request) =
   assoc_to_yojson
     [
       ("ActionId", Some (action_id_to_yojson x.action_id));
       ("BudgetName", Some (budget_name_to_yojson x.budget_name));
       ("AccountId", Some (account_id_to_yojson x.account_id));
-    ]
-
-let action_history_details_to_yojson (x : action_history_details) =
-  assoc_to_yojson
-    [
-      ("Action", Some (action_to_yojson x.action));
-      ("Message", Some (generic_string_to_yojson x.message));
-    ]
-
-let action_history_to_yojson (x : action_history) =
-  assoc_to_yojson
-    [
-      ("ActionHistoryDetails", Some (action_history_details_to_yojson x.action_history_details));
-      ("EventType", Some (event_type_to_yojson x.event_type));
-      ("Status", Some (action_status_to_yojson x.status));
-      ("Timestamp", Some (generic_timestamp_to_yojson x.timestamp));
-    ]
-
-let action_histories_to_yojson tree = list_to_yojson action_history_to_yojson tree
-
-let describe_budget_action_histories_response_to_yojson
-    (x : describe_budget_action_histories_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson generic_string_to_yojson x.next_token);
-      ("ActionHistories", Some (action_histories_to_yojson x.action_histories));
     ]
 
 let describe_budget_action_histories_request_to_yojson
@@ -821,8 +584,6 @@ let describe_budget_action_histories_request_to_yojson
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let delete_subscriber_response_to_yojson = unit_to_yojson
-
 let delete_subscriber_request_to_yojson (x : delete_subscriber_request) =
   assoc_to_yojson
     [
@@ -832,8 +593,6 @@ let delete_subscriber_request_to_yojson (x : delete_subscriber_request) =
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let delete_notification_response_to_yojson = unit_to_yojson
-
 let delete_notification_request_to_yojson (x : delete_notification_request) =
   assoc_to_yojson
     [
@@ -842,19 +601,9 @@ let delete_notification_request_to_yojson (x : delete_notification_request) =
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let delete_budget_response_to_yojson = unit_to_yojson
-
 let delete_budget_request_to_yojson (x : delete_budget_request) =
   assoc_to_yojson
     [
-      ("BudgetName", Some (budget_name_to_yojson x.budget_name));
-      ("AccountId", Some (account_id_to_yojson x.account_id));
-    ]
-
-let delete_budget_action_response_to_yojson (x : delete_budget_action_response) =
-  assoc_to_yojson
-    [
-      ("Action", Some (action_to_yojson x.action));
       ("BudgetName", Some (budget_name_to_yojson x.budget_name));
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
@@ -867,11 +616,6 @@ let delete_budget_action_request_to_yojson (x : delete_budget_action_request) =
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let creation_limit_exceeded_exception_to_yojson (x : creation_limit_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let create_subscriber_response_to_yojson = unit_to_yojson
-
 let create_subscriber_request_to_yojson (x : create_subscriber_request) =
   assoc_to_yojson
     [
@@ -880,8 +624,6 @@ let create_subscriber_request_to_yojson (x : create_subscriber_request) =
       ("BudgetName", Some (budget_name_to_yojson x.budget_name));
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
-
-let create_notification_response_to_yojson = unit_to_yojson
 
 let create_notification_request_to_yojson (x : create_notification_request) =
   assoc_to_yojson
@@ -892,8 +634,6 @@ let create_notification_request_to_yojson (x : create_notification_request) =
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 
-let create_budget_response_to_yojson = unit_to_yojson
-
 let create_budget_request_to_yojson (x : create_budget_request) =
   assoc_to_yojson
     [
@@ -902,14 +642,6 @@ let create_budget_request_to_yojson (x : create_budget_request) =
         option_to_yojson notification_with_subscribers_list_to_yojson
           x.notifications_with_subscribers );
       ("Budget", Some (budget_to_yojson x.budget));
-      ("AccountId", Some (account_id_to_yojson x.account_id));
-    ]
-
-let create_budget_action_response_to_yojson (x : create_budget_action_response) =
-  assoc_to_yojson
-    [
-      ("ActionId", Some (action_id_to_yojson x.action_id));
-      ("BudgetName", Some (budget_name_to_yojson x.budget_name));
       ("AccountId", Some (account_id_to_yojson x.account_id));
     ]
 

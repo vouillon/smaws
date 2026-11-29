@@ -3,16 +3,6 @@ open Types
 
 let string__of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_queue_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : untag_queue_request)
-
 let exception_message_of_yojson = string_of_yojson
 
 let unsupported_operation_of_yojson tree path =
@@ -48,15 +38,6 @@ let too_many_entries_in_batch_request_of_yojson tree path =
 let token_of_yojson = string_of_yojson
 let tag_value_of_yojson = string_of_yojson
 let tag_map_of_yojson tree path = map_of_yojson tag_key_of_yojson tag_value_of_yojson tree path
-
-let tag_queue_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_map_of_yojson "Tags" _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : tag_queue_request)
-
 let string_list_of_yojson tree path = list_of_yojson string__of_yojson tree path
 
 let start_message_move_task_result_of_yojson tree path =
@@ -65,19 +46,6 @@ let start_message_move_task_result_of_yojson tree path =
     : start_message_move_task_result)
 
 let nullable_integer_of_yojson = int_of_yojson
-
-let start_message_move_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_number_of_messages_per_second =
-       option_of_yojson
-         (value_for_key nullable_integer_of_yojson "MaxNumberOfMessagesPerSecond")
-         _list path;
-     destination_arn =
-       option_of_yojson (value_for_key string__of_yojson "DestinationArn") _list path;
-     source_arn = value_for_key_or ~default:"" string__of_yojson "SourceArn" _list path;
-   }
-    : start_message_move_task_request)
 
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -115,14 +83,6 @@ let queue_attribute_name_of_yojson (tree : t) path =
 
 let queue_attribute_map_of_yojson tree path =
   map_of_yojson queue_attribute_name_of_yojson string__of_yojson tree path
-
-let set_queue_attributes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attributes = value_for_key_or ~default:[] queue_attribute_map_of_yojson "Attributes" _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : set_queue_attributes_request)
 
 let over_limit_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -173,53 +133,6 @@ let message_attribute_value_of_yojson tree path =
 let message_body_attribute_map_of_yojson tree path =
   map_of_yojson string__of_yojson message_attribute_value_of_yojson tree path
 
-let message_system_attribute_value_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     data_type = value_for_key_or ~default:"" string__of_yojson "DataType" _list path;
-     binary_list_values =
-       option_of_yojson (value_for_key binary_list_of_yojson "BinaryListValues") _list path;
-     string_list_values =
-       option_of_yojson (value_for_key string_list_of_yojson "StringListValues") _list path;
-     binary_value = option_of_yojson (value_for_key binary_of_yojson "BinaryValue") _list path;
-     string_value = option_of_yojson (value_for_key string__of_yojson "StringValue") _list path;
-   }
-    : message_system_attribute_value)
-
-let message_system_attribute_name_for_sends_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "AWSTraceHeader" -> AWSTraceHeader
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "MessageSystemAttributeNameForSends")
-     : message_system_attribute_name_for_sends)
-    : message_system_attribute_name_for_sends)
-
-let message_body_system_attribute_map_of_yojson tree path =
-  map_of_yojson message_system_attribute_name_for_sends_of_yojson
-    message_system_attribute_value_of_yojson tree path
-
-let send_message_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message_group_id =
-       option_of_yojson (value_for_key string__of_yojson "MessageGroupId") _list path;
-     message_deduplication_id =
-       option_of_yojson (value_for_key string__of_yojson "MessageDeduplicationId") _list path;
-     message_system_attributes =
-       option_of_yojson
-         (value_for_key message_body_system_attribute_map_of_yojson "MessageSystemAttributes")
-         _list path;
-     message_attributes =
-       option_of_yojson
-         (value_for_key message_body_attribute_map_of_yojson "MessageAttributes")
-         _list path;
-     delay_seconds =
-       option_of_yojson (value_for_key nullable_integer_of_yojson "DelaySeconds") _list path;
-     message_body = value_for_key_or ~default:"" string__of_yojson "MessageBody" _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : send_message_request)
-
 let send_message_batch_result_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -264,41 +177,6 @@ let send_message_batch_result_of_yojson tree path =
          _list path;
    }
     : send_message_batch_result)
-
-let send_message_batch_request_entry_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message_group_id =
-       option_of_yojson (value_for_key string__of_yojson "MessageGroupId") _list path;
-     message_deduplication_id =
-       option_of_yojson (value_for_key string__of_yojson "MessageDeduplicationId") _list path;
-     message_system_attributes =
-       option_of_yojson
-         (value_for_key message_body_system_attribute_map_of_yojson "MessageSystemAttributes")
-         _list path;
-     message_attributes =
-       option_of_yojson
-         (value_for_key message_body_attribute_map_of_yojson "MessageAttributes")
-         _list path;
-     delay_seconds =
-       option_of_yojson (value_for_key nullable_integer_of_yojson "DelaySeconds") _list path;
-     message_body = value_for_key_or ~default:"" string__of_yojson "MessageBody" _list path;
-     id = value_for_key_or ~default:"" string__of_yojson "Id" _list path;
-   }
-    : send_message_batch_request_entry)
-
-let send_message_batch_request_entry_list_of_yojson tree path =
-  list_of_yojson send_message_batch_request_entry_of_yojson tree path
-
-let send_message_batch_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     entries =
-       value_for_key_or ~default:[] send_message_batch_request_entry_list_of_yojson "Entries" _list
-         path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : send_message_batch_request)
 
 let kms_throttled_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -360,14 +238,6 @@ let invalid_message_contents_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key exception_message_of_yojson "message") _list path }
     : invalid_message_contents)
 
-let remove_permission_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     label = value_for_key_or ~default:"" string__of_yojson "Label" _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : remove_permission_request)
-
 let message_system_attribute_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "DeadLetterQueueSourceArn" -> DeadLetterQueueSourceArn
@@ -415,42 +285,6 @@ let receive_message_result_of_yojson tree path =
   ({ messages = option_of_yojson (value_for_key message_list_of_yojson "Messages") _list path }
     : receive_message_result)
 
-let attribute_name_list_of_yojson tree path =
-  list_of_yojson queue_attribute_name_of_yojson tree path
-
-let message_system_attribute_list_of_yojson tree path =
-  list_of_yojson message_system_attribute_name_of_yojson tree path
-
-let message_attribute_name_of_yojson = string_of_yojson
-
-let message_attribute_name_list_of_yojson tree path =
-  list_of_yojson message_attribute_name_of_yojson tree path
-
-let receive_message_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     receive_request_attempt_id =
-       option_of_yojson (value_for_key string__of_yojson "ReceiveRequestAttemptId") _list path;
-     wait_time_seconds =
-       option_of_yojson (value_for_key nullable_integer_of_yojson "WaitTimeSeconds") _list path;
-     visibility_timeout =
-       option_of_yojson (value_for_key nullable_integer_of_yojson "VisibilityTimeout") _list path;
-     max_number_of_messages =
-       option_of_yojson (value_for_key nullable_integer_of_yojson "MaxNumberOfMessages") _list path;
-     message_attribute_names =
-       option_of_yojson
-         (value_for_key message_attribute_name_list_of_yojson "MessageAttributeNames")
-         _list path;
-     message_system_attribute_names =
-       option_of_yojson
-         (value_for_key message_system_attribute_list_of_yojson "MessageSystemAttributeNames")
-         _list path;
-     attribute_names =
-       option_of_yojson (value_for_key attribute_name_list_of_yojson "AttributeNames") _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : receive_message_request)
-
 let receipt_handle_is_invalid_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key exception_message_of_yojson "message") _list path }
@@ -467,11 +301,6 @@ let queue_deleted_recently_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key exception_message_of_yojson "message") _list path }
     : queue_deleted_recently)
-
-let purge_queue_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path }
-    : purge_queue_request)
 
 let purge_queue_in_progress_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -494,27 +323,10 @@ let list_queues_result_of_yojson tree path =
    }
     : list_queues_result)
 
-let boxed_integer_of_yojson = int_of_yojson
-
-let list_queues_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     queue_name_prefix =
-       option_of_yojson (value_for_key string__of_yojson "QueueNamePrefix") _list path;
-   }
-    : list_queues_request)
-
 let list_queue_tags_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tag_map_of_yojson "Tags") _list path }
     : list_queue_tags_result)
-
-let list_queue_tags_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path }
-    : list_queue_tags_request)
 
 let list_message_move_tasks_result_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -554,15 +366,6 @@ let list_message_move_tasks_result_of_yojson tree path =
    }
     : list_message_move_tasks_result)
 
-let list_message_move_tasks_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key nullable_integer_of_yojson "MaxResults") _list path;
-     source_arn = value_for_key_or ~default:"" string__of_yojson "SourceArn" _list path;
-   }
-    : list_message_move_tasks_request)
-
 let list_dead_letter_source_queues_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -570,15 +373,6 @@ let list_dead_letter_source_queues_result_of_yojson tree path =
      queue_urls = value_for_key_or ~default:[] queue_url_list_of_yojson "queueUrls" _list path;
    }
     : list_dead_letter_source_queues_result)
-
-let list_dead_letter_source_queues_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key boxed_integer_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : list_dead_letter_source_queues_request)
 
 let invalid_id_format_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -589,15 +383,6 @@ let get_queue_url_result_of_yojson tree path =
   ({ queue_url = option_of_yojson (value_for_key string__of_yojson "QueueUrl") _list path }
     : get_queue_url_result)
 
-let get_queue_url_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     queue_owner_aws_account_id =
-       option_of_yojson (value_for_key string__of_yojson "QueueOwnerAWSAccountId") _list path;
-     queue_name = value_for_key_or ~default:"" string__of_yojson "QueueName" _list path;
-   }
-    : get_queue_url_request)
-
 let get_queue_attributes_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -605,28 +390,6 @@ let get_queue_attributes_result_of_yojson tree path =
        option_of_yojson (value_for_key queue_attribute_map_of_yojson "Attributes") _list path;
    }
     : get_queue_attributes_result)
-
-let get_queue_attributes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attribute_names =
-       option_of_yojson (value_for_key attribute_name_list_of_yojson "AttributeNames") _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : get_queue_attributes_request)
-
-let delete_queue_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path }
-    : delete_queue_request)
-
-let delete_message_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     receipt_handle = value_for_key_or ~default:"" string__of_yojson "ReceiptHandle" _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : delete_message_request)
 
 let delete_message_batch_result_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -647,51 +410,10 @@ let delete_message_batch_result_of_yojson tree path =
    }
     : delete_message_batch_result)
 
-let delete_message_batch_request_entry_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     receipt_handle = value_for_key_or ~default:"" string__of_yojson "ReceiptHandle" _list path;
-     id = value_for_key_or ~default:"" string__of_yojson "Id" _list path;
-   }
-    : delete_message_batch_request_entry)
-
-let delete_message_batch_request_entry_list_of_yojson tree path =
-  list_of_yojson delete_message_batch_request_entry_of_yojson tree path
-
-let delete_message_batch_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     entries =
-       value_for_key_or ~default:[] delete_message_batch_request_entry_list_of_yojson "Entries"
-         _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : delete_message_batch_request)
-
 let create_queue_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ queue_url = option_of_yojson (value_for_key string__of_yojson "QueueUrl") _list path }
     : create_queue_result)
-
-let create_queue_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_map_of_yojson "tags") _list path;
-     attributes =
-       option_of_yojson (value_for_key queue_attribute_map_of_yojson "Attributes") _list path;
-     queue_name = value_for_key_or ~default:"" string__of_yojson "QueueName" _list path;
-   }
-    : create_queue_request)
-
-let change_message_visibility_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     visibility_timeout =
-       value_for_key_or ~default:0 nullable_integer_of_yojson "VisibilityTimeout" _list path;
-     receipt_handle = value_for_key_or ~default:"" string__of_yojson "ReceiptHandle" _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : change_message_visibility_request)
 
 let change_message_visibility_batch_result_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -712,29 +434,6 @@ let change_message_visibility_batch_result_of_yojson tree path =
    }
     : change_message_visibility_batch_result)
 
-let change_message_visibility_batch_request_entry_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     visibility_timeout =
-       option_of_yojson (value_for_key nullable_integer_of_yojson "VisibilityTimeout") _list path;
-     receipt_handle = value_for_key_or ~default:"" string__of_yojson "ReceiptHandle" _list path;
-     id = value_for_key_or ~default:"" string__of_yojson "Id" _list path;
-   }
-    : change_message_visibility_batch_request_entry)
-
-let change_message_visibility_batch_request_entry_list_of_yojson tree path =
-  list_of_yojson change_message_visibility_batch_request_entry_of_yojson tree path
-
-let change_message_visibility_batch_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     entries =
-       value_for_key_or ~default:[] change_message_visibility_batch_request_entry_list_of_yojson
-         "Entries" _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : change_message_visibility_batch_request)
-
 let cancel_message_move_task_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -743,22 +442,3 @@ let cancel_message_move_task_result_of_yojson tree path =
          (value_for_key_or ~default:0L long_of_yojson "ApproximateNumberOfMessagesMoved" _list path);
    }
     : cancel_message_move_task_result)
-
-let cancel_message_move_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ task_handle = value_for_key_or ~default:"" string__of_yojson "TaskHandle" _list path }
-    : cancel_message_move_task_request)
-
-let aws_account_id_list_of_yojson tree path = list_of_yojson string__of_yojson tree path
-let action_name_list_of_yojson tree path = list_of_yojson string__of_yojson tree path
-
-let add_permission_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     actions = value_for_key_or ~default:[] action_name_list_of_yojson "Actions" _list path;
-     aws_account_ids =
-       value_for_key_or ~default:[] aws_account_id_list_of_yojson "AWSAccountIds" _list path;
-     label = value_for_key_or ~default:"" string__of_yojson "Label" _list path;
-     queue_url = value_for_key_or ~default:"" string__of_yojson "QueueUrl" _list path;
-   }
-    : add_permission_request)

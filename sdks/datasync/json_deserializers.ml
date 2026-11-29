@@ -15,9 +15,6 @@ let verify_mode_of_yojson (tree : t) path =
      : verify_mode)
     : verify_mode)
 
-let updated_efs_iam_role_arn_of_yojson = string_of_yojson
-let updated_efs_access_point_arn_of_yojson = string_of_yojson
-
 let update_task_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
@@ -362,59 +359,11 @@ let task_report_config_of_yojson tree path =
    }
     : task_report_config)
 
-let update_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task_report_config =
-       option_of_yojson (value_for_key task_report_config_of_yojson "TaskReportConfig") _list path;
-     manifest_config =
-       option_of_yojson (value_for_key manifest_config_of_yojson "ManifestConfig") _list path;
-     includes = option_of_yojson (value_for_key filter_list_of_yojson "Includes") _list path;
-     cloud_watch_log_group_arn =
-       option_of_yojson (value_for_key log_group_arn_of_yojson "CloudWatchLogGroupArn") _list path;
-     name = option_of_yojson (value_for_key tag_value_of_yojson "Name") _list path;
-     schedule = option_of_yojson (value_for_key task_schedule_of_yojson "Schedule") _list path;
-     excludes = option_of_yojson (value_for_key filter_list_of_yojson "Excludes") _list path;
-     options = option_of_yojson (value_for_key options_of_yojson "Options") _list path;
-     task_arn = value_for_key_or ~default:"" task_arn_of_yojson "TaskArn" _list path;
-   }
-    : update_task_request)
-
 let update_task_execution_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let task_execution_arn_of_yojson = string_of_yojson
-
-let update_task_execution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     options =
-       value_for_key_or
-         ~default:
-           ({
-              object_tags = None;
-              security_descriptor_copy_flags = None;
-              transfer_mode = None;
-              log_level = None;
-              task_queueing = None;
-              bytes_per_second = None;
-              posix_permissions = None;
-              preserve_devices = None;
-              preserve_deleted_files = None;
-              gid = None;
-              uid = None;
-              mtime = None;
-              atime = None;
-              overwrite_mode = None;
-              verify_mode = None;
-            }
-             : options)
-         options_of_yojson "Options" _list path;
-     task_execution_arn =
-       value_for_key_or ~default:"" task_execution_arn_of_yojson "TaskExecutionArn" _list path;
-   }
-    : update_task_execution_request)
 
 let invalid_request_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -434,15 +383,11 @@ let internal_exception_of_yojson tree path =
    }
     : internal_exception)
 
-let update_smb_domain_of_yojson = string_of_yojson
-
 let update_location_smb_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let location_arn_of_yojson = string_of_yojson
-let smb_subdirectory_of_yojson = string_of_yojson
-let server_hostname_of_yojson = string_of_yojson
 let smb_user_of_yojson = string_of_yojson
 let smb_domain_of_yojson = string_of_yojson
 let smb_password_of_yojson = string_of_yojson
@@ -502,45 +447,6 @@ let smb_authentication_type_of_yojson (tree : t) path =
 let server_ip_address_of_yojson = string_of_yojson
 let dns_ip_list_of_yojson tree path = list_of_yojson server_ip_address_of_yojson tree path
 let kerberos_principal_of_yojson = string_of_yojson
-let kerberos_keytab_file_of_yojson = blob_of_yojson
-let kerberos_krb5_conf_file_of_yojson = blob_of_yojson
-
-let update_location_smb_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     kerberos_krb5_conf =
-       option_of_yojson
-         (value_for_key kerberos_krb5_conf_file_of_yojson "KerberosKrb5Conf")
-         _list path;
-     kerberos_keytab =
-       option_of_yojson (value_for_key kerberos_keytab_file_of_yojson "KerberosKeytab") _list path;
-     kerberos_principal =
-       option_of_yojson (value_for_key kerberos_principal_of_yojson "KerberosPrincipal") _list path;
-     dns_ip_addresses =
-       option_of_yojson (value_for_key dns_ip_list_of_yojson "DnsIpAddresses") _list path;
-     authentication_type =
-       option_of_yojson
-         (value_for_key smb_authentication_type_of_yojson "AuthenticationType")
-         _list path;
-     mount_options =
-       option_of_yojson (value_for_key smb_mount_options_of_yojson "MountOptions") _list path;
-     agent_arns = option_of_yojson (value_for_key agent_arn_list_of_yojson "AgentArns") _list path;
-     custom_secret_config =
-       option_of_yojson
-         (value_for_key custom_secret_config_of_yojson "CustomSecretConfig")
-         _list path;
-     cmk_secret_config =
-       option_of_yojson (value_for_key cmk_secret_config_of_yojson "CmkSecretConfig") _list path;
-     password = option_of_yojson (value_for_key smb_password_of_yojson "Password") _list path;
-     domain = option_of_yojson (value_for_key smb_domain_of_yojson "Domain") _list path;
-     user = option_of_yojson (value_for_key smb_user_of_yojson "User") _list path;
-     server_hostname =
-       option_of_yojson (value_for_key server_hostname_of_yojson "ServerHostname") _list path;
-     subdirectory =
-       option_of_yojson (value_for_key smb_subdirectory_of_yojson "Subdirectory") _list path;
-     location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path;
-   }
-    : update_location_smb_request)
 
 let update_location_s3_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -569,18 +475,6 @@ let s3_config_of_yojson tree path =
    }
     : s3_config)
 
-let update_location_s3_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     s3_config = option_of_yojson (value_for_key s3_config_of_yojson "S3Config") _list path;
-     s3_storage_class =
-       option_of_yojson (value_for_key s3_storage_class_of_yojson "S3StorageClass") _list path;
-     subdirectory =
-       option_of_yojson (value_for_key s3_subdirectory_of_yojson "Subdirectory") _list path;
-     location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path;
-   }
-    : update_location_s3_request)
-
 let update_location_object_storage_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
@@ -597,46 +491,11 @@ let object_storage_server_protocol_of_yojson (tree : t) path =
     : object_storage_server_protocol)
 
 let object_storage_access_key_of_yojson = string_of_yojson
-let object_storage_secret_key_of_yojson = string_of_yojson
 let object_storage_certificate_of_yojson = blob_of_yojson
-
-let update_location_object_storage_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     custom_secret_config =
-       option_of_yojson
-         (value_for_key custom_secret_config_of_yojson "CustomSecretConfig")
-         _list path;
-     cmk_secret_config =
-       option_of_yojson (value_for_key cmk_secret_config_of_yojson "CmkSecretConfig") _list path;
-     server_certificate =
-       option_of_yojson
-         (value_for_key object_storage_certificate_of_yojson "ServerCertificate")
-         _list path;
-     agent_arns = option_of_yojson (value_for_key agent_arn_list_of_yojson "AgentArns") _list path;
-     secret_key =
-       option_of_yojson (value_for_key object_storage_secret_key_of_yojson "SecretKey") _list path;
-     access_key =
-       option_of_yojson (value_for_key object_storage_access_key_of_yojson "AccessKey") _list path;
-     server_hostname =
-       option_of_yojson (value_for_key server_hostname_of_yojson "ServerHostname") _list path;
-     subdirectory =
-       option_of_yojson (value_for_key s3_subdirectory_of_yojson "Subdirectory") _list path;
-     server_protocol =
-       option_of_yojson
-         (value_for_key object_storage_server_protocol_of_yojson "ServerProtocol")
-         _list path;
-     server_port =
-       option_of_yojson (value_for_key object_storage_server_port_of_yojson "ServerPort") _list path;
-     location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path;
-   }
-    : update_location_object_storage_request)
 
 let update_location_nfs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let nfs_subdirectory_of_yojson = string_of_yojson
 
 let on_prem_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -659,26 +518,10 @@ let nfs_mount_options_of_yojson tree path =
   ({ version = option_of_yojson (value_for_key nfs_version_of_yojson "Version") _list path }
     : nfs_mount_options)
 
-let update_location_nfs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     mount_options =
-       option_of_yojson (value_for_key nfs_mount_options_of_yojson "MountOptions") _list path;
-     on_prem_config =
-       option_of_yojson (value_for_key on_prem_config_of_yojson "OnPremConfig") _list path;
-     server_hostname =
-       option_of_yojson (value_for_key server_hostname_of_yojson "ServerHostname") _list path;
-     subdirectory =
-       option_of_yojson (value_for_key nfs_subdirectory_of_yojson "Subdirectory") _list path;
-     location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path;
-   }
-    : update_location_nfs_request)
-
 let update_location_hdfs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let hdfs_subdirectory_of_yojson = string_of_yojson
 let hdfs_server_hostname_of_yojson = string_of_yojson
 let hdfs_server_port_of_yojson = int_of_yojson
 
@@ -740,71 +583,9 @@ let hdfs_authentication_type_of_yojson (tree : t) path =
 
 let hdfs_user_of_yojson = string_of_yojson
 
-let update_location_hdfs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     custom_secret_config =
-       option_of_yojson
-         (value_for_key custom_secret_config_of_yojson "CustomSecretConfig")
-         _list path;
-     cmk_secret_config =
-       option_of_yojson (value_for_key cmk_secret_config_of_yojson "CmkSecretConfig") _list path;
-     agent_arns = option_of_yojson (value_for_key agent_arn_list_of_yojson "AgentArns") _list path;
-     kerberos_krb5_conf =
-       option_of_yojson
-         (value_for_key kerberos_krb5_conf_file_of_yojson "KerberosKrb5Conf")
-         _list path;
-     kerberos_keytab =
-       option_of_yojson (value_for_key kerberos_keytab_file_of_yojson "KerberosKeytab") _list path;
-     kerberos_principal =
-       option_of_yojson (value_for_key kerberos_principal_of_yojson "KerberosPrincipal") _list path;
-     simple_user = option_of_yojson (value_for_key hdfs_user_of_yojson "SimpleUser") _list path;
-     authentication_type =
-       option_of_yojson
-         (value_for_key hdfs_authentication_type_of_yojson "AuthenticationType")
-         _list path;
-     qop_configuration =
-       option_of_yojson (value_for_key qop_configuration_of_yojson "QopConfiguration") _list path;
-     kms_key_provider_uri =
-       option_of_yojson
-         (value_for_key kms_key_provider_uri_of_yojson "KmsKeyProviderUri")
-         _list path;
-     replication_factor =
-       option_of_yojson
-         (value_for_key hdfs_replication_factor_of_yojson "ReplicationFactor")
-         _list path;
-     block_size = option_of_yojson (value_for_key hdfs_block_size_of_yojson "BlockSize") _list path;
-     name_nodes =
-       option_of_yojson (value_for_key hdfs_name_node_list_of_yojson "NameNodes") _list path;
-     subdirectory =
-       option_of_yojson (value_for_key hdfs_subdirectory_of_yojson "Subdirectory") _list path;
-     location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path;
-   }
-    : update_location_hdfs_request)
-
 let update_location_fsx_windows_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let fsx_windows_subdirectory_of_yojson = string_of_yojson
-
-let update_location_fsx_windows_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     custom_secret_config =
-       option_of_yojson
-         (value_for_key custom_secret_config_of_yojson "CustomSecretConfig")
-         _list path;
-     cmk_secret_config =
-       option_of_yojson (value_for_key cmk_secret_config_of_yojson "CmkSecretConfig") _list path;
-     password = option_of_yojson (value_for_key smb_password_of_yojson "Password") _list path;
-     user = option_of_yojson (value_for_key smb_user_of_yojson "User") _list path;
-     domain = option_of_yojson (value_for_key update_smb_domain_of_yojson "Domain") _list path;
-     subdirectory =
-       option_of_yojson (value_for_key fsx_windows_subdirectory_of_yojson "Subdirectory") _list path;
-     location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path;
-   }
-    : update_location_fsx_windows_request)
 
 let update_location_fsx_open_zfs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -852,75 +633,17 @@ let fsx_protocol_of_yojson tree path =
    }
     : fsx_protocol)
 
-let update_location_fsx_open_zfs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     subdirectory =
-       option_of_yojson (value_for_key smb_subdirectory_of_yojson "Subdirectory") _list path;
-     protocol = option_of_yojson (value_for_key fsx_protocol_of_yojson "Protocol") _list path;
-     location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path;
-   }
-    : update_location_fsx_open_zfs_request)
-
 let update_location_fsx_ontap_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let fsx_update_protocol_smb_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     custom_secret_config =
-       option_of_yojson
-         (value_for_key custom_secret_config_of_yojson "CustomSecretConfig")
-         _list path;
-     cmk_secret_config =
-       option_of_yojson (value_for_key cmk_secret_config_of_yojson "CmkSecretConfig") _list path;
-     user = option_of_yojson (value_for_key smb_user_of_yojson "User") _list path;
-     password = option_of_yojson (value_for_key smb_password_of_yojson "Password") _list path;
-     mount_options =
-       option_of_yojson (value_for_key smb_mount_options_of_yojson "MountOptions") _list path;
-     domain = option_of_yojson (value_for_key update_smb_domain_of_yojson "Domain") _list path;
-   }
-    : fsx_update_protocol_smb)
-
-let fsx_update_protocol_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sm_b = option_of_yojson (value_for_key fsx_update_protocol_smb_of_yojson "SMB") _list path;
-     nf_s = option_of_yojson (value_for_key fsx_protocol_nfs_of_yojson "NFS") _list path;
-   }
-    : fsx_update_protocol)
-
-let fsx_ontap_subdirectory_of_yojson = string_of_yojson
-
-let update_location_fsx_ontap_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     subdirectory =
-       option_of_yojson (value_for_key fsx_ontap_subdirectory_of_yojson "Subdirectory") _list path;
-     protocol = option_of_yojson (value_for_key fsx_update_protocol_of_yojson "Protocol") _list path;
-     location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path;
-   }
-    : update_location_fsx_ontap_request)
 
 let update_location_fsx_lustre_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let update_location_fsx_lustre_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     subdirectory =
-       option_of_yojson (value_for_key smb_subdirectory_of_yojson "Subdirectory") _list path;
-     location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path;
-   }
-    : update_location_fsx_lustre_request)
-
 let update_location_efs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let efs_subdirectory_of_yojson = string_of_yojson
 
 let efs_in_transit_encryption_of_yojson (tree : t) path =
   ((match tree with
@@ -931,32 +654,9 @@ let efs_in_transit_encryption_of_yojson (tree : t) path =
      : efs_in_transit_encryption)
     : efs_in_transit_encryption)
 
-let update_location_efs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     in_transit_encryption =
-       option_of_yojson
-         (value_for_key efs_in_transit_encryption_of_yojson "InTransitEncryption")
-         _list path;
-     file_system_access_role_arn =
-       option_of_yojson
-         (value_for_key updated_efs_iam_role_arn_of_yojson "FileSystemAccessRoleArn")
-         _list path;
-     access_point_arn =
-       option_of_yojson
-         (value_for_key updated_efs_access_point_arn_of_yojson "AccessPointArn")
-         _list path;
-     subdirectory =
-       option_of_yojson (value_for_key efs_subdirectory_of_yojson "Subdirectory") _list path;
-     location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path;
-   }
-    : update_location_efs_request)
-
 let update_location_azure_blob_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let azure_blob_subdirectory_of_yojson = string_of_yojson
 
 let azure_blob_authentication_type_of_yojson (tree : t) path =
   ((match tree with
@@ -966,13 +666,6 @@ let azure_blob_authentication_type_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "AzureBlobAuthenticationType")
      : azure_blob_authentication_type)
     : azure_blob_authentication_type)
-
-let azure_blob_sas_token_of_yojson = string_of_yojson
-
-let azure_blob_sas_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ token = value_for_key_or ~default:"" azure_blob_sas_token_of_yojson "Token" _list path }
-    : azure_blob_sas_configuration)
 
 let azure_blob_type_of_yojson (tree : t) path =
   ((match tree with
@@ -992,62 +685,15 @@ let azure_access_tier_of_yojson (tree : t) path =
      : azure_access_tier)
     : azure_access_tier)
 
-let update_location_azure_blob_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     custom_secret_config =
-       option_of_yojson
-         (value_for_key custom_secret_config_of_yojson "CustomSecretConfig")
-         _list path;
-     cmk_secret_config =
-       option_of_yojson (value_for_key cmk_secret_config_of_yojson "CmkSecretConfig") _list path;
-     agent_arns = option_of_yojson (value_for_key agent_arn_list_of_yojson "AgentArns") _list path;
-     access_tier =
-       option_of_yojson (value_for_key azure_access_tier_of_yojson "AccessTier") _list path;
-     blob_type = option_of_yojson (value_for_key azure_blob_type_of_yojson "BlobType") _list path;
-     sas_configuration =
-       option_of_yojson
-         (value_for_key azure_blob_sas_configuration_of_yojson "SasConfiguration")
-         _list path;
-     authentication_type =
-       option_of_yojson
-         (value_for_key azure_blob_authentication_type_of_yojson "AuthenticationType")
-         _list path;
-     subdirectory =
-       option_of_yojson (value_for_key azure_blob_subdirectory_of_yojson "Subdirectory") _list path;
-     location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path;
-   }
-    : update_location_azure_blob_request)
-
 let update_agent_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let update_agent_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     name = option_of_yojson (value_for_key tag_value_of_yojson "Name") _list path;
-     agent_arn = value_for_key_or ~default:"" agent_arn_of_yojson "AgentArn" _list path;
-   }
-    : update_agent_request)
 
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let taggable_resource_arn_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     keys = value_for_key_or ~default:[] tag_key_list_of_yojson "Keys" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : untag_resource_request)
-
 let time_of_yojson = timestamp_epoch_seconds_of_yojson
 
 let task_status_of_yojson (tree : t) path =
@@ -1107,52 +753,6 @@ let task_list_entry_of_yojson tree path =
     : task_list_entry)
 
 let task_list_of_yojson tree path = list_of_yojson task_list_entry_of_yojson tree path
-
-let task_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CreationTime" -> CreationTime
-    | `String "LocationId" -> LocationId
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "TaskFilterName")
-     : task_filter_name)
-    : task_filter_name)
-
-let filter_attribute_value_of_yojson = string_of_yojson
-let filter_values_of_yojson tree path = list_of_yojson filter_attribute_value_of_yojson tree path
-
-let operator_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "BeginsWith" -> BEGINS_WITH
-    | `String "NotContains" -> NOT_CONTAINS
-    | `String "Contains" -> CONTAINS
-    | `String "GreaterThan" -> GT
-    | `String "GreaterThanOrEqual" -> GE
-    | `String "LessThan" -> LT
-    | `String "LessThanOrEqual" -> LE
-    | `String "In" -> IN
-    | `String "NotEquals" -> NE
-    | `String "Equals" -> EQ
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "Operator")
-     : operator)
-    : operator)
-
-let task_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     operator =
-       value_for_key_or
-         ~default:(Unknown_value "" : operator)
-         operator_of_yojson "Operator" _list path;
-     values = value_for_key_or ~default:[] filter_values_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : task_filter_name)
-         task_filter_name_of_yojson "Name" _list path;
-   }
-    : task_filter)
-
-let task_filters_of_yojson tree path = list_of_yojson task_filter_of_yojson tree path
 
 let task_execution_status_of_yojson (tree : t) path =
   ((match tree with
@@ -1266,17 +866,6 @@ let tag_list_entry_of_yojson tree path =
    }
     : tag_list_entry)
 
-let input_tag_list_of_yojson tree path = list_of_yojson tag_list_entry_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] input_tag_list_of_yojson "Tags" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : tag_resource_request)
-
 let storage_virtual_machine_arn_of_yojson = string_of_yojson
 
 let start_task_execution_response_of_yojson tree path =
@@ -1286,22 +875,6 @@ let start_task_execution_response_of_yojson tree path =
        option_of_yojson (value_for_key task_execution_arn_of_yojson "TaskExecutionArn") _list path;
    }
     : start_task_execution_response)
-
-let start_task_execution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     task_report_config =
-       option_of_yojson (value_for_key task_report_config_of_yojson "TaskReportConfig") _list path;
-     manifest_config =
-       option_of_yojson (value_for_key manifest_config_of_yojson "ManifestConfig") _list path;
-     excludes = option_of_yojson (value_for_key filter_list_of_yojson "Excludes") _list path;
-     includes = option_of_yojson (value_for_key filter_list_of_yojson "Includes") _list path;
-     override_options =
-       option_of_yojson (value_for_key options_of_yojson "OverrideOptions") _list path;
-     task_arn = value_for_key_or ~default:"" task_arn_of_yojson "TaskArn" _list path;
-   }
-    : start_task_execution_request)
 
 let network_interface_arn_of_yojson = string_of_yojson
 
@@ -1349,9 +922,7 @@ let platform_of_yojson tree path =
     : platform)
 
 let output_tag_list_of_yojson tree path = list_of_yojson tag_list_entry_of_yojson tree path
-let object_storage_bucket_name_of_yojson = string_of_yojson
 let next_token_of_yojson = string_of_yojson
-let max_results_of_yojson = int_of_yojson
 let location_uri_of_yojson = string_of_yojson
 
 let location_list_entry_of_yojson tree path =
@@ -1364,33 +935,6 @@ let location_list_entry_of_yojson tree path =
 
 let location_list_of_yojson tree path = list_of_yojson location_list_entry_of_yojson tree path
 
-let location_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CreationTime" -> CreationTime
-    | `String "LocationType" -> LocationType
-    | `String "LocationUri" -> LocationUri
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "LocationFilterName")
-     : location_filter_name)
-    : location_filter_name)
-
-let location_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     operator =
-       value_for_key_or
-         ~default:(Unknown_value "" : operator)
-         operator_of_yojson "Operator" _list path;
-     values = value_for_key_or ~default:[] filter_values_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : location_filter_name)
-         location_filter_name_of_yojson "Name" _list path;
-   }
-    : location_filter)
-
-let location_filters_of_yojson tree path = list_of_yojson location_filter_of_yojson tree path
-
 let list_tasks_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1398,15 +942,6 @@ let list_tasks_response_of_yojson tree path =
      tasks = option_of_yojson (value_for_key task_list_of_yojson "Tasks") _list path;
    }
     : list_tasks_response)
-
-let list_tasks_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     filters = option_of_yojson (value_for_key task_filters_of_yojson "Filters") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-   }
-    : list_tasks_request)
 
 let list_task_executions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1417,15 +952,6 @@ let list_task_executions_response_of_yojson tree path =
    }
     : list_task_executions_response)
 
-let list_task_executions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     task_arn = option_of_yojson (value_for_key task_arn_of_yojson "TaskArn") _list path;
-   }
-    : list_task_executions_request)
-
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1434,16 +960,6 @@ let list_tags_for_resource_response_of_yojson tree path =
    }
     : list_tags_for_resource_response)
 
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : list_tags_for_resource_request)
-
 let list_locations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1451,15 +967,6 @@ let list_locations_response_of_yojson tree path =
      locations = option_of_yojson (value_for_key location_list_of_yojson "Locations") _list path;
    }
     : list_locations_response)
-
-let list_locations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     filters = option_of_yojson (value_for_key location_filters_of_yojson "Filters") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-   }
-    : list_locations_request)
 
 let agent_status_of_yojson (tree : t) path =
   ((match tree with
@@ -1490,17 +997,7 @@ let list_agents_response_of_yojson tree path =
    }
     : list_agents_response)
 
-let list_agents_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-   }
-    : list_agents_request)
-
 let item_count_of_yojson = long_of_yojson
-let fsx_open_zfs_subdirectory_of_yojson = string_of_yojson
-let fsx_lustre_subdirectory_of_yojson = string_of_yojson
 let fsx_filesystem_arn_of_yojson = string_of_yojson
 
 let describe_task_execution_response_of_yojson tree path =
@@ -1574,14 +1071,6 @@ let describe_task_execution_response_of_yojson tree path =
    }
     : describe_task_execution_response)
 
-let describe_task_execution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task_execution_arn =
-       value_for_key_or ~default:"" task_execution_arn_of_yojson "TaskExecutionArn" _list path;
-   }
-    : describe_task_execution_request)
-
 let destination_network_interface_arns_of_yojson tree path =
   list_of_yojson network_interface_arn_of_yojson tree path
 
@@ -1627,11 +1116,6 @@ let describe_task_response_of_yojson tree path =
    }
     : describe_task_response)
 
-let describe_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ task_arn = value_for_key_or ~default:"" task_arn_of_yojson "TaskArn" _list path }
-    : describe_task_request)
-
 let describe_location_smb_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1664,11 +1148,6 @@ let describe_location_smb_response_of_yojson tree path =
    }
     : describe_location_smb_response)
 
-let describe_location_smb_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : describe_location_smb_request)
-
 let describe_location_s3_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1681,11 +1160,6 @@ let describe_location_s3_response_of_yojson tree path =
      location_arn = option_of_yojson (value_for_key location_arn_of_yojson "LocationArn") _list path;
    }
     : describe_location_s3_response)
-
-let describe_location_s3_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : describe_location_s3_request)
 
 let describe_location_object_storage_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1719,11 +1193,6 @@ let describe_location_object_storage_response_of_yojson tree path =
    }
     : describe_location_object_storage_response)
 
-let describe_location_object_storage_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : describe_location_object_storage_request)
-
 let describe_location_nfs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1736,11 +1205,6 @@ let describe_location_nfs_response_of_yojson tree path =
      location_arn = option_of_yojson (value_for_key location_arn_of_yojson "LocationArn") _list path;
    }
     : describe_location_nfs_response)
-
-let describe_location_nfs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : describe_location_nfs_request)
 
 let describe_location_hdfs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1782,11 +1246,6 @@ let describe_location_hdfs_response_of_yojson tree path =
    }
     : describe_location_hdfs_response)
 
-let describe_location_hdfs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : describe_location_hdfs_request)
-
 let ec2_security_group_arn_list_of_yojson tree path =
   list_of_yojson ec2_security_group_arn_of_yojson tree path
 
@@ -1815,11 +1274,6 @@ let describe_location_fsx_windows_response_of_yojson tree path =
    }
     : describe_location_fsx_windows_response)
 
-let describe_location_fsx_windows_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : describe_location_fsx_windows_request)
-
 let describe_location_fsx_open_zfs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1833,11 +1287,6 @@ let describe_location_fsx_open_zfs_response_of_yojson tree path =
      location_arn = option_of_yojson (value_for_key location_arn_of_yojson "LocationArn") _list path;
    }
     : describe_location_fsx_open_zfs_response)
-
-let describe_location_fsx_open_zfs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : describe_location_fsx_open_zfs_request)
 
 let describe_location_fsx_ontap_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1859,11 +1308,6 @@ let describe_location_fsx_ontap_response_of_yojson tree path =
    }
     : describe_location_fsx_ontap_response)
 
-let describe_location_fsx_ontap_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : describe_location_fsx_ontap_request)
-
 let describe_location_fsx_lustre_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1876,11 +1320,6 @@ let describe_location_fsx_lustre_response_of_yojson tree path =
      location_arn = option_of_yojson (value_for_key location_arn_of_yojson "LocationArn") _list path;
    }
     : describe_location_fsx_lustre_response)
-
-let describe_location_fsx_lustre_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : describe_location_fsx_lustre_request)
 
 let ec2_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1912,11 +1351,6 @@ let describe_location_efs_response_of_yojson tree path =
    }
     : describe_location_efs_response)
 
-let describe_location_efs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : describe_location_efs_request)
-
 let describe_location_azure_blob_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1943,11 +1377,6 @@ let describe_location_azure_blob_response_of_yojson tree path =
      location_arn = option_of_yojson (value_for_key location_arn_of_yojson "LocationArn") _list path;
    }
     : describe_location_azure_blob_response)
-
-let describe_location_azure_blob_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : describe_location_azure_blob_request)
 
 let endpoint_type_of_yojson (tree : t) path =
   ((match tree with
@@ -1977,65 +1406,22 @@ let describe_agent_response_of_yojson tree path =
    }
     : describe_agent_response)
 
-let describe_agent_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ agent_arn = value_for_key_or ~default:"" agent_arn_of_yojson "AgentArn" _list path }
-    : describe_agent_request)
-
 let delete_task_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ task_arn = value_for_key_or ~default:"" task_arn_of_yojson "TaskArn" _list path }
-    : delete_task_request)
 
 let delete_location_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_location_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ location_arn = value_for_key_or ~default:"" location_arn_of_yojson "LocationArn" _list path }
-    : delete_location_request)
-
 let delete_agent_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_agent_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ agent_arn = value_for_key_or ~default:"" agent_arn_of_yojson "AgentArn" _list path }
-    : delete_agent_request)
 
 let create_task_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ task_arn = option_of_yojson (value_for_key task_arn_of_yojson "TaskArn") _list path }
     : create_task_response)
-
-let create_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task_mode = option_of_yojson (value_for_key task_mode_of_yojson "TaskMode") _list path;
-     task_report_config =
-       option_of_yojson (value_for_key task_report_config_of_yojson "TaskReportConfig") _list path;
-     manifest_config =
-       option_of_yojson (value_for_key manifest_config_of_yojson "ManifestConfig") _list path;
-     includes = option_of_yojson (value_for_key filter_list_of_yojson "Includes") _list path;
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     schedule = option_of_yojson (value_for_key task_schedule_of_yojson "Schedule") _list path;
-     excludes = option_of_yojson (value_for_key filter_list_of_yojson "Excludes") _list path;
-     options = option_of_yojson (value_for_key options_of_yojson "Options") _list path;
-     name = option_of_yojson (value_for_key tag_value_of_yojson "Name") _list path;
-     cloud_watch_log_group_arn =
-       option_of_yojson (value_for_key log_group_arn_of_yojson "CloudWatchLogGroupArn") _list path;
-     destination_location_arn =
-       value_for_key_or ~default:"" location_arn_of_yojson "DestinationLocationArn" _list path;
-     source_location_arn =
-       value_for_key_or ~default:"" location_arn_of_yojson "SourceLocationArn" _list path;
-   }
-    : create_task_request)
 
 let create_location_smb_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2044,66 +1430,12 @@ let create_location_smb_response_of_yojson tree path =
    }
     : create_location_smb_response)
 
-let create_location_smb_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     kerberos_krb5_conf =
-       option_of_yojson
-         (value_for_key kerberos_krb5_conf_file_of_yojson "KerberosKrb5Conf")
-         _list path;
-     kerberos_keytab =
-       option_of_yojson (value_for_key kerberos_keytab_file_of_yojson "KerberosKeytab") _list path;
-     kerberos_principal =
-       option_of_yojson (value_for_key kerberos_principal_of_yojson "KerberosPrincipal") _list path;
-     dns_ip_addresses =
-       option_of_yojson (value_for_key dns_ip_list_of_yojson "DnsIpAddresses") _list path;
-     authentication_type =
-       option_of_yojson
-         (value_for_key smb_authentication_type_of_yojson "AuthenticationType")
-         _list path;
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     mount_options =
-       option_of_yojson (value_for_key smb_mount_options_of_yojson "MountOptions") _list path;
-     agent_arns = value_for_key_or ~default:[] agent_arn_list_of_yojson "AgentArns" _list path;
-     custom_secret_config =
-       option_of_yojson
-         (value_for_key custom_secret_config_of_yojson "CustomSecretConfig")
-         _list path;
-     cmk_secret_config =
-       option_of_yojson (value_for_key cmk_secret_config_of_yojson "CmkSecretConfig") _list path;
-     password = option_of_yojson (value_for_key smb_password_of_yojson "Password") _list path;
-     domain = option_of_yojson (value_for_key smb_domain_of_yojson "Domain") _list path;
-     user = option_of_yojson (value_for_key smb_user_of_yojson "User") _list path;
-     server_hostname =
-       value_for_key_or ~default:"" server_hostname_of_yojson "ServerHostname" _list path;
-     subdirectory =
-       value_for_key_or ~default:"" smb_subdirectory_of_yojson "Subdirectory" _list path;
-   }
-    : create_location_smb_request)
-
 let create_location_s3_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      location_arn = option_of_yojson (value_for_key location_arn_of_yojson "LocationArn") _list path;
    }
     : create_location_s3_response)
-
-let create_location_s3_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     agent_arns = option_of_yojson (value_for_key agent_arn_list_of_yojson "AgentArns") _list path;
-     s3_config =
-       value_for_key_or
-         ~default:({ bucket_access_role_arn = "" } : s3_config)
-         s3_config_of_yojson "S3Config" _list path;
-     s3_storage_class =
-       option_of_yojson (value_for_key s3_storage_class_of_yojson "S3StorageClass") _list path;
-     s3_bucket_arn = value_for_key_or ~default:"" s3_bucket_arn_of_yojson "S3BucketArn" _list path;
-     subdirectory =
-       option_of_yojson (value_for_key s3_subdirectory_of_yojson "Subdirectory") _list path;
-   }
-    : create_location_s3_request)
 
 let create_location_object_storage_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2112,63 +1444,12 @@ let create_location_object_storage_response_of_yojson tree path =
    }
     : create_location_object_storage_response)
 
-let create_location_object_storage_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     custom_secret_config =
-       option_of_yojson
-         (value_for_key custom_secret_config_of_yojson "CustomSecretConfig")
-         _list path;
-     cmk_secret_config =
-       option_of_yojson (value_for_key cmk_secret_config_of_yojson "CmkSecretConfig") _list path;
-     server_certificate =
-       option_of_yojson
-         (value_for_key object_storage_certificate_of_yojson "ServerCertificate")
-         _list path;
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     agent_arns = option_of_yojson (value_for_key agent_arn_list_of_yojson "AgentArns") _list path;
-     secret_key =
-       option_of_yojson (value_for_key object_storage_secret_key_of_yojson "SecretKey") _list path;
-     access_key =
-       option_of_yojson (value_for_key object_storage_access_key_of_yojson "AccessKey") _list path;
-     bucket_name =
-       value_for_key_or ~default:"" object_storage_bucket_name_of_yojson "BucketName" _list path;
-     subdirectory =
-       option_of_yojson (value_for_key s3_subdirectory_of_yojson "Subdirectory") _list path;
-     server_protocol =
-       option_of_yojson
-         (value_for_key object_storage_server_protocol_of_yojson "ServerProtocol")
-         _list path;
-     server_port =
-       option_of_yojson (value_for_key object_storage_server_port_of_yojson "ServerPort") _list path;
-     server_hostname =
-       value_for_key_or ~default:"" server_hostname_of_yojson "ServerHostname" _list path;
-   }
-    : create_location_object_storage_request)
-
 let create_location_nfs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      location_arn = option_of_yojson (value_for_key location_arn_of_yojson "LocationArn") _list path;
    }
     : create_location_nfs_response)
-
-let create_location_nfs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     mount_options =
-       option_of_yojson (value_for_key nfs_mount_options_of_yojson "MountOptions") _list path;
-     on_prem_config =
-       value_for_key_or
-         ~default:({ agent_arns = [] } : on_prem_config)
-         on_prem_config_of_yojson "OnPremConfig" _list path;
-     server_hostname =
-       value_for_key_or ~default:"" server_hostname_of_yojson "ServerHostname" _list path;
-     subdirectory =
-       value_for_key_or ~default:"" nfs_subdirectory_of_yojson "Subdirectory" _list path;
-   }
-    : create_location_nfs_request)
 
 let create_location_hdfs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2177,76 +1458,12 @@ let create_location_hdfs_response_of_yojson tree path =
    }
     : create_location_hdfs_response)
 
-let create_location_hdfs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     custom_secret_config =
-       option_of_yojson
-         (value_for_key custom_secret_config_of_yojson "CustomSecretConfig")
-         _list path;
-     cmk_secret_config =
-       option_of_yojson (value_for_key cmk_secret_config_of_yojson "CmkSecretConfig") _list path;
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     agent_arns = value_for_key_or ~default:[] agent_arn_list_of_yojson "AgentArns" _list path;
-     kerberos_krb5_conf =
-       option_of_yojson
-         (value_for_key kerberos_krb5_conf_file_of_yojson "KerberosKrb5Conf")
-         _list path;
-     kerberos_keytab =
-       option_of_yojson (value_for_key kerberos_keytab_file_of_yojson "KerberosKeytab") _list path;
-     kerberos_principal =
-       option_of_yojson (value_for_key kerberos_principal_of_yojson "KerberosPrincipal") _list path;
-     simple_user = option_of_yojson (value_for_key hdfs_user_of_yojson "SimpleUser") _list path;
-     authentication_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : hdfs_authentication_type)
-         hdfs_authentication_type_of_yojson "AuthenticationType" _list path;
-     qop_configuration =
-       option_of_yojson (value_for_key qop_configuration_of_yojson "QopConfiguration") _list path;
-     kms_key_provider_uri =
-       option_of_yojson
-         (value_for_key kms_key_provider_uri_of_yojson "KmsKeyProviderUri")
-         _list path;
-     replication_factor =
-       option_of_yojson
-         (value_for_key hdfs_replication_factor_of_yojson "ReplicationFactor")
-         _list path;
-     block_size = option_of_yojson (value_for_key hdfs_block_size_of_yojson "BlockSize") _list path;
-     name_nodes = value_for_key_or ~default:[] hdfs_name_node_list_of_yojson "NameNodes" _list path;
-     subdirectory =
-       option_of_yojson (value_for_key hdfs_subdirectory_of_yojson "Subdirectory") _list path;
-   }
-    : create_location_hdfs_request)
-
 let create_location_fsx_windows_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      location_arn = option_of_yojson (value_for_key location_arn_of_yojson "LocationArn") _list path;
    }
     : create_location_fsx_windows_response)
-
-let create_location_fsx_windows_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     custom_secret_config =
-       option_of_yojson
-         (value_for_key custom_secret_config_of_yojson "CustomSecretConfig")
-         _list path;
-     cmk_secret_config =
-       option_of_yojson (value_for_key cmk_secret_config_of_yojson "CmkSecretConfig") _list path;
-     password = option_of_yojson (value_for_key smb_password_of_yojson "Password") _list path;
-     domain = option_of_yojson (value_for_key smb_domain_of_yojson "Domain") _list path;
-     user = value_for_key_or ~default:"" smb_user_of_yojson "User" _list path;
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     security_group_arns =
-       value_for_key_or ~default:[] ec2_security_group_arn_list_of_yojson "SecurityGroupArns" _list
-         path;
-     fsx_filesystem_arn =
-       value_for_key_or ~default:"" fsx_filesystem_arn_of_yojson "FsxFilesystemArn" _list path;
-     subdirectory =
-       option_of_yojson (value_for_key fsx_windows_subdirectory_of_yojson "Subdirectory") _list path;
-   }
-    : create_location_fsx_windows_request)
 
 let create_location_fsx_open_zfs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2255,51 +1472,12 @@ let create_location_fsx_open_zfs_response_of_yojson tree path =
    }
     : create_location_fsx_open_zfs_response)
 
-let create_location_fsx_open_zfs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     subdirectory =
-       option_of_yojson
-         (value_for_key fsx_open_zfs_subdirectory_of_yojson "Subdirectory")
-         _list path;
-     security_group_arns =
-       value_for_key_or ~default:[] ec2_security_group_arn_list_of_yojson "SecurityGroupArns" _list
-         path;
-     protocol =
-       value_for_key_or
-         ~default:({ sm_b = None; nf_s = None } : fsx_protocol)
-         fsx_protocol_of_yojson "Protocol" _list path;
-     fsx_filesystem_arn =
-       value_for_key_or ~default:"" fsx_filesystem_arn_of_yojson "FsxFilesystemArn" _list path;
-   }
-    : create_location_fsx_open_zfs_request)
-
 let create_location_fsx_ontap_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      location_arn = option_of_yojson (value_for_key location_arn_of_yojson "LocationArn") _list path;
    }
     : create_location_fsx_ontap_response)
-
-let create_location_fsx_ontap_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     subdirectory =
-       option_of_yojson (value_for_key fsx_ontap_subdirectory_of_yojson "Subdirectory") _list path;
-     storage_virtual_machine_arn =
-       value_for_key_or ~default:"" storage_virtual_machine_arn_of_yojson "StorageVirtualMachineArn"
-         _list path;
-     security_group_arns =
-       value_for_key_or ~default:[] ec2_security_group_arn_list_of_yojson "SecurityGroupArns" _list
-         path;
-     protocol =
-       value_for_key_or
-         ~default:({ sm_b = None; nf_s = None } : fsx_protocol)
-         fsx_protocol_of_yojson "Protocol" _list path;
-   }
-    : create_location_fsx_ontap_request)
 
 let create_location_fsx_lustre_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2308,51 +1486,12 @@ let create_location_fsx_lustre_response_of_yojson tree path =
    }
     : create_location_fsx_lustre_response)
 
-let create_location_fsx_lustre_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     subdirectory =
-       option_of_yojson (value_for_key fsx_lustre_subdirectory_of_yojson "Subdirectory") _list path;
-     security_group_arns =
-       value_for_key_or ~default:[] ec2_security_group_arn_list_of_yojson "SecurityGroupArns" _list
-         path;
-     fsx_filesystem_arn =
-       value_for_key_or ~default:"" fsx_filesystem_arn_of_yojson "FsxFilesystemArn" _list path;
-   }
-    : create_location_fsx_lustre_request)
-
 let create_location_efs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      location_arn = option_of_yojson (value_for_key location_arn_of_yojson "LocationArn") _list path;
    }
     : create_location_efs_response)
-
-let efs_filesystem_arn_of_yojson = string_of_yojson
-
-let create_location_efs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     in_transit_encryption =
-       option_of_yojson
-         (value_for_key efs_in_transit_encryption_of_yojson "InTransitEncryption")
-         _list path;
-     file_system_access_role_arn =
-       option_of_yojson (value_for_key iam_role_arn_of_yojson "FileSystemAccessRoleArn") _list path;
-     access_point_arn =
-       option_of_yojson (value_for_key efs_access_point_arn_of_yojson "AccessPointArn") _list path;
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     ec2_config =
-       value_for_key_or
-         ~default:({ security_group_arns = []; subnet_arn = "" } : ec2_config)
-         ec2_config_of_yojson "Ec2Config" _list path;
-     efs_filesystem_arn =
-       value_for_key_or ~default:"" efs_filesystem_arn_of_yojson "EfsFilesystemArn" _list path;
-     subdirectory =
-       option_of_yojson (value_for_key efs_subdirectory_of_yojson "Subdirectory") _list path;
-   }
-    : create_location_efs_request)
 
 let create_location_azure_blob_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2361,70 +1500,11 @@ let create_location_azure_blob_response_of_yojson tree path =
    }
     : create_location_azure_blob_response)
 
-let azure_blob_container_url_of_yojson = string_of_yojson
-
-let create_location_azure_blob_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     custom_secret_config =
-       option_of_yojson
-         (value_for_key custom_secret_config_of_yojson "CustomSecretConfig")
-         _list path;
-     cmk_secret_config =
-       option_of_yojson (value_for_key cmk_secret_config_of_yojson "CmkSecretConfig") _list path;
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     agent_arns = option_of_yojson (value_for_key agent_arn_list_of_yojson "AgentArns") _list path;
-     subdirectory =
-       option_of_yojson (value_for_key azure_blob_subdirectory_of_yojson "Subdirectory") _list path;
-     access_tier =
-       option_of_yojson (value_for_key azure_access_tier_of_yojson "AccessTier") _list path;
-     blob_type = option_of_yojson (value_for_key azure_blob_type_of_yojson "BlobType") _list path;
-     sas_configuration =
-       option_of_yojson
-         (value_for_key azure_blob_sas_configuration_of_yojson "SasConfiguration")
-         _list path;
-     authentication_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : azure_blob_authentication_type)
-         azure_blob_authentication_type_of_yojson "AuthenticationType" _list path;
-     container_url =
-       value_for_key_or ~default:"" azure_blob_container_url_of_yojson "ContainerUrl" _list path;
-   }
-    : create_location_azure_blob_request)
-
 let create_agent_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ agent_arn = option_of_yojson (value_for_key agent_arn_of_yojson "AgentArn") _list path }
     : create_agent_response)
 
-let activation_key_of_yojson = string_of_yojson
-
-let create_agent_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     security_group_arns =
-       option_of_yojson
-         (value_for_key pl_security_group_arn_list_of_yojson "SecurityGroupArns")
-         _list path;
-     subnet_arns =
-       option_of_yojson (value_for_key pl_subnet_arn_list_of_yojson "SubnetArns") _list path;
-     vpc_endpoint_id =
-       option_of_yojson (value_for_key vpc_endpoint_id_of_yojson "VpcEndpointId") _list path;
-     tags = option_of_yojson (value_for_key input_tag_list_of_yojson "Tags") _list path;
-     agent_name = option_of_yojson (value_for_key tag_value_of_yojson "AgentName") _list path;
-     activation_key =
-       value_for_key_or ~default:"" activation_key_of_yojson "ActivationKey" _list path;
-   }
-    : create_agent_request)
-
 let cancel_task_execution_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let cancel_task_execution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task_execution_arn =
-       value_for_key_or ~default:"" task_execution_arn_of_yojson "TaskExecutionArn" _list path;
-   }
-    : cancel_task_execution_request)

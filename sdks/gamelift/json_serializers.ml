@@ -9,79 +9,20 @@ let zero_capacity_strategy_to_yojson (x : zero_capacity_strategy) =
   | MANUAL -> `String "MANUAL"
   | Unknown_value v -> `String v
 
-let whole_number_long_to_yojson = long_to_yojson
 let whole_number_to_yojson = int_to_yojson
 let weighted_capacity_to_yojson = string_to_yojson
 let vpc_subnet_to_yojson = string_to_yojson
 let vpc_subnets_to_yojson tree = list_to_yojson vpc_subnet_to_yojson tree
 let non_zero_and_max_string_to_yojson = string_to_yojson
-
-let vpc_peering_connection_status_to_yojson (x : vpc_peering_connection_status) =
-  assoc_to_yojson
-    [
-      ("Message", option_to_yojson non_zero_and_max_string_to_yojson x.message);
-      ("Code", option_to_yojson non_zero_and_max_string_to_yojson x.code);
-    ]
-
 let fleet_id_to_yojson = string_to_yojson
-let fleet_arn_to_yojson = string_to_yojson
-
-let vpc_peering_connection_to_yojson (x : vpc_peering_connection) =
-  assoc_to_yojson
-    [
-      ("GameLiftVpcId", option_to_yojson non_zero_and_max_string_to_yojson x.game_lift_vpc_id);
-      ("PeerVpcId", option_to_yojson non_zero_and_max_string_to_yojson x.peer_vpc_id);
-      ("Status", option_to_yojson vpc_peering_connection_status_to_yojson x.status);
-      ( "VpcPeeringConnectionId",
-        option_to_yojson non_zero_and_max_string_to_yojson x.vpc_peering_connection_id );
-      ("IpV4CidrBlock", option_to_yojson non_zero_and_max_string_to_yojson x.ip_v4_cidr_block);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
-let vpc_peering_connection_list_to_yojson tree =
-  list_to_yojson vpc_peering_connection_to_yojson tree
-
 let timestamp_to_yojson = timestamp_epoch_seconds_to_yojson
-
-let vpc_peering_authorization_to_yojson (x : vpc_peering_authorization) =
-  assoc_to_yojson
-    [
-      ("ExpirationTime", option_to_yojson timestamp_to_yojson x.expiration_time);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("PeerVpcId", option_to_yojson non_zero_and_max_string_to_yojson x.peer_vpc_id);
-      ( "PeerVpcAwsAccountId",
-        option_to_yojson non_zero_and_max_string_to_yojson x.peer_vpc_aws_account_id );
-      ( "GameLiftAwsAccountId",
-        option_to_yojson non_zero_and_max_string_to_yojson x.game_lift_aws_account_id );
-    ]
-
-let vpc_peering_authorization_list_to_yojson tree =
-  list_to_yojson vpc_peering_authorization_to_yojson tree
-
 let boolean_model_to_yojson = bool_to_yojson
-
-let validate_matchmaking_rule_set_output_to_yojson (x : validate_matchmaking_rule_set_output) =
-  assoc_to_yojson [ ("Valid", option_to_yojson boolean_model_to_yojson x.valid) ]
-
 let rule_set_body_to_yojson = string_to_yojson
 
 let validate_matchmaking_rule_set_input_to_yojson (x : validate_matchmaking_rule_set_input) =
   assoc_to_yojson [ ("RuleSetBody", Some (rule_set_body_to_yojson x.rule_set_body)) ]
 
 let non_empty_string_to_yojson = string_to_yojson
-
-let unsupported_region_exception_to_yojson (x : unsupported_region_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let invalid_request_exception_to_yojson (x : invalid_request_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let internal_service_exception_to_yojson (x : internal_service_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let script_id_to_yojson = string_to_yojson
-let script_arn_to_yojson = string_to_yojson
 
 let s3_location_to_yojson (x : s3_location) =
   assoc_to_yojson
@@ -93,23 +34,6 @@ let s3_location_to_yojson (x : s3_location) =
     ]
 
 let node_js_version_to_yojson = string_to_yojson
-
-let script_to_yojson (x : script) =
-  assoc_to_yojson
-    [
-      ("NodeJsVersion", option_to_yojson node_js_version_to_yojson x.node_js_version);
-      ("StorageLocation", option_to_yojson s3_location_to_yojson x.storage_location);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("SizeOnDisk", option_to_yojson whole_number_long_to_yojson x.size_on_disk);
-      ("Version", option_to_yojson non_zero_and_max_string_to_yojson x.version);
-      ("Name", option_to_yojson non_zero_and_max_string_to_yojson x.name);
-      ("ScriptArn", option_to_yojson script_arn_to_yojson x.script_arn);
-      ("ScriptId", option_to_yojson script_id_to_yojson x.script_id);
-    ]
-
-let update_script_output_to_yojson (x : update_script_output) =
-  assoc_to_yojson [ ("Script", option_to_yojson script_to_yojson x.script) ]
-
 let script_id_or_arn_to_yojson = string_to_yojson
 
 let update_script_input_to_yojson (x : update_script_input) =
@@ -121,12 +45,6 @@ let update_script_input_to_yojson (x : update_script_input) =
       ("Name", option_to_yojson non_zero_and_max_string_to_yojson x.name);
       ("ScriptId", Some (script_id_or_arn_to_yojson x.script_id));
     ]
-
-let unauthorized_exception_to_yojson (x : unauthorized_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let not_found_exception_to_yojson (x : not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
 
 let launch_path_string_model_to_yojson = string_to_yojson
 let launch_parameters_string_model_to_yojson = string_to_yojson
@@ -156,13 +74,6 @@ let runtime_configuration_to_yojson (x : runtime_configuration) =
       ("ServerProcesses", option_to_yojson server_process_list_to_yojson x.server_processes);
     ]
 
-let update_runtime_configuration_output_to_yojson (x : update_runtime_configuration_output) =
-  assoc_to_yojson
-    [
-      ( "RuntimeConfiguration",
-        option_to_yojson runtime_configuration_to_yojson x.runtime_configuration );
-    ]
-
 let fleet_id_or_arn_to_yojson = string_to_yojson
 
 let update_runtime_configuration_input_to_yojson (x : update_runtime_configuration_input) =
@@ -172,19 +83,11 @@ let update_runtime_configuration_input_to_yojson (x : update_runtime_configurati
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
 
-let limit_exceeded_exception_to_yojson (x : limit_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let invalid_fleet_status_exception_to_yojson (x : invalid_fleet_status_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
 let matchmaking_id_string_model_to_yojson = string_to_yojson
-let matchmaking_configuration_arn_to_yojson = string_to_yojson
 let arn_string_model_to_yojson = string_to_yojson
 let queue_arns_list_to_yojson tree = list_to_yojson arn_string_model_to_yojson tree
 let matchmaking_request_timeout_integer_to_yojson = int_to_yojson
 let matchmaking_acceptance_timeout_integer_to_yojson = int_to_yojson
-let matchmaking_rule_set_arn_to_yojson = string_to_yojson
 let sns_arn_string_model_to_yojson = string_to_yojson
 let custom_event_data_to_yojson = string_to_yojson
 let game_property_key_to_yojson = string_to_yojson
@@ -212,37 +115,6 @@ let flex_match_mode_to_yojson (x : flex_match_mode) =
   | STANDALONE -> `String "STANDALONE"
   | Unknown_value v -> `String v
 
-let matchmaking_configuration_to_yojson (x : matchmaking_configuration) =
-  assoc_to_yojson
-    [
-      ("FlexMatchMode", option_to_yojson flex_match_mode_to_yojson x.flex_match_mode);
-      ("BackfillMode", option_to_yojson backfill_mode_to_yojson x.backfill_mode);
-      ("GameSessionData", option_to_yojson game_session_data_to_yojson x.game_session_data);
-      ("GameProperties", option_to_yojson game_property_list_to_yojson x.game_properties);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("CustomEventData", option_to_yojson custom_event_data_to_yojson x.custom_event_data);
-      ("AdditionalPlayerCount", option_to_yojson whole_number_to_yojson x.additional_player_count);
-      ("NotificationTarget", option_to_yojson sns_arn_string_model_to_yojson x.notification_target);
-      ("RuleSetArn", option_to_yojson matchmaking_rule_set_arn_to_yojson x.rule_set_arn);
-      ("RuleSetName", option_to_yojson matchmaking_id_string_model_to_yojson x.rule_set_name);
-      ("AcceptanceRequired", option_to_yojson boolean_model_to_yojson x.acceptance_required);
-      ( "AcceptanceTimeoutSeconds",
-        option_to_yojson matchmaking_acceptance_timeout_integer_to_yojson
-          x.acceptance_timeout_seconds );
-      ( "RequestTimeoutSeconds",
-        option_to_yojson matchmaking_request_timeout_integer_to_yojson x.request_timeout_seconds );
-      ("GameSessionQueueArns", option_to_yojson queue_arns_list_to_yojson x.game_session_queue_arns);
-      ("Description", option_to_yojson non_zero_and_max_string_to_yojson x.description);
-      ( "ConfigurationArn",
-        option_to_yojson matchmaking_configuration_arn_to_yojson x.configuration_arn );
-      ("Name", option_to_yojson matchmaking_id_string_model_to_yojson x.name);
-    ]
-
-let update_matchmaking_configuration_output_to_yojson (x : update_matchmaking_configuration_output)
-    =
-  assoc_to_yojson
-    [ ("Configuration", option_to_yojson matchmaking_configuration_to_yojson x.configuration) ]
-
 let matchmaking_configuration_name_to_yojson = string_to_yojson
 let matchmaking_rule_set_name_to_yojson = string_to_yojson
 
@@ -269,7 +141,6 @@ let update_matchmaking_configuration_input_to_yojson (x : update_matchmaking_con
     ]
 
 let game_session_queue_name_to_yojson = string_to_yojson
-let game_session_queue_arn_to_yojson = string_to_yojson
 
 let player_latency_policy_to_yojson (x : player_latency_policy) =
   assoc_to_yojson
@@ -314,29 +185,6 @@ let priority_configuration_to_yojson (x : priority_configuration) =
 
 let queue_custom_event_data_to_yojson = string_to_yojson
 let queue_sns_arn_string_model_to_yojson = string_to_yojson
-
-let game_session_queue_to_yojson (x : game_session_queue) =
-  assoc_to_yojson
-    [
-      ( "NotificationTarget",
-        option_to_yojson queue_sns_arn_string_model_to_yojson x.notification_target );
-      ("CustomEventData", option_to_yojson queue_custom_event_data_to_yojson x.custom_event_data);
-      ( "PriorityConfiguration",
-        option_to_yojson priority_configuration_to_yojson x.priority_configuration );
-      ("FilterConfiguration", option_to_yojson filter_configuration_to_yojson x.filter_configuration);
-      ("Destinations", option_to_yojson game_session_queue_destination_list_to_yojson x.destinations);
-      ( "PlayerLatencyPolicies",
-        option_to_yojson player_latency_policy_list_to_yojson x.player_latency_policies );
-      ("TimeoutInSeconds", option_to_yojson whole_number_to_yojson x.timeout_in_seconds);
-      ( "GameSessionQueueArn",
-        option_to_yojson game_session_queue_arn_to_yojson x.game_session_queue_arn );
-      ("Name", option_to_yojson game_session_queue_name_to_yojson x.name);
-    ]
-
-let update_game_session_queue_output_to_yojson (x : update_game_session_queue_output) =
-  assoc_to_yojson
-    [ ("GameSessionQueue", option_to_yojson game_session_queue_to_yojson x.game_session_queue) ]
-
 let game_session_queue_name_or_arn_to_yojson = string_to_yojson
 
 let update_game_session_queue_input_to_yojson (x : update_game_session_queue_input) =
@@ -355,24 +203,7 @@ let update_game_session_queue_input_to_yojson (x : update_game_session_queue_inp
       ("Name", Some (game_session_queue_name_or_arn_to_yojson x.name));
     ]
 
-let game_session_status_to_yojson (x : game_session_status) =
-  match x with
-  | ERROR -> `String "ERROR"
-  | TERMINATING -> `String "TERMINATING"
-  | TERMINATED -> `String "TERMINATED"
-  | ACTIVATING -> `String "ACTIVATING"
-  | ACTIVE -> `String "ACTIVE"
-  | Unknown_value v -> `String v
-
-let game_session_status_reason_to_yojson (x : game_session_status_reason) =
-  match x with
-  | FORCE_TERMINATED -> `String "FORCE_TERMINATED"
-  | TRIGGERED_ON_PROCESS_TERMINATE -> `String "TRIGGERED_ON_PROCESS_TERMINATE"
-  | INTERRUPTED -> `String "INTERRUPTED"
-  | Unknown_value v -> `String v
-
 let ip_address_to_yojson = string_to_yojson
-let dns_name_to_yojson = string_to_yojson
 let port_number_to_yojson = int_to_yojson
 
 let player_session_creation_policy_to_yojson (x : player_session_creation_policy) =
@@ -382,48 +213,7 @@ let player_session_creation_policy_to_yojson (x : player_session_creation_policy
   | Unknown_value v -> `String v
 
 let large_game_session_data_to_yojson = string_to_yojson
-let matchmaker_data_to_yojson = string_to_yojson
 let compute_name_to_yojson = string_to_yojson
-
-let player_gateway_status_to_yojson (x : player_gateway_status) =
-  match x with
-  | ENABLED -> `String "ENABLED"
-  | DISABLED -> `String "DISABLED"
-  | Unknown_value v -> `String v
-
-let game_session_to_yojson (x : game_session) =
-  assoc_to_yojson
-    [
-      ( "PlayerGatewayStatus",
-        option_to_yojson player_gateway_status_to_yojson x.player_gateway_status );
-      ("ComputeName", option_to_yojson compute_name_to_yojson x.compute_name);
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-      ("MatchmakerData", option_to_yojson matchmaker_data_to_yojson x.matchmaker_data);
-      ("GameSessionData", option_to_yojson large_game_session_data_to_yojson x.game_session_data);
-      ("CreatorId", option_to_yojson non_zero_and_max_string_to_yojson x.creator_id);
-      ( "PlayerSessionCreationPolicy",
-        option_to_yojson player_session_creation_policy_to_yojson x.player_session_creation_policy
-      );
-      ("Port", option_to_yojson port_number_to_yojson x.port);
-      ("DnsName", option_to_yojson dns_name_to_yojson x.dns_name);
-      ("IpAddress", option_to_yojson ip_address_to_yojson x.ip_address);
-      ("GameProperties", option_to_yojson game_property_list_to_yojson x.game_properties);
-      ("StatusReason", option_to_yojson game_session_status_reason_to_yojson x.status_reason);
-      ("Status", option_to_yojson game_session_status_to_yojson x.status);
-      ( "MaximumPlayerSessionCount",
-        option_to_yojson whole_number_to_yojson x.maximum_player_session_count );
-      ( "CurrentPlayerSessionCount",
-        option_to_yojson whole_number_to_yojson x.current_player_session_count );
-      ("TerminationTime", option_to_yojson timestamp_to_yojson x.termination_time);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-      ("Name", option_to_yojson non_zero_and_max_string_to_yojson x.name);
-      ("GameSessionId", option_to_yojson non_zero_and_max_string_to_yojson x.game_session_id);
-    ]
-
-let update_game_session_output_to_yojson (x : update_game_session_output) =
-  assoc_to_yojson [ ("GameSession", option_to_yojson game_session_to_yojson x.game_session) ]
 
 let protection_policy_to_yojson (x : protection_policy) =
   match x with
@@ -445,52 +235,17 @@ let update_game_session_input_to_yojson (x : update_game_session_input) =
       ("GameSessionId", Some (arn_string_model_to_yojson x.game_session_id));
     ]
 
-let not_ready_exception_to_yojson (x : not_ready_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let invalid_game_session_status_exception_to_yojson (x : invalid_game_session_status_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let conflict_exception_to_yojson (x : conflict_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
 let game_server_group_name_to_yojson = string_to_yojson
-let game_server_group_arn_to_yojson = string_to_yojson
 let game_server_id_to_yojson = string_to_yojson
 let game_server_instance_id_to_yojson = string_to_yojson
 let game_server_connection_info_to_yojson = string_to_yojson
 let game_server_data_to_yojson = string_to_yojson
-
-let game_server_claim_status_to_yojson (x : game_server_claim_status) =
-  match x with CLAIMED -> `String "CLAIMED" | Unknown_value v -> `String v
 
 let game_server_utilization_status_to_yojson (x : game_server_utilization_status) =
   match x with
   | UTILIZED -> `String "UTILIZED"
   | AVAILABLE -> `String "AVAILABLE"
   | Unknown_value v -> `String v
-
-let game_server_to_yojson (x : game_server) =
-  assoc_to_yojson
-    [
-      ("LastHealthCheckTime", option_to_yojson timestamp_to_yojson x.last_health_check_time);
-      ("LastClaimTime", option_to_yojson timestamp_to_yojson x.last_claim_time);
-      ("RegistrationTime", option_to_yojson timestamp_to_yojson x.registration_time);
-      ( "UtilizationStatus",
-        option_to_yojson game_server_utilization_status_to_yojson x.utilization_status );
-      ("ClaimStatus", option_to_yojson game_server_claim_status_to_yojson x.claim_status);
-      ("GameServerData", option_to_yojson game_server_data_to_yojson x.game_server_data);
-      ("ConnectionInfo", option_to_yojson game_server_connection_info_to_yojson x.connection_info);
-      ("InstanceId", option_to_yojson game_server_instance_id_to_yojson x.instance_id);
-      ("GameServerId", option_to_yojson game_server_id_to_yojson x.game_server_id);
-      ( "GameServerGroupArn",
-        option_to_yojson game_server_group_arn_to_yojson x.game_server_group_arn );
-      ( "GameServerGroupName",
-        option_to_yojson game_server_group_name_to_yojson x.game_server_group_name );
-    ]
-
-let update_game_server_output_to_yojson (x : update_game_server_output) =
-  assoc_to_yojson [ ("GameServer", option_to_yojson game_server_to_yojson x.game_server) ]
 
 let game_server_group_name_or_arn_to_yojson = string_to_yojson
 
@@ -625,19 +380,6 @@ let game_server_protection_policy_to_yojson (x : game_server_protection_policy) 
   | NO_PROTECTION -> `String "NO_PROTECTION"
   | Unknown_value v -> `String v
 
-let auto_scaling_group_arn_to_yojson = string_to_yojson
-
-let game_server_group_status_to_yojson (x : game_server_group_status) =
-  match x with
-  | ERROR -> `String "ERROR"
-  | DELETED -> `String "DELETED"
-  | DELETING -> `String "DELETING"
-  | DELETE_SCHEDULED -> `String "DELETE_SCHEDULED"
-  | ACTIVE -> `String "ACTIVE"
-  | ACTIVATING -> `String "ACTIVATING"
-  | NEW -> `String "NEW"
-  | Unknown_value v -> `String v
-
 let game_server_group_action_to_yojson (x : game_server_group_action) =
   match x with
   | REPLACE_INSTANCE_TYPES -> `String "REPLACE_INSTANCE_TYPES"
@@ -645,31 +387,6 @@ let game_server_group_action_to_yojson (x : game_server_group_action) =
 
 let game_server_group_actions_to_yojson tree =
   list_to_yojson game_server_group_action_to_yojson tree
-
-let game_server_group_to_yojson (x : game_server_group) =
-  assoc_to_yojson
-    [
-      ("LastUpdatedTime", option_to_yojson timestamp_to_yojson x.last_updated_time);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("SuspendedActions", option_to_yojson game_server_group_actions_to_yojson x.suspended_actions);
-      ("StatusReason", option_to_yojson non_zero_and_max_string_to_yojson x.status_reason);
-      ("Status", option_to_yojson game_server_group_status_to_yojson x.status);
-      ( "AutoScalingGroupArn",
-        option_to_yojson auto_scaling_group_arn_to_yojson x.auto_scaling_group_arn );
-      ( "GameServerProtectionPolicy",
-        option_to_yojson game_server_protection_policy_to_yojson x.game_server_protection_policy );
-      ("BalancingStrategy", option_to_yojson balancing_strategy_to_yojson x.balancing_strategy);
-      ("InstanceDefinitions", option_to_yojson instance_definitions_to_yojson x.instance_definitions);
-      ("RoleArn", option_to_yojson iam_role_arn_to_yojson x.role_arn);
-      ( "GameServerGroupArn",
-        option_to_yojson game_server_group_arn_to_yojson x.game_server_group_arn );
-      ( "GameServerGroupName",
-        option_to_yojson game_server_group_name_to_yojson x.game_server_group_name );
-    ]
-
-let update_game_server_group_output_to_yojson (x : update_game_server_group_output) =
-  assoc_to_yojson
-    [ ("GameServerGroup", option_to_yojson game_server_group_to_yojson x.game_server_group) ]
 
 let update_game_server_group_input_to_yojson (x : update_game_server_group_input) =
   assoc_to_yojson
@@ -681,13 +398,6 @@ let update_game_server_group_input_to_yojson (x : update_game_server_group_input
       ("RoleArn", option_to_yojson iam_role_arn_to_yojson x.role_arn);
       ( "GameServerGroupName",
         Some (game_server_group_name_or_arn_to_yojson x.game_server_group_name) );
-    ]
-
-let update_fleet_port_settings_output_to_yojson (x : update_fleet_port_settings_output) =
-  assoc_to_yojson
-    [
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
     ]
 
 let ip_range_to_yojson = string_to_yojson
@@ -728,17 +438,6 @@ let managed_capacity_configuration_to_yojson (x : managed_capacity_configuration
         option_to_yojson zero_capacity_strategy_to_yojson x.zero_capacity_strategy );
     ]
 
-let update_fleet_capacity_output_to_yojson (x : update_fleet_capacity_output) =
-  assoc_to_yojson
-    [
-      ( "ManagedCapacityConfiguration",
-        option_to_yojson managed_capacity_configuration_to_yojson x.managed_capacity_configuration
-      );
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
 let update_fleet_capacity_input_to_yojson (x : update_fleet_capacity_input) =
   assoc_to_yojson
     [
@@ -750,13 +449,6 @@ let update_fleet_capacity_input_to_yojson (x : update_fleet_capacity_input) =
       ("MinSize", option_to_yojson whole_number_to_yojson x.min_size);
       ("DesiredInstances", option_to_yojson whole_number_to_yojson x.desired_instances);
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
-    ]
-
-let update_fleet_attributes_output_to_yojson (x : update_fleet_attributes_output) =
-  assoc_to_yojson
-    [
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
     ]
 
 let resource_creation_limit_policy_to_yojson (x : resource_creation_limit_policy) =
@@ -789,8 +481,6 @@ let update_fleet_attributes_input_to_yojson (x : update_fleet_attributes_input) 
       ("Name", option_to_yojson non_zero_and_max_string_to_yojson x.name);
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
-
-let container_group_definition_arn_to_yojson = string_to_yojson
 
 let container_operating_system_to_yojson (x : container_operating_system) =
   match x with AMAZON_LINUX_2023 -> `String "AMAZON_LINUX_2023" | Unknown_value v -> `String v
@@ -867,7 +557,6 @@ let container_port_configuration_to_yojson (x : container_port_configuration) =
   assoc_to_yojson
     [ ("ContainerPortRanges", Some (container_port_range_list_to_yojson x.container_port_ranges)) ]
 
-let sha256_to_yojson = string_to_yojson
 let server_sdk_version_to_yojson = string_to_yojson
 
 let linux_capability_to_yojson (x : linux_capability) =
@@ -916,22 +605,6 @@ let linux_capability_list_to_yojson tree = list_to_yojson linux_capability_to_yo
 let linux_capabilities_to_yojson (x : linux_capabilities) =
   assoc_to_yojson [ ("Include", option_to_yojson linux_capability_list_to_yojson x.include_) ]
 
-let game_server_container_definition_to_yojson (x : game_server_container_definition) =
-  assoc_to_yojson
-    [
-      ("LinuxCapabilities", option_to_yojson linux_capabilities_to_yojson x.linux_capabilities);
-      ("ServerSdkVersion", option_to_yojson server_sdk_version_to_yojson x.server_sdk_version);
-      ("ResolvedImageDigest", option_to_yojson sha256_to_yojson x.resolved_image_digest);
-      ( "PortConfiguration",
-        option_to_yojson container_port_configuration_to_yojson x.port_configuration );
-      ("ImageUri", option_to_yojson image_uri_string_to_yojson x.image_uri);
-      ( "EnvironmentOverride",
-        option_to_yojson container_environment_list_to_yojson x.environment_override );
-      ("MountPoints", option_to_yojson container_mount_point_list_to_yojson x.mount_points);
-      ("DependsOn", option_to_yojson container_dependency_list_to_yojson x.depends_on);
-      ("ContainerName", option_to_yojson non_zero_and128_max_ascii_string_to_yojson x.container_name);
-    ]
-
 let container_command_string_list_to_yojson tree =
   list_to_yojson non_zero_and255_max_string_to_yojson tree
 
@@ -952,71 +625,6 @@ let container_health_check_to_yojson (x : container_health_check) =
 
 let container_memory_limit_to_yojson = int_to_yojson
 let container_vcpu_to_yojson = double_to_yojson
-
-let support_container_definition_to_yojson (x : support_container_definition) =
-  assoc_to_yojson
-    [
-      ("LinuxCapabilities", option_to_yojson linux_capabilities_to_yojson x.linux_capabilities);
-      ("Vcpu", option_to_yojson container_vcpu_to_yojson x.vcpu);
-      ("ResolvedImageDigest", option_to_yojson sha256_to_yojson x.resolved_image_digest);
-      ( "PortConfiguration",
-        option_to_yojson container_port_configuration_to_yojson x.port_configuration );
-      ( "MemoryHardLimitMebibytes",
-        option_to_yojson container_memory_limit_to_yojson x.memory_hard_limit_mebibytes );
-      ("ImageUri", option_to_yojson image_uri_string_to_yojson x.image_uri);
-      ("HealthCheck", option_to_yojson container_health_check_to_yojson x.health_check);
-      ("Essential", option_to_yojson boolean_model_to_yojson x.essential);
-      ( "EnvironmentOverride",
-        option_to_yojson container_environment_list_to_yojson x.environment_override );
-      ("MountPoints", option_to_yojson container_mount_point_list_to_yojson x.mount_points);
-      ("DependsOn", option_to_yojson container_dependency_list_to_yojson x.depends_on);
-      ("ContainerName", option_to_yojson non_zero_and128_max_ascii_string_to_yojson x.container_name);
-    ]
-
-let support_container_definition_list_to_yojson tree =
-  list_to_yojson support_container_definition_to_yojson tree
-
-let container_group_definition_status_to_yojson (x : container_group_definition_status) =
-  match x with
-  | FAILED -> `String "FAILED"
-  | COPYING -> `String "COPYING"
-  | READY -> `String "READY"
-  | Unknown_value v -> `String v
-
-let container_group_definition_to_yojson (x : container_group_definition) =
-  assoc_to_yojson
-    [
-      ("StatusReason", option_to_yojson non_zero_and_max_string_to_yojson x.status_reason);
-      ("Status", option_to_yojson container_group_definition_status_to_yojson x.status);
-      ( "VersionDescription",
-        option_to_yojson non_zero_and_max_string_to_yojson x.version_description );
-      ("VersionNumber", option_to_yojson positive_integer_to_yojson x.version_number);
-      ( "SupportContainerDefinitions",
-        option_to_yojson support_container_definition_list_to_yojson x.support_container_definitions
-      );
-      ( "GameServerContainerDefinition",
-        option_to_yojson game_server_container_definition_to_yojson
-          x.game_server_container_definition );
-      ("TotalVcpuLimit", option_to_yojson container_total_vcpu_limit_to_yojson x.total_vcpu_limit);
-      ( "TotalMemoryLimitMebibytes",
-        option_to_yojson container_total_memory_limit_to_yojson x.total_memory_limit_mebibytes );
-      ("ContainerGroupType", option_to_yojson container_group_type_to_yojson x.container_group_type);
-      ("Name", Some (container_group_definition_name_to_yojson x.name));
-      ("OperatingSystem", option_to_yojson container_operating_system_to_yojson x.operating_system);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ( "ContainerGroupDefinitionArn",
-        option_to_yojson container_group_definition_arn_to_yojson x.container_group_definition_arn
-      );
-    ]
-
-let update_container_group_definition_output_to_yojson
-    (x : update_container_group_definition_output) =
-  assoc_to_yojson
-    [
-      ( "ContainerGroupDefinition",
-        option_to_yojson container_group_definition_to_yojson x.container_group_definition );
-    ]
-
 let container_group_definition_name_or_arn_to_yojson = string_to_yojson
 
 let game_server_container_definition_input_to_yojson (x : game_server_container_definition_input) =
@@ -1083,7 +691,6 @@ let connection_port_range_to_yojson (x : connection_port_range) =
     ]
 
 let game_server_container_groups_per_instance_to_yojson = int_to_yojson
-let maximum_game_server_container_groups_per_instance_to_yojson = int_to_yojson
 
 let container_fleet_billing_type_to_yojson (x : container_fleet_billing_type) =
   match x with
@@ -1099,22 +706,7 @@ let game_session_creation_limit_policy_to_yojson (x : game_session_creation_limi
         option_to_yojson whole_number_to_yojson x.new_game_sessions_per_creator );
     ]
 
-let container_fleet_status_to_yojson (x : container_fleet_status) =
-  match x with
-  | DELETING -> `String "DELETING"
-  | UPDATING -> `String "UPDATING"
-  | ACTIVE -> `String "ACTIVE"
-  | ACTIVATING -> `String "ACTIVATING"
-  | CREATED -> `String "CREATED"
-  | CREATING -> `String "CREATING"
-  | PENDING -> `String "PENDING"
-  | Unknown_value v -> `String v
-
 let deployment_id_to_yojson = string_to_yojson
-
-let deployment_details_to_yojson (x : deployment_details) =
-  assoc_to_yojson
-    [ ("LatestDeploymentId", option_to_yojson deployment_id_to_yojson x.latest_deployment_id) ]
 
 let log_destination_to_yojson (x : log_destination) =
   match x with
@@ -1133,85 +725,12 @@ let log_configuration_to_yojson (x : log_configuration) =
       ("LogDestination", option_to_yojson log_destination_to_yojson x.log_destination);
     ]
 
-let container_fleet_location_status_to_yojson (x : container_fleet_location_status) =
-  match x with
-  | DELETING -> `String "DELETING"
-  | UPDATING -> `String "UPDATING"
-  | ACTIVE -> `String "ACTIVE"
-  | ACTIVATING -> `String "ACTIVATING"
-  | CREATED -> `String "CREATED"
-  | CREATING -> `String "CREATING"
-  | PENDING -> `String "PENDING"
-  | Unknown_value v -> `String v
-
-let container_fleet_location_attributes_to_yojson (x : container_fleet_location_attributes) =
-  assoc_to_yojson
-    [
-      ( "PlayerGatewayStatus",
-        option_to_yojson player_gateway_status_to_yojson x.player_gateway_status );
-      ("Status", option_to_yojson container_fleet_location_status_to_yojson x.status);
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-    ]
-
-let container_fleet_location_attributes_list_to_yojson tree =
-  list_to_yojson container_fleet_location_attributes_to_yojson tree
-
 let player_gateway_mode_to_yojson (x : player_gateway_mode) =
   match x with
   | REQUIRED -> `String "REQUIRED"
   | ENABLED -> `String "ENABLED"
   | DISABLED -> `String "DISABLED"
   | Unknown_value v -> `String v
-
-let container_fleet_to_yojson (x : container_fleet) =
-  assoc_to_yojson
-    [
-      ("PlayerGatewayMode", option_to_yojson player_gateway_mode_to_yojson x.player_gateway_mode);
-      ( "LocationAttributes",
-        option_to_yojson container_fleet_location_attributes_list_to_yojson x.location_attributes );
-      ("LogConfiguration", option_to_yojson log_configuration_to_yojson x.log_configuration);
-      ("DeploymentDetails", option_to_yojson deployment_details_to_yojson x.deployment_details);
-      ("Status", option_to_yojson container_fleet_status_to_yojson x.status);
-      ( "GameSessionCreationLimitPolicy",
-        option_to_yojson game_session_creation_limit_policy_to_yojson
-          x.game_session_creation_limit_policy );
-      ( "NewGameSessionProtectionPolicy",
-        option_to_yojson protection_policy_to_yojson x.new_game_session_protection_policy );
-      ("MetricGroups", option_to_yojson metric_group_list_to_yojson x.metric_groups);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("Description", option_to_yojson non_zero_and_max_string_to_yojson x.description);
-      ("BillingType", option_to_yojson container_fleet_billing_type_to_yojson x.billing_type);
-      ("InstanceType", option_to_yojson non_zero_and_max_string_to_yojson x.instance_type);
-      ( "MaximumGameServerContainerGroupsPerInstance",
-        option_to_yojson maximum_game_server_container_groups_per_instance_to_yojson
-          x.maximum_game_server_container_groups_per_instance );
-      ( "GameServerContainerGroupsPerInstance",
-        option_to_yojson game_server_container_groups_per_instance_to_yojson
-          x.game_server_container_groups_per_instance );
-      ( "InstanceInboundPermissions",
-        option_to_yojson ip_permissions_list_to_yojson x.instance_inbound_permissions );
-      ( "InstanceConnectionPortRange",
-        option_to_yojson connection_port_range_to_yojson x.instance_connection_port_range );
-      ( "PerInstanceContainerGroupDefinitionArn",
-        option_to_yojson container_group_definition_arn_to_yojson
-          x.per_instance_container_group_definition_arn );
-      ( "PerInstanceContainerGroupDefinitionName",
-        option_to_yojson container_group_definition_name_to_yojson
-          x.per_instance_container_group_definition_name );
-      ( "GameServerContainerGroupDefinitionArn",
-        option_to_yojson container_group_definition_arn_to_yojson
-          x.game_server_container_group_definition_arn );
-      ( "GameServerContainerGroupDefinitionName",
-        option_to_yojson container_group_definition_name_to_yojson
-          x.game_server_container_group_definition_name );
-      ("FleetRoleArn", option_to_yojson iam_role_arn_to_yojson x.fleet_role_arn);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
-let update_container_fleet_output_to_yojson (x : update_container_fleet_output) =
-  assoc_to_yojson
-    [ ("ContainerFleet", option_to_yojson container_fleet_to_yojson x.container_fleet) ]
 
 let deployment_protection_strategy_to_yojson (x : deployment_protection_strategy) =
   match x with
@@ -1280,8 +799,6 @@ let update_container_fleet_input_to_yojson (x : update_container_fleet_input) =
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
 
-let build_id_to_yojson = string_to_yojson
-let build_arn_to_yojson = string_to_yojson
 let free_text_to_yojson = string_to_yojson
 
 let build_status_to_yojson (x : build_status) =
@@ -1301,23 +818,6 @@ let operating_system_to_yojson (x : operating_system) =
   | WINDOWS_2012 -> `String "WINDOWS_2012"
   | Unknown_value v -> `String v
 
-let build_to_yojson (x : build) =
-  assoc_to_yojson
-    [
-      ("ServerSdkVersion", option_to_yojson server_sdk_version_to_yojson x.server_sdk_version);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("OperatingSystem", option_to_yojson operating_system_to_yojson x.operating_system);
-      ("SizeOnDisk", option_to_yojson whole_number_long_to_yojson x.size_on_disk);
-      ("Status", option_to_yojson build_status_to_yojson x.status);
-      ("Version", option_to_yojson free_text_to_yojson x.version);
-      ("Name", option_to_yojson free_text_to_yojson x.name);
-      ("BuildArn", option_to_yojson build_arn_to_yojson x.build_arn);
-      ("BuildId", option_to_yojson build_id_to_yojson x.build_id);
-    ]
-
-let update_build_output_to_yojson (x : update_build_output) =
-  assoc_to_yojson [ ("Build", option_to_yojson build_to_yojson x.build) ]
-
 let build_id_or_arn_to_yojson = string_to_yojson
 
 let update_build_input_to_yojson (x : update_build_input) =
@@ -1328,9 +828,7 @@ let update_build_input_to_yojson (x : update_build_input) =
       ("BuildId", Some (build_id_or_arn_to_yojson x.build_id));
     ]
 
-let alias_id_to_yojson = string_to_yojson
 let non_blank_and_length_constraint_string_to_yojson = string_to_yojson
-let alias_arn_to_yojson = string_to_yojson
 
 let routing_strategy_type_to_yojson (x : routing_strategy_type) =
   match x with
@@ -1346,21 +844,6 @@ let routing_strategy_to_yojson (x : routing_strategy) =
       ("Type", option_to_yojson routing_strategy_type_to_yojson x.type_);
     ]
 
-let alias_to_yojson (x : alias) =
-  assoc_to_yojson
-    [
-      ("LastUpdatedTime", option_to_yojson timestamp_to_yojson x.last_updated_time);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("RoutingStrategy", option_to_yojson routing_strategy_to_yojson x.routing_strategy);
-      ("Description", option_to_yojson free_text_to_yojson x.description);
-      ("AliasArn", option_to_yojson alias_arn_to_yojson x.alias_arn);
-      ("Name", option_to_yojson non_blank_and_length_constraint_string_to_yojson x.name);
-      ("AliasId", option_to_yojson alias_id_to_yojson x.alias_id);
-    ]
-
-let update_alias_output_to_yojson (x : update_alias_output) =
-  assoc_to_yojson [ ("Alias", option_to_yojson alias_to_yojson x.alias) ]
-
 let alias_id_or_arn_to_yojson = string_to_yojson
 
 let update_alias_input_to_yojson (x : update_alias_input) =
@@ -1372,7 +855,6 @@ let update_alias_input_to_yojson (x : update_alias_input) =
       ("AliasId", Some (alias_id_or_arn_to_yojson x.alias_id));
     ]
 
-let untag_resource_response_to_yojson = unit_to_yojson
 let amazon_resource_name_to_yojson = string_to_yojson
 let tag_key_to_yojson = string_to_yojson
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_to_yojson tree
@@ -1384,24 +866,11 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n));
     ]
 
-let tagging_failed_exception_to_yojson (x : tagging_failed_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let udp_endpoint_to_yojson (x : udp_endpoint) =
-  assoc_to_yojson
-    [
-      ("Port", option_to_yojson positive_integer_to_yojson x.port);
-      ("Domain", option_to_yojson non_zero_and_max_string_to_yojson x.domain);
-    ]
-
 let termination_mode_to_yojson (x : termination_mode) =
   match x with
   | FORCE_TERMINATE -> `String "FORCE_TERMINATE"
   | TRIGGER_ON_PROCESS_TERMINATE -> `String "TRIGGER_ON_PROCESS_TERMINATE"
   | Unknown_value v -> `String v
-
-let terminate_game_session_output_to_yojson (x : terminate_game_session_output) =
-  assoc_to_yojson [ ("GameSession", option_to_yojson game_session_to_yojson x.game_session) ]
 
 let terminate_game_session_input_to_yojson (x : terminate_game_session_input) =
   assoc_to_yojson
@@ -1409,9 +878,6 @@ let terminate_game_session_input_to_yojson (x : terminate_game_session_input) =
       ("TerminationMode", Some (termination_mode_to_yojson x.termination_mode));
       ("GameSessionId", Some (arn_string_model_to_yojson x.game_session_id));
     ]
-
-let terminal_routing_strategy_exception_to_yojson (x : terminal_routing_strategy_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
 
 let non_negative_double_to_yojson = double_to_yojson
 
@@ -1424,7 +890,6 @@ let target_configuration_to_yojson (x : target_configuration) =
   assoc_to_yojson [ ("TargetValue", Some (double_to_yojson x.target_value)) ]
 
 let tag_value_to_yojson = string_to_yojson
-let tag_resource_response_to_yojson = unit_to_yojson
 
 let tag_to_yojson (x : tag) =
   assoc_to_yojson
@@ -1439,10 +904,6 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
       ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n));
     ]
 
-let suspend_game_server_group_output_to_yojson (x : suspend_game_server_group_output) =
-  assoc_to_yojson
-    [ ("GameServerGroup", option_to_yojson game_server_group_to_yojson x.game_server_group) ]
-
 let suspend_game_server_group_input_to_yojson (x : suspend_game_server_group_input) =
   assoc_to_yojson
     [
@@ -1451,24 +912,12 @@ let suspend_game_server_group_input_to_yojson (x : suspend_game_server_group_inp
         Some (game_server_group_name_or_arn_to_yojson x.game_server_group_name) );
     ]
 
-let string_model_to_yojson = string_to_yojson
 let string_list_to_yojson tree = list_to_yojson non_zero_and_max_string_to_yojson tree
-let stop_matchmaking_output_to_yojson = unit_to_yojson
 
 let stop_matchmaking_input_to_yojson (x : stop_matchmaking_input) =
   assoc_to_yojson [ ("TicketId", Some (matchmaking_id_string_model_to_yojson x.ticket_id)) ]
 
 let id_string_model_to_yojson = string_to_yojson
-
-let game_session_placement_state_to_yojson (x : game_session_placement_state) =
-  match x with
-  | FAILED -> `String "FAILED"
-  | TIMED_OUT -> `String "TIMED_OUT"
-  | CANCELLED -> `String "CANCELLED"
-  | FULFILLED -> `String "FULFILLED"
-  | PENDING -> `String "PENDING"
-  | Unknown_value v -> `String v
-
 let player_id_to_yojson = string_to_yojson
 let float__to_yojson = float_to_yojson
 
@@ -1482,15 +931,6 @@ let player_latency_to_yojson (x : player_latency) =
 
 let player_latency_list_to_yojson tree = list_to_yojson player_latency_to_yojson tree
 let player_session_id_to_yojson = string_to_yojson
-
-let placed_player_session_to_yojson (x : placed_player_session) =
-  assoc_to_yojson
-    [
-      ("PlayerSessionId", option_to_yojson player_session_id_to_yojson x.player_session_id);
-      ("PlayerId", option_to_yojson player_id_to_yojson x.player_id);
-    ]
-
-let placed_player_session_list_to_yojson tree = list_to_yojson placed_player_session_to_yojson tree
 
 let placement_fallback_strategy_to_yojson (x : placement_fallback_strategy) =
   match x with
@@ -1509,53 +949,8 @@ let priority_configuration_override_to_yojson (x : priority_configuration_overri
         option_to_yojson placement_fallback_strategy_to_yojson x.placement_fallback_strategy );
     ]
 
-let game_session_placement_to_yojson (x : game_session_placement) =
-  assoc_to_yojson
-    [
-      ( "PlayerGatewayStatus",
-        option_to_yojson player_gateway_status_to_yojson x.player_gateway_status );
-      ( "PriorityConfigurationOverride",
-        option_to_yojson priority_configuration_override_to_yojson x.priority_configuration_override
-      );
-      ("MatchmakerData", option_to_yojson matchmaker_data_to_yojson x.matchmaker_data);
-      ("GameSessionData", option_to_yojson large_game_session_data_to_yojson x.game_session_data);
-      ( "PlacedPlayerSessions",
-        option_to_yojson placed_player_session_list_to_yojson x.placed_player_sessions );
-      ("Port", option_to_yojson port_number_to_yojson x.port);
-      ("DnsName", option_to_yojson dns_name_to_yojson x.dns_name);
-      ("IpAddress", option_to_yojson ip_address_to_yojson x.ip_address);
-      ("EndTime", option_to_yojson timestamp_to_yojson x.end_time);
-      ("StartTime", option_to_yojson timestamp_to_yojson x.start_time);
-      ("PlayerLatencies", option_to_yojson player_latency_list_to_yojson x.player_latencies);
-      ("GameSessionRegion", option_to_yojson non_zero_and_max_string_to_yojson x.game_session_region);
-      ("GameSessionArn", option_to_yojson non_zero_and_max_string_to_yojson x.game_session_arn);
-      ("GameSessionId", option_to_yojson non_zero_and_max_string_to_yojson x.game_session_id);
-      ("GameSessionName", option_to_yojson non_zero_and_max_string_to_yojson x.game_session_name);
-      ( "MaximumPlayerSessionCount",
-        option_to_yojson whole_number_to_yojson x.maximum_player_session_count );
-      ("GameProperties", option_to_yojson game_property_list_to_yojson x.game_properties);
-      ("Status", option_to_yojson game_session_placement_state_to_yojson x.status);
-      ( "GameSessionQueueName",
-        option_to_yojson game_session_queue_name_to_yojson x.game_session_queue_name );
-      ("PlacementId", option_to_yojson id_string_model_to_yojson x.placement_id);
-    ]
-
-let stop_game_session_placement_output_to_yojson (x : stop_game_session_placement_output) =
-  assoc_to_yojson
-    [
-      ( "GameSessionPlacement",
-        option_to_yojson game_session_placement_to_yojson x.game_session_placement );
-    ]
-
 let stop_game_session_placement_input_to_yojson (x : stop_game_session_placement_input) =
   assoc_to_yojson [ ("PlacementId", Some (id_string_model_to_yojson x.placement_id)) ]
-
-let stop_fleet_actions_output_to_yojson (x : stop_fleet_actions_output) =
-  assoc_to_yojson
-    [
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
 
 let fleet_action_to_yojson (x : fleet_action) =
   match x with AutoScaling -> `String "AUTO_SCALING" | Unknown_value v -> `String v
@@ -1569,18 +964,6 @@ let stop_fleet_actions_input_to_yojson (x : stop_fleet_actions_input) =
       ("Actions", Some (fleet_action_list_to_yojson x.actions));
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
-
-let matchmaking_configuration_status_to_yojson (x : matchmaking_configuration_status) =
-  match x with
-  | TIMED_OUT -> `String "TIMED_OUT"
-  | SEARCHING -> `String "SEARCHING"
-  | REQUIRES_ACCEPTANCE -> `String "REQUIRES_ACCEPTANCE"
-  | QUEUED -> `String "QUEUED"
-  | PLACING -> `String "PLACING"
-  | FAILED -> `String "FAILED"
-  | COMPLETED -> `String "COMPLETED"
-  | CANCELLED -> `String "CANCELLED"
-  | Unknown_value v -> `String v
 
 let player_attribute_string_to_yojson = string_to_yojson
 let double_object_to_yojson = double_to_yojson
@@ -1617,52 +1000,6 @@ let player_to_yojson (x : player) =
 
 let player_list_to_yojson tree = list_to_yojson player_to_yojson tree
 
-let matched_player_session_to_yojson (x : matched_player_session) =
-  assoc_to_yojson
-    [
-      ("PlayerSessionId", option_to_yojson player_session_id_to_yojson x.player_session_id);
-      ("PlayerId", option_to_yojson player_id_to_yojson x.player_id);
-    ]
-
-let matched_player_session_list_to_yojson tree =
-  list_to_yojson matched_player_session_to_yojson tree
-
-let game_session_connection_info_to_yojson (x : game_session_connection_info) =
-  assoc_to_yojson
-    [
-      ( "PlayerGatewayStatus",
-        option_to_yojson player_gateway_status_to_yojson x.player_gateway_status );
-      ( "MatchedPlayerSessions",
-        option_to_yojson matched_player_session_list_to_yojson x.matched_player_sessions );
-      ("Port", option_to_yojson positive_integer_to_yojson x.port);
-      ("DnsName", option_to_yojson dns_name_to_yojson x.dns_name);
-      ("IpAddress", option_to_yojson ip_address_to_yojson x.ip_address);
-      ("GameSessionArn", option_to_yojson arn_string_model_to_yojson x.game_session_arn);
-    ]
-
-let matchmaking_ticket_to_yojson (x : matchmaking_ticket) =
-  assoc_to_yojson
-    [
-      ("EstimatedWaitTime", option_to_yojson whole_number_to_yojson x.estimated_wait_time);
-      ( "GameSessionConnectionInfo",
-        option_to_yojson game_session_connection_info_to_yojson x.game_session_connection_info );
-      ("Players", option_to_yojson player_list_to_yojson x.players);
-      ("EndTime", option_to_yojson timestamp_to_yojson x.end_time);
-      ("StartTime", option_to_yojson timestamp_to_yojson x.start_time);
-      ("StatusMessage", option_to_yojson string_model_to_yojson x.status_message);
-      ("StatusReason", option_to_yojson string_model_to_yojson x.status_reason);
-      ("Status", option_to_yojson matchmaking_configuration_status_to_yojson x.status);
-      ( "ConfigurationArn",
-        option_to_yojson matchmaking_configuration_arn_to_yojson x.configuration_arn );
-      ( "ConfigurationName",
-        option_to_yojson matchmaking_id_string_model_to_yojson x.configuration_name );
-      ("TicketId", option_to_yojson matchmaking_id_string_model_to_yojson x.ticket_id);
-    ]
-
-let start_matchmaking_output_to_yojson (x : start_matchmaking_output) =
-  assoc_to_yojson
-    [ ("MatchmakingTicket", option_to_yojson matchmaking_ticket_to_yojson x.matchmaking_ticket) ]
-
 let start_matchmaking_input_to_yojson (x : start_matchmaking_input) =
   assoc_to_yojson
     [
@@ -1671,10 +1008,6 @@ let start_matchmaking_input_to_yojson (x : start_matchmaking_input) =
       ("TicketId", option_to_yojson matchmaking_id_string_model_to_yojson x.ticket_id);
     ]
 
-let start_match_backfill_output_to_yojson (x : start_match_backfill_output) =
-  assoc_to_yojson
-    [ ("MatchmakingTicket", option_to_yojson matchmaking_ticket_to_yojson x.matchmaking_ticket) ]
-
 let start_match_backfill_input_to_yojson (x : start_match_backfill_input) =
   assoc_to_yojson
     [
@@ -1682,13 +1015,6 @@ let start_match_backfill_input_to_yojson (x : start_match_backfill_input) =
       ("GameSessionArn", option_to_yojson arn_string_model_to_yojson x.game_session_arn);
       ("ConfigurationName", Some (matchmaking_configuration_name_to_yojson x.configuration_name));
       ("TicketId", option_to_yojson matchmaking_id_string_model_to_yojson x.ticket_id);
-    ]
-
-let start_game_session_placement_output_to_yojson (x : start_game_session_placement_output) =
-  assoc_to_yojson
-    [
-      ( "GameSessionPlacement",
-        option_to_yojson game_session_placement_to_yojson x.game_session_placement );
     ]
 
 let player_data_to_yojson = string_to_yojson
@@ -1721,13 +1047,6 @@ let start_game_session_placement_input_to_yojson (x : start_game_session_placeme
       ("PlacementId", Some (id_string_model_to_yojson x.placement_id));
     ]
 
-let start_fleet_actions_output_to_yojson (x : start_fleet_actions_output) =
-  assoc_to_yojson
-    [
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
 let start_fleet_actions_input_to_yojson (x : start_fleet_actions_input) =
   assoc_to_yojson
     [
@@ -1742,16 +1061,6 @@ let sort_order_to_yojson (x : sort_order) =
   | ASCENDING -> `String "ASCENDING"
   | Unknown_value v -> `String v
 
-let session_target_to_yojson = string_to_yojson
-let game_session_list_to_yojson tree = list_to_yojson game_session_to_yojson tree
-
-let search_game_sessions_output_to_yojson (x : search_game_sessions_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("GameSessions", option_to_yojson game_session_list_to_yojson x.game_sessions);
-    ]
-
 let search_game_sessions_input_to_yojson (x : search_game_sessions_input) =
   assoc_to_yojson
     [
@@ -1763,8 +1072,6 @@ let search_game_sessions_input_to_yojson (x : search_game_sessions_input) =
       ("AliasId", option_to_yojson alias_id_or_arn_to_yojson x.alias_id);
       ("FleetId", option_to_yojson fleet_id_or_arn_to_yojson x.fleet_id);
     ]
-
-let script_list_to_yojson tree = list_to_yojson script_to_yojson tree
 
 let scaling_status_type_to_yojson (x : scaling_status_type) =
   match x with
@@ -1816,36 +1123,7 @@ let policy_type_to_yojson (x : policy_type) =
   | RuleBased -> `String "RuleBased"
   | Unknown_value v -> `String v
 
-let location_update_status_to_yojson (x : location_update_status) =
-  match x with PENDING_UPDATE -> `String "PENDING_UPDATE" | Unknown_value v -> `String v
-
-let scaling_policy_to_yojson (x : scaling_policy) =
-  assoc_to_yojson
-    [
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-      ("UpdateStatus", option_to_yojson location_update_status_to_yojson x.update_status);
-      ("TargetConfiguration", option_to_yojson target_configuration_to_yojson x.target_configuration);
-      ("PolicyType", option_to_yojson policy_type_to_yojson x.policy_type);
-      ("MetricName", option_to_yojson metric_name_to_yojson x.metric_name);
-      ("EvaluationPeriods", option_to_yojson positive_integer_to_yojson x.evaluation_periods);
-      ("Threshold", option_to_yojson double_to_yojson x.threshold);
-      ( "ComparisonOperator",
-        option_to_yojson comparison_operator_type_to_yojson x.comparison_operator );
-      ( "ScalingAdjustmentType",
-        option_to_yojson scaling_adjustment_type_to_yojson x.scaling_adjustment_type );
-      ("ScalingAdjustment", option_to_yojson integer_to_yojson x.scaling_adjustment);
-      ("Status", option_to_yojson scaling_status_type_to_yojson x.status);
-      ("Name", option_to_yojson non_zero_and_max_string_to_yojson x.name);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
-let scaling_policy_list_to_yojson tree = list_to_yojson scaling_policy_to_yojson tree
 let rule_set_limit_to_yojson = int_to_yojson
-
-let resume_game_server_group_output_to_yojson (x : resume_game_server_group_output) =
-  assoc_to_yojson
-    [ ("GameServerGroup", option_to_yojson game_server_group_to_yojson x.game_server_group) ]
 
 let resume_game_server_group_input_to_yojson (x : resume_game_server_group_input) =
   assoc_to_yojson
@@ -1855,36 +1133,11 @@ let resume_game_server_group_input_to_yojson (x : resume_game_server_group_input
         Some (game_server_group_name_or_arn_to_yojson x.game_server_group_name) );
     ]
 
-let resolve_alias_output_to_yojson (x : resolve_alias_output) =
-  assoc_to_yojson
-    [
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
 let resolve_alias_input_to_yojson (x : resolve_alias_input) =
   assoc_to_yojson [ ("AliasId", Some (alias_id_or_arn_to_yojson x.alias_id)) ]
 
-let aws_credentials_to_yojson (x : aws_credentials) =
-  assoc_to_yojson
-    [
-      ("SessionToken", option_to_yojson non_empty_string_to_yojson x.session_token);
-      ("SecretAccessKey", option_to_yojson non_empty_string_to_yojson x.secret_access_key);
-      ("AccessKeyId", option_to_yojson non_empty_string_to_yojson x.access_key_id);
-    ]
-
-let request_upload_credentials_output_to_yojson (x : request_upload_credentials_output) =
-  assoc_to_yojson
-    [
-      ("StorageLocation", option_to_yojson s3_location_to_yojson x.storage_location);
-      ("UploadCredentials", option_to_yojson aws_credentials_to_yojson x.upload_credentials);
-    ]
-
 let request_upload_credentials_input_to_yojson (x : request_upload_credentials_input) =
   assoc_to_yojson [ ("BuildId", Some (build_id_or_arn_to_yojson x.build_id)) ]
-
-let register_game_server_output_to_yojson (x : register_game_server_output) =
-  assoc_to_yojson [ ("GameServer", option_to_yojson game_server_to_yojson x.game_server) ]
 
 let register_game_server_input_to_yojson (x : register_game_server_input) =
   assoc_to_yojson
@@ -1896,16 +1149,6 @@ let register_game_server_input_to_yojson (x : register_game_server_input) =
       ( "GameServerGroupName",
         Some (game_server_group_name_or_arn_to_yojson x.game_server_group_name) );
     ]
-
-let compute_arn_to_yojson = string_to_yojson
-
-let compute_status_to_yojson (x : compute_status) =
-  match x with
-  | IMPAIRED -> `String "IMPAIRED"
-  | TERMINATING -> `String "TERMINATING"
-  | ACTIVE -> `String "ACTIVE"
-  | PENDING -> `String "PENDING"
-  | Unknown_value v -> `String v
 
 let ec2_instance_type_to_yojson (x : ec2_instance_type) =
   match x with
@@ -2416,48 +1659,7 @@ let ec2_instance_type_to_yojson (x : ec2_instance_type) =
   | T2_micro -> `String "t2.micro"
   | Unknown_value v -> `String v
 
-let game_lift_service_sdk_endpoint_output_to_yojson = string_to_yojson
-let game_lift_agent_endpoint_output_to_yojson = string_to_yojson
 let instance_id_to_yojson = string_to_yojson
-
-let container_attribute_to_yojson (x : container_attribute) =
-  assoc_to_yojson
-    [
-      ("ContainerRuntimeId", option_to_yojson non_empty_string_to_yojson x.container_runtime_id);
-      ("ContainerName", option_to_yojson non_zero_and128_max_ascii_string_to_yojson x.container_name);
-    ]
-
-let container_attributes_to_yojson tree = list_to_yojson container_attribute_to_yojson tree
-
-let compute_to_yojson (x : compute) =
-  assoc_to_yojson
-    [
-      ( "GameServerContainerGroupDefinitionArn",
-        option_to_yojson container_group_definition_name_or_arn_to_yojson
-          x.game_server_container_group_definition_arn );
-      ("ContainerAttributes", option_to_yojson container_attributes_to_yojson x.container_attributes);
-      ("InstanceId", option_to_yojson instance_id_to_yojson x.instance_id);
-      ( "GameLiftAgentEndpoint",
-        option_to_yojson game_lift_agent_endpoint_output_to_yojson x.game_lift_agent_endpoint );
-      ( "GameLiftServiceSdkEndpoint",
-        option_to_yojson game_lift_service_sdk_endpoint_output_to_yojson
-          x.game_lift_service_sdk_endpoint );
-      ("Type", option_to_yojson ec2_instance_type_to_yojson x.type_);
-      ("OperatingSystem", option_to_yojson operating_system_to_yojson x.operating_system);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-      ("ComputeStatus", option_to_yojson compute_status_to_yojson x.compute_status);
-      ("DnsName", option_to_yojson dns_name_to_yojson x.dns_name);
-      ("IpAddress", option_to_yojson ip_address_to_yojson x.ip_address);
-      ("ComputeArn", option_to_yojson compute_arn_to_yojson x.compute_arn);
-      ("ComputeName", option_to_yojson compute_name_to_yojson x.compute_name);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
-let register_compute_output_to_yojson (x : register_compute_output) =
-  assoc_to_yojson [ ("Compute", option_to_yojson compute_to_yojson x.compute) ]
-
 let dns_name_input_to_yojson = string_to_yojson
 
 let register_compute_input_to_yojson (x : register_compute_input) =
@@ -2470,9 +1672,6 @@ let register_compute_input_to_yojson (x : register_compute_input) =
       ("ComputeName", Some (compute_name_to_yojson x.compute_name));
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
-
-let put_scaling_policy_output_to_yojson (x : put_scaling_policy_output) =
-  assoc_to_yojson [ ("Name", option_to_yojson non_zero_and_max_string_to_yojson x.name) ]
 
 let put_scaling_policy_input_to_yojson (x : put_scaling_policy_input) =
   assoc_to_yojson
@@ -2491,32 +1690,6 @@ let put_scaling_policy_input_to_yojson (x : put_scaling_policy_input) =
       ("Name", Some (non_zero_and_max_string_to_yojson x.name));
     ]
 
-let player_session_status_to_yojson (x : player_session_status) =
-  match x with
-  | TIMEDOUT -> `String "TIMEDOUT"
-  | COMPLETED -> `String "COMPLETED"
-  | ACTIVE -> `String "ACTIVE"
-  | RESERVED -> `String "RESERVED"
-  | Unknown_value v -> `String v
-
-let player_session_to_yojson (x : player_session) =
-  assoc_to_yojson
-    [
-      ("PlayerData", option_to_yojson player_data_to_yojson x.player_data);
-      ("Port", option_to_yojson port_number_to_yojson x.port);
-      ("DnsName", option_to_yojson dns_name_to_yojson x.dns_name);
-      ("IpAddress", option_to_yojson ip_address_to_yojson x.ip_address);
-      ("Status", option_to_yojson player_session_status_to_yojson x.status);
-      ("TerminationTime", option_to_yojson timestamp_to_yojson x.termination_time);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-      ("GameSessionId", option_to_yojson non_zero_and_max_string_to_yojson x.game_session_id);
-      ("PlayerId", option_to_yojson player_id_to_yojson x.player_id);
-      ("PlayerSessionId", option_to_yojson player_session_id_to_yojson x.player_session_id);
-    ]
-
-let player_session_list_to_yojson tree = list_to_yojson player_session_to_yojson tree
 let player_ids_for_accept_match_to_yojson tree = list_to_yojson player_id_to_yojson tree
 let player_id_list_to_yojson tree = list_to_yojson player_id_to_yojson tree
 
@@ -2537,112 +1710,13 @@ let player_gateway_configuration_to_yojson (x : player_gateway_configuration) =
 let player_data_map_to_yojson tree =
   map_to_yojson non_zero_and_max_string_to_yojson player_data_to_yojson tree
 
-let player_connection_endpoint_to_yojson (x : player_connection_endpoint) =
-  assoc_to_yojson
-    [
-      ("Port", option_to_yojson port_number_to_yojson x.port);
-      ("IpAddress", option_to_yojson ip_address_to_yojson x.ip_address);
-    ]
-
-let player_connection_endpoint_list_to_yojson tree =
-  list_to_yojson player_connection_endpoint_to_yojson tree
-
-let max_string_to_yojson = string_to_yojson
-
-let player_connection_detail_to_yojson (x : player_connection_detail) =
-  assoc_to_yojson
-    [
-      ("Expiration", option_to_yojson timestamp_to_yojson x.expiration);
-      ("PlayerGatewayToken", option_to_yojson max_string_to_yojson x.player_gateway_token);
-      ("Endpoints", option_to_yojson player_connection_endpoint_list_to_yojson x.endpoints);
-      ("PlayerId", option_to_yojson player_id_to_yojson x.player_id);
-    ]
-
-let player_connection_detail_list_to_yojson tree =
-  list_to_yojson player_connection_detail_to_yojson tree
-
-let ping_beacon_to_yojson (x : ping_beacon) =
-  assoc_to_yojson [ ("UDPEndpoint", option_to_yojson udp_endpoint_to_yojson x.udp_endpoint) ]
-
-let out_of_capacity_exception_to_yojson (x : out_of_capacity_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let matchmaking_ticket_list_to_yojson tree = list_to_yojson matchmaking_ticket_to_yojson tree
-
 let matchmaking_rule_set_name_list_to_yojson tree =
   list_to_yojson matchmaking_rule_set_name_to_yojson tree
 
-let matchmaking_rule_set_to_yojson (x : matchmaking_rule_set) =
-  assoc_to_yojson
-    [
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("RuleSetBody", Some (rule_set_body_to_yojson x.rule_set_body));
-      ("RuleSetArn", option_to_yojson matchmaking_rule_set_arn_to_yojson x.rule_set_arn);
-      ("RuleSetName", option_to_yojson matchmaking_id_string_model_to_yojson x.rule_set_name);
-    ]
-
-let matchmaking_rule_set_list_to_yojson tree = list_to_yojson matchmaking_rule_set_to_yojson tree
 let matchmaking_id_list_to_yojson tree = list_to_yojson matchmaking_id_string_model_to_yojson tree
 
 let matchmaking_configuration_name_list_to_yojson tree =
   list_to_yojson matchmaking_configuration_name_to_yojson tree
-
-let matchmaking_configuration_list_to_yojson tree =
-  list_to_yojson matchmaking_configuration_to_yojson tree
-
-let deployment_status_to_yojson (x : deployment_status) =
-  match x with
-  | PENDING -> `String "PENDING"
-  | CANCELLED -> `String "CANCELLED"
-  | ROLLBACK_COMPLETE -> `String "ROLLBACK_COMPLETE"
-  | ROLLBACK_IN_PROGRESS -> `String "ROLLBACK_IN_PROGRESS"
-  | COMPLETE -> `String "COMPLETE"
-  | IMPAIRED -> `String "IMPAIRED"
-  | IN_PROGRESS -> `String "IN_PROGRESS"
-  | Unknown_value v -> `String v
-
-let locational_deployment_to_yojson (x : locational_deployment) =
-  assoc_to_yojson
-    [ ("DeploymentStatus", option_to_yojson deployment_status_to_yojson x.deployment_status) ]
-
-let locational_deployments_to_yojson tree =
-  map_to_yojson non_zero_and128_max_ascii_string_to_yojson locational_deployment_to_yojson tree
-
-let fleet_status_to_yojson (x : fleet_status) =
-  match x with
-  | NOT_FOUND -> `String "NOT_FOUND"
-  | TERMINATED -> `String "TERMINATED"
-  | ERROR -> `String "ERROR"
-  | DELETING -> `String "DELETING"
-  | ACTIVE -> `String "ACTIVE"
-  | ACTIVATING -> `String "ACTIVATING"
-  | BUILDING -> `String "BUILDING"
-  | VALIDATING -> `String "VALIDATING"
-  | DOWNLOADING -> `String "DOWNLOADING"
-  | NEW -> `String "NEW"
-  | Unknown_value v -> `String v
-
-let location_state_to_yojson (x : location_state) =
-  assoc_to_yojson
-    [
-      ( "PlayerGatewayStatus",
-        option_to_yojson player_gateway_status_to_yojson x.player_gateway_status );
-      ("Status", option_to_yojson fleet_status_to_yojson x.status);
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-    ]
-
-let location_state_list_to_yojson tree = list_to_yojson location_state_to_yojson tree
-let location_arn_model_to_yojson = string_to_yojson
-
-let location_model_to_yojson (x : location_model) =
-  assoc_to_yojson
-    [
-      ("PingBeacon", option_to_yojson ping_beacon_to_yojson x.ping_beacon);
-      ("LocationArn", option_to_yojson location_arn_model_to_yojson x.location_arn);
-      ("LocationName", option_to_yojson location_string_model_to_yojson x.location_name);
-    ]
-
-let location_model_list_to_yojson tree = list_to_yojson location_model_to_yojson tree
 
 let location_filter_to_yojson (x : location_filter) =
   match x with CUSTOM -> `String "CUSTOM" | AWS -> `String "AWS" | Unknown_value v -> `String v
@@ -2655,41 +1729,14 @@ let location_configuration_to_yojson (x : location_configuration) =
 let location_configuration_list_to_yojson tree =
   list_to_yojson location_configuration_to_yojson tree
 
-let location_attributes_to_yojson (x : location_attributes) =
-  assoc_to_yojson
-    [
-      ("UpdateStatus", option_to_yojson location_update_status_to_yojson x.update_status);
-      ("StoppedActions", option_to_yojson fleet_action_list_to_yojson x.stopped_actions);
-      ("LocationState", option_to_yojson location_state_to_yojson x.location_state);
-    ]
-
-let location_attributes_list_to_yojson tree = list_to_yojson location_attributes_to_yojson tree
-
-let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
-  assoc_to_yojson [ ("Tags", option_to_yojson tag_list_to_yojson x.tags) ]
-
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n)) ]
-
-let list_scripts_output_to_yojson (x : list_scripts_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_empty_string_to_yojson x.next_token);
-      ("Scripts", option_to_yojson script_list_to_yojson x.scripts);
-    ]
 
 let list_scripts_input_to_yojson (x : list_scripts_input) =
   assoc_to_yojson
     [
       ("NextToken", option_to_yojson non_empty_string_to_yojson x.next_token);
       ("Limit", option_to_yojson positive_integer_to_yojson x.limit);
-    ]
-
-let list_locations_output_to_yojson (x : list_locations_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("Locations", option_to_yojson location_model_list_to_yojson x.locations);
     ]
 
 let list_locations_limit_to_yojson = int_to_yojson
@@ -2702,15 +1749,6 @@ let list_locations_input_to_yojson (x : list_locations_input) =
       ("Filters", option_to_yojson location_filter_list_to_yojson x.filters);
     ]
 
-let game_servers_to_yojson tree = list_to_yojson game_server_to_yojson tree
-
-let list_game_servers_output_to_yojson (x : list_game_servers_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("GameServers", option_to_yojson game_servers_to_yojson x.game_servers);
-    ]
-
 let list_game_servers_input_to_yojson (x : list_game_servers_input) =
   assoc_to_yojson
     [
@@ -2721,29 +1759,11 @@ let list_game_servers_input_to_yojson (x : list_game_servers_input) =
         Some (game_server_group_name_or_arn_to_yojson x.game_server_group_name) );
     ]
 
-let game_server_groups_to_yojson tree = list_to_yojson game_server_group_to_yojson tree
-
-let list_game_server_groups_output_to_yojson (x : list_game_server_groups_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("GameServerGroups", option_to_yojson game_server_groups_to_yojson x.game_server_groups);
-    ]
-
 let list_game_server_groups_input_to_yojson (x : list_game_server_groups_input) =
   assoc_to_yojson
     [
       ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
       ("Limit", option_to_yojson positive_integer_to_yojson x.limit);
-    ]
-
-let fleet_id_list_to_yojson tree = list_to_yojson fleet_id_to_yojson tree
-
-let list_fleets_output_to_yojson (x : list_fleets_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("FleetIds", option_to_yojson fleet_id_list_to_yojson x.fleet_ids);
     ]
 
 let list_fleets_input_to_yojson (x : list_fleets_input) =
@@ -2755,52 +1775,12 @@ let list_fleets_input_to_yojson (x : list_fleets_input) =
       ("BuildId", option_to_yojson build_id_or_arn_to_yojson x.build_id);
     ]
 
-let fleet_binary_arn_to_yojson = string_to_yojson
-
-let fleet_deployment_to_yojson (x : fleet_deployment) =
-  assoc_to_yojson
-    [
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ( "DeploymentConfiguration",
-        option_to_yojson deployment_configuration_to_yojson x.deployment_configuration );
-      ("DeploymentStatus", option_to_yojson deployment_status_to_yojson x.deployment_status);
-      ( "RollbackPerInstanceBinaryArn",
-        option_to_yojson fleet_binary_arn_to_yojson x.rollback_per_instance_binary_arn );
-      ("PerInstanceBinaryArn", option_to_yojson fleet_binary_arn_to_yojson x.per_instance_binary_arn);
-      ( "RollbackGameServerBinaryArn",
-        option_to_yojson fleet_binary_arn_to_yojson x.rollback_game_server_binary_arn );
-      ("GameServerBinaryArn", option_to_yojson fleet_binary_arn_to_yojson x.game_server_binary_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-      ("DeploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
-    ]
-
-let fleet_deployments_to_yojson tree = list_to_yojson fleet_deployment_to_yojson tree
-
-let list_fleet_deployments_output_to_yojson (x : list_fleet_deployments_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("FleetDeployments", option_to_yojson fleet_deployments_to_yojson x.fleet_deployments);
-    ]
-
 let list_fleet_deployments_input_to_yojson (x : list_fleet_deployments_input) =
   assoc_to_yojson
     [
       ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
       ("Limit", option_to_yojson positive_integer_to_yojson x.limit);
       ("FleetId", option_to_yojson fleet_id_or_arn_to_yojson x.fleet_id);
-    ]
-
-let container_group_definition_list_to_yojson tree =
-  list_to_yojson container_group_definition_to_yojson tree
-
-let list_container_group_definitions_output_to_yojson (x : list_container_group_definitions_output)
-    =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ( "ContainerGroupDefinitions",
-        option_to_yojson container_group_definition_list_to_yojson x.container_group_definitions );
     ]
 
 let list_container_group_definitions_limit_to_yojson = int_to_yojson
@@ -2811,15 +1791,6 @@ let list_container_group_definitions_input_to_yojson (x : list_container_group_d
       ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
       ("Limit", option_to_yojson list_container_group_definitions_limit_to_yojson x.limit);
       ("ContainerGroupType", option_to_yojson container_group_type_to_yojson x.container_group_type);
-    ]
-
-let list_container_group_definition_versions_output_to_yojson
-    (x : list_container_group_definition_versions_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ( "ContainerGroupDefinitions",
-        option_to_yojson container_group_definition_list_to_yojson x.container_group_definitions );
     ]
 
 let list_container_group_definition_versions_limit_to_yojson = int_to_yojson
@@ -2833,15 +1804,6 @@ let list_container_group_definition_versions_input_to_yojson
       ("Name", Some (container_group_definition_name_or_arn_to_yojson x.name));
     ]
 
-let container_fleet_list_to_yojson tree = list_to_yojson container_fleet_to_yojson tree
-
-let list_container_fleets_output_to_yojson (x : list_container_fleets_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("ContainerFleets", option_to_yojson container_fleet_list_to_yojson x.container_fleets);
-    ]
-
 let list_container_fleets_input_to_yojson (x : list_container_fleets_input) =
   assoc_to_yojson
     [
@@ -2850,15 +1812,6 @@ let list_container_fleets_input_to_yojson (x : list_container_fleets_input) =
       ( "ContainerGroupDefinitionName",
         option_to_yojson container_group_definition_name_or_arn_to_yojson
           x.container_group_definition_name );
-    ]
-
-let compute_list_to_yojson tree = list_to_yojson compute_to_yojson tree
-
-let list_compute_output_to_yojson (x : list_compute_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("ComputeList", option_to_yojson compute_list_to_yojson x.compute_list);
     ]
 
 let list_compute_input_status_to_yojson (x : list_compute_input_status) =
@@ -2880,30 +1833,12 @@ let list_compute_input_to_yojson (x : list_compute_input) =
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
 
-let build_list_to_yojson tree = list_to_yojson build_to_yojson tree
-
-let list_builds_output_to_yojson (x : list_builds_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_empty_string_to_yojson x.next_token);
-      ("Builds", option_to_yojson build_list_to_yojson x.builds);
-    ]
-
 let list_builds_input_to_yojson (x : list_builds_input) =
   assoc_to_yojson
     [
       ("NextToken", option_to_yojson non_empty_string_to_yojson x.next_token);
       ("Limit", option_to_yojson positive_integer_to_yojson x.limit);
       ("Status", option_to_yojson build_status_to_yojson x.status);
-    ]
-
-let alias_list_to_yojson tree = list_to_yojson alias_to_yojson tree
-
-let list_aliases_output_to_yojson (x : list_aliases_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_empty_string_to_yojson x.next_token);
-      ("Aliases", option_to_yojson alias_list_to_yojson x.aliases);
     ]
 
 let list_aliases_input_to_yojson (x : list_aliases_input) =
@@ -2928,63 +1863,10 @@ let launch_template_specification_to_yojson (x : launch_template_specification) 
       ("LaunchTemplateId", option_to_yojson launch_template_id_to_yojson x.launch_template_id);
     ]
 
-let instance_status_to_yojson (x : instance_status) =
-  match x with
-  | TERMINATING -> `String "TERMINATING"
-  | ACTIVE -> `String "ACTIVE"
-  | PENDING -> `String "PENDING"
-  | Unknown_value v -> `String v
-
 let instance_role_credentials_provider_to_yojson (x : instance_role_credentials_provider) =
   match x with
   | SHARED_CREDENTIAL_FILE -> `String "SHARED_CREDENTIAL_FILE"
   | Unknown_value v -> `String v
-
-let instance_to_yojson (x : instance) =
-  assoc_to_yojson
-    [
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("Status", option_to_yojson instance_status_to_yojson x.status);
-      ("Type", option_to_yojson ec2_instance_type_to_yojson x.type_);
-      ("OperatingSystem", option_to_yojson operating_system_to_yojson x.operating_system);
-      ("DnsName", option_to_yojson dns_name_to_yojson x.dns_name);
-      ("IpAddress", option_to_yojson ip_address_to_yojson x.ip_address);
-      ("InstanceId", option_to_yojson instance_id_to_yojson x.instance_id);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
-let instance_list_to_yojson tree = list_to_yojson instance_to_yojson tree
-
-let instance_credentials_to_yojson (x : instance_credentials) =
-  assoc_to_yojson
-    [
-      ("Secret", option_to_yojson non_empty_string_to_yojson x.secret);
-      ("UserName", option_to_yojson non_empty_string_to_yojson x.user_name);
-    ]
-
-let instance_access_to_yojson (x : instance_access) =
-  assoc_to_yojson
-    [
-      ("Credentials", option_to_yojson instance_credentials_to_yojson x.credentials);
-      ("OperatingSystem", option_to_yojson operating_system_to_yojson x.operating_system);
-      ("IpAddress", option_to_yojson ip_address_to_yojson x.ip_address);
-      ("InstanceId", option_to_yojson instance_id_to_yojson x.instance_id);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
-let idempotent_parameter_mismatch_exception_to_yojson (x : idempotent_parameter_mismatch_exception)
-    =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let get_player_connection_details_output_to_yojson (x : get_player_connection_details_output) =
-  assoc_to_yojson
-    [
-      ( "PlayerConnectionDetails",
-        option_to_yojson player_connection_detail_list_to_yojson x.player_connection_details );
-      ("GameSessionId", option_to_yojson arn_string_model_to_yojson x.game_session_id);
-    ]
 
 let get_player_connection_details_input_to_yojson (x : get_player_connection_details_input) =
   assoc_to_yojson
@@ -2993,10 +1875,6 @@ let get_player_connection_details_input_to_yojson (x : get_player_connection_det
       ("GameSessionId", Some (arn_string_model_to_yojson x.game_session_id));
     ]
 
-let get_instance_access_output_to_yojson (x : get_instance_access_output) =
-  assoc_to_yojson
-    [ ("InstanceAccess", option_to_yojson instance_access_to_yojson x.instance_access) ]
-
 let get_instance_access_input_to_yojson (x : get_instance_access_input) =
   assoc_to_yojson
     [
@@ -3004,54 +1882,16 @@ let get_instance_access_input_to_yojson (x : get_instance_access_input) =
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
 
-let get_game_session_log_url_output_to_yojson (x : get_game_session_log_url_output) =
-  assoc_to_yojson
-    [ ("PreSignedUrl", option_to_yojson non_zero_and_max_string_to_yojson x.pre_signed_url) ]
-
 let get_game_session_log_url_input_to_yojson (x : get_game_session_log_url_input) =
   assoc_to_yojson [ ("GameSessionId", Some (arn_string_model_to_yojson x.game_session_id)) ]
 
 let compute_name_or_arn_to_yojson = string_to_yojson
-let compute_auth_token_to_yojson = string_to_yojson
-
-let get_compute_auth_token_output_to_yojson (x : get_compute_auth_token_output) =
-  assoc_to_yojson
-    [
-      ("ExpirationTimestamp", option_to_yojson timestamp_to_yojson x.expiration_timestamp);
-      ("AuthToken", option_to_yojson compute_auth_token_to_yojson x.auth_token);
-      ("ComputeArn", option_to_yojson compute_arn_to_yojson x.compute_arn);
-      ("ComputeName", option_to_yojson compute_name_or_arn_to_yojson x.compute_name);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_or_arn_to_yojson x.fleet_id);
-    ]
 
 let get_compute_auth_token_input_to_yojson (x : get_compute_auth_token_input) =
   assoc_to_yojson
     [
       ("ComputeName", Some (compute_name_or_arn_to_yojson x.compute_name));
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
-    ]
-
-let container_identifier_to_yojson (x : container_identifier) =
-  assoc_to_yojson
-    [
-      ("ContainerRuntimeId", option_to_yojson non_empty_string_to_yojson x.container_runtime_id);
-      ("ContainerName", option_to_yojson non_zero_and128_max_ascii_string_to_yojson x.container_name);
-    ]
-
-let container_identifier_list_to_yojson tree = list_to_yojson container_identifier_to_yojson tree
-
-let get_compute_access_output_to_yojson (x : get_compute_access_output) =
-  assoc_to_yojson
-    [
-      ( "ContainerIdentifiers",
-        option_to_yojson container_identifier_list_to_yojson x.container_identifiers );
-      ("Target", option_to_yojson session_target_to_yojson x.target);
-      ("Credentials", option_to_yojson aws_credentials_to_yojson x.credentials);
-      ("ComputeArn", option_to_yojson compute_arn_to_yojson x.compute_arn);
-      ("ComputeName", option_to_yojson compute_name_or_arn_to_yojson x.compute_name);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_or_arn_to_yojson x.fleet_id);
     ]
 
 let get_compute_access_input_to_yojson (x : get_compute_access_input) =
@@ -3064,39 +1904,6 @@ let get_compute_access_input_to_yojson (x : get_compute_access_input) =
 let game_session_queue_name_or_arn_list_to_yojson tree =
   list_to_yojson game_session_queue_name_or_arn_to_yojson tree
 
-let game_session_queue_list_to_yojson tree = list_to_yojson game_session_queue_to_yojson tree
-
-let game_session_full_exception_to_yojson (x : game_session_full_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let game_session_detail_to_yojson (x : game_session_detail) =
-  assoc_to_yojson
-    [
-      ("ProtectionPolicy", option_to_yojson protection_policy_to_yojson x.protection_policy);
-      ("GameSession", option_to_yojson game_session_to_yojson x.game_session);
-    ]
-
-let game_session_detail_list_to_yojson tree = list_to_yojson game_session_detail_to_yojson tree
-
-let game_server_instance_status_to_yojson (x : game_server_instance_status) =
-  match x with
-  | SPOT_TERMINATING -> `String "SPOT_TERMINATING"
-  | DRAINING -> `String "DRAINING"
-  | ACTIVE -> `String "ACTIVE"
-  | Unknown_value v -> `String v
-
-let game_server_instance_to_yojson (x : game_server_instance) =
-  assoc_to_yojson
-    [
-      ("InstanceStatus", option_to_yojson game_server_instance_status_to_yojson x.instance_status);
-      ("InstanceId", option_to_yojson game_server_instance_id_to_yojson x.instance_id);
-      ( "GameServerGroupArn",
-        option_to_yojson game_server_group_arn_to_yojson x.game_server_group_arn );
-      ( "GameServerGroupName",
-        option_to_yojson game_server_group_name_to_yojson x.game_server_group_name );
-    ]
-
-let game_server_instances_to_yojson tree = list_to_yojson game_server_instance_to_yojson tree
 let game_server_instance_ids_to_yojson tree = list_to_yojson game_server_instance_id_to_yojson tree
 
 let game_server_group_delete_option_to_yojson (x : game_server_group_delete_option) =
@@ -3115,48 +1922,13 @@ let game_server_group_auto_scaling_policy_to_yojson (x : game_server_group_auto_
         option_to_yojson positive_integer_to_yojson x.estimated_instance_warmup );
     ]
 
-let game_server_container_group_counts_to_yojson (x : game_server_container_group_counts) =
-  assoc_to_yojson
-    [
-      ("TERMINATING", option_to_yojson whole_number_to_yojson x.terminatin_g);
-      ("IDLE", option_to_yojson whole_number_to_yojson x.idl_e);
-      ("ACTIVE", option_to_yojson whole_number_to_yojson x.activ_e);
-      ("PENDING", option_to_yojson whole_number_to_yojson x.pendin_g);
-    ]
-
-let describe_vpc_peering_connections_output_to_yojson (x : describe_vpc_peering_connections_output)
-    =
-  assoc_to_yojson
-    [
-      ( "VpcPeeringConnections",
-        option_to_yojson vpc_peering_connection_list_to_yojson x.vpc_peering_connections );
-    ]
-
 let describe_vpc_peering_connections_input_to_yojson (x : describe_vpc_peering_connections_input) =
   assoc_to_yojson [ ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id) ]
 
-let describe_vpc_peering_authorizations_output_to_yojson
-    (x : describe_vpc_peering_authorizations_output) =
-  assoc_to_yojson
-    [
-      ( "VpcPeeringAuthorizations",
-        option_to_yojson vpc_peering_authorization_list_to_yojson x.vpc_peering_authorizations );
-    ]
-
 let describe_vpc_peering_authorizations_input_to_yojson = unit_to_yojson
-
-let describe_script_output_to_yojson (x : describe_script_output) =
-  assoc_to_yojson [ ("Script", option_to_yojson script_to_yojson x.script) ]
 
 let describe_script_input_to_yojson (x : describe_script_input) =
   assoc_to_yojson [ ("ScriptId", Some (script_id_or_arn_to_yojson x.script_id)) ]
-
-let describe_scaling_policies_output_to_yojson (x : describe_scaling_policies_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("ScalingPolicies", option_to_yojson scaling_policy_list_to_yojson x.scaling_policies);
-    ]
 
 let describe_scaling_policies_input_to_yojson (x : describe_scaling_policies_input) =
   assoc_to_yojson
@@ -3168,22 +1940,8 @@ let describe_scaling_policies_input_to_yojson (x : describe_scaling_policies_inp
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
 
-let describe_runtime_configuration_output_to_yojson (x : describe_runtime_configuration_output) =
-  assoc_to_yojson
-    [
-      ( "RuntimeConfiguration",
-        option_to_yojson runtime_configuration_to_yojson x.runtime_configuration );
-    ]
-
 let describe_runtime_configuration_input_to_yojson (x : describe_runtime_configuration_input) =
   assoc_to_yojson [ ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id)) ]
-
-let describe_player_sessions_output_to_yojson (x : describe_player_sessions_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("PlayerSessions", option_to_yojson player_session_list_to_yojson x.player_sessions);
-    ]
 
 let describe_player_sessions_input_to_yojson (x : describe_player_sessions_input) =
   assoc_to_yojson
@@ -3197,27 +1955,12 @@ let describe_player_sessions_input_to_yojson (x : describe_player_sessions_input
       ("GameSessionId", option_to_yojson arn_string_model_to_yojson x.game_session_id);
     ]
 
-let describe_matchmaking_rule_sets_output_to_yojson (x : describe_matchmaking_rule_sets_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("RuleSets", Some (matchmaking_rule_set_list_to_yojson x.rule_sets));
-    ]
-
 let describe_matchmaking_rule_sets_input_to_yojson (x : describe_matchmaking_rule_sets_input) =
   assoc_to_yojson
     [
       ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
       ("Limit", option_to_yojson rule_set_limit_to_yojson x.limit);
       ("Names", option_to_yojson matchmaking_rule_set_name_list_to_yojson x.names);
-    ]
-
-let describe_matchmaking_configurations_output_to_yojson
-    (x : describe_matchmaking_configurations_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("Configurations", option_to_yojson matchmaking_configuration_list_to_yojson x.configurations);
     ]
 
 let describe_matchmaking_configurations_input_to_yojson
@@ -3230,19 +1973,8 @@ let describe_matchmaking_configurations_input_to_yojson
       ("Names", option_to_yojson matchmaking_configuration_name_list_to_yojson x.names);
     ]
 
-let describe_matchmaking_output_to_yojson (x : describe_matchmaking_output) =
-  assoc_to_yojson
-    [ ("TicketList", option_to_yojson matchmaking_ticket_list_to_yojson x.ticket_list) ]
-
 let describe_matchmaking_input_to_yojson (x : describe_matchmaking_input) =
   assoc_to_yojson [ ("TicketIds", Some (matchmaking_id_list_to_yojson x.ticket_ids)) ]
-
-let describe_instances_output_to_yojson (x : describe_instances_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("Instances", option_to_yojson instance_list_to_yojson x.instances);
-    ]
 
 let describe_instances_input_to_yojson (x : describe_instances_input) =
   assoc_to_yojson
@@ -3252,13 +1984,6 @@ let describe_instances_input_to_yojson (x : describe_instances_input) =
       ("Limit", option_to_yojson positive_integer_to_yojson x.limit);
       ("InstanceId", option_to_yojson instance_id_to_yojson x.instance_id);
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
-    ]
-
-let describe_game_sessions_output_to_yojson (x : describe_game_sessions_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("GameSessions", option_to_yojson game_session_list_to_yojson x.game_sessions);
     ]
 
 let describe_game_sessions_input_to_yojson (x : describe_game_sessions_input) =
@@ -3273,13 +1998,6 @@ let describe_game_sessions_input_to_yojson (x : describe_game_sessions_input) =
       ("FleetId", option_to_yojson fleet_id_or_arn_to_yojson x.fleet_id);
     ]
 
-let describe_game_session_queues_output_to_yojson (x : describe_game_session_queues_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("GameSessionQueues", option_to_yojson game_session_queue_list_to_yojson x.game_session_queues);
-    ]
-
 let describe_game_session_queues_input_to_yojson (x : describe_game_session_queues_input) =
   assoc_to_yojson
     [
@@ -3288,23 +2006,8 @@ let describe_game_session_queues_input_to_yojson (x : describe_game_session_queu
       ("Names", option_to_yojson game_session_queue_name_or_arn_list_to_yojson x.names);
     ]
 
-let describe_game_session_placement_output_to_yojson (x : describe_game_session_placement_output) =
-  assoc_to_yojson
-    [
-      ( "GameSessionPlacement",
-        option_to_yojson game_session_placement_to_yojson x.game_session_placement );
-    ]
-
 let describe_game_session_placement_input_to_yojson (x : describe_game_session_placement_input) =
   assoc_to_yojson [ ("PlacementId", Some (id_string_model_to_yojson x.placement_id)) ]
-
-let describe_game_session_details_output_to_yojson (x : describe_game_session_details_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ( "GameSessionDetails",
-        option_to_yojson game_session_detail_list_to_yojson x.game_session_details );
-    ]
 
 let describe_game_session_details_input_to_yojson (x : describe_game_session_details_input) =
   assoc_to_yojson
@@ -3318,14 +2021,6 @@ let describe_game_session_details_input_to_yojson (x : describe_game_session_det
       ("FleetId", option_to_yojson fleet_id_or_arn_to_yojson x.fleet_id);
     ]
 
-let describe_game_server_instances_output_to_yojson (x : describe_game_server_instances_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ( "GameServerInstances",
-        option_to_yojson game_server_instances_to_yojson x.game_server_instances );
-    ]
-
 let describe_game_server_instances_input_to_yojson (x : describe_game_server_instances_input) =
   assoc_to_yojson
     [
@@ -3336,10 +2031,6 @@ let describe_game_server_instances_input_to_yojson (x : describe_game_server_ins
         Some (game_server_group_name_or_arn_to_yojson x.game_server_group_name) );
     ]
 
-let describe_game_server_group_output_to_yojson (x : describe_game_server_group_output) =
-  assoc_to_yojson
-    [ ("GameServerGroup", option_to_yojson game_server_group_to_yojson x.game_server_group) ]
-
 let describe_game_server_group_input_to_yojson (x : describe_game_server_group_input) =
   assoc_to_yojson
     [
@@ -3347,39 +2038,12 @@ let describe_game_server_group_input_to_yojson (x : describe_game_server_group_i
         Some (game_server_group_name_or_arn_to_yojson x.game_server_group_name) );
     ]
 
-let describe_game_server_output_to_yojson (x : describe_game_server_output) =
-  assoc_to_yojson [ ("GameServer", option_to_yojson game_server_to_yojson x.game_server) ]
-
 let describe_game_server_input_to_yojson (x : describe_game_server_input) =
   assoc_to_yojson
     [
       ("GameServerId", Some (game_server_id_to_yojson x.game_server_id));
       ( "GameServerGroupName",
         Some (game_server_group_name_or_arn_to_yojson x.game_server_group_name) );
-    ]
-
-let fleet_utilization_to_yojson (x : fleet_utilization) =
-  assoc_to_yojson
-    [
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-      ( "MaximumPlayerSessionCount",
-        option_to_yojson whole_number_to_yojson x.maximum_player_session_count );
-      ( "CurrentPlayerSessionCount",
-        option_to_yojson whole_number_to_yojson x.current_player_session_count );
-      ("ActiveGameSessionCount", option_to_yojson whole_number_to_yojson x.active_game_session_count);
-      ( "ActiveServerProcessCount",
-        option_to_yojson whole_number_to_yojson x.active_server_process_count );
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
-let fleet_utilization_list_to_yojson tree = list_to_yojson fleet_utilization_to_yojson tree
-
-let describe_fleet_utilization_output_to_yojson (x : describe_fleet_utilization_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("FleetUtilization", option_to_yojson fleet_utilization_list_to_yojson x.fleet_utilization);
     ]
 
 let fleet_id_or_arn_list_to_yojson tree = list_to_yojson fleet_id_or_arn_to_yojson tree
@@ -3392,27 +2056,12 @@ let describe_fleet_utilization_input_to_yojson (x : describe_fleet_utilization_i
       ("FleetIds", option_to_yojson fleet_id_or_arn_list_to_yojson x.fleet_ids);
     ]
 
-let describe_fleet_port_settings_output_to_yojson (x : describe_fleet_port_settings_output) =
-  assoc_to_yojson
-    [
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-      ("UpdateStatus", option_to_yojson location_update_status_to_yojson x.update_status);
-      ("InboundPermissions", option_to_yojson ip_permissions_list_to_yojson x.inbound_permissions);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
 let describe_fleet_port_settings_input_to_yojson (x : describe_fleet_port_settings_input) =
   assoc_to_yojson
     [
       ("Location", option_to_yojson location_string_model_to_yojson x.location);
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
-
-let describe_fleet_location_utilization_output_to_yojson
-    (x : describe_fleet_location_utilization_output) =
-  assoc_to_yojson
-    [ ("FleetUtilization", option_to_yojson fleet_utilization_to_yojson x.fleet_utilization) ]
 
 let describe_fleet_location_utilization_input_to_yojson
     (x : describe_fleet_location_utilization_input) =
@@ -3422,54 +2071,11 @@ let describe_fleet_location_utilization_input_to_yojson
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
 
-let ec2_instance_counts_to_yojson (x : ec2_instance_counts) =
-  assoc_to_yojson
-    [
-      ("TERMINATING", option_to_yojson whole_number_to_yojson x.terminatin_g);
-      ("IDLE", option_to_yojson whole_number_to_yojson x.idl_e);
-      ("ACTIVE", option_to_yojson whole_number_to_yojson x.activ_e);
-      ("PENDING", option_to_yojson whole_number_to_yojson x.pendin_g);
-      ("MAXIMUM", option_to_yojson whole_number_to_yojson x.maximu_m);
-      ("MINIMUM", option_to_yojson whole_number_to_yojson x.minimu_m);
-      ("DESIRED", option_to_yojson whole_number_to_yojson x.desire_d);
-    ]
-
-let fleet_capacity_to_yojson (x : fleet_capacity) =
-  assoc_to_yojson
-    [
-      ( "ManagedCapacityConfiguration",
-        option_to_yojson managed_capacity_configuration_to_yojson x.managed_capacity_configuration
-      );
-      ( "GameServerContainerGroupCounts",
-        option_to_yojson game_server_container_group_counts_to_yojson
-          x.game_server_container_group_counts );
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-      ("InstanceCounts", option_to_yojson ec2_instance_counts_to_yojson x.instance_counts);
-      ("InstanceType", option_to_yojson ec2_instance_type_to_yojson x.instance_type);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
-let describe_fleet_location_capacity_output_to_yojson (x : describe_fleet_location_capacity_output)
-    =
-  assoc_to_yojson [ ("FleetCapacity", option_to_yojson fleet_capacity_to_yojson x.fleet_capacity) ]
-
 let describe_fleet_location_capacity_input_to_yojson (x : describe_fleet_location_capacity_input) =
   assoc_to_yojson
     [
       ("Location", Some (location_string_model_to_yojson x.location));
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
-    ]
-
-let describe_fleet_location_attributes_output_to_yojson
-    (x : describe_fleet_location_attributes_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ( "LocationAttributes",
-        option_to_yojson location_attributes_list_to_yojson x.location_attributes );
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_or_arn_to_yojson x.fleet_id);
     ]
 
 let describe_fleet_location_attributes_input_to_yojson
@@ -3482,93 +2088,6 @@ let describe_fleet_location_attributes_input_to_yojson
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
 
-let event_code_to_yojson (x : event_code) =
-  match x with
-  | LOCATION_STATE_DELETED -> `String "LOCATION_STATE_DELETED"
-  | LOCATION_STATE_DELETING -> `String "LOCATION_STATE_DELETING"
-  | LOCATION_STATE_ERROR -> `String "LOCATION_STATE_ERROR"
-  | LOCATION_STATE_UPDATING -> `String "LOCATION_STATE_UPDATING"
-  | LOCATION_STATE_ACTIVE -> `String "LOCATION_STATE_ACTIVE"
-  | LOCATION_STATE_ACTIVATING -> `String "LOCATION_STATE_ACTIVATING"
-  | LOCATION_STATE_CREATED -> `String "LOCATION_STATE_CREATED"
-  | LOCATION_STATE_CREATING -> `String "LOCATION_STATE_CREATING"
-  | LOCATION_STATE_PENDING -> `String "LOCATION_STATE_PENDING"
-  | GAME_SERVER_CONTAINER_GROUP_REPLACED_UNHEALTHY ->
-      `String "GAME_SERVER_CONTAINER_GROUP_REPLACED_UNHEALTHY"
-  | PER_INSTANCE_CONTAINER_GROUP_CRASHED -> `String "PER_INSTANCE_CONTAINER_GROUP_CRASHED"
-  | GAME_SERVER_CONTAINER_GROUP_CRASHED -> `String "GAME_SERVER_CONTAINER_GROUP_CRASHED"
-  | COMPUTE_LOG_UPLOAD_FAILED -> `String "COMPUTE_LOG_UPLOAD_FAILED"
-  | FLEET_CREATION_FAILED_INSTALLER -> `String "FLEET_CREATION_FAILED_INSTALLER"
-  | FLEET_CREATION_COMPLETED_INSTALLER -> `String "FLEET_CREATION_COMPLETED_INSTALLER"
-  | INSTANCE_REPLACED_UNHEALTHY -> `String "INSTANCE_REPLACED_UNHEALTHY"
-  | INSTANCE_RECYCLED -> `String "INSTANCE_RECYCLED"
-  | INSTANCE_INTERRUPTED -> `String "INSTANCE_INTERRUPTED"
-  | FLEET_VPC_PEERING_DELETED -> `String "FLEET_VPC_PEERING_DELETED"
-  | FLEET_VPC_PEERING_FAILED -> `String "FLEET_VPC_PEERING_FAILED"
-  | FLEET_VPC_PEERING_SUCCEEDED -> `String "FLEET_VPC_PEERING_SUCCEEDED"
-  | FLEET_CREATION_VALIDATING_RUNTIME_CONFIG -> `String "FLEET_CREATION_VALIDATING_RUNTIME_CONFIG"
-  | FLEET_CREATION_RUNNING_INSTALLER -> `String "FLEET_CREATION_RUNNING_INSTALLER"
-  | FLEET_CREATION_EXTRACTING_BUILD -> `String "FLEET_CREATION_EXTRACTING_BUILD"
-  | GAME_SESSION_ACTIVATION_TIMEOUT -> `String "GAME_SESSION_ACTIVATION_TIMEOUT"
-  | SERVER_PROCESS_MISCONFIGURED_CONTAINER_PORT ->
-      `String "SERVER_PROCESS_MISCONFIGURED_CONTAINER_PORT"
-  | SERVER_PROCESS_SDK_INITIALIZATION_FAILED -> `String "SERVER_PROCESS_SDK_INITIALIZATION_FAILED"
-  | SERVER_PROCESS_PROCESS_EXIT_TIMEOUT -> `String "SERVER_PROCESS_PROCESS_EXIT_TIMEOUT"
-  | SERVER_PROCESS_FORCE_TERMINATED -> `String "SERVER_PROCESS_FORCE_TERMINATED"
-  | SERVER_PROCESS_TERMINATED_UNHEALTHY -> `String "SERVER_PROCESS_TERMINATED_UNHEALTHY"
-  | SERVER_PROCESS_CRASHED -> `String "SERVER_PROCESS_CRASHED"
-  | SERVER_PROCESS_PROCESS_READY_TIMEOUT -> `String "SERVER_PROCESS_PROCESS_READY_TIMEOUT"
-  | SERVER_PROCESS_SDK_INITIALIZATION_TIMEOUT -> `String "SERVER_PROCESS_SDK_INITIALIZATION_TIMEOUT"
-  | SERVER_PROCESS_INVALID_PATH -> `String "SERVER_PROCESS_INVALID_PATH"
-  | FLEET_NEW_GAME_SESSION_PROTECTION_POLICY_UPDATED ->
-      `String "FLEET_NEW_GAME_SESSION_PROTECTION_POLICY_UPDATED"
-  | FLEET_ACTIVATION_FAILED_NO_INSTANCES -> `String "FLEET_ACTIVATION_FAILED_NO_INSTANCES"
-  | FLEET_ACTIVATION_FAILED -> `String "FLEET_ACTIVATION_FAILED"
-  | FLEET_VALIDATION_TIMED_OUT -> `String "FLEET_VALIDATION_TIMED_OUT"
-  | FLEET_VALIDATION_EXECUTABLE_RUNTIME_FAILURE ->
-      `String "FLEET_VALIDATION_EXECUTABLE_RUNTIME_FAILURE"
-  | FLEET_VALIDATION_LAUNCH_PATH_NOT_FOUND -> `String "FLEET_VALIDATION_LAUNCH_PATH_NOT_FOUND"
-  | FLEET_BINARY_DOWNLOAD_FAILED -> `String "FLEET_BINARY_DOWNLOAD_FAILED"
-  | FLEET_INITIALIZATION_FAILED -> `String "FLEET_INITIALIZATION_FAILED"
-  | FLEET_STATE_UPDATING -> `String "FLEET_STATE_UPDATING"
-  | FLEET_STATE_CREATED -> `String "FLEET_STATE_CREATED"
-  | FLEET_STATE_CREATING -> `String "FLEET_STATE_CREATING"
-  | FLEET_STATE_PENDING -> `String "FLEET_STATE_PENDING"
-  | FLEET_STATE_ERROR -> `String "FLEET_STATE_ERROR"
-  | FLEET_STATE_ACTIVE -> `String "FLEET_STATE_ACTIVE"
-  | FLEET_STATE_ACTIVATING -> `String "FLEET_STATE_ACTIVATING"
-  | FLEET_STATE_BUILDING -> `String "FLEET_STATE_BUILDING"
-  | FLEET_STATE_VALIDATING -> `String "FLEET_STATE_VALIDATING"
-  | FLEET_STATE_DOWNLOADING -> `String "FLEET_STATE_DOWNLOADING"
-  | FLEET_SCALING_EVENT -> `String "FLEET_SCALING_EVENT"
-  | FLEET_DELETED -> `String "FLEET_DELETED"
-  | FLEET_CREATED -> `String "FLEET_CREATED"
-  | GENERIC_EVENT -> `String "GENERIC_EVENT"
-  | Unknown_value v -> `String v
-
-let event_count_to_yojson = long_to_yojson
-
-let event_to_yojson (x : event) =
-  assoc_to_yojson
-    [
-      ("Count", option_to_yojson event_count_to_yojson x.count);
-      ("PreSignedLogUrl", option_to_yojson non_zero_and_max_string_to_yojson x.pre_signed_log_url);
-      ("EventTime", option_to_yojson timestamp_to_yojson x.event_time);
-      ("Message", option_to_yojson non_empty_string_to_yojson x.message);
-      ("EventCode", option_to_yojson event_code_to_yojson x.event_code);
-      ("ResourceId", option_to_yojson non_zero_and_max_string_to_yojson x.resource_id);
-      ("EventId", option_to_yojson non_zero_and_max_string_to_yojson x.event_id);
-    ]
-
-let event_list_to_yojson tree = list_to_yojson event_to_yojson tree
-
-let describe_fleet_events_output_to_yojson (x : describe_fleet_events_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("Events", option_to_yojson event_list_to_yojson x.events);
-    ]
-
 let describe_fleet_events_input_to_yojson (x : describe_fleet_events_input) =
   assoc_to_yojson
     [
@@ -3579,28 +2098,11 @@ let describe_fleet_events_input_to_yojson (x : describe_fleet_events_input) =
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
 
-let describe_fleet_deployment_output_to_yojson (x : describe_fleet_deployment_output) =
-  assoc_to_yojson
-    [
-      ( "LocationalDeployments",
-        option_to_yojson locational_deployments_to_yojson x.locational_deployments );
-      ("FleetDeployment", option_to_yojson fleet_deployment_to_yojson x.fleet_deployment);
-    ]
-
 let describe_fleet_deployment_input_to_yojson (x : describe_fleet_deployment_input) =
   assoc_to_yojson
     [
       ("DeploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
-    ]
-
-let fleet_capacity_list_to_yojson tree = list_to_yojson fleet_capacity_to_yojson tree
-
-let describe_fleet_capacity_output_to_yojson (x : describe_fleet_capacity_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("FleetCapacity", option_to_yojson fleet_capacity_list_to_yojson x.fleet_capacity);
     ]
 
 let describe_fleet_capacity_input_to_yojson (x : describe_fleet_capacity_input) =
@@ -3632,57 +2134,6 @@ let compute_type_to_yojson (x : compute_type) =
   | EC2 -> `String "EC2"
   | Unknown_value v -> `String v
 
-let fleet_attributes_to_yojson (x : fleet_attributes) =
-  assoc_to_yojson
-    [
-      ( "PlayerGatewayConfiguration",
-        option_to_yojson player_gateway_configuration_to_yojson x.player_gateway_configuration );
-      ("PlayerGatewayMode", option_to_yojson player_gateway_mode_to_yojson x.player_gateway_mode);
-      ( "InstanceRoleCredentialsProvider",
-        option_to_yojson instance_role_credentials_provider_to_yojson
-          x.instance_role_credentials_provider );
-      ( "AnywhereConfiguration",
-        option_to_yojson anywhere_configuration_to_yojson x.anywhere_configuration );
-      ("ComputeType", option_to_yojson compute_type_to_yojson x.compute_type);
-      ( "CertificateConfiguration",
-        option_to_yojson certificate_configuration_to_yojson x.certificate_configuration );
-      ("InstanceRoleArn", option_to_yojson non_empty_string_to_yojson x.instance_role_arn);
-      ("StoppedActions", option_to_yojson fleet_action_list_to_yojson x.stopped_actions);
-      ("MetricGroups", option_to_yojson metric_group_list_to_yojson x.metric_groups);
-      ( "ResourceCreationLimitPolicy",
-        option_to_yojson resource_creation_limit_policy_to_yojson x.resource_creation_limit_policy
-      );
-      ("OperatingSystem", option_to_yojson operating_system_to_yojson x.operating_system);
-      ( "NewGameSessionProtectionPolicy",
-        option_to_yojson protection_policy_to_yojson x.new_game_session_protection_policy );
-      ("LogPaths", option_to_yojson string_list_to_yojson x.log_paths);
-      ( "ServerLaunchParameters",
-        option_to_yojson launch_parameters_string_model_to_yojson x.server_launch_parameters );
-      ("ServerLaunchPath", option_to_yojson launch_path_string_model_to_yojson x.server_launch_path);
-      ("ScriptArn", option_to_yojson script_arn_to_yojson x.script_arn);
-      ("ScriptId", option_to_yojson script_id_to_yojson x.script_id);
-      ("BuildArn", option_to_yojson build_arn_to_yojson x.build_arn);
-      ("BuildId", option_to_yojson build_id_to_yojson x.build_id);
-      ("Status", option_to_yojson fleet_status_to_yojson x.status);
-      ("TerminationTime", option_to_yojson timestamp_to_yojson x.termination_time);
-      ("CreationTime", option_to_yojson timestamp_to_yojson x.creation_time);
-      ("Name", option_to_yojson non_zero_and_max_string_to_yojson x.name);
-      ("Description", option_to_yojson non_zero_and_max_string_to_yojson x.description);
-      ("InstanceType", option_to_yojson ec2_instance_type_to_yojson x.instance_type);
-      ("FleetType", option_to_yojson fleet_type_to_yojson x.fleet_type);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
-    ]
-
-let fleet_attributes_list_to_yojson tree = list_to_yojson fleet_attributes_to_yojson tree
-
-let describe_fleet_attributes_output_to_yojson (x : describe_fleet_attributes_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson non_zero_and_max_string_to_yojson x.next_token);
-      ("FleetAttributes", option_to_yojson fleet_attributes_list_to_yojson x.fleet_attributes);
-    ]
-
 let describe_fleet_attributes_input_to_yojson (x : describe_fleet_attributes_input) =
   assoc_to_yojson
     [
@@ -3691,69 +2142,11 @@ let describe_fleet_attributes_input_to_yojson (x : describe_fleet_attributes_inp
       ("FleetIds", option_to_yojson fleet_id_or_arn_list_to_yojson x.fleet_ids);
     ]
 
-let ec2_instance_limit_to_yojson (x : ec2_instance_limit) =
-  assoc_to_yojson
-    [
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-      ("InstanceLimit", option_to_yojson whole_number_to_yojson x.instance_limit);
-      ("CurrentInstances", option_to_yojson whole_number_to_yojson x.current_instances);
-      ("EC2InstanceType", option_to_yojson ec2_instance_type_to_yojson x.ec2_instance_type);
-    ]
-
-let ec2_instance_limit_list_to_yojson tree = list_to_yojson ec2_instance_limit_to_yojson tree
-
-let describe_ec2_instance_limits_output_to_yojson (x : describe_ec2_instance_limits_output) =
-  assoc_to_yojson
-    [
-      ("EC2InstanceLimits", option_to_yojson ec2_instance_limit_list_to_yojson x.ec2_instance_limits);
-    ]
-
 let describe_ec2_instance_limits_input_to_yojson (x : describe_ec2_instance_limits_input) =
   assoc_to_yojson
     [
       ("Location", option_to_yojson location_string_model_to_yojson x.location);
       ("EC2InstanceType", option_to_yojson ec2_instance_type_to_yojson x.ec2_instance_type);
-    ]
-
-let container_port_mapping_to_yojson (x : container_port_mapping) =
-  assoc_to_yojson
-    [
-      ("Protocol", option_to_yojson ip_protocol_to_yojson x.protocol);
-      ("ConnectionPort", option_to_yojson port_number_to_yojson x.connection_port);
-      ("ContainerPort", option_to_yojson port_number_to_yojson x.container_port);
-    ]
-
-let container_port_mapping_list_to_yojson tree =
-  list_to_yojson container_port_mapping_to_yojson tree
-
-let container_group_port_mapping_to_yojson (x : container_group_port_mapping) =
-  assoc_to_yojson
-    [
-      ( "ContainerPortMappings",
-        option_to_yojson container_port_mapping_list_to_yojson x.container_port_mappings );
-      ("ContainerRuntimeId", option_to_yojson non_empty_string_to_yojson x.container_runtime_id);
-      ("ContainerName", option_to_yojson non_zero_and128_max_ascii_string_to_yojson x.container_name);
-    ]
-
-let container_group_port_mapping_list_to_yojson tree =
-  list_to_yojson container_group_port_mapping_to_yojson tree
-
-let describe_container_group_port_mappings_output_to_yojson
-    (x : describe_container_group_port_mappings_output) =
-  assoc_to_yojson
-    [
-      ( "ContainerGroupPortMappings",
-        option_to_yojson container_group_port_mapping_list_to_yojson x.container_group_port_mappings
-      );
-      ("InstanceId", option_to_yojson instance_id_to_yojson x.instance_id);
-      ("ComputeName", option_to_yojson compute_name_to_yojson x.compute_name);
-      ("ContainerGroupType", option_to_yojson container_group_type_to_yojson x.container_group_type);
-      ( "ContainerGroupDefinitionArn",
-        option_to_yojson container_group_definition_arn_to_yojson x.container_group_definition_arn
-      );
-      ("Location", option_to_yojson location_string_model_to_yojson x.location);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_to_yojson x.fleet_id);
     ]
 
 let describe_container_group_port_mappings_input_to_yojson
@@ -3767,14 +2160,6 @@ let describe_container_group_port_mappings_input_to_yojson
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
 
-let describe_container_group_definition_output_to_yojson
-    (x : describe_container_group_definition_output) =
-  assoc_to_yojson
-    [
-      ( "ContainerGroupDefinition",
-        option_to_yojson container_group_definition_to_yojson x.container_group_definition );
-    ]
-
 let describe_container_group_definition_input_to_yojson
     (x : describe_container_group_definition_input) =
   assoc_to_yojson
@@ -3783,15 +2168,8 @@ let describe_container_group_definition_input_to_yojson
       ("Name", Some (container_group_definition_name_or_arn_to_yojson x.name));
     ]
 
-let describe_container_fleet_output_to_yojson (x : describe_container_fleet_output) =
-  assoc_to_yojson
-    [ ("ContainerFleet", option_to_yojson container_fleet_to_yojson x.container_fleet) ]
-
 let describe_container_fleet_input_to_yojson (x : describe_container_fleet_input) =
   assoc_to_yojson [ ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id)) ]
-
-let describe_compute_output_to_yojson (x : describe_compute_output) =
-  assoc_to_yojson [ ("Compute", option_to_yojson compute_to_yojson x.compute) ]
 
 let describe_compute_input_to_yojson (x : describe_compute_input) =
   assoc_to_yojson
@@ -3800,14 +2178,8 @@ let describe_compute_input_to_yojson (x : describe_compute_input) =
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
 
-let describe_build_output_to_yojson (x : describe_build_output) =
-  assoc_to_yojson [ ("Build", option_to_yojson build_to_yojson x.build) ]
-
 let describe_build_input_to_yojson (x : describe_build_input) =
   assoc_to_yojson [ ("BuildId", Some (build_id_or_arn_to_yojson x.build_id)) ]
-
-let describe_alias_output_to_yojson (x : describe_alias_output) =
-  assoc_to_yojson [ ("Alias", option_to_yojson alias_to_yojson x.alias) ]
 
 let describe_alias_input_to_yojson (x : describe_alias_input) =
   assoc_to_yojson [ ("AliasId", Some (alias_id_or_arn_to_yojson x.alias_id)) ]
@@ -3820,16 +2192,12 @@ let deregister_game_server_input_to_yojson (x : deregister_game_server_input) =
         Some (game_server_group_name_or_arn_to_yojson x.game_server_group_name) );
     ]
 
-let deregister_compute_output_to_yojson = unit_to_yojson
-
 let deregister_compute_input_to_yojson (x : deregister_compute_input) =
   assoc_to_yojson
     [
       ("ComputeName", Some (compute_name_or_arn_to_yojson x.compute_name));
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
     ]
-
-let delete_vpc_peering_connection_output_to_yojson = unit_to_yojson
 
 let delete_vpc_peering_connection_input_to_yojson (x : delete_vpc_peering_connection_input) =
   assoc_to_yojson
@@ -3838,8 +2206,6 @@ let delete_vpc_peering_connection_input_to_yojson (x : delete_vpc_peering_connec
         Some (non_zero_and_max_string_to_yojson x.vpc_peering_connection_id) );
       ("FleetId", Some (fleet_id_to_yojson x.fleet_id));
     ]
-
-let delete_vpc_peering_authorization_output_to_yojson = unit_to_yojson
 
 let delete_vpc_peering_authorization_input_to_yojson (x : delete_vpc_peering_authorization_input) =
   assoc_to_yojson
@@ -3858,31 +2224,20 @@ let delete_scaling_policy_input_to_yojson (x : delete_scaling_policy_input) =
       ("Name", Some (non_zero_and_max_string_to_yojson x.name));
     ]
 
-let delete_matchmaking_rule_set_output_to_yojson = unit_to_yojson
-
 let delete_matchmaking_rule_set_input_to_yojson (x : delete_matchmaking_rule_set_input) =
   assoc_to_yojson [ ("Name", Some (matchmaking_rule_set_name_to_yojson x.name)) ]
-
-let delete_matchmaking_configuration_output_to_yojson = unit_to_yojson
 
 let delete_matchmaking_configuration_input_to_yojson (x : delete_matchmaking_configuration_input) =
   assoc_to_yojson [ ("Name", Some (matchmaking_configuration_name_to_yojson x.name)) ]
 
-let delete_location_output_to_yojson = unit_to_yojson
 let custom_location_name_or_arn_model_to_yojson = string_to_yojson
 
 let delete_location_input_to_yojson (x : delete_location_input) =
   assoc_to_yojson
     [ ("LocationName", Some (custom_location_name_or_arn_model_to_yojson x.location_name)) ]
 
-let delete_game_session_queue_output_to_yojson = unit_to_yojson
-
 let delete_game_session_queue_input_to_yojson (x : delete_game_session_queue_input) =
   assoc_to_yojson [ ("Name", Some (game_session_queue_name_or_arn_to_yojson x.name)) ]
-
-let delete_game_server_group_output_to_yojson (x : delete_game_server_group_output) =
-  assoc_to_yojson
-    [ ("GameServerGroup", option_to_yojson game_server_group_to_yojson x.game_server_group) ]
 
 let delete_game_server_group_input_to_yojson (x : delete_game_server_group_input) =
   assoc_to_yojson
@@ -3890,14 +2245,6 @@ let delete_game_server_group_input_to_yojson (x : delete_game_server_group_input
       ("DeleteOption", option_to_yojson game_server_group_delete_option_to_yojson x.delete_option);
       ( "GameServerGroupName",
         Some (game_server_group_name_or_arn_to_yojson x.game_server_group_name) );
-    ]
-
-let delete_fleet_locations_output_to_yojson (x : delete_fleet_locations_output) =
-  assoc_to_yojson
-    [
-      ("LocationStates", option_to_yojson location_state_list_to_yojson x.location_states);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_or_arn_to_yojson x.fleet_id);
     ]
 
 let delete_fleet_locations_input_to_yojson (x : delete_fleet_locations_input) =
@@ -3910,8 +2257,6 @@ let delete_fleet_locations_input_to_yojson (x : delete_fleet_locations_input) =
 let delete_fleet_input_to_yojson (x : delete_fleet_input) =
   assoc_to_yojson [ ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id)) ]
 
-let delete_container_group_definition_output_to_yojson = unit_to_yojson
-
 let delete_container_group_definition_input_to_yojson (x : delete_container_group_definition_input)
     =
   assoc_to_yojson
@@ -3920,8 +2265,6 @@ let delete_container_group_definition_input_to_yojson (x : delete_container_grou
       ("VersionNumber", option_to_yojson positive_integer_to_yojson x.version_number);
       ("Name", Some (container_group_definition_name_or_arn_to_yojson x.name));
     ]
-
-let delete_container_fleet_output_to_yojson = unit_to_yojson
 
 let delete_container_fleet_input_to_yojson (x : delete_container_fleet_input) =
   assoc_to_yojson [ ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id)) ]
@@ -3932,8 +2275,6 @@ let delete_build_input_to_yojson (x : delete_build_input) =
 let delete_alias_input_to_yojson (x : delete_alias_input) =
   assoc_to_yojson [ ("AliasId", Some (alias_id_or_arn_to_yojson x.alias_id)) ]
 
-let create_vpc_peering_connection_output_to_yojson = unit_to_yojson
-
 let create_vpc_peering_connection_input_to_yojson (x : create_vpc_peering_connection_input) =
   assoc_to_yojson
     [
@@ -3942,23 +2283,12 @@ let create_vpc_peering_connection_input_to_yojson (x : create_vpc_peering_connec
       ("FleetId", Some (fleet_id_to_yojson x.fleet_id));
     ]
 
-let create_vpc_peering_authorization_output_to_yojson (x : create_vpc_peering_authorization_output)
-    =
-  assoc_to_yojson
-    [
-      ( "VpcPeeringAuthorization",
-        option_to_yojson vpc_peering_authorization_to_yojson x.vpc_peering_authorization );
-    ]
-
 let create_vpc_peering_authorization_input_to_yojson (x : create_vpc_peering_authorization_input) =
   assoc_to_yojson
     [
       ("PeerVpcId", Some (non_zero_and_max_string_to_yojson x.peer_vpc_id));
       ("GameLiftAwsAccountId", Some (non_zero_and_max_string_to_yojson x.game_lift_aws_account_id));
     ]
-
-let create_script_output_to_yojson (x : create_script_output) =
-  assoc_to_yojson [ ("Script", option_to_yojson script_to_yojson x.script) ]
 
 let create_script_input_to_yojson (x : create_script_input) =
   assoc_to_yojson
@@ -3971,10 +2301,6 @@ let create_script_input_to_yojson (x : create_script_input) =
       ("Name", option_to_yojson non_zero_and_max_string_to_yojson x.name);
     ]
 
-let create_player_sessions_output_to_yojson (x : create_player_sessions_output) =
-  assoc_to_yojson
-    [ ("PlayerSessions", option_to_yojson player_session_list_to_yojson x.player_sessions) ]
-
 let create_player_sessions_input_to_yojson (x : create_player_sessions_input) =
   assoc_to_yojson
     [
@@ -3982,9 +2308,6 @@ let create_player_sessions_input_to_yojson (x : create_player_sessions_input) =
       ("PlayerIds", Some (player_id_list_to_yojson x.player_ids));
       ("GameSessionId", Some (arn_string_model_to_yojson x.game_session_id));
     ]
-
-let create_player_session_output_to_yojson (x : create_player_session_output) =
-  assoc_to_yojson [ ("PlayerSession", option_to_yojson player_session_to_yojson x.player_session) ]
 
 let create_player_session_input_to_yojson (x : create_player_session_input) =
   assoc_to_yojson
@@ -3994,9 +2317,6 @@ let create_player_session_input_to_yojson (x : create_player_session_input) =
       ("GameSessionId", Some (arn_string_model_to_yojson x.game_session_id));
     ]
 
-let create_matchmaking_rule_set_output_to_yojson (x : create_matchmaking_rule_set_output) =
-  assoc_to_yojson [ ("RuleSet", Some (matchmaking_rule_set_to_yojson x.rule_set)) ]
-
 let create_matchmaking_rule_set_input_to_yojson (x : create_matchmaking_rule_set_input) =
   assoc_to_yojson
     [
@@ -4004,11 +2324,6 @@ let create_matchmaking_rule_set_input_to_yojson (x : create_matchmaking_rule_set
       ("RuleSetBody", Some (rule_set_body_to_yojson x.rule_set_body));
       ("Name", Some (matchmaking_id_string_model_to_yojson x.name));
     ]
-
-let create_matchmaking_configuration_output_to_yojson (x : create_matchmaking_configuration_output)
-    =
-  assoc_to_yojson
-    [ ("Configuration", option_to_yojson matchmaking_configuration_to_yojson x.configuration) ]
 
 let create_matchmaking_configuration_input_to_yojson (x : create_matchmaking_configuration_input) =
   assoc_to_yojson
@@ -4033,9 +2348,6 @@ let create_matchmaking_configuration_input_to_yojson (x : create_matchmaking_con
       ("Name", Some (matchmaking_id_string_model_to_yojson x.name));
     ]
 
-let create_location_output_to_yojson (x : create_location_output) =
-  assoc_to_yojson [ ("Location", option_to_yojson location_model_to_yojson x.location) ]
-
 let custom_input_location_string_model_to_yojson = string_to_yojson
 
 let create_location_input_to_yojson (x : create_location_input) =
@@ -4044,10 +2356,6 @@ let create_location_input_to_yojson (x : create_location_input) =
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("LocationName", Some (custom_input_location_string_model_to_yojson x.location_name));
     ]
-
-let create_game_session_queue_output_to_yojson (x : create_game_session_queue_output) =
-  assoc_to_yojson
-    [ ("GameSessionQueue", option_to_yojson game_session_queue_to_yojson x.game_session_queue) ]
 
 let create_game_session_queue_input_to_yojson (x : create_game_session_queue_input) =
   assoc_to_yojson
@@ -4066,12 +2374,6 @@ let create_game_session_queue_input_to_yojson (x : create_game_session_queue_inp
       ("Name", Some (game_session_queue_name_to_yojson x.name));
     ]
 
-let fleet_capacity_exceeded_exception_to_yojson (x : fleet_capacity_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson non_empty_string_to_yojson x.message) ]
-
-let create_game_session_output_to_yojson (x : create_game_session_output) =
-  assoc_to_yojson [ ("GameSession", option_to_yojson game_session_to_yojson x.game_session) ]
-
 let create_game_session_input_to_yojson (x : create_game_session_input) =
   assoc_to_yojson
     [
@@ -4086,10 +2388,6 @@ let create_game_session_input_to_yojson (x : create_game_session_input) =
       ("AliasId", option_to_yojson alias_id_or_arn_to_yojson x.alias_id);
       ("FleetId", option_to_yojson fleet_id_or_arn_to_yojson x.fleet_id);
     ]
-
-let create_game_server_group_output_to_yojson (x : create_game_server_group_output) =
-  assoc_to_yojson
-    [ ("GameServerGroup", option_to_yojson game_server_group_to_yojson x.game_server_group) ]
 
 let create_game_server_group_input_to_yojson (x : create_game_server_group_input) =
   assoc_to_yojson
@@ -4109,26 +2407,11 @@ let create_game_server_group_input_to_yojson (x : create_game_server_group_input
       ("GameServerGroupName", Some (game_server_group_name_to_yojson x.game_server_group_name));
     ]
 
-let create_fleet_locations_output_to_yojson (x : create_fleet_locations_output) =
-  assoc_to_yojson
-    [
-      ("LocationStates", option_to_yojson location_state_list_to_yojson x.location_states);
-      ("FleetArn", option_to_yojson fleet_arn_to_yojson x.fleet_arn);
-      ("FleetId", option_to_yojson fleet_id_or_arn_to_yojson x.fleet_id);
-    ]
-
 let create_fleet_locations_input_to_yojson (x : create_fleet_locations_input) =
   assoc_to_yojson
     [
       ("Locations", Some (location_configuration_list_to_yojson x.locations));
       ("FleetId", Some (fleet_id_or_arn_to_yojson x.fleet_id));
-    ]
-
-let create_fleet_output_to_yojson (x : create_fleet_output) =
-  assoc_to_yojson
-    [
-      ("LocationStates", option_to_yojson location_state_list_to_yojson x.location_states);
-      ("FleetAttributes", option_to_yojson fleet_attributes_to_yojson x.fleet_attributes);
     ]
 
 let create_fleet_input_to_yojson (x : create_fleet_input) =
@@ -4173,14 +2456,6 @@ let create_fleet_input_to_yojson (x : create_fleet_input) =
       ("Name", Some (non_zero_and_max_string_to_yojson x.name));
     ]
 
-let create_container_group_definition_output_to_yojson
-    (x : create_container_group_definition_output) =
-  assoc_to_yojson
-    [
-      ( "ContainerGroupDefinition",
-        option_to_yojson container_group_definition_to_yojson x.container_group_definition );
-    ]
-
 let create_container_group_definition_input_to_yojson (x : create_container_group_definition_input)
     =
   assoc_to_yojson
@@ -4201,10 +2476,6 @@ let create_container_group_definition_input_to_yojson (x : create_container_grou
       ("ContainerGroupType", option_to_yojson container_group_type_to_yojson x.container_group_type);
       ("Name", Some (container_group_definition_name_to_yojson x.name));
     ]
-
-let create_container_fleet_output_to_yojson (x : create_container_fleet_output) =
-  assoc_to_yojson
-    [ ("ContainerFleet", option_to_yojson container_fleet_to_yojson x.container_fleet) ]
 
 let create_container_fleet_input_to_yojson (x : create_container_fleet_input) =
   assoc_to_yojson
@@ -4238,14 +2509,6 @@ let create_container_fleet_input_to_yojson (x : create_container_fleet_input) =
       ("FleetRoleArn", Some (iam_role_arn_to_yojson x.fleet_role_arn));
     ]
 
-let create_build_output_to_yojson (x : create_build_output) =
-  assoc_to_yojson
-    [
-      ("StorageLocation", option_to_yojson s3_location_to_yojson x.storage_location);
-      ("UploadCredentials", option_to_yojson aws_credentials_to_yojson x.upload_credentials);
-      ("Build", option_to_yojson build_to_yojson x.build);
-    ]
-
 let create_build_input_to_yojson (x : create_build_input) =
   assoc_to_yojson
     [
@@ -4257,9 +2520,6 @@ let create_build_input_to_yojson (x : create_build_input) =
       ("Name", option_to_yojson non_zero_and_max_string_to_yojson x.name);
     ]
 
-let create_alias_output_to_yojson (x : create_alias_output) =
-  assoc_to_yojson [ ("Alias", option_to_yojson alias_to_yojson x.alias) ]
-
 let create_alias_input_to_yojson (x : create_alias_input) =
   assoc_to_yojson
     [
@@ -4268,9 +2528,6 @@ let create_alias_input_to_yojson (x : create_alias_input) =
       ("Description", option_to_yojson non_zero_and_max_string_to_yojson x.description);
       ("Name", Some (non_blank_and_length_constraint_string_to_yojson x.name));
     ]
-
-let claim_game_server_output_to_yojson (x : claim_game_server_output) =
-  assoc_to_yojson [ ("GameServer", option_to_yojson game_server_to_yojson x.game_server) ]
 
 let filter_instance_status_to_yojson (x : filter_instance_status) =
   match x with
@@ -4295,8 +2552,6 @@ let claim_game_server_input_to_yojson (x : claim_game_server_input) =
       ( "GameServerGroupName",
         Some (game_server_group_name_or_arn_to_yojson x.game_server_group_name) );
     ]
-
-let accept_match_output_to_yojson = unit_to_yojson
 
 let acceptance_type_to_yojson (x : acceptance_type) =
   match x with

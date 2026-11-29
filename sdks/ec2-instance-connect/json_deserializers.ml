@@ -15,8 +15,6 @@ let service_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key string__of_yojson "Message") _list path }
     : service_exception)
 
-let serial_port_of_yojson = int_of_yojson
-
 let serial_console_session_unsupported_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key string__of_yojson "Message") _list path }
@@ -46,19 +44,6 @@ let send_serial_console_ssh_public_key_response_of_yojson tree path =
      request_id = option_of_yojson (value_for_key request_id_of_yojson "RequestId") _list path;
    }
     : send_serial_console_ssh_public_key_response)
-
-let instance_id_of_yojson = string_of_yojson
-let ssh_public_key_of_yojson = string_of_yojson
-
-let send_serial_console_ssh_public_key_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     ssh_public_key =
-       value_for_key_or ~default:"" ssh_public_key_of_yojson "SSHPublicKey" _list path;
-     serial_port = option_of_yojson (value_for_key serial_port_of_yojson "SerialPort") _list path;
-     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
-   }
-    : send_serial_console_ssh_public_key_request)
 
 let invalid_args_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -97,19 +82,3 @@ let send_ssh_public_key_response_of_yojson tree path =
      request_id = option_of_yojson (value_for_key request_id_of_yojson "RequestId") _list path;
    }
     : send_ssh_public_key_response)
-
-let instance_os_user_of_yojson = string_of_yojson
-let availability_zone_of_yojson = string_of_yojson
-
-let send_ssh_public_key_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     availability_zone =
-       option_of_yojson (value_for_key availability_zone_of_yojson "AvailabilityZone") _list path;
-     ssh_public_key =
-       value_for_key_or ~default:"" ssh_public_key_of_yojson "SSHPublicKey" _list path;
-     instance_os_user =
-       value_for_key_or ~default:"" instance_os_user_of_yojson "InstanceOSUser" _list path;
-     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
-   }
-    : send_ssh_public_key_request)

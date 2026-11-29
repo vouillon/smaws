@@ -14,15 +14,6 @@ let untag_resource_response_of_yojson tree path =
 
 let report_name_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path;
-   }
-    : untag_resource_request)
 
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -59,14 +50,6 @@ let tag_of_yojson tree path =
     : tag)
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path;
-   }
-    : tag_resource_request)
 
 let schema_element_of_yojson (tree : t) path =
   ((match tree with
@@ -236,33 +219,6 @@ let put_report_definition_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let put_report_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     report_definition =
-       value_for_key_or
-         ~default:
-           ({
-              report_status = None;
-              billing_view_arn = None;
-              report_versioning = None;
-              refresh_closed_reports = None;
-              additional_artifacts = None;
-              s3_region = (Unknown_value "" : aws_region);
-              s3_prefix = "";
-              s3_bucket = "";
-              additional_schema_elements = [];
-              compression = (Unknown_value "" : compression_format);
-              format = (Unknown_value "" : report_format);
-              time_unit = (Unknown_value "" : time_unit);
-              report_name = "";
-            }
-             : report_definition)
-         report_definition_of_yojson "ReportDefinition" _list path;
-   }
-    : put_report_definition_request)
-
 let duplicate_report_name_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -272,44 +228,10 @@ let modify_report_definition_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let modify_report_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     report_definition =
-       value_for_key_or
-         ~default:
-           ({
-              report_status = None;
-              billing_view_arn = None;
-              report_versioning = None;
-              refresh_closed_reports = None;
-              additional_artifacts = None;
-              s3_region = (Unknown_value "" : aws_region);
-              s3_prefix = "";
-              s3_bucket = "";
-              additional_schema_elements = [];
-              compression = (Unknown_value "" : compression_format);
-              format = (Unknown_value "" : report_format);
-              time_unit = (Unknown_value "" : time_unit);
-              report_name = "";
-            }
-             : report_definition)
-         report_definition_of_yojson "ReportDefinition" _list path;
-     report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path;
-   }
-    : modify_report_definition_request)
-
-let max_results_of_yojson = int_of_yojson
-
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path }
-    : list_tags_for_resource_request)
 
 let generic_string_of_yojson = string_of_yojson
 
@@ -324,14 +246,6 @@ let describe_report_definitions_response_of_yojson tree path =
    }
     : describe_report_definitions_response)
 
-let describe_report_definitions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-   }
-    : describe_report_definitions_request)
-
 let delete_response_message_of_yojson = string_of_yojson
 
 let delete_report_definition_response_of_yojson tree path =
@@ -343,8 +257,3 @@ let delete_report_definition_response_of_yojson tree path =
          _list path;
    }
     : delete_report_definition_response)
-
-let delete_report_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path }
-    : delete_report_definition_request)

@@ -2,12 +2,6 @@ open Smaws_Lib.Json.SerializeHelpers
 open Types
 
 let xml_string_to_yojson = string_to_yojson
-let error_message_to_yojson = string_to_yojson
-
-let validation_exception_to_yojson (x : validation_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let untag_resource_response_to_yojson = unit_to_yojson
 let amazon_resource_name_to_yojson = string_to_yojson
 let tag_key_to_yojson = string_to_yojson
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_to_yojson tree
@@ -17,22 +11,6 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
     [
       ("TagKeys", Some (tag_key_list_to_yojson x.tag_keys));
       ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n));
-    ]
-
-let exception_message_to_yojson = string_to_yojson
-
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson
-    [
-      ("ResourceName", option_to_yojson amazon_resource_name_to_yojson x.resource_name);
-      ("Message", option_to_yojson exception_message_to_yojson x.message);
-    ]
-
-let too_many_tags_exception_to_yojson (x : too_many_tags_exception) =
-  assoc_to_yojson
-    [
-      ("ResourceName", option_to_yojson amazon_resource_name_to_yojson x.resource_name);
-      ("Message", option_to_yojson exception_message_to_yojson x.message);
     ]
 
 let timestamp_type_to_yojson = timestamp_epoch_seconds_to_yojson
@@ -197,7 +175,6 @@ let target_tracking_scaling_policy_configuration_to_yojson
     ]
 
 let tag_value_to_yojson = string_to_yojson
-let tag_resource_response_to_yojson = unit_to_yojson
 let tag_map_to_yojson tree = map_to_yojson tag_key_to_yojson tag_value_to_yojson tree
 
 let tag_resource_request_to_yojson (x : tag_resource_request) =
@@ -325,24 +302,6 @@ let scalable_target_action_to_yojson (x : scalable_target_action) =
       ("MinCapacity", option_to_yojson resource_capacity_to_yojson x.min_capacity);
     ]
 
-let scheduled_action_to_yojson (x : scheduled_action) =
-  assoc_to_yojson
-    [
-      ("CreationTime", Some (timestamp_type_to_yojson x.creation_time));
-      ( "ScalableTargetAction",
-        option_to_yojson scalable_target_action_to_yojson x.scalable_target_action );
-      ("EndTime", option_to_yojson timestamp_type_to_yojson x.end_time);
-      ("StartTime", option_to_yojson timestamp_type_to_yojson x.start_time);
-      ("ScalableDimension", option_to_yojson scalable_dimension_to_yojson x.scalable_dimension);
-      ("ResourceId", Some (resource_id_max_len1600_to_yojson x.resource_id));
-      ("Timezone", option_to_yojson resource_id_max_len1600_to_yojson x.timezone);
-      ("Schedule", Some (resource_id_max_len1600_to_yojson x.schedule));
-      ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
-      ("ScheduledActionARN", Some (resource_id_max_len1600_to_yojson x.scheduled_action_ar_n));
-      ("ScheduledActionName", Some (scheduled_action_name_to_yojson x.scheduled_action_name));
-    ]
-
-let scheduled_actions_to_yojson tree = list_to_yojson scheduled_action_to_yojson tree
 let policy_name_to_yojson = string_to_yojson
 
 let policy_type_to_yojson (x : policy_type) =
@@ -498,102 +457,7 @@ let predictive_scaling_policy_configuration_to_yojson (x : predictive_scaling_po
         Some (predictive_scaling_metric_specifications_to_yojson x.metric_specifications) );
     ]
 
-let resource_id_to_yojson = string_to_yojson
-
-let alarm_to_yojson (x : alarm) =
-  assoc_to_yojson
-    [
-      ("AlarmARN", Some (resource_id_to_yojson x.alarm_ar_n));
-      ("AlarmName", Some (resource_id_to_yojson x.alarm_name));
-    ]
-
-let alarms_to_yojson tree = list_to_yojson alarm_to_yojson tree
-
-let scaling_policy_to_yojson (x : scaling_policy) =
-  assoc_to_yojson
-    [
-      ("CreationTime", Some (timestamp_type_to_yojson x.creation_time));
-      ("Alarms", option_to_yojson alarms_to_yojson x.alarms);
-      ( "PredictiveScalingPolicyConfiguration",
-        option_to_yojson predictive_scaling_policy_configuration_to_yojson
-          x.predictive_scaling_policy_configuration );
-      ( "TargetTrackingScalingPolicyConfiguration",
-        option_to_yojson target_tracking_scaling_policy_configuration_to_yojson
-          x.target_tracking_scaling_policy_configuration );
-      ( "StepScalingPolicyConfiguration",
-        option_to_yojson step_scaling_policy_configuration_to_yojson
-          x.step_scaling_policy_configuration );
-      ("PolicyType", Some (policy_type_to_yojson x.policy_type));
-      ("ScalableDimension", Some (scalable_dimension_to_yojson x.scalable_dimension));
-      ("ResourceId", Some (resource_id_max_len1600_to_yojson x.resource_id));
-      ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
-      ("PolicyName", Some (policy_name_to_yojson x.policy_name));
-      ("PolicyARN", Some (resource_id_max_len1600_to_yojson x.policy_ar_n));
-    ]
-
-let scaling_policies_to_yojson tree = list_to_yojson scaling_policy_to_yojson tree
-
-let scaling_activity_status_code_to_yojson (x : scaling_activity_status_code) =
-  match x with
-  | Failed -> `String "Failed"
-  | Unfulfilled -> `String "Unfulfilled"
-  | Overridden -> `String "Overridden"
-  | Successful -> `String "Successful"
-  | InProgress -> `String "InProgress"
-  | Pending -> `String "Pending"
-  | Unknown_value v -> `String v
-
-let not_scaled_reason_to_yojson (x : not_scaled_reason) =
-  assoc_to_yojson
-    [
-      ("CurrentCapacity", option_to_yojson resource_capacity_to_yojson x.current_capacity);
-      ("MinCapacity", option_to_yojson resource_capacity_to_yojson x.min_capacity);
-      ("MaxCapacity", option_to_yojson resource_capacity_to_yojson x.max_capacity);
-      ("Code", Some (xml_string_to_yojson x.code));
-    ]
-
-let not_scaled_reasons_to_yojson tree = list_to_yojson not_scaled_reason_to_yojson tree
-
-let scaling_activity_to_yojson (x : scaling_activity) =
-  assoc_to_yojson
-    [
-      ("NotScaledReasons", option_to_yojson not_scaled_reasons_to_yojson x.not_scaled_reasons);
-      ("Details", option_to_yojson xml_string_to_yojson x.details);
-      ("StatusMessage", option_to_yojson xml_string_to_yojson x.status_message);
-      ("StatusCode", Some (scaling_activity_status_code_to_yojson x.status_code));
-      ("EndTime", option_to_yojson timestamp_type_to_yojson x.end_time);
-      ("StartTime", Some (timestamp_type_to_yojson x.start_time));
-      ("Cause", Some (xml_string_to_yojson x.cause));
-      ("Description", Some (xml_string_to_yojson x.description));
-      ("ScalableDimension", Some (scalable_dimension_to_yojson x.scalable_dimension));
-      ("ResourceId", Some (resource_id_max_len1600_to_yojson x.resource_id));
-      ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
-      ("ActivityId", Some (resource_id_to_yojson x.activity_id));
-    ]
-
-let scaling_activities_to_yojson tree = list_to_yojson scaling_activity_to_yojson tree
-
-let scalable_target_to_yojson (x : scalable_target) =
-  assoc_to_yojson
-    [
-      ("ScalableTargetARN", option_to_yojson xml_string_to_yojson x.scalable_target_ar_n);
-      ("SuspendedState", option_to_yojson suspended_state_to_yojson x.suspended_state);
-      ("CreationTime", Some (timestamp_type_to_yojson x.creation_time));
-      ("RoleARN", Some (resource_id_max_len1600_to_yojson x.role_ar_n));
-      ("PredictedCapacity", option_to_yojson resource_capacity_to_yojson x.predicted_capacity);
-      ("MaxCapacity", Some (resource_capacity_to_yojson x.max_capacity));
-      ("MinCapacity", Some (resource_capacity_to_yojson x.min_capacity));
-      ("ScalableDimension", Some (scalable_dimension_to_yojson x.scalable_dimension));
-      ("ResourceId", Some (resource_id_max_len1600_to_yojson x.resource_id));
-      ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
-    ]
-
-let scalable_targets_to_yojson tree = list_to_yojson scalable_target_to_yojson tree
 let resource_ids_max_len1600_to_yojson tree = list_to_yojson resource_id_max_len1600_to_yojson tree
-
-let register_scalable_target_response_to_yojson (x : register_scalable_target_response) =
-  assoc_to_yojson
-    [ ("ScalableTargetARN", option_to_yojson xml_string_to_yojson x.scalable_target_ar_n) ]
 
 let register_scalable_target_request_to_yojson (x : register_scalable_target_request) =
   assoc_to_yojson
@@ -608,17 +472,6 @@ let register_scalable_target_request_to_yojson (x : register_scalable_target_req
       ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
     ]
 
-let limit_exceeded_exception_to_yojson (x : limit_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let internal_service_exception_to_yojson (x : internal_service_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let concurrent_update_exception_to_yojson (x : concurrent_update_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let put_scheduled_action_response_to_yojson = unit_to_yojson
-
 let put_scheduled_action_request_to_yojson (x : put_scheduled_action_request) =
   assoc_to_yojson
     [
@@ -632,16 +485,6 @@ let put_scheduled_action_request_to_yojson (x : put_scheduled_action_request) =
       ("Timezone", option_to_yojson resource_id_max_len1600_to_yojson x.timezone);
       ("Schedule", option_to_yojson resource_id_max_len1600_to_yojson x.schedule);
       ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
-    ]
-
-let object_not_found_exception_to_yojson (x : object_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let put_scaling_policy_response_to_yojson (x : put_scaling_policy_response) =
-  assoc_to_yojson
-    [
-      ("Alarms", option_to_yojson alarms_to_yojson x.alarms);
-      ("PolicyARN", Some (resource_id_max_len1600_to_yojson x.policy_ar_n));
     ]
 
 let put_scaling_policy_request_to_yojson (x : put_scaling_policy_request) =
@@ -663,53 +506,12 @@ let put_scaling_policy_request_to_yojson (x : put_scaling_policy_request) =
       ("PolicyName", Some (policy_name_to_yojson x.policy_name));
     ]
 
-let failed_resource_access_exception_to_yojson (x : failed_resource_access_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let predictive_scaling_forecast_values_to_yojson tree = list_to_yojson metric_scale_to_yojson tree
-
-let predictive_scaling_forecast_timestamps_to_yojson tree =
-  list_to_yojson timestamp_type_to_yojson tree
-
 let max_results_to_yojson = int_to_yojson
-
-let load_forecast_to_yojson (x : load_forecast) =
-  assoc_to_yojson
-    [
-      ( "MetricSpecification",
-        Some (predictive_scaling_metric_specification_to_yojson x.metric_specification) );
-      ("Values", Some (predictive_scaling_forecast_values_to_yojson x.values));
-      ("Timestamps", Some (predictive_scaling_forecast_timestamps_to_yojson x.timestamps));
-    ]
-
-let load_forecasts_to_yojson tree = list_to_yojson load_forecast_to_yojson tree
-
-let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
-  assoc_to_yojson [ ("Tags", option_to_yojson tag_map_to_yojson x.tags) ]
 
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n)) ]
 
-let invalid_next_token_exception_to_yojson (x : invalid_next_token_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
 let include_not_scaled_activities_to_yojson = bool_to_yojson
-
-let capacity_forecast_to_yojson (x : capacity_forecast) =
-  assoc_to_yojson
-    [
-      ("Values", Some (predictive_scaling_forecast_values_to_yojson x.values));
-      ("Timestamps", Some (predictive_scaling_forecast_timestamps_to_yojson x.timestamps));
-    ]
-
-let get_predictive_scaling_forecast_response_to_yojson
-    (x : get_predictive_scaling_forecast_response) =
-  assoc_to_yojson
-    [
-      ("UpdateTime", option_to_yojson timestamp_type_to_yojson x.update_time);
-      ("CapacityForecast", option_to_yojson capacity_forecast_to_yojson x.capacity_forecast);
-      ("LoadForecast", option_to_yojson load_forecasts_to_yojson x.load_forecast);
-    ]
 
 let get_predictive_scaling_forecast_request_to_yojson (x : get_predictive_scaling_forecast_request)
     =
@@ -721,13 +523,6 @@ let get_predictive_scaling_forecast_request_to_yojson (x : get_predictive_scalin
       ("ScalableDimension", Some (scalable_dimension_to_yojson x.scalable_dimension));
       ("ResourceId", Some (resource_id_max_len1600_to_yojson x.resource_id));
       ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
-    ]
-
-let describe_scheduled_actions_response_to_yojson (x : describe_scheduled_actions_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson xml_string_to_yojson x.next_token);
-      ("ScheduledActions", option_to_yojson scheduled_actions_to_yojson x.scheduled_actions);
     ]
 
 let describe_scheduled_actions_request_to_yojson (x : describe_scheduled_actions_request) =
@@ -742,13 +537,6 @@ let describe_scheduled_actions_request_to_yojson (x : describe_scheduled_actions
         option_to_yojson resource_ids_max_len1600_to_yojson x.scheduled_action_names );
     ]
 
-let describe_scaling_policies_response_to_yojson (x : describe_scaling_policies_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson xml_string_to_yojson x.next_token);
-      ("ScalingPolicies", option_to_yojson scaling_policies_to_yojson x.scaling_policies);
-    ]
-
 let describe_scaling_policies_request_to_yojson (x : describe_scaling_policies_request) =
   assoc_to_yojson
     [
@@ -758,13 +546,6 @@ let describe_scaling_policies_request_to_yojson (x : describe_scaling_policies_r
       ("ResourceId", option_to_yojson resource_id_max_len1600_to_yojson x.resource_id);
       ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
       ("PolicyNames", option_to_yojson resource_ids_max_len1600_to_yojson x.policy_names);
-    ]
-
-let describe_scaling_activities_response_to_yojson (x : describe_scaling_activities_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson xml_string_to_yojson x.next_token);
-      ("ScalingActivities", option_to_yojson scaling_activities_to_yojson x.scaling_activities);
     ]
 
 let describe_scaling_activities_request_to_yojson (x : describe_scaling_activities_request) =
@@ -779,13 +560,6 @@ let describe_scaling_activities_request_to_yojson (x : describe_scaling_activiti
       ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
     ]
 
-let describe_scalable_targets_response_to_yojson (x : describe_scalable_targets_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson xml_string_to_yojson x.next_token);
-      ("ScalableTargets", option_to_yojson scalable_targets_to_yojson x.scalable_targets);
-    ]
-
 let describe_scalable_targets_request_to_yojson (x : describe_scalable_targets_request) =
   assoc_to_yojson
     [
@@ -796,8 +570,6 @@ let describe_scalable_targets_request_to_yojson (x : describe_scalable_targets_r
       ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
     ]
 
-let deregister_scalable_target_response_to_yojson = unit_to_yojson
-
 let deregister_scalable_target_request_to_yojson (x : deregister_scalable_target_request) =
   assoc_to_yojson
     [
@@ -805,8 +577,6 @@ let deregister_scalable_target_request_to_yojson (x : deregister_scalable_target
       ("ResourceId", Some (resource_id_max_len1600_to_yojson x.resource_id));
       ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
     ]
-
-let delete_scheduled_action_response_to_yojson = unit_to_yojson
 
 let delete_scheduled_action_request_to_yojson (x : delete_scheduled_action_request) =
   assoc_to_yojson
@@ -816,8 +586,6 @@ let delete_scheduled_action_request_to_yojson (x : delete_scheduled_action_reque
       ("ScheduledActionName", Some (resource_id_max_len1600_to_yojson x.scheduled_action_name));
       ("ServiceNamespace", Some (service_namespace_to_yojson x.service_namespace));
     ]
-
-let delete_scaling_policy_response_to_yojson = unit_to_yojson
 
 let delete_scaling_policy_request_to_yojson (x : delete_scaling_policy_request) =
   assoc_to_yojson

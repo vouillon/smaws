@@ -62,25 +62,6 @@ let solution_update_config_of_yojson tree path =
    }
     : solution_update_config)
 
-let update_solution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     solution_update_config =
-       option_of_yojson
-         (value_for_key solution_update_config_of_yojson "solutionUpdateConfig")
-         _list path;
-     perform_incremental_update =
-       option_of_yojson
-         (value_for_key perform_incremental_update_of_yojson "performIncrementalUpdate")
-         _list path;
-     perform_auto_training =
-       option_of_yojson
-         (value_for_key perform_auto_training_of_yojson "performAutoTraining")
-         _list path;
-     solution_arn = value_for_key_or ~default:"" arn_of_yojson "solutionArn" _list path;
-   }
-    : update_solution_request)
-
 let error_message_of_yojson = string_of_yojson
 
 let resource_not_found_exception_of_yojson tree path =
@@ -163,24 +144,6 @@ let recommender_config_of_yojson tree path =
    }
     : recommender_config)
 
-let update_recommender_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommender_config =
-       value_for_key_or
-         ~default:
-           ({
-              enable_metadata_with_recommendations = None;
-              training_data_config = None;
-              min_recommendation_requests_per_second = None;
-              item_exploration_config = None;
-            }
-             : recommender_config)
-         recommender_config_of_yojson "recommenderConfig" _list path;
-     recommender_arn = value_for_key_or ~default:"" arn_of_yojson "recommenderArn" _list path;
-   }
-    : update_recommender_request)
-
 let update_metric_attribution_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -202,10 +165,6 @@ let metric_attribute_of_yojson tree path =
     : metric_attribute)
 
 let metric_attributes_of_yojson tree path = list_of_yojson metric_attribute_of_yojson tree path
-
-let metric_attributes_names_list_of_yojson tree path =
-  list_of_yojson metric_name_of_yojson tree path
-
 let s3_location_of_yojson = string_of_yojson
 let kms_key_arn_of_yojson = string_of_yojson
 
@@ -228,24 +187,6 @@ let metric_attribution_output_of_yojson tree path =
    }
     : metric_attribution_output)
 
-let update_metric_attribution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     metric_attribution_arn =
-       option_of_yojson (value_for_key arn_of_yojson "metricAttributionArn") _list path;
-     metrics_output_config =
-       option_of_yojson
-         (value_for_key metric_attribution_output_of_yojson "metricsOutputConfig")
-         _list path;
-     remove_metrics =
-       option_of_yojson
-         (value_for_key metric_attributes_names_list_of_yojson "removeMetrics")
-         _list path;
-     add_metrics =
-       option_of_yojson (value_for_key metric_attributes_of_yojson "addMetrics") _list path;
-   }
-    : update_metric_attribution_request)
-
 let resource_already_exists_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -255,14 +196,6 @@ let update_dataset_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ dataset_arn = option_of_yojson (value_for_key arn_of_yojson "datasetArn") _list path }
     : update_dataset_response)
-
-let update_dataset_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     schema_arn = value_for_key_or ~default:"" arn_of_yojson "schemaArn" _list path;
-     dataset_arn = value_for_key_or ~default:"" arn_of_yojson "datasetArn" _list path;
-   }
-    : update_dataset_request)
 
 let update_campaign_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -303,35 +236,11 @@ let campaign_config_of_yojson tree path =
    }
     : campaign_config)
 
-let update_campaign_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     campaign_config =
-       option_of_yojson (value_for_key campaign_config_of_yojson "campaignConfig") _list path;
-     min_provisioned_tp_s =
-       option_of_yojson
-         (value_for_key transactions_per_second_of_yojson "minProvisionedTPS")
-         _list path;
-     solution_version_arn =
-       option_of_yojson (value_for_key arn_of_yojson "solutionVersionArn") _list path;
-     campaign_arn = value_for_key_or ~default:"" arn_of_yojson "campaignArn" _list path;
-   }
-    : update_campaign_request)
-
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let tag_key_of_yojson = string_of_yojson
-let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let too_many_tag_keys_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -409,31 +318,10 @@ let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tags_of_yojson "tags" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
-   }
-    : tag_resource_request)
-
-let stop_solution_version_creation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     solution_version_arn =
-       value_for_key_or ~default:"" arn_of_yojson "solutionVersionArn" _list path;
-   }
-    : stop_solution_version_creation_request)
-
 let stop_recommender_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ recommender_arn = option_of_yojson (value_for_key arn_of_yojson "recommenderArn") _list path }
     : stop_recommender_response)
-
-let stop_recommender_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ recommender_arn = value_for_key_or ~default:"" arn_of_yojson "recommenderArn" _list path }
-    : stop_recommender_request)
 
 let status_of_yojson = string_of_yojson
 
@@ -441,11 +329,6 @@ let start_recommender_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ recommender_arn = option_of_yojson (value_for_key arn_of_yojson "recommenderArn") _list path }
     : start_recommender_response)
-
-let start_recommender_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ recommender_arn = value_for_key_or ~default:"" arn_of_yojson "recommenderArn" _list path }
-    : start_recommender_request)
 
 let name_of_yojson = string_of_yojson
 let date_of_yojson = timestamp_epoch_seconds_of_yojson
@@ -885,15 +768,6 @@ let recipe_summary_of_yojson tree path =
 
 let recipes_of_yojson tree path = list_of_yojson recipe_summary_of_yojson tree path
 let recipe_type_of_yojson = string_of_yojson
-
-let recipe_provider_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "SERVICE" -> SERVICE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RecipeProvider")
-     : recipe_provider)
-    : recipe_provider)
-
 let description_of_yojson = string_of_yojson
 
 let recipe_of_yojson tree path =
@@ -957,17 +831,10 @@ let metric_attribution_of_yojson tree path =
    }
     : metric_attribution)
 
-let max_results_of_yojson = int_of_yojson
-
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path }
-    : list_tags_for_resource_request)
 
 let list_solutions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -976,15 +843,6 @@ let list_solutions_response_of_yojson tree path =
      solutions = option_of_yojson (value_for_key solutions_of_yojson "solutions") _list path;
    }
     : list_solutions_response)
-
-let list_solutions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     dataset_group_arn = option_of_yojson (value_for_key arn_of_yojson "datasetGroupArn") _list path;
-   }
-    : list_solutions_request)
 
 let invalid_next_token_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1000,15 +858,6 @@ let list_solution_versions_response_of_yojson tree path =
    }
     : list_solution_versions_response)
 
-let list_solution_versions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     solution_arn = option_of_yojson (value_for_key arn_of_yojson "solutionArn") _list path;
-   }
-    : list_solution_versions_request)
-
 let list_schemas_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1016,14 +865,6 @@ let list_schemas_response_of_yojson tree path =
      schemas = option_of_yojson (value_for_key schemas_of_yojson "schemas") _list path;
    }
     : list_schemas_response)
-
-let list_schemas_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_schemas_request)
 
 let list_recommenders_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1034,15 +875,6 @@ let list_recommenders_response_of_yojson tree path =
    }
     : list_recommenders_response)
 
-let list_recommenders_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     dataset_group_arn = option_of_yojson (value_for_key arn_of_yojson "datasetGroupArn") _list path;
-   }
-    : list_recommenders_request)
-
 let list_recipes_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1050,17 +882,6 @@ let list_recipes_response_of_yojson tree path =
      recipes = option_of_yojson (value_for_key recipes_of_yojson "recipes") _list path;
    }
     : list_recipes_response)
-
-let list_recipes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     domain = option_of_yojson (value_for_key domain_of_yojson "domain") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     recipe_provider =
-       option_of_yojson (value_for_key recipe_provider_of_yojson "recipeProvider") _list path;
-   }
-    : list_recipes_request)
 
 let list_metric_attributions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1073,15 +894,6 @@ let list_metric_attributions_response_of_yojson tree path =
    }
     : list_metric_attributions_response)
 
-let list_metric_attributions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     dataset_group_arn = option_of_yojson (value_for_key arn_of_yojson "datasetGroupArn") _list path;
-   }
-    : list_metric_attributions_request)
-
 let list_metric_attribution_metrics_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1089,16 +901,6 @@ let list_metric_attribution_metrics_response_of_yojson tree path =
      metrics = option_of_yojson (value_for_key metric_attributes_of_yojson "metrics") _list path;
    }
     : list_metric_attribution_metrics_response)
-
-let list_metric_attribution_metrics_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     metric_attribution_arn =
-       option_of_yojson (value_for_key arn_of_yojson "metricAttributionArn") _list path;
-   }
-    : list_metric_attribution_metrics_request)
 
 let filter_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1126,15 +928,6 @@ let list_filters_response_of_yojson tree path =
    }
     : list_filters_response)
 
-let list_filters_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     dataset_group_arn = option_of_yojson (value_for_key arn_of_yojson "datasetGroupArn") _list path;
-   }
-    : list_filters_request)
-
 let event_tracker_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1159,15 +952,6 @@ let list_event_trackers_response_of_yojson tree path =
    }
     : list_event_trackers_response)
 
-let list_event_trackers_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     dataset_group_arn = option_of_yojson (value_for_key arn_of_yojson "datasetGroupArn") _list path;
-   }
-    : list_event_trackers_request)
-
 let dataset_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1191,15 +975,6 @@ let list_datasets_response_of_yojson tree path =
      datasets = option_of_yojson (value_for_key datasets_of_yojson "datasets") _list path;
    }
     : list_datasets_response)
-
-let list_datasets_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     dataset_group_arn = option_of_yojson (value_for_key arn_of_yojson "datasetGroupArn") _list path;
-   }
-    : list_datasets_request)
 
 let import_mode_of_yojson (tree : t) path =
   ((match tree with
@@ -1239,15 +1014,6 @@ let list_dataset_import_jobs_response_of_yojson tree path =
    }
     : list_dataset_import_jobs_response)
 
-let list_dataset_import_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     dataset_arn = option_of_yojson (value_for_key arn_of_yojson "datasetArn") _list path;
-   }
-    : list_dataset_import_jobs_request)
-
 let dataset_group_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1274,14 +1040,6 @@ let list_dataset_groups_response_of_yojson tree path =
        option_of_yojson (value_for_key dataset_groups_of_yojson "datasetGroups") _list path;
    }
     : list_dataset_groups_response)
-
-let list_dataset_groups_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_dataset_groups_request)
 
 let dataset_export_job_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1310,15 +1068,6 @@ let list_dataset_export_jobs_response_of_yojson tree path =
        option_of_yojson (value_for_key dataset_export_jobs_of_yojson "datasetExportJobs") _list path;
    }
     : list_dataset_export_jobs_response)
-
-let list_dataset_export_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     dataset_arn = option_of_yojson (value_for_key arn_of_yojson "datasetArn") _list path;
-   }
-    : list_dataset_export_jobs_request)
 
 let data_deletion_job_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1349,15 +1098,6 @@ let list_data_deletion_jobs_response_of_yojson tree path =
    }
     : list_data_deletion_jobs_response)
 
-let list_data_deletion_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     dataset_group_arn = option_of_yojson (value_for_key arn_of_yojson "datasetGroupArn") _list path;
-   }
-    : list_data_deletion_jobs_request)
-
 let campaign_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1382,15 +1122,6 @@ let list_campaigns_response_of_yojson tree path =
      campaigns = option_of_yojson (value_for_key campaigns_of_yojson "campaigns") _list path;
    }
     : list_campaigns_response)
-
-let list_campaigns_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     solution_arn = option_of_yojson (value_for_key arn_of_yojson "solutionArn") _list path;
-   }
-    : list_campaigns_request)
 
 let batch_segment_job_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1421,16 +1152,6 @@ let list_batch_segment_jobs_response_of_yojson tree path =
        option_of_yojson (value_for_key batch_segment_jobs_of_yojson "batchSegmentJobs") _list path;
    }
     : list_batch_segment_jobs_response)
-
-let list_batch_segment_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     solution_version_arn =
-       option_of_yojson (value_for_key arn_of_yojson "solutionVersionArn") _list path;
-   }
-    : list_batch_segment_jobs_request)
 
 let batch_inference_job_mode_of_yojson (tree : t) path =
   ((match tree with
@@ -1477,16 +1198,6 @@ let list_batch_inference_jobs_response_of_yojson tree path =
    }
     : list_batch_inference_jobs_response)
 
-let list_batch_inference_jobs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     solution_version_arn =
-       option_of_yojson (value_for_key arn_of_yojson "solutionVersionArn") _list path;
-   }
-    : list_batch_inference_jobs_request)
-
 let integer_of_yojson = int_of_yojson
 
 let ingestion_mode_of_yojson (tree : t) path =
@@ -1507,14 +1218,6 @@ let get_solution_metrics_response_of_yojson tree path =
        option_of_yojson (value_for_key arn_of_yojson "solutionVersionArn") _list path;
    }
     : get_solution_metrics_response)
-
-let get_solution_metrics_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     solution_version_arn =
-       value_for_key_or ~default:"" arn_of_yojson "solutionVersionArn" _list path;
-   }
-    : get_solution_metrics_request)
 
 let filter_expression_of_yojson = string_of_yojson
 
@@ -1585,23 +1288,10 @@ let describe_solution_version_response_of_yojson tree path =
    }
     : describe_solution_version_response)
 
-let describe_solution_version_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     solution_version_arn =
-       value_for_key_or ~default:"" arn_of_yojson "solutionVersionArn" _list path;
-   }
-    : describe_solution_version_request)
-
 let describe_solution_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ solution = option_of_yojson (value_for_key solution_of_yojson "solution") _list path }
     : describe_solution_response)
-
-let describe_solution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ solution_arn = value_for_key_or ~default:"" arn_of_yojson "solutionArn" _list path }
-    : describe_solution_request)
 
 let avro_schema_of_yojson = string_of_yojson
 
@@ -1624,30 +1314,15 @@ let describe_schema_response_of_yojson tree path =
   ({ schema = option_of_yojson (value_for_key dataset_schema_of_yojson "schema") _list path }
     : describe_schema_response)
 
-let describe_schema_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ schema_arn = value_for_key_or ~default:"" arn_of_yojson "schemaArn" _list path }
-    : describe_schema_request)
-
 let describe_recommender_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ recommender = option_of_yojson (value_for_key recommender_of_yojson "recommender") _list path }
     : describe_recommender_response)
 
-let describe_recommender_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ recommender_arn = value_for_key_or ~default:"" arn_of_yojson "recommenderArn" _list path }
-    : describe_recommender_request)
-
 let describe_recipe_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ recipe = option_of_yojson (value_for_key recipe_of_yojson "recipe") _list path }
     : describe_recipe_response)
-
-let describe_recipe_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ recipe_arn = value_for_key_or ~default:"" arn_of_yojson "recipeArn" _list path }
-    : describe_recipe_request)
 
 let describe_metric_attribution_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1657,23 +1332,10 @@ let describe_metric_attribution_response_of_yojson tree path =
    }
     : describe_metric_attribution_response)
 
-let describe_metric_attribution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     metric_attribution_arn =
-       value_for_key_or ~default:"" arn_of_yojson "metricAttributionArn" _list path;
-   }
-    : describe_metric_attribution_request)
-
 let describe_filter_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ filter = option_of_yojson (value_for_key filter_of_yojson "filter") _list path }
     : describe_filter_response)
-
-let describe_filter_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ filter_arn = value_for_key_or ~default:"" arn_of_yojson "filterArn" _list path }
-    : describe_filter_request)
 
 let describe_feature_transformation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1685,14 +1347,6 @@ let describe_feature_transformation_response_of_yojson tree path =
    }
     : describe_feature_transformation_response)
 
-let describe_feature_transformation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     feature_transformation_arn =
-       value_for_key_or ~default:"" arn_of_yojson "featureTransformationArn" _list path;
-   }
-    : describe_feature_transformation_request)
-
 let describe_event_tracker_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1700,11 +1354,6 @@ let describe_event_tracker_response_of_yojson tree path =
        option_of_yojson (value_for_key event_tracker_of_yojson "eventTracker") _list path;
    }
     : describe_event_tracker_response)
-
-let describe_event_tracker_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ event_tracker_arn = value_for_key_or ~default:"" arn_of_yojson "eventTrackerArn" _list path }
-    : describe_event_tracker_request)
 
 let dataset_update_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1746,11 +1395,6 @@ let describe_dataset_response_of_yojson tree path =
   ({ dataset = option_of_yojson (value_for_key dataset_of_yojson "dataset") _list path }
     : describe_dataset_response)
 
-let describe_dataset_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ dataset_arn = value_for_key_or ~default:"" arn_of_yojson "datasetArn" _list path }
-    : describe_dataset_request)
-
 let data_source_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1791,14 +1435,6 @@ let describe_dataset_import_job_response_of_yojson tree path =
    }
     : describe_dataset_import_job_response)
 
-let describe_dataset_import_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     dataset_import_job_arn =
-       value_for_key_or ~default:"" arn_of_yojson "datasetImportJobArn" _list path;
-   }
-    : describe_dataset_import_job_request)
-
 let dataset_group_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1824,11 +1460,6 @@ let describe_dataset_group_response_of_yojson tree path =
        option_of_yojson (value_for_key dataset_group_of_yojson "datasetGroup") _list path;
    }
     : describe_dataset_group_response)
-
-let describe_dataset_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "datasetGroupArn" _list path }
-    : describe_dataset_group_request)
 
 let dataset_export_job_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1870,14 +1501,6 @@ let describe_dataset_export_job_response_of_yojson tree path =
    }
     : describe_dataset_export_job_response)
 
-let describe_dataset_export_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     dataset_export_job_arn =
-       value_for_key_or ~default:"" arn_of_yojson "datasetExportJobArn" _list path;
-   }
-    : describe_dataset_export_job_request)
-
 let data_deletion_job_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1905,14 +1528,6 @@ let describe_data_deletion_job_response_of_yojson tree path =
        option_of_yojson (value_for_key data_deletion_job_of_yojson "dataDeletionJob") _list path;
    }
     : describe_data_deletion_job_response)
-
-let describe_data_deletion_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     data_deletion_job_arn =
-       value_for_key_or ~default:"" arn_of_yojson "dataDeletionJobArn" _list path;
-   }
-    : describe_data_deletion_job_request)
 
 let campaign_update_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1967,11 +1582,6 @@ let describe_campaign_response_of_yojson tree path =
   ({ campaign = option_of_yojson (value_for_key campaign_of_yojson "campaign") _list path }
     : describe_campaign_response)
 
-let describe_campaign_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ campaign_arn = value_for_key_or ~default:"" arn_of_yojson "campaignArn" _list path }
-    : describe_campaign_request)
-
 let batch_segment_job_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2025,14 +1635,6 @@ let describe_batch_segment_job_response_of_yojson tree path =
        option_of_yojson (value_for_key batch_segment_job_of_yojson "batchSegmentJob") _list path;
    }
     : describe_batch_segment_job_response)
-
-let describe_batch_segment_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     batch_segment_job_arn =
-       value_for_key_or ~default:"" arn_of_yojson "batchSegmentJobArn" _list path;
-   }
-    : describe_batch_segment_job_request)
 
 let batch_inference_job_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2111,14 +1713,6 @@ let describe_batch_inference_job_response_of_yojson tree path =
        option_of_yojson (value_for_key batch_inference_job_of_yojson "batchInferenceJob") _list path;
    }
     : describe_batch_inference_job_response)
-
-let describe_batch_inference_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     batch_inference_job_arn =
-       value_for_key_or ~default:"" arn_of_yojson "batchInferenceJobArn" _list path;
-   }
-    : describe_batch_inference_job_request)
 
 let algorithm_image_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2223,59 +1817,6 @@ let describe_algorithm_response_of_yojson tree path =
   ({ algorithm = option_of_yojson (value_for_key algorithm_of_yojson "algorithm") _list path }
     : describe_algorithm_response)
 
-let describe_algorithm_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ algorithm_arn = value_for_key_or ~default:"" arn_of_yojson "algorithmArn" _list path }
-    : describe_algorithm_request)
-
-let delete_solution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ solution_arn = value_for_key_or ~default:"" arn_of_yojson "solutionArn" _list path }
-    : delete_solution_request)
-
-let delete_schema_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ schema_arn = value_for_key_or ~default:"" arn_of_yojson "schemaArn" _list path }
-    : delete_schema_request)
-
-let delete_recommender_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ recommender_arn = value_for_key_or ~default:"" arn_of_yojson "recommenderArn" _list path }
-    : delete_recommender_request)
-
-let delete_metric_attribution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     metric_attribution_arn =
-       value_for_key_or ~default:"" arn_of_yojson "metricAttributionArn" _list path;
-   }
-    : delete_metric_attribution_request)
-
-let delete_filter_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ filter_arn = value_for_key_or ~default:"" arn_of_yojson "filterArn" _list path }
-    : delete_filter_request)
-
-let delete_event_tracker_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ event_tracker_arn = value_for_key_or ~default:"" arn_of_yojson "eventTrackerArn" _list path }
-    : delete_event_tracker_request)
-
-let delete_dataset_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ dataset_arn = value_for_key_or ~default:"" arn_of_yojson "datasetArn" _list path }
-    : delete_dataset_request)
-
-let delete_dataset_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "datasetGroupArn" _list path }
-    : delete_dataset_group_request)
-
-let delete_campaign_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ campaign_arn = value_for_key_or ~default:"" arn_of_yojson "campaignArn" _list path }
-    : delete_campaign_request)
-
 let create_solution_version_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2284,76 +1825,20 @@ let create_solution_version_response_of_yojson tree path =
    }
     : create_solution_version_response)
 
-let create_solution_version_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     training_mode =
-       option_of_yojson (value_for_key training_mode_of_yojson "trainingMode") _list path;
-     solution_arn = value_for_key_or ~default:"" arn_of_yojson "solutionArn" _list path;
-     name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-   }
-    : create_solution_version_request)
-
 let create_solution_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ solution_arn = option_of_yojson (value_for_key arn_of_yojson "solutionArn") _list path }
     : create_solution_response)
-
-let create_solution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     solution_config =
-       option_of_yojson (value_for_key solution_config_of_yojson "solutionConfig") _list path;
-     event_type = option_of_yojson (value_for_key event_type_of_yojson "eventType") _list path;
-     dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "datasetGroupArn" _list path;
-     recipe_arn = option_of_yojson (value_for_key arn_of_yojson "recipeArn") _list path;
-     perform_incremental_update =
-       option_of_yojson
-         (value_for_key perform_incremental_update_of_yojson "performIncrementalUpdate")
-         _list path;
-     perform_auto_training =
-       option_of_yojson
-         (value_for_key perform_auto_training_of_yojson "performAutoTraining")
-         _list path;
-     perform_auto_m_l =
-       option_of_yojson (value_for_key perform_auto_m_l_of_yojson "performAutoML") _list path;
-     perform_hp_o = option_of_yojson (value_for_key boolean__of_yojson "performHPO") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
-   }
-    : create_solution_request)
 
 let create_schema_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ schema_arn = option_of_yojson (value_for_key arn_of_yojson "schemaArn") _list path }
     : create_schema_response)
 
-let create_schema_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     domain = option_of_yojson (value_for_key domain_of_yojson "domain") _list path;
-     schema = value_for_key_or ~default:"" avro_schema_of_yojson "schema" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
-   }
-    : create_schema_request)
-
 let create_recommender_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ recommender_arn = option_of_yojson (value_for_key arn_of_yojson "recommenderArn") _list path }
     : create_recommender_response)
-
-let create_recommender_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     recommender_config =
-       option_of_yojson (value_for_key recommender_config_of_yojson "recommenderConfig") _list path;
-     recipe_arn = value_for_key_or ~default:"" arn_of_yojson "recipeArn" _list path;
-     dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "datasetGroupArn" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
-   }
-    : create_recommender_request)
 
 let create_metric_attribution_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2363,34 +1848,10 @@ let create_metric_attribution_response_of_yojson tree path =
    }
     : create_metric_attribution_response)
 
-let create_metric_attribution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     metrics_output_config =
-       value_for_key_or
-         ~default:({ role_arn = ""; s3_data_destination = None } : metric_attribution_output)
-         metric_attribution_output_of_yojson "metricsOutputConfig" _list path;
-     metrics = value_for_key_or ~default:[] metric_attributes_of_yojson "metrics" _list path;
-     dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "datasetGroupArn" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
-   }
-    : create_metric_attribution_request)
-
 let create_filter_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ filter_arn = option_of_yojson (value_for_key arn_of_yojson "filterArn") _list path }
     : create_filter_response)
-
-let create_filter_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     filter_expression =
-       value_for_key_or ~default:"" filter_expression_of_yojson "filterExpression" _list path;
-     dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "datasetGroupArn" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
-   }
-    : create_filter_request)
 
 let create_event_tracker_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2400,30 +1861,10 @@ let create_event_tracker_response_of_yojson tree path =
    }
     : create_event_tracker_response)
 
-let create_event_tracker_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "datasetGroupArn" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
-   }
-    : create_event_tracker_request)
-
 let create_dataset_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ dataset_arn = option_of_yojson (value_for_key arn_of_yojson "datasetArn") _list path }
     : create_dataset_response)
-
-let create_dataset_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     dataset_type = value_for_key_or ~default:"" dataset_type_of_yojson "datasetType" _list path;
-     dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "datasetGroupArn" _list path;
-     schema_arn = value_for_key_or ~default:"" arn_of_yojson "schemaArn" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
-   }
-    : create_dataset_request)
 
 let create_dataset_import_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2433,25 +1874,6 @@ let create_dataset_import_job_response_of_yojson tree path =
    }
     : create_dataset_import_job_response)
 
-let create_dataset_import_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     publish_attribution_metrics_to_s3 =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "publishAttributionMetricsToS3")
-         _list path;
-     import_mode = option_of_yojson (value_for_key import_mode_of_yojson "importMode") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     role_arn = option_of_yojson (value_for_key role_arn_of_yojson "roleArn") _list path;
-     data_source =
-       value_for_key_or
-         ~default:({ data_location = None } : data_source)
-         data_source_of_yojson "dataSource" _list path;
-     dataset_arn = value_for_key_or ~default:"" arn_of_yojson "datasetArn" _list path;
-     job_name = value_for_key_or ~default:"" name_of_yojson "jobName" _list path;
-   }
-    : create_dataset_import_job_request)
-
 let create_dataset_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2459,17 +1881,6 @@ let create_dataset_group_response_of_yojson tree path =
      dataset_group_arn = option_of_yojson (value_for_key arn_of_yojson "datasetGroupArn") _list path;
    }
     : create_dataset_group_response)
-
-let create_dataset_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     domain = option_of_yojson (value_for_key domain_of_yojson "domain") _list path;
-     kms_key_arn = option_of_yojson (value_for_key kms_key_arn_of_yojson "kmsKeyArn") _list path;
-     role_arn = option_of_yojson (value_for_key role_arn_of_yojson "roleArn") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
-   }
-    : create_dataset_group_request)
 
 let create_dataset_export_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2479,24 +1890,6 @@ let create_dataset_export_job_response_of_yojson tree path =
    }
     : create_dataset_export_job_response)
 
-let create_dataset_export_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     job_output =
-       value_for_key_or
-         ~default:
-           ({ s3_data_destination = ({ kms_key_arn = None; path = "" } : s3_data_config) }
-             : dataset_export_job_output)
-         dataset_export_job_output_of_yojson "jobOutput" _list path;
-     role_arn = value_for_key_or ~default:"" role_arn_of_yojson "roleArn" _list path;
-     ingestion_mode =
-       option_of_yojson (value_for_key ingestion_mode_of_yojson "ingestionMode") _list path;
-     dataset_arn = value_for_key_or ~default:"" arn_of_yojson "datasetArn" _list path;
-     job_name = value_for_key_or ~default:"" name_of_yojson "jobName" _list path;
-   }
-    : create_dataset_export_job_request)
-
 let create_data_deletion_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2505,40 +1898,10 @@ let create_data_deletion_job_response_of_yojson tree path =
    }
     : create_data_deletion_job_response)
 
-let create_data_deletion_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     role_arn = value_for_key_or ~default:"" role_arn_of_yojson "roleArn" _list path;
-     data_source =
-       value_for_key_or
-         ~default:({ data_location = None } : data_source)
-         data_source_of_yojson "dataSource" _list path;
-     dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "datasetGroupArn" _list path;
-     job_name = value_for_key_or ~default:"" name_of_yojson "jobName" _list path;
-   }
-    : create_data_deletion_job_request)
-
 let create_campaign_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ campaign_arn = option_of_yojson (value_for_key arn_of_yojson "campaignArn") _list path }
     : create_campaign_response)
-
-let create_campaign_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     campaign_config =
-       option_of_yojson (value_for_key campaign_config_of_yojson "campaignConfig") _list path;
-     min_provisioned_tp_s =
-       option_of_yojson
-         (value_for_key transactions_per_second_of_yojson "minProvisionedTPS")
-         _list path;
-     solution_version_arn =
-       value_for_key_or ~default:"" arn_of_yojson "solutionVersionArn" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
-   }
-    : create_campaign_request)
 
 let create_batch_segment_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2548,32 +1911,6 @@ let create_batch_segment_job_response_of_yojson tree path =
    }
     : create_batch_segment_job_response)
 
-let create_batch_segment_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     role_arn = value_for_key_or ~default:"" role_arn_of_yojson "roleArn" _list path;
-     job_output =
-       value_for_key_or
-         ~default:
-           ({ s3_data_destination = ({ kms_key_arn = None; path = "" } : s3_data_config) }
-             : batch_segment_job_output)
-         batch_segment_job_output_of_yojson "jobOutput" _list path;
-     job_input =
-       value_for_key_or
-         ~default:
-           ({ s3_data_source = ({ kms_key_arn = None; path = "" } : s3_data_config) }
-             : batch_segment_job_input)
-         batch_segment_job_input_of_yojson "jobInput" _list path;
-     num_results =
-       option_of_yojson (value_for_key num_batch_results_of_yojson "numResults") _list path;
-     filter_arn = option_of_yojson (value_for_key arn_of_yojson "filterArn") _list path;
-     solution_version_arn =
-       value_for_key_or ~default:"" arn_of_yojson "solutionVersionArn" _list path;
-     job_name = value_for_key_or ~default:"" name_of_yojson "jobName" _list path;
-   }
-    : create_batch_segment_job_request)
-
 let create_batch_inference_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2581,41 +1918,3 @@ let create_batch_inference_job_response_of_yojson tree path =
        option_of_yojson (value_for_key arn_of_yojson "batchInferenceJobArn") _list path;
    }
     : create_batch_inference_job_response)
-
-let create_batch_inference_job_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     theme_generation_config =
-       option_of_yojson
-         (value_for_key theme_generation_config_of_yojson "themeGenerationConfig")
-         _list path;
-     batch_inference_job_mode =
-       option_of_yojson
-         (value_for_key batch_inference_job_mode_of_yojson "batchInferenceJobMode")
-         _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     batch_inference_job_config =
-       option_of_yojson
-         (value_for_key batch_inference_job_config_of_yojson "batchInferenceJobConfig")
-         _list path;
-     role_arn = value_for_key_or ~default:"" role_arn_of_yojson "roleArn" _list path;
-     job_output =
-       value_for_key_or
-         ~default:
-           ({ s3_data_destination = ({ kms_key_arn = None; path = "" } : s3_data_config) }
-             : batch_inference_job_output)
-         batch_inference_job_output_of_yojson "jobOutput" _list path;
-     job_input =
-       value_for_key_or
-         ~default:
-           ({ s3_data_source = ({ kms_key_arn = None; path = "" } : s3_data_config) }
-             : batch_inference_job_input)
-         batch_inference_job_input_of_yojson "jobInput" _list path;
-     num_results =
-       option_of_yojson (value_for_key num_batch_results_of_yojson "numResults") _list path;
-     filter_arn = option_of_yojson (value_for_key arn_of_yojson "filterArn") _list path;
-     solution_version_arn =
-       value_for_key_or ~default:"" arn_of_yojson "solutionVersionArn" _list path;
-     job_name = value_for_key_or ~default:"" name_of_yojson "jobName" _list path;
-   }
-    : create_batch_inference_job_request)

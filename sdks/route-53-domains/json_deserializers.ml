@@ -60,27 +60,12 @@ let view_billing_response_of_yojson tree path =
    }
     : view_billing_response)
 
-let page_max_items_of_yojson = int_of_yojson
-
-let view_billing_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_items = option_of_yojson (value_for_key page_max_items_of_yojson "MaxItems") _list path;
-     marker = option_of_yojson (value_for_key page_marker_of_yojson "Marker") _list path;
-     end_ = option_of_yojson (value_for_key timestamp_of_yojson "End") _list path;
-     start = option_of_yojson (value_for_key timestamp_of_yojson "Start") _list path;
-   }
-    : view_billing_request)
-
 let error_message_of_yojson = string_of_yojson
 
 let invalid_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
     : invalid_input)
-
-let value_of_yojson = string_of_yojson
-let values_of_yojson tree path = list_of_yojson value_of_yojson tree path
 
 let update_tags_for_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -98,14 +83,6 @@ let tag_of_yojson tree path =
     : tag)
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
-
-let update_tags_for_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags_to_update = option_of_yojson (value_for_key tag_list_of_yojson "TagsToUpdate") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : update_tags_for_domain_request)
 
 let unsupported_tl_d_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -126,7 +103,6 @@ let update_domain_nameservers_response_of_yojson tree path =
    }
     : update_domain_nameservers_response)
 
-let fi_auth_key_of_yojson = string_of_yojson
 let host_name_of_yojson = string_of_yojson
 let glue_ip_of_yojson = string_of_yojson
 let glue_ip_list_of_yojson tree path = list_of_yojson glue_ip_of_yojson tree path
@@ -140,15 +116,6 @@ let nameserver_of_yojson tree path =
     : nameserver)
 
 let nameserver_list_of_yojson tree path = list_of_yojson nameserver_of_yojson tree path
-
-let update_domain_nameservers_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     nameservers = value_for_key_or ~default:[] nameserver_list_of_yojson "Nameservers" _list path;
-     fi_auth_key = option_of_yojson (value_for_key fi_auth_key_of_yojson "FIAuthKey") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : update_domain_nameservers_request)
 
 let tld_rules_violation_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -534,30 +501,6 @@ let contact_detail_of_yojson tree path =
 
 let currency_of_yojson = string_of_yojson
 
-let consent_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     currency = value_for_key_or ~default:"" currency_of_yojson "Currency" _list path;
-     max_price = value_for_key_or ~default:0. price_of_yojson "MaxPrice" _list path;
-   }
-    : consent)
-
-let update_domain_contact_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     billing_contact =
-       option_of_yojson (value_for_key contact_detail_of_yojson "BillingContact") _list path;
-     consent = option_of_yojson (value_for_key consent_of_yojson "Consent") _list path;
-     tech_contact =
-       option_of_yojson (value_for_key contact_detail_of_yojson "TechContact") _list path;
-     registrant_contact =
-       option_of_yojson (value_for_key contact_detail_of_yojson "RegistrantContact") _list path;
-     admin_contact =
-       option_of_yojson (value_for_key contact_detail_of_yojson "AdminContact") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : update_domain_contact_request)
-
 let update_domain_contact_privacy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -566,19 +509,6 @@ let update_domain_contact_privacy_response_of_yojson tree path =
     : update_domain_contact_privacy_response)
 
 let boolean__of_yojson = bool_of_yojson
-
-let update_domain_contact_privacy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     billing_privacy =
-       option_of_yojson (value_for_key boolean__of_yojson "BillingPrivacy") _list path;
-     tech_privacy = option_of_yojson (value_for_key boolean__of_yojson "TechPrivacy") _list path;
-     registrant_privacy =
-       option_of_yojson (value_for_key boolean__of_yojson "RegistrantPrivacy") _list path;
-     admin_privacy = option_of_yojson (value_for_key boolean__of_yojson "AdminPrivacy") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : update_domain_contact_privacy_request)
 
 let transferable_of_yojson (tree : t) path =
   ((match tree with
@@ -603,16 +533,6 @@ let transfer_domain_to_another_aws_account_response_of_yojson tree path =
    }
     : transfer_domain_to_another_aws_account_response)
 
-let account_id_of_yojson = string_of_yojson
-
-let transfer_domain_to_another_aws_account_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : transfer_domain_to_another_aws_account_request)
-
 let transfer_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -620,98 +540,7 @@ let transfer_domain_response_of_yojson tree path =
    }
     : transfer_domain_response)
 
-let lang_code_of_yojson = string_of_yojson
-let duration_in_years_of_yojson = int_of_yojson
 let domain_auth_code_of_yojson = string_of_yojson
-
-let transfer_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     privacy_protect_billing_contact =
-       option_of_yojson (value_for_key boolean__of_yojson "PrivacyProtectBillingContact") _list path;
-     billing_contact =
-       option_of_yojson (value_for_key contact_detail_of_yojson "BillingContact") _list path;
-     privacy_protect_tech_contact =
-       option_of_yojson (value_for_key boolean__of_yojson "PrivacyProtectTechContact") _list path;
-     privacy_protect_registrant_contact =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "PrivacyProtectRegistrantContact")
-         _list path;
-     privacy_protect_admin_contact =
-       option_of_yojson (value_for_key boolean__of_yojson "PrivacyProtectAdminContact") _list path;
-     tech_contact =
-       value_for_key_or
-         ~default:
-           ({
-              extra_params = None;
-              fax = None;
-              email = None;
-              phone_number = None;
-              zip_code = None;
-              country_code = None;
-              state = None;
-              city = None;
-              address_line2 = None;
-              address_line1 = None;
-              organization_name = None;
-              contact_type = None;
-              last_name = None;
-              first_name = None;
-            }
-             : contact_detail)
-         contact_detail_of_yojson "TechContact" _list path;
-     registrant_contact =
-       value_for_key_or
-         ~default:
-           ({
-              extra_params = None;
-              fax = None;
-              email = None;
-              phone_number = None;
-              zip_code = None;
-              country_code = None;
-              state = None;
-              city = None;
-              address_line2 = None;
-              address_line1 = None;
-              organization_name = None;
-              contact_type = None;
-              last_name = None;
-              first_name = None;
-            }
-             : contact_detail)
-         contact_detail_of_yojson "RegistrantContact" _list path;
-     admin_contact =
-       value_for_key_or
-         ~default:
-           ({
-              extra_params = None;
-              fax = None;
-              email = None;
-              phone_number = None;
-              zip_code = None;
-              country_code = None;
-              state = None;
-              city = None;
-              address_line2 = None;
-              address_line1 = None;
-              organization_name = None;
-              contact_type = None;
-              last_name = None;
-              first_name = None;
-            }
-             : contact_detail)
-         contact_detail_of_yojson "AdminContact" _list path;
-     auto_renew = option_of_yojson (value_for_key boolean__of_yojson "AutoRenew") _list path;
-     auth_code = option_of_yojson (value_for_key domain_auth_code_of_yojson "AuthCode") _list path;
-     nameservers =
-       option_of_yojson (value_for_key nameserver_list_of_yojson "Nameservers") _list path;
-     duration_in_years =
-       option_of_yojson (value_for_key duration_in_years_of_yojson "DurationInYears") _list path;
-     idn_lang_code = option_of_yojson (value_for_key lang_code_of_yojson "IdnLangCode") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : transfer_domain_request)
 
 let domain_limit_exceeded_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -719,7 +548,6 @@ let domain_limit_exceeded_of_yojson tree path =
     : domain_limit_exceeded)
 
 let tld_name_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
 
 let tld_in_maintenance_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -743,52 +571,10 @@ let status_flag_of_yojson (tree : t) path =
      : status_flag)
     : status_flag)
 
-let sort_order_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "DESC" -> DESC
-    | `String "ASC" -> ASC
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SortOrder")
-     : sort_order)
-    : sort_order)
-
-let list_domains_attribute_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Expiry" -> Expiry
-    | `String "DomainName" -> DomainName
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ListDomainsAttributeName")
-     : list_domains_attribute_name)
-    : list_domains_attribute_name)
-
-let sort_condition_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sort_order =
-       value_for_key_or
-         ~default:(Unknown_value "" : sort_order)
-         sort_order_of_yojson "SortOrder" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : list_domains_attribute_name)
-         list_domains_attribute_name_of_yojson "Name" _list path;
-   }
-    : sort_condition)
-
 let retrieve_domain_auth_code_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ auth_code = option_of_yojson (value_for_key domain_auth_code_of_yojson "AuthCode") _list path }
     : retrieve_domain_auth_code_response)
-
-let retrieve_domain_auth_code_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path }
-    : retrieve_domain_auth_code_request)
-
-let resend_operation_authorization_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ operation_id = value_for_key_or ~default:"" operation_id_of_yojson "OperationId" _list path }
-    : resend_operation_authorization_request)
 
 let resend_contact_reachability_email_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -800,30 +586,12 @@ let resend_contact_reachability_email_response_of_yojson tree path =
    }
     : resend_contact_reachability_email_response)
 
-let resend_contact_reachability_email_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = option_of_yojson (value_for_key domain_name_of_yojson "domainName") _list path }
-    : resend_contact_reachability_email_request)
-
 let renew_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      operation_id = option_of_yojson (value_for_key operation_id_of_yojson "OperationId") _list path;
    }
     : renew_domain_response)
-
-let current_expiry_year_of_yojson = int_of_yojson
-
-let renew_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     current_expiry_year =
-       value_for_key_or ~default:0 current_expiry_year_of_yojson "CurrentExpiryYear" _list path;
-     duration_in_years =
-       option_of_yojson (value_for_key duration_in_years_of_yojson "DurationInYears") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : renew_domain_request)
 
 let reject_domain_transfer_from_another_aws_account_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -832,11 +600,6 @@ let reject_domain_transfer_from_another_aws_account_response_of_yojson tree path
    }
     : reject_domain_transfer_from_another_aws_account_response)
 
-let reject_domain_transfer_from_another_aws_account_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path }
-    : reject_domain_transfer_from_another_aws_account_request)
-
 let register_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -844,111 +607,10 @@ let register_domain_response_of_yojson tree path =
    }
     : register_domain_response)
 
-let register_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     privacy_protect_billing_contact =
-       option_of_yojson (value_for_key boolean__of_yojson "PrivacyProtectBillingContact") _list path;
-     billing_contact =
-       option_of_yojson (value_for_key contact_detail_of_yojson "BillingContact") _list path;
-     privacy_protect_tech_contact =
-       option_of_yojson (value_for_key boolean__of_yojson "PrivacyProtectTechContact") _list path;
-     privacy_protect_registrant_contact =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "PrivacyProtectRegistrantContact")
-         _list path;
-     privacy_protect_admin_contact =
-       option_of_yojson (value_for_key boolean__of_yojson "PrivacyProtectAdminContact") _list path;
-     tech_contact =
-       value_for_key_or
-         ~default:
-           ({
-              extra_params = None;
-              fax = None;
-              email = None;
-              phone_number = None;
-              zip_code = None;
-              country_code = None;
-              state = None;
-              city = None;
-              address_line2 = None;
-              address_line1 = None;
-              organization_name = None;
-              contact_type = None;
-              last_name = None;
-              first_name = None;
-            }
-             : contact_detail)
-         contact_detail_of_yojson "TechContact" _list path;
-     registrant_contact =
-       value_for_key_or
-         ~default:
-           ({
-              extra_params = None;
-              fax = None;
-              email = None;
-              phone_number = None;
-              zip_code = None;
-              country_code = None;
-              state = None;
-              city = None;
-              address_line2 = None;
-              address_line1 = None;
-              organization_name = None;
-              contact_type = None;
-              last_name = None;
-              first_name = None;
-            }
-             : contact_detail)
-         contact_detail_of_yojson "RegistrantContact" _list path;
-     admin_contact =
-       value_for_key_or
-         ~default:
-           ({
-              extra_params = None;
-              fax = None;
-              email = None;
-              phone_number = None;
-              zip_code = None;
-              country_code = None;
-              state = None;
-              city = None;
-              address_line2 = None;
-              address_line1 = None;
-              organization_name = None;
-              contact_type = None;
-              last_name = None;
-              first_name = None;
-            }
-             : contact_detail)
-         contact_detail_of_yojson "AdminContact" _list path;
-     auto_renew = option_of_yojson (value_for_key boolean__of_yojson "AutoRenew") _list path;
-     duration_in_years =
-       value_for_key_or ~default:0 duration_in_years_of_yojson "DurationInYears" _list path;
-     idn_lang_code = option_of_yojson (value_for_key lang_code_of_yojson "IdnLangCode") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : register_domain_request)
-
-let label_of_yojson = string_of_yojson
-
-let push_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     target = value_for_key_or ~default:"" label_of_yojson "Target" _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : push_domain_request)
-
 let list_tags_for_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tag_list = option_of_yojson (value_for_key tag_list_of_yojson "TagList") _list path }
     : list_tags_for_domain_response)
-
-let list_tags_for_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path }
-    : list_tags_for_domain_request)
 
 let domain_price_name_of_yojson = string_of_yojson
 
@@ -989,18 +651,6 @@ let list_prices_response_of_yojson tree path =
      prices = option_of_yojson (value_for_key domain_price_list_of_yojson "Prices") _list path;
    }
     : list_prices_response)
-
-let list_prices_page_max_items_of_yojson = int_of_yojson
-
-let list_prices_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_items =
-       option_of_yojson (value_for_key list_prices_page_max_items_of_yojson "MaxItems") _list path;
-     marker = option_of_yojson (value_for_key page_marker_of_yojson "Marker") _list path;
-     tld = option_of_yojson (value_for_key tld_name_of_yojson "Tld") _list path;
-   }
-    : list_prices_request)
 
 let operation_status_of_yojson (tree : t) path =
   ((match tree with
@@ -1043,34 +693,6 @@ let list_operations_response_of_yojson tree path =
    }
     : list_operations_response)
 
-let operation_status_list_of_yojson tree path = list_of_yojson operation_status_of_yojson tree path
-let operation_type_list_of_yojson tree path = list_of_yojson operation_type_of_yojson tree path
-
-let list_operations_sort_attribute_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "SubmittedDate" -> SubmittedDate
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ListOperationsSortAttributeName")
-     : list_operations_sort_attribute_name)
-    : list_operations_sort_attribute_name)
-
-let list_operations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sort_order = option_of_yojson (value_for_key sort_order_of_yojson "SortOrder") _list path;
-     sort_by =
-       option_of_yojson
-         (value_for_key list_operations_sort_attribute_name_of_yojson "SortBy")
-         _list path;
-     type_ = option_of_yojson (value_for_key operation_type_list_of_yojson "Type") _list path;
-     status = option_of_yojson (value_for_key operation_status_list_of_yojson "Status") _list path;
-     max_items = option_of_yojson (value_for_key page_max_items_of_yojson "MaxItems") _list path;
-     marker = option_of_yojson (value_for_key page_marker_of_yojson "Marker") _list path;
-     submitted_since =
-       option_of_yojson (value_for_key timestamp_of_yojson "SubmittedSince") _list path;
-   }
-    : list_operations_request)
-
 let domain_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1092,45 +714,6 @@ let list_domains_response_of_yojson tree path =
    }
     : list_domains_response)
 
-let operator_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "BEGINS_WITH" -> BEGINS_WITH
-    | `String "GE" -> GE
-    | `String "LE" -> LE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "Operator")
-     : operator)
-    : operator)
-
-let filter_condition_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] values_of_yojson "Values" _list path;
-     operator =
-       value_for_key_or
-         ~default:(Unknown_value "" : operator)
-         operator_of_yojson "Operator" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : list_domains_attribute_name)
-         list_domains_attribute_name_of_yojson "Name" _list path;
-   }
-    : filter_condition)
-
-let filter_conditions_of_yojson tree path = list_of_yojson filter_condition_of_yojson tree path
-
-let list_domains_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_items = option_of_yojson (value_for_key page_max_items_of_yojson "MaxItems") _list path;
-     marker = option_of_yojson (value_for_key page_marker_of_yojson "Marker") _list path;
-     sort_condition =
-       option_of_yojson (value_for_key sort_condition_of_yojson "SortCondition") _list path;
-     filter_conditions =
-       option_of_yojson (value_for_key filter_conditions_of_yojson "FilterConditions") _list path;
-   }
-    : list_domains_request)
-
 let get_operation_detail_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1146,11 +729,6 @@ let get_operation_detail_response_of_yojson tree path =
      operation_id = option_of_yojson (value_for_key operation_id_of_yojson "OperationId") _list path;
    }
     : get_operation_detail_response)
-
-let get_operation_detail_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ operation_id = value_for_key_or ~default:"" operation_id_of_yojson "OperationId" _list path }
-    : get_operation_detail_request)
 
 let domain_suggestion_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1172,17 +750,6 @@ let get_domain_suggestions_response_of_yojson tree path =
          _list path;
    }
     : get_domain_suggestions_response)
-
-let integer_of_yojson = int_of_yojson
-
-let get_domain_suggestions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     only_available = value_for_key_or ~default:false boolean__of_yojson "OnlyAvailable" _list path;
-     suggestion_count = value_for_key_or ~default:0 integer_of_yojson "SuggestionCount" _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : get_domain_suggestions_request)
 
 let registrar_name_of_yojson = string_of_yojson
 let registrar_who_is_server_of_yojson = string_of_yojson
@@ -1258,11 +825,6 @@ let get_domain_detail_response_of_yojson tree path =
    }
     : get_domain_detail_response)
 
-let get_domain_detail_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path }
-    : get_domain_detail_request)
-
 let reachability_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "EXPIRED" -> EXPIRED
@@ -1281,11 +843,6 @@ let get_contact_reachability_status_response_of_yojson tree path =
    }
     : get_contact_reachability_status_response)
 
-let get_contact_reachability_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = option_of_yojson (value_for_key domain_name_of_yojson "domainName") _list path }
-    : get_contact_reachability_status_request)
-
 let enable_domain_transfer_lock_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1293,19 +850,9 @@ let enable_domain_transfer_lock_response_of_yojson tree path =
    }
     : enable_domain_transfer_lock_response)
 
-let enable_domain_transfer_lock_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path }
-    : enable_domain_transfer_lock_request)
-
 let enable_domain_auto_renew_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let enable_domain_auto_renew_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path }
-    : enable_domain_auto_renew_request)
 
 let disassociate_delegation_signer_from_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1314,14 +861,6 @@ let disassociate_delegation_signer_from_domain_response_of_yojson tree path =
    }
     : disassociate_delegation_signer_from_domain_response)
 
-let disassociate_delegation_signer_from_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     id = value_for_key_or ~default:"" string__of_yojson "Id" _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : disassociate_delegation_signer_from_domain_request)
-
 let disable_domain_transfer_lock_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1329,31 +868,13 @@ let disable_domain_transfer_lock_response_of_yojson tree path =
    }
     : disable_domain_transfer_lock_response)
 
-let disable_domain_transfer_lock_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path }
-    : disable_domain_transfer_lock_request)
-
 let disable_domain_auto_renew_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let disable_domain_auto_renew_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path }
-    : disable_domain_auto_renew_request)
-
 let delete_tags_for_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_tags_for_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags_to_delete = value_for_key_or ~default:[] tag_key_list_of_yojson "TagsToDelete" _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : delete_tags_for_domain_request)
 
 let delete_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1361,11 +882,6 @@ let delete_domain_response_of_yojson tree path =
      operation_id = option_of_yojson (value_for_key operation_id_of_yojson "OperationId") _list path;
    }
     : delete_domain_response)
-
-let delete_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path }
-    : delete_domain_request)
 
 let domain_transferability_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1387,14 +903,6 @@ let check_domain_transferability_response_of_yojson tree path =
          _list path;
    }
     : check_domain_transferability_response)
-
-let check_domain_transferability_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     auth_code = option_of_yojson (value_for_key domain_auth_code_of_yojson "AuthCode") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : check_domain_transferability_request)
 
 let domain_availability_of_yojson (tree : t) path =
   ((match tree with
@@ -1421,25 +929,12 @@ let check_domain_availability_response_of_yojson tree path =
    }
     : check_domain_availability_response)
 
-let check_domain_availability_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     idn_lang_code = option_of_yojson (value_for_key lang_code_of_yojson "IdnLangCode") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : check_domain_availability_request)
-
 let cancel_domain_transfer_to_another_aws_account_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      operation_id = option_of_yojson (value_for_key operation_id_of_yojson "OperationId") _list path;
    }
     : cancel_domain_transfer_to_another_aws_account_response)
-
-let cancel_domain_transfer_to_another_aws_account_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path }
-    : cancel_domain_transfer_to_another_aws_account_request)
 
 let dnssec_limit_exceeded_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1453,39 +948,9 @@ let associate_delegation_signer_to_domain_response_of_yojson tree path =
    }
     : associate_delegation_signer_to_domain_response)
 
-let dnssec_signing_attributes_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     public_key =
-       option_of_yojson (value_for_key dnssec_public_key_of_yojson "PublicKey") _list path;
-     flags = option_of_yojson (value_for_key nullable_integer_of_yojson "Flags") _list path;
-     algorithm = option_of_yojson (value_for_key nullable_integer_of_yojson "Algorithm") _list path;
-   }
-    : dnssec_signing_attributes)
-
-let associate_delegation_signer_to_domain_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     signing_attributes =
-       value_for_key_or
-         ~default:
-           ({ public_key = None; flags = None; algorithm = None } : dnssec_signing_attributes)
-         dnssec_signing_attributes_of_yojson "SigningAttributes" _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : associate_delegation_signer_to_domain_request)
-
 let accept_domain_transfer_from_another_aws_account_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      operation_id = option_of_yojson (value_for_key operation_id_of_yojson "OperationId") _list path;
    }
     : accept_domain_transfer_from_another_aws_account_response)
-
-let accept_domain_transfer_from_another_aws_account_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     password = value_for_key_or ~default:"" password_of_yojson "Password" _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-   }
-    : accept_domain_transfer_from_another_aws_account_request)

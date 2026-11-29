@@ -32,28 +32,8 @@ let zonal_config_to_yojson (x : zonal_config) =
 
 let wait_time_in_mins_to_yojson = int_to_yojson
 let version_id_to_yojson = string_to_yojson
-let version_to_yojson = string_to_yojson
 let value_to_yojson = string_to_yojson
 let auto_scaling_group_name_to_yojson = string_to_yojson
-let auto_scaling_group_hook_to_yojson = string_to_yojson
-
-let auto_scaling_group_to_yojson (x : auto_scaling_group) =
-  assoc_to_yojson
-    [
-      ("terminationHook", option_to_yojson auto_scaling_group_hook_to_yojson x.termination_hook);
-      ("hook", option_to_yojson auto_scaling_group_hook_to_yojson x.hook);
-      ("name", option_to_yojson auto_scaling_group_name_to_yojson x.name);
-    ]
-
-let auto_scaling_group_list_to_yojson tree = list_to_yojson auto_scaling_group_to_yojson tree
-
-let update_deployment_group_output_to_yojson (x : update_deployment_group_output) =
-  assoc_to_yojson
-    [
-      ( "hooksNotCleanedUp",
-        option_to_yojson auto_scaling_group_list_to_yojson x.hooks_not_cleaned_up );
-    ]
-
 let application_name_to_yojson = string_to_yojson
 let deployment_group_name_to_yojson = string_to_yojson
 let deployment_config_name_to_yojson = string_to_yojson
@@ -336,113 +316,6 @@ let update_deployment_group_input_to_yojson (x : update_deployment_group_input) 
       ("applicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let message_to_yojson = string_to_yojson
-
-let trigger_targets_limit_exceeded_exception_to_yojson
-    (x : trigger_targets_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let throttling_exception_to_yojson (x : throttling_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let tag_set_list_limit_exceeded_exception_to_yojson (x : tag_set_list_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let lifecycle_hook_limit_exceeded_exception_to_yojson (x : lifecycle_hook_limit_exceeded_exception)
-    =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_trigger_config_exception_to_yojson (x : invalid_trigger_config_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_traffic_routing_configuration_exception_to_yojson
-    (x : invalid_traffic_routing_configuration_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_target_group_pair_exception_to_yojson (x : invalid_target_group_pair_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_tag_exception_to_yojson (x : invalid_tag_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_role_exception_to_yojson (x : invalid_role_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_on_premises_tag_combination_exception_to_yojson
-    (x : invalid_on_premises_tag_combination_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_load_balancer_info_exception_to_yojson (x : invalid_load_balancer_info_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_input_exception_to_yojson (x : invalid_input_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_ecs_service_exception_to_yojson (x : invalid_ecs_service_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_ec2_tag_exception_to_yojson (x : invalid_ec2_tag_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_ec2_tag_combination_exception_to_yojson (x : invalid_ec2_tag_combination_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_deployment_style_exception_to_yojson (x : invalid_deployment_style_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_deployment_group_name_exception_to_yojson (x : invalid_deployment_group_name_exception)
-    =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_deployment_config_name_exception_to_yojson
-    (x : invalid_deployment_config_name_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_blue_green_deployment_configuration_exception_to_yojson
-    (x : invalid_blue_green_deployment_configuration_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_auto_scaling_group_exception_to_yojson (x : invalid_auto_scaling_group_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_auto_rollback_config_exception_to_yojson (x : invalid_auto_rollback_config_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_application_name_exception_to_yojson (x : invalid_application_name_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_alarm_config_exception_to_yojson (x : invalid_alarm_config_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let ecs_service_mapping_limit_exceeded_exception_to_yojson
-    (x : ecs_service_mapping_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_group_name_required_exception_to_yojson
-    (x : deployment_group_name_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_group_does_not_exist_exception_to_yojson
-    (x : deployment_group_does_not_exist_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_group_already_exists_exception_to_yojson
-    (x : deployment_group_already_exists_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_config_does_not_exist_exception_to_yojson
-    (x : deployment_config_does_not_exist_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let application_name_required_exception_to_yojson (x : application_name_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let application_does_not_exist_exception_to_yojson (x : application_does_not_exist_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let alarms_limit_exceeded_exception_to_yojson (x : alarms_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let update_application_input_to_yojson (x : update_application_input) =
   assoc_to_yojson
     [
@@ -450,10 +323,6 @@ let update_application_input_to_yojson (x : update_application_input) =
       ("applicationName", option_to_yojson application_name_to_yojson x.application_name);
     ]
 
-let application_already_exists_exception_to_yojson (x : application_already_exists_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let untag_resource_output_to_yojson = unit_to_yojson
 let arn_to_yojson = string_to_yojson
 let tag_key_list_to_yojson tree = list_to_yojson key_to_yojson tree
 
@@ -463,27 +332,6 @@ let untag_resource_input_to_yojson (x : untag_resource_input) =
       ("TagKeys", Some (tag_key_list_to_yojson x.tag_keys));
       ("ResourceArn", Some (arn_to_yojson x.resource_arn));
     ]
-
-let tag_required_exception_to_yojson (x : tag_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let resource_arn_required_exception_to_yojson (x : resource_arn_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_tags_to_add_exception_to_yojson (x : invalid_tags_to_add_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_arn_exception_to_yojson (x : invalid_arn_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let arn_not_supported_exception_to_yojson (x : arn_not_supported_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let unsupported_action_for_deployment_type_exception_to_yojson
-    (x : unsupported_action_for_deployment_type_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let traffic_weight_to_yojson = double_to_yojson
 
 let traffic_routing_type_to_yojson (x : traffic_routing_type) =
   match x with
@@ -525,22 +373,6 @@ let time_range_to_yojson (x : time_range) =
       ("start", option_to_yojson timestamp_to_yojson x.start);
     ]
 
-let time_to_yojson = timestamp_epoch_seconds_to_yojson
-
-let target_status_to_yojson (x : target_status) =
-  match x with
-  | READY -> `String "Ready"
-  | UNKNOWN -> `String "Unknown"
-  | SKIPPED -> `String "Skipped"
-  | FAILED -> `String "Failed"
-  | SUCCEEDED -> `String "Succeeded"
-  | IN_PROGRESS -> `String "InProgress"
-  | PENDING -> `String "Pending"
-  | Unknown_value v -> `String v
-
-let target_label_to_yojson (x : target_label) =
-  match x with GREEN -> `String "Green" | BLUE -> `String "Blue" | Unknown_value v -> `String v
-
 let target_instances_to_yojson (x : target_instances) =
   assoc_to_yojson
     [
@@ -564,9 +396,6 @@ let target_filter_name_to_yojson (x : target_filter_name) =
 let target_filters_to_yojson tree =
   map_to_yojson target_filter_name_to_yojson filter_value_list_to_yojson tree
 
-let target_arn_to_yojson = string_to_yojson
-let tag_resource_output_to_yojson = unit_to_yojson
-
 let tag_to_yojson (x : tag) =
   assoc_to_yojson
     [
@@ -583,22 +412,6 @@ let tag_resource_input_to_yojson (x : tag_resource_input) =
       ("ResourceArn", Some (arn_to_yojson x.resource_arn));
     ]
 
-let tag_limit_exceeded_exception_to_yojson (x : tag_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let stop_status_to_yojson (x : stop_status) =
-  match x with
-  | SUCCEEDED -> `String "Succeeded"
-  | PENDING -> `String "Pending"
-  | Unknown_value v -> `String v
-
-let stop_deployment_output_to_yojson (x : stop_deployment_output) =
-  assoc_to_yojson
-    [
-      ("statusMessage", option_to_yojson message_to_yojson x.status_message);
-      ("status", option_to_yojson stop_status_to_yojson x.status);
-    ]
-
 let deployment_id_to_yojson = string_to_yojson
 
 let stop_deployment_input_to_yojson (x : stop_deployment_input) =
@@ -607,18 +420,6 @@ let stop_deployment_input_to_yojson (x : stop_deployment_input) =
       ("autoRollbackEnabled", option_to_yojson nullable_boolean_to_yojson x.auto_rollback_enabled);
       ("deploymentId", Some (deployment_id_to_yojson x.deployment_id));
     ]
-
-let invalid_deployment_id_exception_to_yojson (x : invalid_deployment_id_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_id_required_exception_to_yojson (x : deployment_id_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_does_not_exist_exception_to_yojson (x : deployment_does_not_exist_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_already_completed_exception_to_yojson (x : deployment_already_completed_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
 
 let sort_order_to_yojson (x : sort_order) =
   match x with
@@ -630,10 +431,6 @@ let skip_wait_time_for_instance_termination_input_to_yojson
     (x : skip_wait_time_for_instance_termination_input) =
   assoc_to_yojson [ ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id) ]
 
-let deployment_not_started_exception_to_yojson (x : deployment_not_started_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let script_name_to_yojson = string_to_yojson
 let s3_bucket_to_yojson = string_to_yojson
 let s3_key_to_yojson = string_to_yojson
 
@@ -659,21 +456,6 @@ let s3_location_to_yojson (x : s3_location) =
     ]
 
 let description_to_yojson = string_to_yojson
-
-let rollback_info_to_yojson (x : rollback_info) =
-  assoc_to_yojson
-    [
-      ("rollbackMessage", option_to_yojson description_to_yojson x.rollback_message);
-      ( "rollbackTriggeringDeploymentId",
-        option_to_yojson deployment_id_to_yojson x.rollback_triggering_deployment_id );
-      ("rollbackDeploymentId", option_to_yojson deployment_id_to_yojson x.rollback_deployment_id);
-    ]
-
-let role_required_exception_to_yojson (x : role_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let revision_required_exception_to_yojson (x : revision_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
 
 let revision_location_type_to_yojson (x : revision_location_type) =
   match x with
@@ -722,33 +504,6 @@ let revision_location_to_yojson (x : revision_location) =
 
 let revision_location_list_to_yojson tree = list_to_yojson revision_location_to_yojson tree
 let deployment_groups_list_to_yojson tree = list_to_yojson deployment_group_name_to_yojson tree
-
-let generic_revision_info_to_yojson (x : generic_revision_info) =
-  assoc_to_yojson
-    [
-      ("registerTime", option_to_yojson timestamp_to_yojson x.register_time);
-      ("lastUsedTime", option_to_yojson timestamp_to_yojson x.last_used_time);
-      ("firstUsedTime", option_to_yojson timestamp_to_yojson x.first_used_time);
-      ("deploymentGroups", option_to_yojson deployment_groups_list_to_yojson x.deployment_groups);
-      ("description", option_to_yojson description_to_yojson x.description);
-    ]
-
-let revision_info_to_yojson (x : revision_info) =
-  assoc_to_yojson
-    [
-      ( "genericRevisionInfo",
-        option_to_yojson generic_revision_info_to_yojson x.generic_revision_info );
-      ("revisionLocation", option_to_yojson revision_location_to_yojson x.revision_location);
-    ]
-
-let revision_info_list_to_yojson tree = list_to_yojson revision_info_to_yojson tree
-
-let revision_does_not_exist_exception_to_yojson (x : revision_does_not_exist_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let resource_validation_exception_to_yojson (x : resource_validation_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let instance_name_to_yojson = string_to_yojson
 let instance_name_list_to_yojson tree = list_to_yojson instance_name_to_yojson tree
 
@@ -760,30 +515,7 @@ let remove_tags_from_on_premises_instances_input_to_yojson
       ("tags", Some (tag_list_to_yojson x.tags));
     ]
 
-let invalid_instance_name_exception_to_yojson (x : invalid_instance_name_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let instance_not_registered_exception_to_yojson (x : instance_not_registered_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let instance_name_required_exception_to_yojson (x : instance_name_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let instance_limit_exceeded_exception_to_yojson (x : instance_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let deployments_list_to_yojson tree = list_to_yojson deployment_id_to_yojson tree
-
-let related_deployments_to_yojson (x : related_deployments) =
-  assoc_to_yojson
-    [
-      ( "autoUpdateOutdatedInstancesDeploymentIds",
-        option_to_yojson deployments_list_to_yojson x.auto_update_outdated_instances_deployment_ids
-      );
-      ( "autoUpdateOutdatedInstancesRootDeploymentId",
-        option_to_yojson deployment_id_to_yojson x.auto_update_outdated_instances_root_deployment_id
-      );
-    ]
 
 let registration_status_to_yojson (x : registration_status) =
   match x with
@@ -802,33 +534,6 @@ let register_on_premises_instance_input_to_yojson (x : register_on_premises_inst
       ("instanceName", Some (instance_name_to_yojson x.instance_name));
     ]
 
-let multiple_iam_arns_provided_exception_to_yojson (x : multiple_iam_arns_provided_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_iam_user_arn_exception_to_yojson (x : invalid_iam_user_arn_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_iam_session_arn_exception_to_yojson (x : invalid_iam_session_arn_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let instance_name_already_registered_exception_to_yojson
-    (x : instance_name_already_registered_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let iam_user_arn_required_exception_to_yojson (x : iam_user_arn_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let iam_user_arn_already_registered_exception_to_yojson
-    (x : iam_user_arn_already_registered_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let iam_session_arn_already_registered_exception_to_yojson
-    (x : iam_session_arn_already_registered_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let iam_arn_required_exception_to_yojson (x : iam_arn_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let register_application_revision_input_to_yojson (x : register_application_revision_input) =
   assoc_to_yojson
     [
@@ -837,22 +542,7 @@ let register_application_revision_input_to_yojson (x : register_application_revi
       ("applicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let invalid_revision_exception_to_yojson (x : invalid_revision_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let description_too_long_exception_to_yojson (x : description_too_long_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let lifecycle_event_hook_execution_id_to_yojson = string_to_yojson
-
-let put_lifecycle_event_hook_execution_status_output_to_yojson
-    (x : put_lifecycle_event_hook_execution_status_output) =
-  assoc_to_yojson
-    [
-      ( "lifecycleEventHookExecutionId",
-        option_to_yojson lifecycle_event_hook_execution_id_to_yojson
-          x.lifecycle_event_hook_execution_id );
-    ]
 
 let lifecycle_event_status_to_yojson (x : lifecycle_event_status) =
   match x with
@@ -875,21 +565,6 @@ let put_lifecycle_event_hook_execution_status_input_to_yojson
       ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
     ]
 
-let lifecycle_event_already_completed_exception_to_yojson
-    (x : lifecycle_event_already_completed_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_lifecycle_event_hook_execution_status_exception_to_yojson
-    (x : invalid_lifecycle_event_hook_execution_status_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_lifecycle_event_hook_execution_id_exception_to_yojson
-    (x : invalid_lifecycle_event_hook_execution_id_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let operation_not_supported_exception_to_yojson (x : operation_not_supported_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let next_token_to_yojson = string_to_yojson
 let minimum_healthy_hosts_value_to_yojson = int_to_yojson
 
@@ -906,15 +581,6 @@ let minimum_healthy_hosts_to_yojson (x : minimum_healthy_hosts) =
       ("type", option_to_yojson minimum_healthy_hosts_type_to_yojson x.type_);
     ]
 
-let log_tail_to_yojson = string_to_yojson
-
-let list_tags_for_resource_output_to_yojson (x : list_tags_for_resource_output) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-    ]
-
 let list_tags_for_resource_input_to_yojson (x : list_tags_for_resource_input) =
   assoc_to_yojson
     [
@@ -929,13 +595,6 @@ let list_state_filter_action_to_yojson (x : list_state_filter_action) =
   | Include -> `String "include"
   | Unknown_value v -> `String v
 
-let list_on_premises_instances_output_to_yojson (x : list_on_premises_instances_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("instanceNames", option_to_yojson instance_name_list_to_yojson x.instance_names);
-    ]
-
 let list_on_premises_instances_input_to_yojson (x : list_on_premises_instances_input) =
   assoc_to_yojson
     [
@@ -944,37 +603,10 @@ let list_on_premises_instances_input_to_yojson (x : list_on_premises_instances_i
       ("registrationStatus", option_to_yojson registration_status_to_yojson x.registration_status);
     ]
 
-let invalid_tag_filter_exception_to_yojson (x : invalid_tag_filter_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_registration_status_exception_to_yojson (x : invalid_registration_status_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_next_token_exception_to_yojson (x : invalid_next_token_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let git_hub_account_token_name_to_yojson = string_to_yojson
-
-let git_hub_account_token_name_list_to_yojson tree =
-  list_to_yojson git_hub_account_token_name_to_yojson tree
-
-let list_git_hub_account_token_names_output_to_yojson (x : list_git_hub_account_token_names_output)
-    =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("tokenNameList", option_to_yojson git_hub_account_token_name_list_to_yojson x.token_name_list);
-    ]
 
 let list_git_hub_account_token_names_input_to_yojson (x : list_git_hub_account_token_names_input) =
   assoc_to_yojson [ ("nextToken", option_to_yojson next_token_to_yojson x.next_token) ]
-
-let list_deployments_output_to_yojson (x : list_deployments_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("deployments", option_to_yojson deployments_list_to_yojson x.deployments);
-    ]
 
 let external_id_to_yojson = string_to_yojson
 
@@ -1005,22 +637,6 @@ let list_deployments_input_to_yojson (x : list_deployments_input) =
       ("applicationName", option_to_yojson application_name_to_yojson x.application_name);
     ]
 
-let invalid_time_range_exception_to_yojson (x : invalid_time_range_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_external_id_exception_to_yojson (x : invalid_external_id_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_deployment_status_exception_to_yojson (x : invalid_deployment_status_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let list_deployment_targets_output_to_yojson (x : list_deployment_targets_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("targetIds", option_to_yojson target_id_list_to_yojson x.target_ids);
-    ]
-
 let list_deployment_targets_input_to_yojson (x : list_deployment_targets_input) =
   assoc_to_yojson
     [
@@ -1029,28 +645,8 @@ let list_deployment_targets_input_to_yojson (x : list_deployment_targets_input) 
       ("deploymentId", Some (deployment_id_to_yojson x.deployment_id));
     ]
 
-let invalid_target_filter_name_exception_to_yojson (x : invalid_target_filter_name_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_instance_type_exception_to_yojson (x : invalid_instance_type_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_instance_status_exception_to_yojson (x : invalid_instance_status_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_deployment_instance_type_exception_to_yojson
-    (x : invalid_deployment_instance_type_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let instance_id_to_yojson = string_to_yojson
 let instances_list_to_yojson tree = list_to_yojson instance_id_to_yojson tree
-
-let list_deployment_instances_output_to_yojson (x : list_deployment_instances_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("instancesList", option_to_yojson instances_list_to_yojson x.instances_list);
-    ]
 
 let instance_status_to_yojson (x : instance_status) =
   match x with
@@ -1080,17 +676,6 @@ let list_deployment_instances_input_to_yojson (x : list_deployment_instances_inp
       ("deploymentId", Some (deployment_id_to_yojson x.deployment_id));
     ]
 
-let invalid_compute_platform_exception_to_yojson (x : invalid_compute_platform_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let list_deployment_groups_output_to_yojson (x : list_deployment_groups_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("deploymentGroups", option_to_yojson deployment_groups_list_to_yojson x.deployment_groups);
-      ("applicationName", option_to_yojson application_name_to_yojson x.application_name);
-    ]
-
 let list_deployment_groups_input_to_yojson (x : list_deployment_groups_input) =
   assoc_to_yojson
     [
@@ -1098,37 +683,13 @@ let list_deployment_groups_input_to_yojson (x : list_deployment_groups_input) =
       ("applicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let deployment_configs_list_to_yojson tree = list_to_yojson deployment_config_name_to_yojson tree
-
-let list_deployment_configs_output_to_yojson (x : list_deployment_configs_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ( "deploymentConfigsList",
-        option_to_yojson deployment_configs_list_to_yojson x.deployment_configs_list );
-    ]
-
 let list_deployment_configs_input_to_yojson (x : list_deployment_configs_input) =
   assoc_to_yojson [ ("nextToken", option_to_yojson next_token_to_yojson x.next_token) ]
 
 let applications_list_to_yojson tree = list_to_yojson application_name_to_yojson tree
 
-let list_applications_output_to_yojson (x : list_applications_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("applications", option_to_yojson applications_list_to_yojson x.applications);
-    ]
-
 let list_applications_input_to_yojson (x : list_applications_input) =
   assoc_to_yojson [ ("nextToken", option_to_yojson next_token_to_yojson x.next_token) ]
-
-let list_application_revisions_output_to_yojson (x : list_application_revisions_output) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("revisions", option_to_yojson revision_location_list_to_yojson x.revisions);
-    ]
 
 let application_revision_sort_by_to_yojson (x : application_revision_sort_by) =
   match x with
@@ -1149,262 +710,8 @@ let list_application_revisions_input_to_yojson (x : list_application_revisions_i
       ("applicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let invalid_sort_order_exception_to_yojson (x : invalid_sort_order_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_sort_by_exception_to_yojson (x : invalid_sort_by_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_key_prefix_filter_exception_to_yojson (x : invalid_key_prefix_filter_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_deployed_state_filter_exception_to_yojson (x : invalid_deployed_state_filter_exception)
-    =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_bucket_name_filter_exception_to_yojson (x : invalid_bucket_name_filter_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let bucket_name_filter_required_exception_to_yojson (x : bucket_name_filter_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let lifecycle_message_to_yojson = string_to_yojson
-let lifecycle_event_name_to_yojson = string_to_yojson
-
-let lifecycle_error_code_to_yojson (x : lifecycle_error_code) =
-  match x with
-  | UNKNOWN_ERROR -> `String "UnknownError"
-  | SCRIPT_FAILED -> `String "ScriptFailed"
-  | SCRIPT_TIMED_OUT -> `String "ScriptTimedOut"
-  | SCRIPT_NOT_EXECUTABLE -> `String "ScriptNotExecutable"
-  | SCRIPT_MISSING -> `String "ScriptMissing"
-  | SUCCESS -> `String "Success"
-  | Unknown_value v -> `String v
-
-let diagnostics_to_yojson (x : diagnostics) =
-  assoc_to_yojson
-    [
-      ("logTail", option_to_yojson log_tail_to_yojson x.log_tail);
-      ("message", option_to_yojson lifecycle_message_to_yojson x.message);
-      ("scriptName", option_to_yojson script_name_to_yojson x.script_name);
-      ("errorCode", option_to_yojson lifecycle_error_code_to_yojson x.error_code);
-    ]
-
-let lifecycle_event_to_yojson (x : lifecycle_event) =
-  assoc_to_yojson
-    [
-      ("status", option_to_yojson lifecycle_event_status_to_yojson x.status);
-      ("endTime", option_to_yojson timestamp_to_yojson x.end_time);
-      ("startTime", option_to_yojson timestamp_to_yojson x.start_time);
-      ("diagnostics", option_to_yojson diagnostics_to_yojson x.diagnostics);
-      ("lifecycleEventName", option_to_yojson lifecycle_event_name_to_yojson x.lifecycle_event_name);
-    ]
-
-let lifecycle_event_list_to_yojson tree = list_to_yojson lifecycle_event_to_yojson tree
-
-let last_deployment_info_to_yojson (x : last_deployment_info) =
-  assoc_to_yojson
-    [
-      ("createTime", option_to_yojson timestamp_to_yojson x.create_time);
-      ("endTime", option_to_yojson timestamp_to_yojson x.end_time);
-      ("status", option_to_yojson deployment_status_to_yojson x.status);
-      ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
-    ]
-
-let lambda_function_name_to_yojson = string_to_yojson
-let lambda_function_alias_to_yojson = string_to_yojson
-
-let lambda_function_info_to_yojson (x : lambda_function_info) =
-  assoc_to_yojson
-    [
-      ("targetVersionWeight", option_to_yojson traffic_weight_to_yojson x.target_version_weight);
-      ("targetVersion", option_to_yojson version_to_yojson x.target_version);
-      ("currentVersion", option_to_yojson version_to_yojson x.current_version);
-      ("functionAlias", option_to_yojson lambda_function_alias_to_yojson x.function_alias);
-      ("functionName", option_to_yojson lambda_function_name_to_yojson x.function_name);
-    ]
-
-let lambda_target_to_yojson (x : lambda_target) =
-  assoc_to_yojson
-    [
-      ("lambdaFunctionInfo", option_to_yojson lambda_function_info_to_yojson x.lambda_function_info);
-      ("lifecycleEvents", option_to_yojson lifecycle_event_list_to_yojson x.lifecycle_events);
-      ("lastUpdatedAt", option_to_yojson time_to_yojson x.last_updated_at);
-      ("status", option_to_yojson target_status_to_yojson x.status);
-      ("targetArn", option_to_yojson target_arn_to_yojson x.target_arn);
-      ("targetId", option_to_yojson target_id_to_yojson x.target_id);
-      ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
-    ]
-
-let invalid_zonal_deployment_configuration_exception_to_yojson
-    (x : invalid_zonal_deployment_configuration_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_update_outdated_instances_only_value_exception_to_yojson
-    (x : invalid_update_outdated_instances_only_value_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_target_instances_exception_to_yojson (x : invalid_target_instances_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_operation_exception_to_yojson (x : invalid_operation_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_minimum_healthy_host_value_exception_to_yojson
-    (x : invalid_minimum_healthy_host_value_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_ignore_application_stop_failures_value_exception_to_yojson
-    (x : invalid_ignore_application_stop_failures_value_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_git_hub_account_token_name_exception_to_yojson
-    (x : invalid_git_hub_account_token_name_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_git_hub_account_token_exception_to_yojson (x : invalid_git_hub_account_token_exception)
-    =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_file_exists_behavior_exception_to_yojson (x : invalid_file_exists_behavior_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_deployment_wait_type_exception_to_yojson (x : invalid_deployment_wait_type_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let invalid_deployment_target_id_exception_to_yojson (x : invalid_deployment_target_id_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let instance_target_to_yojson (x : instance_target) =
-  assoc_to_yojson
-    [
-      ("instanceLabel", option_to_yojson target_label_to_yojson x.instance_label);
-      ("lifecycleEvents", option_to_yojson lifecycle_event_list_to_yojson x.lifecycle_events);
-      ("lastUpdatedAt", option_to_yojson time_to_yojson x.last_updated_at);
-      ("status", option_to_yojson target_status_to_yojson x.status);
-      ("targetArn", option_to_yojson target_arn_to_yojson x.target_arn);
-      ("targetId", option_to_yojson target_id_to_yojson x.target_id);
-      ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
-    ]
-
-let instance_summary_to_yojson (x : instance_summary) =
-  assoc_to_yojson
-    [
-      ("instanceType", option_to_yojson instance_type_to_yojson x.instance_type);
-      ("lifecycleEvents", option_to_yojson lifecycle_event_list_to_yojson x.lifecycle_events);
-      ("lastUpdatedAt", option_to_yojson timestamp_to_yojson x.last_updated_at);
-      ("status", option_to_yojson instance_status_to_yojson x.status);
-      ("instanceId", option_to_yojson instance_id_to_yojson x.instance_id);
-      ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
-    ]
-
-let instance_summary_list_to_yojson tree = list_to_yojson instance_summary_to_yojson tree
-let instance_arn_to_yojson = string_to_yojson
-
-let instance_info_to_yojson (x : instance_info) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("deregisterTime", option_to_yojson timestamp_to_yojson x.deregister_time);
-      ("registerTime", option_to_yojson timestamp_to_yojson x.register_time);
-      ("instanceArn", option_to_yojson instance_arn_to_yojson x.instance_arn);
-      ("iamUserArn", option_to_yojson iam_user_arn_to_yojson x.iam_user_arn);
-      ("iamSessionArn", option_to_yojson iam_session_arn_to_yojson x.iam_session_arn);
-      ("instanceName", option_to_yojson instance_name_to_yojson x.instance_name);
-    ]
-
-let instance_info_list_to_yojson tree = list_to_yojson instance_info_to_yojson tree
-
-let instance_id_required_exception_to_yojson (x : instance_id_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let instance_does_not_exist_exception_to_yojson (x : instance_does_not_exist_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let instance_count_to_yojson = long_to_yojson
-
-let git_hub_account_token_name_required_exception_to_yojson
-    (x : git_hub_account_token_name_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let git_hub_account_token_does_not_exist_exception_to_yojson
-    (x : git_hub_account_token_does_not_exist_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let get_on_premises_instance_output_to_yojson (x : get_on_premises_instance_output) =
-  assoc_to_yojson [ ("instanceInfo", option_to_yojson instance_info_to_yojson x.instance_info) ]
-
 let get_on_premises_instance_input_to_yojson (x : get_on_premises_instance_input) =
   assoc_to_yojson [ ("instanceName", Some (instance_name_to_yojson x.instance_name)) ]
-
-let deployment_target_type_to_yojson (x : deployment_target_type) =
-  match x with
-  | CLOUDFORMATION_TARGET -> `String "CloudFormationTarget"
-  | ECS_TARGET -> `String "ECSTarget"
-  | LAMBDA_TARGET -> `String "LambdaTarget"
-  | INSTANCE_TARGET -> `String "InstanceTarget"
-  | Unknown_value v -> `String v
-
-let ecs_task_set_identifier_to_yojson = string_to_yojson
-let ecs_task_set_count_to_yojson = long_to_yojson
-let ecs_task_set_status_to_yojson = string_to_yojson
-
-let ecs_task_set_to_yojson (x : ecs_task_set) =
-  assoc_to_yojson
-    [
-      ("taskSetLabel", option_to_yojson target_label_to_yojson x.task_set_label);
-      ("targetGroup", option_to_yojson target_group_info_to_yojson x.target_group);
-      ("trafficWeight", option_to_yojson traffic_weight_to_yojson x.traffic_weight);
-      ("status", option_to_yojson ecs_task_set_status_to_yojson x.status);
-      ("runningCount", option_to_yojson ecs_task_set_count_to_yojson x.running_count);
-      ("pendingCount", option_to_yojson ecs_task_set_count_to_yojson x.pending_count);
-      ("desiredCount", option_to_yojson ecs_task_set_count_to_yojson x.desired_count);
-      ("identifer", option_to_yojson ecs_task_set_identifier_to_yojson x.identifer);
-    ]
-
-let ecs_task_set_list_to_yojson tree = list_to_yojson ecs_task_set_to_yojson tree
-
-let ecs_target_to_yojson (x : ecs_target) =
-  assoc_to_yojson
-    [
-      ("taskSetsInfo", option_to_yojson ecs_task_set_list_to_yojson x.task_sets_info);
-      ("status", option_to_yojson target_status_to_yojson x.status);
-      ("lifecycleEvents", option_to_yojson lifecycle_event_list_to_yojson x.lifecycle_events);
-      ("lastUpdatedAt", option_to_yojson time_to_yojson x.last_updated_at);
-      ("targetArn", option_to_yojson target_arn_to_yojson x.target_arn);
-      ("targetId", option_to_yojson target_id_to_yojson x.target_id);
-      ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
-    ]
-
-let cloud_formation_resource_type_to_yojson = string_to_yojson
-
-let cloud_formation_target_to_yojson (x : cloud_formation_target) =
-  assoc_to_yojson
-    [
-      ("targetVersionWeight", option_to_yojson traffic_weight_to_yojson x.target_version_weight);
-      ("resourceType", option_to_yojson cloud_formation_resource_type_to_yojson x.resource_type);
-      ("status", option_to_yojson target_status_to_yojson x.status);
-      ("lifecycleEvents", option_to_yojson lifecycle_event_list_to_yojson x.lifecycle_events);
-      ("lastUpdatedAt", option_to_yojson time_to_yojson x.last_updated_at);
-      ("targetId", option_to_yojson target_id_to_yojson x.target_id);
-      ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
-    ]
-
-let deployment_target_to_yojson (x : deployment_target) =
-  assoc_to_yojson
-    [
-      ( "cloudFormationTarget",
-        option_to_yojson cloud_formation_target_to_yojson x.cloud_formation_target );
-      ("ecsTarget", option_to_yojson ecs_target_to_yojson x.ecs_target);
-      ("lambdaTarget", option_to_yojson lambda_target_to_yojson x.lambda_target);
-      ("instanceTarget", option_to_yojson instance_target_to_yojson x.instance_target);
-      ( "deploymentTargetType",
-        option_to_yojson deployment_target_type_to_yojson x.deployment_target_type );
-    ]
-
-let get_deployment_target_output_to_yojson (x : get_deployment_target_output) =
-  assoc_to_yojson
-    [ ("deploymentTarget", option_to_yojson deployment_target_to_yojson x.deployment_target) ]
 
 let get_deployment_target_input_to_yojson (x : get_deployment_target_input) =
   assoc_to_yojson
@@ -1413,87 +720,6 @@ let get_deployment_target_input_to_yojson (x : get_deployment_target_input) =
       ("deploymentId", Some (deployment_id_to_yojson x.deployment_id));
     ]
 
-let deployment_target_id_required_exception_to_yojson (x : deployment_target_id_required_exception)
-    =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_target_does_not_exist_exception_to_yojson
-    (x : deployment_target_does_not_exist_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let error_code_to_yojson (x : error_code) =
-  match x with
-  | CLOUDFORMATION_STACK_FAILURE -> `String "CLOUDFORMATION_STACK_FAILURE"
-  | TIMEOUT -> `String "TIMEOUT"
-  | THROTTLED -> `String "THROTTLED"
-  | REVISION_MISSING -> `String "REVISION_MISSING"
-  | RESOURCE_LIMIT_EXCEEDED -> `String "RESOURCE_LIMIT_EXCEEDED"
-  | OVER_MAX_INSTANCES -> `String "OVER_MAX_INSTANCES"
-  | NO_INSTANCES -> `String "NO_INSTANCES"
-  | NO_EC2_SUBSCRIPTION -> `String "NO_EC2_SUBSCRIPTION"
-  | MISSING_GITHUB_TOKEN -> `String "MISSING_GITHUB_TOKEN"
-  | MISSING_ELB_INFORMATION -> `String "MISSING_ELB_INFORMATION"
-  | MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION ->
-      `String "MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION"
-  | MANUAL_STOP -> `String "MANUAL_STOP"
-  | INVALID_REVISION -> `String "INVALID_REVISION"
-  | INVALID_LAMBDA_FUNCTION -> `String "INVALID_LAMBDA_FUNCTION"
-  | INVALID_LAMBDA_CONFIGURATION -> `String "INVALID_LAMBDA_CONFIGURATION"
-  | INVALID_ECS_SERVICE -> `String "INVALID_ECS_SERVICE"
-  | INTERNAL_ERROR -> `String "INTERNAL_ERROR"
-  | IAM_ROLE_PERMISSIONS -> `String "IAM_ROLE_PERMISSIONS"
-  | IAM_ROLE_MISSING -> `String "IAM_ROLE_MISSING"
-  | HOOK_EXECUTION_FAILURE -> `String "HOOK_EXECUTION_FAILURE"
-  | HEALTH_CONSTRAINTS_INVALID -> `String "HEALTH_CONSTRAINTS_INVALID"
-  | HEALTH_CONSTRAINTS -> `String "HEALTH_CONSTRAINTS"
-  | ELB_INVALID_INSTANCE -> `String "ELB_INVALID_INSTANCE"
-  | ELASTIC_LOAD_BALANCING_INVALID -> `String "ELASTIC_LOAD_BALANCING_INVALID"
-  | ECS_UPDATE_ERROR -> `String "ECS_UPDATE_ERROR"
-  | DEPLOYMENT_GROUP_MISSING -> `String "DEPLOYMENT_GROUP_MISSING"
-  | CUSTOMER_APPLICATION_UNHEALTHY -> `String "CUSTOMER_APPLICATION_UNHEALTHY"
-  | CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND -> `String "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND"
-  | AUTO_SCALING_IAM_ROLE_PERMISSIONS -> `String "AUTO_SCALING_IAM_ROLE_PERMISSIONS"
-  | AUTO_SCALING_CONFIGURATION -> `String "AUTO_SCALING_CONFIGURATION"
-  | AUTOSCALING_VALIDATION_ERROR -> `String "AUTOSCALING_VALIDATION_ERROR"
-  | APPLICATION_MISSING -> `String "APPLICATION_MISSING"
-  | ALARM_ACTIVE -> `String "ALARM_ACTIVE"
-  | AGENT_ISSUE -> `String "AGENT_ISSUE"
-  | Unknown_value v -> `String v
-
-let error_message_to_yojson = string_to_yojson
-
-let error_information_to_yojson (x : error_information) =
-  assoc_to_yojson
-    [
-      ("message", option_to_yojson error_message_to_yojson x.message);
-      ("code", option_to_yojson error_code_to_yojson x.code);
-    ]
-
-let deployment_overview_to_yojson (x : deployment_overview) =
-  assoc_to_yojson
-    [
-      ("Ready", option_to_yojson instance_count_to_yojson x.ready);
-      ("Skipped", option_to_yojson instance_count_to_yojson x.skipped);
-      ("Failed", option_to_yojson instance_count_to_yojson x.failed);
-      ("Succeeded", option_to_yojson instance_count_to_yojson x.succeeded);
-      ("InProgress", option_to_yojson instance_count_to_yojson x.in_progress);
-      ("Pending", option_to_yojson instance_count_to_yojson x.pending);
-    ]
-
-let deployment_creator_to_yojson (x : deployment_creator) =
-  match x with
-  | AutoscalingTermination -> `String "autoscalingTermination"
-  | CloudFormationRollback -> `String "CloudFormationRollback"
-  | CloudFormation -> `String "CloudFormation"
-  | CodeDeployAutoUpdate -> `String "CodeDeployAutoUpdate"
-  | CodeDeploy -> `String "CodeDeploy"
-  | CodeDeployRollback -> `String "codeDeployRollback"
-  | Autoscaling -> `String "autoscaling"
-  | User -> `String "user"
-  | Unknown_value v -> `String v
-
-let additional_deployment_status_info_to_yojson = string_to_yojson
-
 let file_exists_behavior_to_yojson (x : file_exists_behavior) =
   match x with
   | RETAIN -> `String "RETAIN"
@@ -1501,69 +727,12 @@ let file_exists_behavior_to_yojson (x : file_exists_behavior) =
   | DISALLOW -> `String "DISALLOW"
   | Unknown_value v -> `String v
 
-let deployment_status_message_list_to_yojson tree = list_to_yojson error_message_to_yojson tree
-
 let compute_platform_to_yojson (x : compute_platform) =
   match x with
   | ECS -> `String "ECS"
   | LAMBDA -> `String "Lambda"
   | SERVER -> `String "Server"
   | Unknown_value v -> `String v
-
-let deployment_info_to_yojson (x : deployment_info) =
-  assoc_to_yojson
-    [
-      ( "overrideAlarmConfiguration",
-        option_to_yojson alarm_configuration_to_yojson x.override_alarm_configuration );
-      ("relatedDeployments", option_to_yojson related_deployments_to_yojson x.related_deployments);
-      ("externalId", option_to_yojson external_id_to_yojson x.external_id);
-      ("computePlatform", option_to_yojson compute_platform_to_yojson x.compute_platform);
-      ( "deploymentStatusMessages",
-        option_to_yojson deployment_status_message_list_to_yojson x.deployment_status_messages );
-      ("fileExistsBehavior", option_to_yojson file_exists_behavior_to_yojson x.file_exists_behavior);
-      ( "additionalDeploymentStatusInfo",
-        option_to_yojson additional_deployment_status_info_to_yojson
-          x.additional_deployment_status_info );
-      ("loadBalancerInfo", option_to_yojson load_balancer_info_to_yojson x.load_balancer_info);
-      ( "blueGreenDeploymentConfiguration",
-        option_to_yojson blue_green_deployment_configuration_to_yojson
-          x.blue_green_deployment_configuration );
-      ( "instanceTerminationWaitTimeStarted",
-        option_to_yojson boolean__to_yojson x.instance_termination_wait_time_started );
-      ("targetInstances", option_to_yojson target_instances_to_yojson x.target_instances);
-      ("deploymentStyle", option_to_yojson deployment_style_to_yojson x.deployment_style);
-      ("rollbackInfo", option_to_yojson rollback_info_to_yojson x.rollback_info);
-      ( "updateOutdatedInstancesOnly",
-        option_to_yojson boolean__to_yojson x.update_outdated_instances_only );
-      ( "autoRollbackConfiguration",
-        option_to_yojson auto_rollback_configuration_to_yojson x.auto_rollback_configuration );
-      ( "ignoreApplicationStopFailures",
-        option_to_yojson boolean__to_yojson x.ignore_application_stop_failures );
-      ("creator", option_to_yojson deployment_creator_to_yojson x.creator);
-      ("description", option_to_yojson description_to_yojson x.description);
-      ("deploymentOverview", option_to_yojson deployment_overview_to_yojson x.deployment_overview);
-      ("completeTime", option_to_yojson timestamp_to_yojson x.complete_time);
-      ("startTime", option_to_yojson timestamp_to_yojson x.start_time);
-      ("createTime", option_to_yojson timestamp_to_yojson x.create_time);
-      ("errorInformation", option_to_yojson error_information_to_yojson x.error_information);
-      ("status", option_to_yojson deployment_status_to_yojson x.status);
-      ("revision", option_to_yojson revision_location_to_yojson x.revision);
-      ("previousRevision", option_to_yojson revision_location_to_yojson x.previous_revision);
-      ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
-      ( "deploymentConfigName",
-        option_to_yojson deployment_config_name_to_yojson x.deployment_config_name );
-      ( "deploymentGroupName",
-        option_to_yojson deployment_group_name_to_yojson x.deployment_group_name );
-      ("applicationName", option_to_yojson application_name_to_yojson x.application_name);
-    ]
-
-let get_deployment_output_to_yojson (x : get_deployment_output) =
-  assoc_to_yojson
-    [ ("deploymentInfo", option_to_yojson deployment_info_to_yojson x.deployment_info) ]
-
-let get_deployment_instance_output_to_yojson (x : get_deployment_instance_output) =
-  assoc_to_yojson
-    [ ("instanceSummary", option_to_yojson instance_summary_to_yojson x.instance_summary) ]
 
 let get_deployment_instance_input_to_yojson (x : get_deployment_instance_input) =
   assoc_to_yojson
@@ -1575,53 +744,6 @@ let get_deployment_instance_input_to_yojson (x : get_deployment_instance_input) 
 let get_deployment_input_to_yojson (x : get_deployment_input) =
   assoc_to_yojson [ ("deploymentId", Some (deployment_id_to_yojson x.deployment_id)) ]
 
-let deployment_group_id_to_yojson = string_to_yojson
-
-let deployment_group_info_to_yojson (x : deployment_group_info) =
-  assoc_to_yojson
-    [
-      ("terminationHookEnabled", option_to_yojson boolean__to_yojson x.termination_hook_enabled);
-      ("ecsServices", option_to_yojson ecs_service_list_to_yojson x.ecs_services);
-      ("computePlatform", option_to_yojson compute_platform_to_yojson x.compute_platform);
-      ("onPremisesTagSet", option_to_yojson on_premises_tag_set_to_yojson x.on_premises_tag_set);
-      ("ec2TagSet", option_to_yojson ec2_tag_set_to_yojson x.ec2_tag_set);
-      ( "lastAttemptedDeployment",
-        option_to_yojson last_deployment_info_to_yojson x.last_attempted_deployment );
-      ( "lastSuccessfulDeployment",
-        option_to_yojson last_deployment_info_to_yojson x.last_successful_deployment );
-      ("loadBalancerInfo", option_to_yojson load_balancer_info_to_yojson x.load_balancer_info);
-      ( "blueGreenDeploymentConfiguration",
-        option_to_yojson blue_green_deployment_configuration_to_yojson
-          x.blue_green_deployment_configuration );
-      ( "outdatedInstancesStrategy",
-        option_to_yojson outdated_instances_strategy_to_yojson x.outdated_instances_strategy );
-      ("deploymentStyle", option_to_yojson deployment_style_to_yojson x.deployment_style);
-      ( "autoRollbackConfiguration",
-        option_to_yojson auto_rollback_configuration_to_yojson x.auto_rollback_configuration );
-      ("alarmConfiguration", option_to_yojson alarm_configuration_to_yojson x.alarm_configuration);
-      ( "triggerConfigurations",
-        option_to_yojson trigger_config_list_to_yojson x.trigger_configurations );
-      ("targetRevision", option_to_yojson revision_location_to_yojson x.target_revision);
-      ("serviceRoleArn", option_to_yojson role_to_yojson x.service_role_arn);
-      ("autoScalingGroups", option_to_yojson auto_scaling_group_list_to_yojson x.auto_scaling_groups);
-      ( "onPremisesInstanceTagFilters",
-        option_to_yojson tag_filter_list_to_yojson x.on_premises_instance_tag_filters );
-      ("ec2TagFilters", option_to_yojson ec2_tag_filter_list_to_yojson x.ec2_tag_filters);
-      ( "deploymentConfigName",
-        option_to_yojson deployment_config_name_to_yojson x.deployment_config_name );
-      ( "deploymentGroupName",
-        option_to_yojson deployment_group_name_to_yojson x.deployment_group_name );
-      ("deploymentGroupId", option_to_yojson deployment_group_id_to_yojson x.deployment_group_id);
-      ("applicationName", option_to_yojson application_name_to_yojson x.application_name);
-    ]
-
-let get_deployment_group_output_to_yojson (x : get_deployment_group_output) =
-  assoc_to_yojson
-    [
-      ( "deploymentGroupInfo",
-        option_to_yojson deployment_group_info_to_yojson x.deployment_group_info );
-    ]
-
 let get_deployment_group_input_to_yojson (x : get_deployment_group_input) =
   assoc_to_yojson
     [
@@ -1629,45 +751,9 @@ let get_deployment_group_input_to_yojson (x : get_deployment_group_input) =
       ("applicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let deployment_config_id_to_yojson = string_to_yojson
-
-let deployment_config_info_to_yojson (x : deployment_config_info) =
-  assoc_to_yojson
-    [
-      ("zonalConfig", option_to_yojson zonal_config_to_yojson x.zonal_config);
-      ( "trafficRoutingConfig",
-        option_to_yojson traffic_routing_config_to_yojson x.traffic_routing_config );
-      ("computePlatform", option_to_yojson compute_platform_to_yojson x.compute_platform);
-      ("createTime", option_to_yojson timestamp_to_yojson x.create_time);
-      ( "minimumHealthyHosts",
-        option_to_yojson minimum_healthy_hosts_to_yojson x.minimum_healthy_hosts );
-      ( "deploymentConfigName",
-        option_to_yojson deployment_config_name_to_yojson x.deployment_config_name );
-      ("deploymentConfigId", option_to_yojson deployment_config_id_to_yojson x.deployment_config_id);
-    ]
-
-let get_deployment_config_output_to_yojson (x : get_deployment_config_output) =
-  assoc_to_yojson
-    [
-      ( "deploymentConfigInfo",
-        option_to_yojson deployment_config_info_to_yojson x.deployment_config_info );
-    ]
-
 let get_deployment_config_input_to_yojson (x : get_deployment_config_input) =
   assoc_to_yojson
     [ ("deploymentConfigName", Some (deployment_config_name_to_yojson x.deployment_config_name)) ]
-
-let deployment_config_name_required_exception_to_yojson
-    (x : deployment_config_name_required_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let get_application_revision_output_to_yojson (x : get_application_revision_output) =
-  assoc_to_yojson
-    [
-      ("revisionInfo", option_to_yojson generic_revision_info_to_yojson x.revision_info);
-      ("revision", option_to_yojson revision_location_to_yojson x.revision);
-      ("applicationName", option_to_yojson application_name_to_yojson x.application_name);
-    ]
 
 let get_application_revision_input_to_yojson (x : get_application_revision_input) =
   assoc_to_yojson
@@ -1676,30 +762,11 @@ let get_application_revision_input_to_yojson (x : get_application_revision_input
       ("applicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let application_id_to_yojson = string_to_yojson
-
-let application_info_to_yojson (x : application_info) =
-  assoc_to_yojson
-    [
-      ("computePlatform", option_to_yojson compute_platform_to_yojson x.compute_platform);
-      ( "gitHubAccountName",
-        option_to_yojson git_hub_account_token_name_to_yojson x.git_hub_account_name );
-      ("linkedToGitHub", option_to_yojson boolean__to_yojson x.linked_to_git_hub);
-      ("createTime", option_to_yojson timestamp_to_yojson x.create_time);
-      ("applicationName", option_to_yojson application_name_to_yojson x.application_name);
-      ("applicationId", option_to_yojson application_id_to_yojson x.application_id);
-    ]
-
-let get_application_output_to_yojson (x : get_application_output) =
-  assoc_to_yojson [ ("application", option_to_yojson application_info_to_yojson x.application) ]
-
 let get_application_input_to_yojson (x : get_application_input) =
   assoc_to_yojson [ ("applicationName", Some (application_name_to_yojson x.application_name)) ]
 
 let deregister_on_premises_instance_input_to_yojson (x : deregister_on_premises_instance_input) =
   assoc_to_yojson [ ("instanceName", Some (instance_name_to_yojson x.instance_name)) ]
-
-let deployments_info_list_to_yojson tree = list_to_yojson deployment_info_to_yojson tree
 
 let deployment_wait_type_to_yojson (x : deployment_wait_type) =
   match x with
@@ -1707,55 +774,12 @@ let deployment_wait_type_to_yojson (x : deployment_wait_type) =
   | READY_WAIT -> `String "READY_WAIT"
   | Unknown_value v -> `String v
 
-let deployment_target_list_size_exceeded_exception_to_yojson
-    (x : deployment_target_list_size_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_target_list_to_yojson tree = list_to_yojson deployment_target_to_yojson tree
-
-let deployment_limit_exceeded_exception_to_yojson (x : deployment_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_is_not_in_ready_state_exception_to_yojson
-    (x : deployment_is_not_in_ready_state_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_group_limit_exceeded_exception_to_yojson
-    (x : deployment_group_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_group_info_list_to_yojson tree = list_to_yojson deployment_group_info_to_yojson tree
-
-let deployment_config_limit_exceeded_exception_to_yojson
-    (x : deployment_config_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_config_in_use_exception_to_yojson (x : deployment_config_in_use_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let deployment_config_already_exists_exception_to_yojson
-    (x : deployment_config_already_exists_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let delete_resources_by_external_id_output_to_yojson = unit_to_yojson
-
 let delete_resources_by_external_id_input_to_yojson (x : delete_resources_by_external_id_input) =
   assoc_to_yojson [ ("externalId", option_to_yojson external_id_to_yojson x.external_id) ]
-
-let delete_git_hub_account_token_output_to_yojson (x : delete_git_hub_account_token_output) =
-  assoc_to_yojson
-    [ ("tokenName", option_to_yojson git_hub_account_token_name_to_yojson x.token_name) ]
 
 let delete_git_hub_account_token_input_to_yojson (x : delete_git_hub_account_token_input) =
   assoc_to_yojson
     [ ("tokenName", option_to_yojson git_hub_account_token_name_to_yojson x.token_name) ]
-
-let delete_deployment_group_output_to_yojson (x : delete_deployment_group_output) =
-  assoc_to_yojson
-    [
-      ( "hooksNotCleanedUp",
-        option_to_yojson auto_scaling_group_list_to_yojson x.hooks_not_cleaned_up );
-    ]
 
 let delete_deployment_group_input_to_yojson (x : delete_deployment_group_input) =
   assoc_to_yojson
@@ -1770,9 +794,6 @@ let delete_deployment_config_input_to_yojson (x : delete_deployment_config_input
 
 let delete_application_input_to_yojson (x : delete_application_input) =
   assoc_to_yojson [ ("applicationName", Some (application_name_to_yojson x.application_name)) ]
-
-let create_deployment_output_to_yojson (x : create_deployment_output) =
-  assoc_to_yojson [ ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id) ]
 
 let create_deployment_input_to_yojson (x : create_deployment_input) =
   assoc_to_yojson
@@ -1795,10 +816,6 @@ let create_deployment_input_to_yojson (x : create_deployment_input) =
         option_to_yojson deployment_group_name_to_yojson x.deployment_group_name );
       ("applicationName", Some (application_name_to_yojson x.application_name));
     ]
-
-let create_deployment_group_output_to_yojson (x : create_deployment_group_output) =
-  assoc_to_yojson
-    [ ("deploymentGroupId", option_to_yojson deployment_group_id_to_yojson x.deployment_group_id) ]
 
 let create_deployment_group_input_to_yojson (x : create_deployment_group_input) =
   assoc_to_yojson
@@ -1833,12 +850,6 @@ let create_deployment_group_input_to_yojson (x : create_deployment_group_input) 
       ("applicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let create_deployment_config_output_to_yojson (x : create_deployment_config_output) =
-  assoc_to_yojson
-    [
-      ("deploymentConfigId", option_to_yojson deployment_config_id_to_yojson x.deployment_config_id);
-    ]
-
 let create_deployment_config_input_to_yojson (x : create_deployment_config_input) =
   assoc_to_yojson
     [
@@ -1851,9 +862,6 @@ let create_deployment_config_input_to_yojson (x : create_deployment_config_input
       ("deploymentConfigName", Some (deployment_config_name_to_yojson x.deployment_config_name));
     ]
 
-let create_application_output_to_yojson (x : create_application_output) =
-  assoc_to_yojson [ ("applicationId", option_to_yojson application_id_to_yojson x.application_id) ]
-
 let create_application_input_to_yojson (x : create_application_input) =
   assoc_to_yojson
     [
@@ -1862,9 +870,6 @@ let create_application_input_to_yojson (x : create_application_input) =
       ("applicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let application_limit_exceeded_exception_to_yojson (x : application_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
 let continue_deployment_input_to_yojson (x : continue_deployment_input) =
   assoc_to_yojson
     [
@@ -1872,21 +877,8 @@ let continue_deployment_input_to_yojson (x : continue_deployment_input) =
       ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
     ]
 
-let batch_limit_exceeded_exception_to_yojson (x : batch_limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson message_to_yojson x.message) ]
-
-let batch_get_on_premises_instances_output_to_yojson (x : batch_get_on_premises_instances_output) =
-  assoc_to_yojson
-    [ ("instanceInfos", option_to_yojson instance_info_list_to_yojson x.instance_infos) ]
-
 let batch_get_on_premises_instances_input_to_yojson (x : batch_get_on_premises_instances_input) =
   assoc_to_yojson [ ("instanceNames", Some (instance_name_list_to_yojson x.instance_names)) ]
-
-let batch_get_deployment_targets_output_to_yojson (x : batch_get_deployment_targets_output) =
-  assoc_to_yojson
-    [
-      ("deploymentTargets", option_to_yojson deployment_target_list_to_yojson x.deployment_targets);
-    ]
 
 let batch_get_deployment_targets_input_to_yojson (x : batch_get_deployment_targets_input) =
   assoc_to_yojson
@@ -1895,33 +887,14 @@ let batch_get_deployment_targets_input_to_yojson (x : batch_get_deployment_targe
       ("deploymentId", Some (deployment_id_to_yojson x.deployment_id));
     ]
 
-let batch_get_deployments_output_to_yojson (x : batch_get_deployments_output) =
-  assoc_to_yojson
-    [ ("deploymentsInfo", option_to_yojson deployments_info_list_to_yojson x.deployments_info) ]
-
 let batch_get_deployments_input_to_yojson (x : batch_get_deployments_input) =
   assoc_to_yojson [ ("deploymentIds", Some (deployments_list_to_yojson x.deployment_ids)) ]
-
-let batch_get_deployment_instances_output_to_yojson (x : batch_get_deployment_instances_output) =
-  assoc_to_yojson
-    [
-      ("errorMessage", option_to_yojson error_message_to_yojson x.error_message);
-      ("instancesSummary", option_to_yojson instance_summary_list_to_yojson x.instances_summary);
-    ]
 
 let batch_get_deployment_instances_input_to_yojson (x : batch_get_deployment_instances_input) =
   assoc_to_yojson
     [
       ("instanceIds", Some (instances_list_to_yojson x.instance_ids));
       ("deploymentId", Some (deployment_id_to_yojson x.deployment_id));
-    ]
-
-let batch_get_deployment_groups_output_to_yojson (x : batch_get_deployment_groups_output) =
-  assoc_to_yojson
-    [
-      ("errorMessage", option_to_yojson error_message_to_yojson x.error_message);
-      ( "deploymentGroupsInfo",
-        option_to_yojson deployment_group_info_list_to_yojson x.deployment_groups_info );
     ]
 
 let batch_get_deployment_groups_input_to_yojson (x : batch_get_deployment_groups_input) =
@@ -1931,22 +904,8 @@ let batch_get_deployment_groups_input_to_yojson (x : batch_get_deployment_groups
       ("applicationName", Some (application_name_to_yojson x.application_name));
     ]
 
-let applications_info_list_to_yojson tree = list_to_yojson application_info_to_yojson tree
-
-let batch_get_applications_output_to_yojson (x : batch_get_applications_output) =
-  assoc_to_yojson
-    [ ("applicationsInfo", option_to_yojson applications_info_list_to_yojson x.applications_info) ]
-
 let batch_get_applications_input_to_yojson (x : batch_get_applications_input) =
   assoc_to_yojson [ ("applicationNames", Some (applications_list_to_yojson x.application_names)) ]
-
-let batch_get_application_revisions_output_to_yojson (x : batch_get_application_revisions_output) =
-  assoc_to_yojson
-    [
-      ("revisions", option_to_yojson revision_info_list_to_yojson x.revisions);
-      ("errorMessage", option_to_yojson error_message_to_yojson x.error_message);
-      ("applicationName", option_to_yojson application_name_to_yojson x.application_name);
-    ]
 
 let batch_get_application_revisions_input_to_yojson (x : batch_get_application_revisions_input) =
   assoc_to_yojson

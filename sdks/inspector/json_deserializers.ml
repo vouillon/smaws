@@ -14,24 +14,9 @@ let attribute_of_yojson tree path =
     : attribute)
 
 let user_attribute_list_of_yojson tree path = list_of_yojson attribute_of_yojson tree path
-let user_attribute_key_list_of_yojson tree path = list_of_yojson attribute_key_of_yojson tree path
 let url_of_yojson = string_of_yojson
 let arn_of_yojson = string_of_yojson
 let assessment_target_name_of_yojson = string_of_yojson
-
-let update_assessment_target_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_group_arn =
-       option_of_yojson (value_for_key arn_of_yojson "resourceGroupArn") _list path;
-     assessment_target_name =
-       value_for_key_or ~default:"" assessment_target_name_of_yojson "assessmentTargetName" _list
-         path;
-     assessment_target_arn =
-       value_for_key_or ~default:"" arn_of_yojson "assessmentTargetArn" _list path;
-   }
-    : update_assessment_target_request)
-
 let error_message_of_yojson = string_of_yojson
 let bool__of_yojson = bool_of_yojson
 
@@ -202,29 +187,8 @@ let inspector_event_of_yojson (tree : t) path =
      : inspector_event)
     : inspector_event)
 
-let unsubscribe_from_event_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     topic_arn = value_for_key_or ~default:"" arn_of_yojson "topicArn" _list path;
-     event =
-       value_for_key_or
-         ~default:(Unknown_value "" : inspector_event)
-         inspector_event_of_yojson "event" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
-   }
-    : unsubscribe_from_event_request)
-
 let uui_d_of_yojson = string_of_yojson
 let timestamp_of_yojson = timestamp_epoch_seconds_of_yojson
-
-let timestamp_range_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     end_date = option_of_yojson (value_for_key timestamp_of_yojson "endDate") _list path;
-     begin_date = option_of_yojson (value_for_key timestamp_of_yojson "beginDate") _list path;
-   }
-    : timestamp_range)
-
 let text_of_yojson = string_of_yojson
 let message_type_of_yojson = string_of_yojson
 let long_of_yojson = long_of_yojson
@@ -285,18 +249,6 @@ let subscription_of_yojson tree path =
 
 let subscription_list_of_yojson tree path = list_of_yojson subscription_of_yojson tree path
 
-let subscribe_to_event_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     topic_arn = value_for_key_or ~default:"" arn_of_yojson "topicArn" _list path;
-     event =
-       value_for_key_or
-         ~default:(Unknown_value "" : inspector_event)
-         inspector_event_of_yojson "event" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
-   }
-    : subscribe_to_event_request)
-
 let limit_exceeded_error_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "EVENT_SUBSCRIPTION_LIMIT_EXCEEDED" -> EVENT_SUBSCRIPTION_LIMIT_EXCEEDED
@@ -321,39 +273,12 @@ let limit_exceeded_exception_of_yojson tree path =
    }
     : limit_exceeded_exception)
 
-let stop_action_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "SKIP_EVALUATION" -> SKIP_EVALUATION
-    | `String "START_EVALUATION" -> START_EVALUATION
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "StopAction")
-     : stop_action)
-    : stop_action)
-
-let stop_assessment_run_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     stop_action = option_of_yojson (value_for_key stop_action_of_yojson "stopAction") _list path;
-     assessment_run_arn = value_for_key_or ~default:"" arn_of_yojson "assessmentRunArn" _list path;
-   }
-    : stop_assessment_run_request)
-
 let start_assessment_run_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ assessment_run_arn = value_for_key_or ~default:"" arn_of_yojson "assessmentRunArn" _list path }
     : start_assessment_run_response)
 
 let assessment_run_name_of_yojson = string_of_yojson
-
-let start_assessment_run_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     assessment_run_name =
-       option_of_yojson (value_for_key assessment_run_name_of_yojson "assessmentRunName") _list path;
-     assessment_template_arn =
-       value_for_key_or ~default:"" arn_of_yojson "assessmentTemplateArn" _list path;
-   }
-    : start_assessment_run_request)
 
 let invalid_cross_account_role_error_code_of_yojson (tree : t) path =
   ((match tree with
@@ -414,16 +339,6 @@ let severity_of_yojson (tree : t) path =
      : severity)
     : severity)
 
-let severity_list_of_yojson tree path = list_of_yojson severity_of_yojson tree path
-
-let set_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
-   }
-    : set_tags_for_resource_request)
-
 let service_name_of_yojson = string_of_yojson
 
 let security_group_of_yojson tree path =
@@ -470,8 +385,6 @@ let rules_package_of_yojson tree path =
     : rules_package)
 
 let rules_package_list_of_yojson tree path = list_of_yojson rules_package_of_yojson tree path
-let rule_name_of_yojson = string_of_yojson
-let rule_name_list_of_yojson tree path = list_of_yojson rule_name_of_yojson tree path
 
 let resource_group_tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -497,15 +410,6 @@ let resource_group_of_yojson tree path =
 
 let resource_group_list_of_yojson tree path = list_of_yojson resource_group_of_yojson tree path
 
-let report_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "FULL" -> FULL
-    | `String "FINDING" -> FINDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ReportType")
-     : report_type)
-    : report_type)
-
 let report_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "COMPLETED" -> COMPLETED
@@ -515,15 +419,6 @@ let report_status_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "ReportStatus")
      : report_status)
     : report_status)
-
-let report_file_format_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "PDF" -> PDF
-    | `String "HTML" -> HTML
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ReportFileFormat")
-     : report_file_format)
-    : report_file_format)
 
 let failed_item_error_code_of_yojson (tree : t) path =
   ((match tree with
@@ -556,25 +451,6 @@ let remove_attributes_from_findings_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ failed_items = value_for_key_or ~default:[] failed_items_of_yojson "failedItems" _list path }
     : remove_attributes_from_findings_response)
-
-let add_remove_attributes_finding_arn_list_of_yojson tree path =
-  list_of_yojson arn_of_yojson tree path
-
-let remove_attributes_from_findings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attribute_keys =
-       value_for_key_or ~default:[] user_attribute_key_list_of_yojson "attributeKeys" _list path;
-     finding_arns =
-       value_for_key_or ~default:[] add_remove_attributes_finding_arn_list_of_yojson "findingArns"
-         _list path;
-   }
-    : remove_attributes_from_findings_request)
-
-let register_cross_account_access_role_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ role_arn = value_for_key_or ~default:"" arn_of_yojson "roleArn" _list path }
-    : register_cross_account_access_role_request)
 
 let private_ip_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -649,18 +525,6 @@ let preview_agents_response_of_yojson tree path =
    }
     : preview_agents_response)
 
-let preview_agents_max_results_of_yojson = int_of_yojson
-
-let preview_agents_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key preview_agents_max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     preview_agents_arn = value_for_key_or ~default:"" arn_of_yojson "previewAgentsArn" _list path;
-   }
-    : preview_agents_request)
-
 let numeric_version_of_yojson = int_of_yojson
 let numeric_severity_of_yojson = double_of_yojson
 let ipv6_addresses_of_yojson tree path = list_of_yojson text_of_yojson tree path
@@ -689,26 +553,12 @@ let network_interface_of_yojson tree path =
     : network_interface)
 
 let network_interfaces_of_yojson tree path = list_of_yojson network_interface_of_yojson tree path
-let name_pattern_of_yojson = string_of_yojson
 let message_of_yojson = string_of_yojson
-
-let locale_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "EN_US" -> EN_US
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "Locale")
-     : locale)
-    : locale)
 
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path }
-    : list_tags_for_resource_request)
 
 let list_returned_arn_list_of_yojson tree path = list_of_yojson arn_of_yojson tree path
 
@@ -721,19 +571,6 @@ let list_rules_packages_response_of_yojson tree path =
    }
     : list_rules_packages_response)
 
-let list_max_results_of_yojson = int_of_yojson
-
-let list_rules_packages_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key list_max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-   }
-    : list_rules_packages_request)
-
-let list_parent_arn_list_of_yojson tree path = list_of_yojson arn_of_yojson tree path
-
 let list_findings_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -743,49 +580,7 @@ let list_findings_response_of_yojson tree path =
    }
     : list_findings_response)
 
-let agent_id_list_of_yojson tree path = list_of_yojson agent_id_of_yojson tree path
-
-let auto_scaling_group_list_of_yojson tree path =
-  list_of_yojson auto_scaling_group_of_yojson tree path
-
-let filter_rules_package_arn_list_of_yojson tree path = list_of_yojson arn_of_yojson tree path
 let attribute_list_of_yojson tree path = list_of_yojson attribute_of_yojson tree path
-
-let finding_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     creation_time_range =
-       option_of_yojson (value_for_key timestamp_range_of_yojson "creationTimeRange") _list path;
-     user_attributes =
-       option_of_yojson (value_for_key attribute_list_of_yojson "userAttributes") _list path;
-     attributes = option_of_yojson (value_for_key attribute_list_of_yojson "attributes") _list path;
-     rules_package_arns =
-       option_of_yojson
-         (value_for_key filter_rules_package_arn_list_of_yojson "rulesPackageArns")
-         _list path;
-     severities = option_of_yojson (value_for_key severity_list_of_yojson "severities") _list path;
-     rule_names = option_of_yojson (value_for_key rule_name_list_of_yojson "ruleNames") _list path;
-     auto_scaling_groups =
-       option_of_yojson
-         (value_for_key auto_scaling_group_list_of_yojson "autoScalingGroups")
-         _list path;
-     agent_ids = option_of_yojson (value_for_key agent_id_list_of_yojson "agentIds") _list path;
-   }
-    : finding_filter)
-
-let list_findings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key list_max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     filter = option_of_yojson (value_for_key finding_filter_of_yojson "filter") _list path;
-     assessment_run_arns =
-       option_of_yojson
-         (value_for_key list_parent_arn_list_of_yojson "assessmentRunArns")
-         _list path;
-   }
-    : list_findings_request)
 
 let list_exclusions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -796,16 +591,6 @@ let list_exclusions_response_of_yojson tree path =
    }
     : list_exclusions_response)
 
-let list_exclusions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key list_max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     assessment_run_arn = value_for_key_or ~default:"" arn_of_yojson "assessmentRunArn" _list path;
-   }
-    : list_exclusions_request)
-
 let list_event_subscriptions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -814,20 +599,6 @@ let list_event_subscriptions_response_of_yojson tree path =
        value_for_key_or ~default:[] subscription_list_of_yojson "subscriptions" _list path;
    }
     : list_event_subscriptions_response)
-
-let list_event_subscriptions_max_results_of_yojson = int_of_yojson
-
-let list_event_subscriptions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson
-         (value_for_key list_event_subscriptions_max_results_of_yojson "maxResults")
-         _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     resource_arn = option_of_yojson (value_for_key arn_of_yojson "resourceArn") _list path;
-   }
-    : list_event_subscriptions_request)
 
 let list_assessment_templates_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -841,44 +612,6 @@ let list_assessment_templates_response_of_yojson tree path =
 
 let assessment_run_duration_of_yojson = int_of_yojson
 
-let duration_range_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_seconds =
-       option_of_yojson (value_for_key assessment_run_duration_of_yojson "maxSeconds") _list path;
-     min_seconds =
-       option_of_yojson (value_for_key assessment_run_duration_of_yojson "minSeconds") _list path;
-   }
-    : duration_range)
-
-let assessment_template_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rules_package_arns =
-       option_of_yojson
-         (value_for_key filter_rules_package_arn_list_of_yojson "rulesPackageArns")
-         _list path;
-     duration_range =
-       option_of_yojson (value_for_key duration_range_of_yojson "durationRange") _list path;
-     name_pattern = option_of_yojson (value_for_key name_pattern_of_yojson "namePattern") _list path;
-   }
-    : assessment_template_filter)
-
-let list_assessment_templates_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key list_max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     filter =
-       option_of_yojson (value_for_key assessment_template_filter_of_yojson "filter") _list path;
-     assessment_target_arns =
-       option_of_yojson
-         (value_for_key list_parent_arn_list_of_yojson "assessmentTargetArns")
-         _list path;
-   }
-    : list_assessment_templates_request)
-
 let list_assessment_targets_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -888,27 +621,6 @@ let list_assessment_targets_response_of_yojson tree path =
          path;
    }
     : list_assessment_targets_response)
-
-let assessment_target_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     assessment_target_name_pattern =
-       option_of_yojson
-         (value_for_key name_pattern_of_yojson "assessmentTargetNamePattern")
-         _list path;
-   }
-    : assessment_target_filter)
-
-let list_assessment_targets_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key list_max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     filter =
-       option_of_yojson (value_for_key assessment_target_filter_of_yojson "filter") _list path;
-   }
-    : list_assessment_targets_request)
 
 let list_assessment_runs_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -938,44 +650,6 @@ let assessment_run_state_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "AssessmentRunState")
      : assessment_run_state)
     : assessment_run_state)
-
-let assessment_run_state_list_of_yojson tree path =
-  list_of_yojson assessment_run_state_of_yojson tree path
-
-let assessment_run_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     state_change_time_range =
-       option_of_yojson (value_for_key timestamp_range_of_yojson "stateChangeTimeRange") _list path;
-     completion_time_range =
-       option_of_yojson (value_for_key timestamp_range_of_yojson "completionTimeRange") _list path;
-     start_time_range =
-       option_of_yojson (value_for_key timestamp_range_of_yojson "startTimeRange") _list path;
-     rules_package_arns =
-       option_of_yojson
-         (value_for_key filter_rules_package_arn_list_of_yojson "rulesPackageArns")
-         _list path;
-     duration_range =
-       option_of_yojson (value_for_key duration_range_of_yojson "durationRange") _list path;
-     states =
-       option_of_yojson (value_for_key assessment_run_state_list_of_yojson "states") _list path;
-     name_pattern = option_of_yojson (value_for_key name_pattern_of_yojson "namePattern") _list path;
-   }
-    : assessment_run_filter)
-
-let list_assessment_runs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key list_max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     filter = option_of_yojson (value_for_key assessment_run_filter_of_yojson "filter") _list path;
-     assessment_template_arns =
-       option_of_yojson
-         (value_for_key list_parent_arn_list_of_yojson "assessmentTemplateArns")
-         _list path;
-   }
-    : list_assessment_runs_request)
 
 let agent_health_code_of_yojson (tree : t) path =
   ((match tree with
@@ -1025,32 +699,6 @@ let list_assessment_run_agents_response_of_yojson tree path =
    }
     : list_assessment_run_agents_response)
 
-let agent_health_list_of_yojson tree path = list_of_yojson agent_health_of_yojson tree path
-
-let agent_health_code_list_of_yojson tree path =
-  list_of_yojson agent_health_code_of_yojson tree path
-
-let agent_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     agent_health_codes =
-       value_for_key_or ~default:[] agent_health_code_list_of_yojson "agentHealthCodes" _list path;
-     agent_healths =
-       value_for_key_or ~default:[] agent_health_list_of_yojson "agentHealths" _list path;
-   }
-    : agent_filter)
-
-let list_assessment_run_agents_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key list_max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     filter = option_of_yojson (value_for_key agent_filter_of_yojson "filter") _list path;
-     assessment_run_arn = value_for_key_or ~default:"" arn_of_yojson "assessmentRunArn" _list path;
-   }
-    : list_assessment_run_agents_request)
-
 let ipv4_address_list_of_yojson tree path = list_of_yojson ipv4_address_of_yojson tree path
 let ioc_confidence_of_yojson = int_of_yojson
 
@@ -1072,11 +720,6 @@ let get_telemetry_metadata_response_of_yojson tree path =
        value_for_key_or ~default:[] telemetry_metadata_list_of_yojson "telemetryMetadata" _list path;
    }
     : get_telemetry_metadata_response)
-
-let get_telemetry_metadata_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ assessment_run_arn = value_for_key_or ~default:"" arn_of_yojson "assessmentRunArn" _list path }
-    : get_telemetry_metadata_request)
 
 let exclusion_preview_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1107,19 +750,6 @@ let get_exclusions_preview_response_of_yojson tree path =
    }
     : get_exclusions_preview_response)
 
-let get_exclusions_preview_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     locale = option_of_yojson (value_for_key locale_of_yojson "locale") _list path;
-     max_results =
-       option_of_yojson (value_for_key list_max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     preview_token = value_for_key_or ~default:"" uui_d_of_yojson "previewToken" _list path;
-     assessment_template_arn =
-       value_for_key_or ~default:"" arn_of_yojson "assessmentTemplateArn" _list path;
-   }
-    : get_exclusions_preview_request)
-
 let assessment_run_in_progress_arn_list_of_yojson tree path = list_of_yojson arn_of_yojson tree path
 
 let assessment_run_in_progress_exception_of_yojson tree path =
@@ -1146,21 +776,6 @@ let get_assessment_report_response_of_yojson tree path =
    }
     : get_assessment_report_response)
 
-let get_assessment_report_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     report_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : report_type)
-         report_type_of_yojson "reportType" _list path;
-     report_file_format =
-       value_for_key_or
-         ~default:(Unknown_value "" : report_file_format)
-         report_file_format_of_yojson "reportFileFormat" _list path;
-     assessment_run_arn = value_for_key_or ~default:"" arn_of_yojson "assessmentRunArn" _list path;
-   }
-    : get_assessment_report_request)
-
 let describe_rules_packages_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1170,17 +785,6 @@ let describe_rules_packages_response_of_yojson tree path =
    }
     : describe_rules_packages_response)
 
-let batch_describe_arn_list_of_yojson tree path = list_of_yojson arn_of_yojson tree path
-
-let describe_rules_packages_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     locale = option_of_yojson (value_for_key locale_of_yojson "locale") _list path;
-     rules_package_arns =
-       value_for_key_or ~default:[] batch_describe_arn_list_of_yojson "rulesPackageArns" _list path;
-   }
-    : describe_rules_packages_request)
-
 let describe_resource_groups_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1189,14 +793,6 @@ let describe_resource_groups_response_of_yojson tree path =
        value_for_key_or ~default:[] resource_group_list_of_yojson "resourceGroups" _list path;
    }
     : describe_resource_groups_response)
-
-let describe_resource_groups_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_group_arns =
-       value_for_key_or ~default:[] batch_describe_arn_list_of_yojson "resourceGroupArns" _list path;
-   }
-    : describe_resource_groups_request)
 
 let asset_type_of_yojson (tree : t) path =
   ((match tree with
@@ -1277,15 +873,6 @@ let describe_findings_response_of_yojson tree path =
    }
     : describe_findings_response)
 
-let describe_findings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     locale = option_of_yojson (value_for_key locale_of_yojson "locale") _list path;
-     finding_arns =
-       value_for_key_or ~default:[] batch_describe_arn_list_of_yojson "findingArns" _list path;
-   }
-    : describe_findings_request)
-
 let exclusion_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1307,18 +894,6 @@ let describe_exclusions_response_of_yojson tree path =
      exclusions = value_for_key_or ~default:[] exclusion_map_of_yojson "exclusions" _list path;
    }
     : describe_exclusions_response)
-
-let batch_describe_exclusions_arn_list_of_yojson tree path = list_of_yojson arn_of_yojson tree path
-
-let describe_exclusions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     locale = option_of_yojson (value_for_key locale_of_yojson "locale") _list path;
-     exclusion_arns =
-       value_for_key_or ~default:[] batch_describe_exclusions_arn_list_of_yojson "exclusionArns"
-         _list path;
-   }
-    : describe_exclusions_request)
 
 let describe_cross_account_access_role_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1378,15 +953,6 @@ let describe_assessment_templates_response_of_yojson tree path =
    }
     : describe_assessment_templates_response)
 
-let describe_assessment_templates_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     assessment_template_arns =
-       value_for_key_or ~default:[] batch_describe_arn_list_of_yojson "assessmentTemplateArns" _list
-         path;
-   }
-    : describe_assessment_templates_request)
-
 let assessment_target_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1416,15 +982,6 @@ let describe_assessment_targets_response_of_yojson tree path =
        value_for_key_or ~default:[] assessment_target_list_of_yojson "assessmentTargets" _list path;
    }
     : describe_assessment_targets_response)
-
-let describe_assessment_targets_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     assessment_target_arns =
-       value_for_key_or ~default:[] batch_describe_arn_list_of_yojson "assessmentTargetArns" _list
-         path;
-   }
-    : describe_assessment_targets_request)
 
 let assessment_rules_package_arn_list_of_yojson tree path = list_of_yojson arn_of_yojson tree path
 
@@ -1538,60 +1095,15 @@ let describe_assessment_runs_response_of_yojson tree path =
    }
     : describe_assessment_runs_response)
 
-let describe_assessment_runs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     assessment_run_arns =
-       value_for_key_or ~default:[] batch_describe_arn_list_of_yojson "assessmentRunArns" _list path;
-   }
-    : describe_assessment_runs_request)
-
-let delete_assessment_template_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     assessment_template_arn =
-       value_for_key_or ~default:"" arn_of_yojson "assessmentTemplateArn" _list path;
-   }
-    : delete_assessment_template_request)
-
-let delete_assessment_target_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     assessment_target_arn =
-       value_for_key_or ~default:"" arn_of_yojson "assessmentTargetArn" _list path;
-   }
-    : delete_assessment_target_request)
-
-let delete_assessment_run_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ assessment_run_arn = value_for_key_or ~default:"" arn_of_yojson "assessmentRunArn" _list path }
-    : delete_assessment_run_request)
-
 let create_resource_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ resource_group_arn = value_for_key_or ~default:"" arn_of_yojson "resourceGroupArn" _list path }
     : create_resource_group_response)
 
-let create_resource_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_group_tags =
-       value_for_key_or ~default:[] resource_group_tags_of_yojson "resourceGroupTags" _list path;
-   }
-    : create_resource_group_request)
-
 let create_exclusions_preview_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ preview_token = value_for_key_or ~default:"" uui_d_of_yojson "previewToken" _list path }
     : create_exclusions_preview_response)
-
-let create_exclusions_preview_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     assessment_template_arn =
-       value_for_key_or ~default:"" arn_of_yojson "assessmentTemplateArn" _list path;
-   }
-    : create_exclusions_preview_request)
 
 let create_assessment_template_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1601,26 +1113,6 @@ let create_assessment_template_response_of_yojson tree path =
    }
     : create_assessment_template_response)
 
-let create_assessment_template_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     user_attributes_for_findings =
-       option_of_yojson
-         (value_for_key user_attribute_list_of_yojson "userAttributesForFindings")
-         _list path;
-     rules_package_arns =
-       value_for_key_or ~default:[] assessment_template_rules_package_arn_list_of_yojson
-         "rulesPackageArns" _list path;
-     duration_in_seconds =
-       value_for_key_or ~default:0 assessment_run_duration_of_yojson "durationInSeconds" _list path;
-     assessment_template_name =
-       value_for_key_or ~default:"" assessment_template_name_of_yojson "assessmentTemplateName"
-         _list path;
-     assessment_target_arn =
-       value_for_key_or ~default:"" arn_of_yojson "assessmentTargetArn" _list path;
-   }
-    : create_assessment_template_request)
-
 let create_assessment_target_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1629,28 +1121,7 @@ let create_assessment_target_response_of_yojson tree path =
    }
     : create_assessment_target_response)
 
-let create_assessment_target_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_group_arn =
-       option_of_yojson (value_for_key arn_of_yojson "resourceGroupArn") _list path;
-     assessment_target_name =
-       value_for_key_or ~default:"" assessment_target_name_of_yojson "assessmentTargetName" _list
-         path;
-   }
-    : create_assessment_target_request)
-
 let add_attributes_to_findings_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ failed_items = value_for_key_or ~default:[] failed_items_of_yojson "failedItems" _list path }
     : add_attributes_to_findings_response)
-
-let add_attributes_to_findings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     attributes = value_for_key_or ~default:[] user_attribute_list_of_yojson "attributes" _list path;
-     finding_arns =
-       value_for_key_or ~default:[] add_remove_attributes_finding_arn_list_of_yojson "findingArns"
-         _list path;
-   }
-    : add_attributes_to_findings_request)

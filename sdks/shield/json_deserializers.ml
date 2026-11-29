@@ -38,11 +38,6 @@ let auto_renew_of_yojson (tree : t) path =
      : auto_renew)
     : auto_renew)
 
-let update_subscription_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ auto_renew = option_of_yojson (value_for_key auto_renew_of_yojson "AutoRenew") _list path }
-    : update_subscription_request)
-
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -121,26 +116,6 @@ let protected_resource_type_of_yojson (tree : t) path =
 let resource_arn_of_yojson = string_of_yojson
 let protection_group_members_of_yojson tree path = list_of_yojson resource_arn_of_yojson tree path
 
-let update_protection_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     members =
-       option_of_yojson (value_for_key protection_group_members_of_yojson "Members") _list path;
-     resource_type =
-       option_of_yojson (value_for_key protected_resource_type_of_yojson "ResourceType") _list path;
-     pattern =
-       value_for_key_or
-         ~default:(Unknown_value "" : protection_group_pattern)
-         protection_group_pattern_of_yojson "Pattern" _list path;
-     aggregation =
-       value_for_key_or
-         ~default:(Unknown_value "" : protection_group_aggregation)
-         protection_group_aggregation_of_yojson "Aggregation" _list path;
-     protection_group_id =
-       value_for_key_or ~default:"" protection_group_id_of_yojson "ProtectionGroupId" _list path;
-   }
-    : update_protection_group_request)
-
 let update_emergency_contact_settings_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
@@ -162,16 +137,6 @@ let emergency_contact_of_yojson tree path =
 let emergency_contact_list_of_yojson tree path =
   list_of_yojson emergency_contact_of_yojson tree path
 
-let update_emergency_contact_settings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     emergency_contact_list =
-       option_of_yojson
-         (value_for_key emergency_contact_list_of_yojson "EmergencyContactList")
-         _list path;
-   }
-    : update_emergency_contact_settings_request)
-
 let update_application_layer_automatic_response_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
@@ -192,17 +157,6 @@ let response_action_of_yojson tree path =
    }
     : response_action)
 
-let update_application_layer_automatic_response_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     action =
-       value_for_key_or
-         ~default:({ count = None; block = None } : response_action)
-         response_action_of_yojson "Action" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : update_application_layer_automatic_response_request)
-
 let invalid_operation_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -213,15 +167,6 @@ let untag_resource_response_of_yojson tree path =
   (() : unit)
 
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceARN" _list path;
-   }
-    : untag_resource_request)
 
 let invalid_resource_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -277,15 +222,6 @@ let tag_of_yojson tree path =
     : tag)
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_ar_n = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceARN" _list path;
-   }
-    : tag_resource_request)
-
 let double_of_yojson = double_of_yojson
 let integer_of_yojson = int_of_yojson
 
@@ -480,8 +416,6 @@ let sub_resource_summary_list_of_yojson tree path =
 
 let role_arn_of_yojson = string_of_yojson
 let resource_arn_list_of_yojson tree path = list_of_yojson resource_arn_of_yojson tree path
-let resource_arn_filters_of_yojson tree path = list_of_yojson resource_arn_of_yojson tree path
-let resource_arn_filter_list_of_yojson tree path = list_of_yojson resource_arn_of_yojson tree path
 
 let resource_already_exists_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -538,7 +472,6 @@ let protection_of_yojson tree path =
     : protection)
 
 let protections_of_yojson tree path = list_of_yojson protection_of_yojson tree path
-let protection_name_filters_of_yojson tree path = list_of_yojson protection_name_of_yojson tree path
 
 let protection_group_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -563,18 +496,6 @@ let protection_group_of_yojson tree path =
 
 let protection_groups_of_yojson tree path = list_of_yojson protection_group_of_yojson tree path
 
-let protection_group_pattern_filters_of_yojson tree path =
-  list_of_yojson protection_group_pattern_of_yojson tree path
-
-let protection_group_id_filters_of_yojson tree path =
-  list_of_yojson protection_group_id_of_yojson tree path
-
-let protection_group_aggregation_filters_of_yojson tree path =
-  list_of_yojson protection_group_aggregation_of_yojson tree path
-
-let protected_resource_type_filters_of_yojson tree path =
-  list_of_yojson protected_resource_type_of_yojson tree path
-
 let no_associated_role_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -589,7 +510,6 @@ let mitigation_of_yojson tree path =
     : mitigation)
 
 let mitigation_list_of_yojson tree path = list_of_yojson mitigation_of_yojson tree path
-let max_results_of_yojson = int_of_yojson
 let log_bucket_of_yojson = string_of_yojson
 let log_bucket_list_of_yojson tree path = list_of_yojson log_bucket_of_yojson tree path
 
@@ -597,11 +517,6 @@ let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_ar_n = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceARN" _list path }
-    : list_tags_for_resource_request)
 
 let list_resources_in_protection_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -611,16 +526,6 @@ let list_resources_in_protection_group_response_of_yojson tree path =
        value_for_key_or ~default:[] resource_arn_list_of_yojson "ResourceArns" _list path;
    }
     : list_resources_in_protection_group_response)
-
-let list_resources_in_protection_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     protection_group_id =
-       value_for_key_or ~default:"" protection_group_id_of_yojson "ProtectionGroupId" _list path;
-   }
-    : list_resources_in_protection_group_request)
 
 let invalid_pagination_token_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -635,34 +540,6 @@ let list_protections_response_of_yojson tree path =
    }
     : list_protections_response)
 
-let inclusion_protection_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_types =
-       option_of_yojson
-         (value_for_key protected_resource_type_filters_of_yojson "ResourceTypes")
-         _list path;
-     protection_names =
-       option_of_yojson
-         (value_for_key protection_name_filters_of_yojson "ProtectionNames")
-         _list path;
-     resource_arns =
-       option_of_yojson (value_for_key resource_arn_filters_of_yojson "ResourceArns") _list path;
-   }
-    : inclusion_protection_filters)
-
-let list_protections_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     inclusion_filters =
-       option_of_yojson
-         (value_for_key inclusion_protection_filters_of_yojson "InclusionFilters")
-         _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-   }
-    : list_protections_request)
-
 let list_protection_groups_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -671,40 +548,6 @@ let list_protection_groups_response_of_yojson tree path =
        value_for_key_or ~default:[] protection_groups_of_yojson "ProtectionGroups" _list path;
    }
     : list_protection_groups_response)
-
-let inclusion_protection_group_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     aggregations =
-       option_of_yojson
-         (value_for_key protection_group_aggregation_filters_of_yojson "Aggregations")
-         _list path;
-     resource_types =
-       option_of_yojson
-         (value_for_key protected_resource_type_filters_of_yojson "ResourceTypes")
-         _list path;
-     patterns =
-       option_of_yojson
-         (value_for_key protection_group_pattern_filters_of_yojson "Patterns")
-         _list path;
-     protection_group_ids =
-       option_of_yojson
-         (value_for_key protection_group_id_filters_of_yojson "ProtectionGroupIds")
-         _list path;
-   }
-    : inclusion_protection_group_filters)
-
-let list_protection_groups_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     inclusion_filters =
-       option_of_yojson
-         (value_for_key inclusion_protection_group_filters_of_yojson "InclusionFilters")
-         _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-   }
-    : list_protection_groups_request)
 
 let attack_timestamp_of_yojson = timestamp_epoch_seconds_of_yojson
 
@@ -741,18 +584,6 @@ let list_attacks_response_of_yojson tree path =
    }
     : list_attacks_response)
 
-let list_attacks_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     end_time = option_of_yojson (value_for_key time_range_of_yojson "EndTime") _list path;
-     start_time = option_of_yojson (value_for_key time_range_of_yojson "StartTime") _list path;
-     resource_arns =
-       option_of_yojson (value_for_key resource_arn_filter_list_of_yojson "ResourceArns") _list path;
-   }
-    : list_attacks_request)
-
 let limit_type_of_yojson = string_of_yojson
 let limit_number_of_yojson = long_of_yojson
 
@@ -765,8 +596,6 @@ let limits_exceeded_exception_of_yojson tree path =
    }
     : limits_exceeded_exception)
 
-let health_check_arn_of_yojson = string_of_yojson
-
 let get_subscription_state_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -777,15 +606,7 @@ let get_subscription_state_response_of_yojson tree path =
    }
     : get_subscription_state_response)
 
-let get_subscription_state_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let enable_proactive_engagement_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let enable_proactive_engagement_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
@@ -793,46 +614,17 @@ let enable_application_layer_automatic_response_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let enable_application_layer_automatic_response_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     action =
-       value_for_key_or
-         ~default:({ count = None; block = None } : response_action)
-         response_action_of_yojson "Action" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : enable_application_layer_automatic_response_request)
-
 let disassociate_health_check_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let disassociate_health_check_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     health_check_arn =
-       value_for_key_or ~default:"" health_check_arn_of_yojson "HealthCheckArn" _list path;
-     protection_id = value_for_key_or ~default:"" protection_id_of_yojson "ProtectionId" _list path;
-   }
-    : disassociate_health_check_request)
-
 let disassociate_drt_role_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let disassociate_drt_role_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let disassociate_drt_log_bucket_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let disassociate_drt_log_bucket_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ log_bucket = value_for_key_or ~default:"" log_bucket_of_yojson "LogBucket" _list path }
-    : disassociate_drt_log_bucket_request)
 
 let access_denied_for_dependency_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -843,18 +635,9 @@ let disable_proactive_engagement_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let disable_proactive_engagement_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let disable_application_layer_automatic_response_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let disable_application_layer_automatic_response_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path }
-    : disable_application_layer_automatic_response_request)
 
 let describe_subscription_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -864,23 +647,10 @@ let describe_subscription_response_of_yojson tree path =
    }
     : describe_subscription_response)
 
-let describe_subscription_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let describe_protection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ protection = option_of_yojson (value_for_key protection_of_yojson "Protection") _list path }
     : describe_protection_response)
-
-let describe_protection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn = option_of_yojson (value_for_key resource_arn_of_yojson "ResourceArn") _list path;
-     protection_id =
-       option_of_yojson (value_for_key protection_id_of_yojson "ProtectionId") _list path;
-   }
-    : describe_protection_request)
 
 let describe_protection_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -901,14 +671,6 @@ let describe_protection_group_response_of_yojson tree path =
    }
     : describe_protection_group_response)
 
-let describe_protection_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     protection_group_id =
-       value_for_key_or ~default:"" protection_group_id_of_yojson "ProtectionGroupId" _list path;
-   }
-    : describe_protection_group_request)
-
 let describe_emergency_contact_settings_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -919,10 +681,6 @@ let describe_emergency_contact_settings_response_of_yojson tree path =
    }
     : describe_emergency_contact_settings_response)
 
-let describe_emergency_contact_settings_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let describe_drt_access_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -931,10 +689,6 @@ let describe_drt_access_response_of_yojson tree path =
      role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
    }
     : describe_drt_access_response)
-
-let describe_drt_access_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let attack_volume_statistics_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -982,10 +736,6 @@ let describe_attack_statistics_response_of_yojson tree path =
          time_range_of_yojson "TimeRange" _list path;
    }
     : describe_attack_statistics_response)
-
-let describe_attack_statistics_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let attack_id_of_yojson = string_of_yojson
 
@@ -1057,11 +807,6 @@ let describe_attack_response_of_yojson tree path =
   ({ attack = option_of_yojson (value_for_key attack_detail_of_yojson "Attack") _list path }
     : describe_attack_response)
 
-let describe_attack_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ attack_id = value_for_key_or ~default:"" attack_id_of_yojson "AttackId" _list path }
-    : describe_attack_request)
-
 let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -1071,38 +816,15 @@ let delete_subscription_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_subscription_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let delete_protection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_protection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     protection_id = value_for_key_or ~default:"" protection_id_of_yojson "ProtectionId" _list path;
-   }
-    : delete_protection_request)
 
 let delete_protection_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_protection_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     protection_group_id =
-       value_for_key_or ~default:"" protection_group_id_of_yojson "ProtectionGroupId" _list path;
-   }
-    : delete_protection_group_request)
-
 let create_subscription_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let create_subscription_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
@@ -1114,80 +836,22 @@ let create_protection_response_of_yojson tree path =
    }
     : create_protection_response)
 
-let create_protection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
-     name = value_for_key_or ~default:"" protection_name_of_yojson "Name" _list path;
-   }
-    : create_protection_request)
-
 let create_protection_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let create_protection_group_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     members =
-       option_of_yojson (value_for_key protection_group_members_of_yojson "Members") _list path;
-     resource_type =
-       option_of_yojson (value_for_key protected_resource_type_of_yojson "ResourceType") _list path;
-     pattern =
-       value_for_key_or
-         ~default:(Unknown_value "" : protection_group_pattern)
-         protection_group_pattern_of_yojson "Pattern" _list path;
-     aggregation =
-       value_for_key_or
-         ~default:(Unknown_value "" : protection_group_aggregation)
-         protection_group_aggregation_of_yojson "Aggregation" _list path;
-     protection_group_id =
-       value_for_key_or ~default:"" protection_group_id_of_yojson "ProtectionGroupId" _list path;
-   }
-    : create_protection_group_request)
 
 let associate_proactive_engagement_details_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let associate_proactive_engagement_details_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     emergency_contact_list =
-       value_for_key_or ~default:[] emergency_contact_list_of_yojson "EmergencyContactList" _list
-         path;
-   }
-    : associate_proactive_engagement_details_request)
-
 let associate_health_check_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let associate_health_check_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     health_check_arn =
-       value_for_key_or ~default:"" health_check_arn_of_yojson "HealthCheckArn" _list path;
-     protection_id = value_for_key_or ~default:"" protection_id_of_yojson "ProtectionId" _list path;
-   }
-    : associate_health_check_request)
 
 let associate_drt_role_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let associate_drt_role_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ role_arn = value_for_key_or ~default:"" role_arn_of_yojson "RoleArn" _list path }
-    : associate_drt_role_request)
-
 let associate_drt_log_bucket_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let associate_drt_log_bucket_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ log_bucket = value_for_key_or ~default:"" log_bucket_of_yojson "LogBucket" _list path }
-    : associate_drt_log_bucket_request)

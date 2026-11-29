@@ -92,26 +92,6 @@ let update_certificate_authority_request_to_yojson (x : update_certificate_autho
       ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn));
     ]
 
-let string__to_yojson = string_to_yojson
-
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let invalid_state_exception_to_yojson (x : invalid_state_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let invalid_policy_exception_to_yojson (x : invalid_policy_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let invalid_arn_exception_to_yojson (x : invalid_arn_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let invalid_args_exception_to_yojson (x : invalid_args_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let concurrent_modification_exception_to_yojson (x : concurrent_modification_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
 let tag_key_to_yojson = string_to_yojson
 let tag_value_to_yojson = string_to_yojson
 
@@ -131,12 +111,6 @@ let untag_certificate_authority_request_to_yojson (x : untag_certificate_authori
       ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn));
     ]
 
-let invalid_tag_exception_to_yojson (x : invalid_tag_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let too_many_tags_exception_to_yojson (x : too_many_tags_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
 let tag_certificate_authority_request_to_yojson (x : tag_certificate_authority_request) =
   assoc_to_yojson
     [
@@ -144,7 +118,6 @@ let tag_certificate_authority_request_to_yojson (x : tag_certificate_authority_r
       ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn));
     ]
 
-let t_stamp_to_yojson = timestamp_epoch_seconds_to_yojson
 let string64_to_yojson = string_to_yojson
 let string5_to_yojson = string_to_yojson
 let string40_to_yojson = string_to_yojson
@@ -170,7 +143,6 @@ let signing_algorithm_to_yojson (x : signing_algorithm) =
   | SHA256WITHECDSA -> `String "SHA256WITHECDSA"
   | Unknown_value v -> `String v
 
-let s3_key_to_yojson = string_to_yojson
 let s3_bucket_name_to_yojson = string_to_yojson
 
 let revocation_reason_to_yojson (x : revocation_reason) =
@@ -193,21 +165,6 @@ let revoke_certificate_request_to_yojson (x : revoke_certificate_request) =
       ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn));
     ]
 
-let request_in_progress_exception_to_yojson (x : request_in_progress_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let request_failed_exception_to_yojson (x : request_failed_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let request_already_processed_exception_to_yojson (x : request_already_processed_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let limit_exceeded_exception_to_yojson (x : limit_exceeded_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let invalid_request_exception_to_yojson (x : invalid_request_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
 let restore_certificate_authority_request_to_yojson (x : restore_certificate_authority_request) =
   assoc_to_yojson [ ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn)) ]
 
@@ -228,9 +185,6 @@ let put_policy_request_to_yojson (x : put_policy_request) =
       ("Policy", Some (aws_policy_to_yojson x.policy));
       ("ResourceArn", Some (arn_to_yojson x.resource_arn));
     ]
-
-let lockout_prevented_exception_to_yojson (x : lockout_prevented_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
 
 let principal_to_yojson = string_to_yojson
 
@@ -264,23 +218,6 @@ let action_type_to_yojson (x : action_type) =
   | Unknown_value v -> `String v
 
 let action_list_to_yojson tree = list_to_yojson action_type_to_yojson tree
-
-let permission_to_yojson (x : permission) =
-  assoc_to_yojson
-    [
-      ("Policy", option_to_yojson aws_policy_to_yojson x.policy);
-      ("Actions", option_to_yojson action_list_to_yojson x.actions);
-      ("SourceAccount", option_to_yojson account_id_to_yojson x.source_account);
-      ("Principal", option_to_yojson principal_to_yojson x.principal);
-      ("CreatedAt", option_to_yojson t_stamp_to_yojson x.created_at);
-      ("CertificateAuthorityArn", option_to_yojson arn_to_yojson x.certificate_authority_arn);
-    ]
-
-let permission_list_to_yojson tree = list_to_yojson permission_to_yojson tree
-
-let permission_already_exists_exception_to_yojson (x : permission_already_exists_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
 let permanent_deletion_time_in_days_to_yojson = int_to_yojson
 
 let other_name_to_yojson (x : other_name) =
@@ -293,32 +230,12 @@ let other_name_to_yojson (x : other_name) =
 let next_token_to_yojson = string_to_yojson
 let max_results_to_yojson = int_to_yojson
 
-let malformed_certificate_exception_to_yojson (x : malformed_certificate_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let malformed_csr_exception_to_yojson (x : malformed_csr_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let list_tags_response_to_yojson (x : list_tags_response) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-    ]
-
 let list_tags_request_to_yojson (x : list_tags_request) =
   assoc_to_yojson
     [
       ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn));
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
       ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-    ]
-
-let list_permissions_response_to_yojson (x : list_permissions_response) =
-  assoc_to_yojson
-    [
-      ("Permissions", option_to_yojson permission_list_to_yojson x.permissions);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
     ]
 
 let list_permissions_request_to_yojson (x : list_permissions_request) =
@@ -329,20 +246,10 @@ let list_permissions_request_to_yojson (x : list_permissions_request) =
       ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
     ]
 
-let invalid_next_token_exception_to_yojson (x : invalid_next_token_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
 let certificate_authority_type_to_yojson (x : certificate_authority_type) =
   match x with
   | SUBORDINATE -> `String "SUBORDINATE"
   | ROOT -> `String "ROOT"
-  | Unknown_value v -> `String v
-
-let failure_reason_to_yojson (x : failure_reason) =
-  match x with
-  | OTHER -> `String "OTHER"
-  | UNSUPPORTED_ALGORITHM -> `String "UNSUPPORTED_ALGORITHM"
-  | REQUEST_TIMED_OUT -> `String "REQUEST_TIMED_OUT"
   | Unknown_value v -> `String v
 
 let key_algorithm_to_yojson (x : key_algorithm) =
@@ -481,40 +388,6 @@ let certificate_authority_usage_mode_to_yojson (x : certificate_authority_usage_
   | GENERAL_PURPOSE -> `String "GENERAL_PURPOSE"
   | Unknown_value v -> `String v
 
-let certificate_authority_to_yojson (x : certificate_authority) =
-  assoc_to_yojson
-    [
-      ("UsageMode", option_to_yojson certificate_authority_usage_mode_to_yojson x.usage_mode);
-      ( "KeyStorageSecurityStandard",
-        option_to_yojson key_storage_security_standard_to_yojson x.key_storage_security_standard );
-      ("RestorableUntil", option_to_yojson t_stamp_to_yojson x.restorable_until);
-      ( "RevocationConfiguration",
-        option_to_yojson revocation_configuration_to_yojson x.revocation_configuration );
-      ( "CertificateAuthorityConfiguration",
-        option_to_yojson certificate_authority_configuration_to_yojson
-          x.certificate_authority_configuration );
-      ("FailureReason", option_to_yojson failure_reason_to_yojson x.failure_reason);
-      ("NotAfter", option_to_yojson t_stamp_to_yojson x.not_after);
-      ("NotBefore", option_to_yojson t_stamp_to_yojson x.not_before);
-      ("Status", option_to_yojson certificate_authority_status_to_yojson x.status);
-      ("Serial", option_to_yojson string__to_yojson x.serial);
-      ("Type", option_to_yojson certificate_authority_type_to_yojson x.type_);
-      ("LastStateChangeAt", option_to_yojson t_stamp_to_yojson x.last_state_change_at);
-      ("CreatedAt", option_to_yojson t_stamp_to_yojson x.created_at);
-      ("OwnerAccount", option_to_yojson account_id_to_yojson x.owner_account);
-      ("Arn", option_to_yojson arn_to_yojson x.arn);
-    ]
-
-let certificate_authorities_to_yojson tree = list_to_yojson certificate_authority_to_yojson tree
-
-let list_certificate_authorities_response_to_yojson (x : list_certificate_authorities_response) =
-  assoc_to_yojson
-    [
-      ( "CertificateAuthorities",
-        option_to_yojson certificate_authorities_to_yojson x.certificate_authorities );
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-    ]
-
 let list_certificate_authorities_request_to_yojson (x : list_certificate_authorities_request) =
   assoc_to_yojson
     [
@@ -522,9 +395,6 @@ let list_certificate_authorities_request_to_yojson (x : list_certificate_authori
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
       ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
     ]
-
-let issue_certificate_response_to_yojson (x : issue_certificate_response) =
-  assoc_to_yojson [ ("CertificateArn", option_to_yojson arn_to_yojson x.certificate_arn) ]
 
 let certificate_policy_list_to_yojson tree = list_to_yojson policy_information_to_yojson tree
 
@@ -612,24 +482,8 @@ let import_certificate_authority_certificate_request_to_yojson
       ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn));
     ]
 
-let certificate_mismatch_exception_to_yojson (x : certificate_mismatch_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson string__to_yojson x.message) ]
-
-let get_policy_response_to_yojson (x : get_policy_response) =
-  assoc_to_yojson [ ("Policy", option_to_yojson aws_policy_to_yojson x.policy) ]
-
 let get_policy_request_to_yojson (x : get_policy_request) =
   assoc_to_yojson [ ("ResourceArn", Some (arn_to_yojson x.resource_arn)) ]
-
-let certificate_body_to_yojson = string_to_yojson
-let certificate_chain_to_yojson = string_to_yojson
-
-let get_certificate_response_to_yojson (x : get_certificate_response) =
-  assoc_to_yojson
-    [
-      ("CertificateChain", option_to_yojson certificate_chain_to_yojson x.certificate_chain);
-      ("Certificate", option_to_yojson certificate_body_to_yojson x.certificate);
-    ]
 
 let get_certificate_request_to_yojson (x : get_certificate_request) =
   assoc_to_yojson
@@ -638,53 +492,15 @@ let get_certificate_request_to_yojson (x : get_certificate_request) =
       ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn));
     ]
 
-let csr_body_to_yojson = string_to_yojson
-
-let get_certificate_authority_csr_response_to_yojson (x : get_certificate_authority_csr_response) =
-  assoc_to_yojson [ ("Csr", option_to_yojson csr_body_to_yojson x.csr) ]
-
 let get_certificate_authority_csr_request_to_yojson (x : get_certificate_authority_csr_request) =
   assoc_to_yojson [ ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn)) ]
-
-let get_certificate_authority_certificate_response_to_yojson
-    (x : get_certificate_authority_certificate_response) =
-  assoc_to_yojson
-    [
-      ("CertificateChain", option_to_yojson certificate_chain_to_yojson x.certificate_chain);
-      ("Certificate", option_to_yojson certificate_body_to_yojson x.certificate);
-    ]
 
 let get_certificate_authority_certificate_request_to_yojson
     (x : get_certificate_authority_certificate_request) =
   assoc_to_yojson [ ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn)) ]
 
-let describe_certificate_authority_response_to_yojson (x : describe_certificate_authority_response)
-    =
-  assoc_to_yojson
-    [
-      ( "CertificateAuthority",
-        option_to_yojson certificate_authority_to_yojson x.certificate_authority );
-    ]
-
 let describe_certificate_authority_request_to_yojson (x : describe_certificate_authority_request) =
   assoc_to_yojson [ ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn)) ]
-
-let audit_report_status_to_yojson (x : audit_report_status) =
-  match x with
-  | FAILED -> `String "FAILED"
-  | SUCCESS -> `String "SUCCESS"
-  | CREATING -> `String "CREATING"
-  | Unknown_value v -> `String v
-
-let describe_certificate_authority_audit_report_response_to_yojson
-    (x : describe_certificate_authority_audit_report_response) =
-  assoc_to_yojson
-    [
-      ("CreatedAt", option_to_yojson t_stamp_to_yojson x.created_at);
-      ("S3Key", option_to_yojson s3_key_to_yojson x.s3_key);
-      ("S3BucketName", option_to_yojson s3_bucket_name_to_yojson x.s3_bucket_name);
-      ("AuditReportStatus", option_to_yojson audit_report_status_to_yojson x.audit_report_status);
-    ]
 
 let audit_report_id_to_yojson = string_to_yojson
 
@@ -725,10 +541,6 @@ let create_permission_request_to_yojson (x : create_permission_request) =
       ("CertificateAuthorityArn", Some (arn_to_yojson x.certificate_authority_arn));
     ]
 
-let create_certificate_authority_response_to_yojson (x : create_certificate_authority_response) =
-  assoc_to_yojson
-    [ ("CertificateAuthorityArn", option_to_yojson arn_to_yojson x.certificate_authority_arn) ]
-
 let create_certificate_authority_request_to_yojson (x : create_certificate_authority_request) =
   assoc_to_yojson
     [
@@ -744,14 +556,6 @@ let create_certificate_authority_request_to_yojson (x : create_certificate_autho
       ( "CertificateAuthorityConfiguration",
         Some (certificate_authority_configuration_to_yojson x.certificate_authority_configuration)
       );
-    ]
-
-let create_certificate_authority_audit_report_response_to_yojson
-    (x : create_certificate_authority_audit_report_response) =
-  assoc_to_yojson
-    [
-      ("S3Key", option_to_yojson s3_key_to_yojson x.s3_key);
-      ("AuditReportId", option_to_yojson audit_report_id_to_yojson x.audit_report_id);
     ]
 
 let audit_report_response_format_to_yojson (x : audit_report_response_format) =

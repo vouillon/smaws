@@ -308,22 +308,6 @@ let scaling_instruction_of_yojson tree path =
 let scaling_instructions_of_yojson tree path =
   list_of_yojson scaling_instruction_of_yojson tree path
 
-let update_scaling_plan_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     scaling_instructions =
-       option_of_yojson
-         (value_for_key scaling_instructions_of_yojson "ScalingInstructions")
-         _list path;
-     application_source =
-       option_of_yojson (value_for_key application_source_of_yojson "ApplicationSource") _list path;
-     scaling_plan_version =
-       value_for_key_or ~default:0L scaling_plan_version_of_yojson "ScalingPlanVersion" _list path;
-     scaling_plan_name =
-       value_for_key_or ~default:"" scaling_plan_name_of_yojson "ScalingPlanName" _list path;
-   }
-    : update_scaling_plan_request)
-
 let object_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -452,9 +436,7 @@ let scaling_plan_resource_of_yojson tree path =
 let scaling_plan_resources_of_yojson tree path =
   list_of_yojson scaling_plan_resource_of_yojson tree path
 
-let scaling_plan_names_of_yojson tree path = list_of_yojson scaling_plan_name_of_yojson tree path
 let next_token_of_yojson = string_of_yojson
-let max_results_of_yojson = int_of_yojson
 
 let limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -481,48 +463,6 @@ let get_scaling_plan_resource_forecast_data_response_of_yojson tree path =
   ({ datapoints = value_for_key_or ~default:[] datapoints_of_yojson "Datapoints" _list path }
     : get_scaling_plan_resource_forecast_data_response)
 
-let forecast_data_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "ScheduledActionMaxCapacity" -> ScheduledActionMaxCapacity
-    | `String "ScheduledActionMinCapacity" -> ScheduledActionMinCapacity
-    | `String "LoadForecast" -> LoadForecast
-    | `String "CapacityForecast" -> CapacityForecast
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ForecastDataType")
-     : forecast_data_type)
-    : forecast_data_type)
-
-let get_scaling_plan_resource_forecast_data_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_type_of_yojson "EndTime" _list path;
-     start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_type_of_yojson "StartTime" _list path;
-     forecast_data_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : forecast_data_type)
-         forecast_data_type_of_yojson "ForecastDataType" _list path;
-     scalable_dimension =
-       value_for_key_or
-         ~default:(Unknown_value "" : scalable_dimension)
-         scalable_dimension_of_yojson "ScalableDimension" _list path;
-     resource_id = value_for_key_or ~default:"" xml_string_of_yojson "ResourceId" _list path;
-     service_namespace =
-       value_for_key_or
-         ~default:(Unknown_value "" : service_namespace)
-         service_namespace_of_yojson "ServiceNamespace" _list path;
-     scaling_plan_version =
-       value_for_key_or ~default:0L scaling_plan_version_of_yojson "ScalingPlanVersion" _list path;
-     scaling_plan_name =
-       value_for_key_or ~default:"" scaling_plan_name_of_yojson "ScalingPlanName" _list path;
-   }
-    : get_scaling_plan_resource_forecast_data_request)
-
 let describe_scaling_plans_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -531,26 +471,6 @@ let describe_scaling_plans_response_of_yojson tree path =
        option_of_yojson (value_for_key scaling_plans_of_yojson "ScalingPlans") _list path;
    }
     : describe_scaling_plans_response)
-
-let application_sources_of_yojson tree path = list_of_yojson application_source_of_yojson tree path
-
-let describe_scaling_plans_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     application_sources =
-       option_of_yojson
-         (value_for_key application_sources_of_yojson "ApplicationSources")
-         _list path;
-     scaling_plan_version =
-       option_of_yojson
-         (value_for_key scaling_plan_version_of_yojson "ScalingPlanVersion")
-         _list path;
-     scaling_plan_names =
-       option_of_yojson (value_for_key scaling_plan_names_of_yojson "ScalingPlanNames") _list path;
-   }
-    : describe_scaling_plans_request)
 
 let describe_scaling_plan_resources_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -563,31 +483,9 @@ let describe_scaling_plan_resources_response_of_yojson tree path =
    }
     : describe_scaling_plan_resources_response)
 
-let describe_scaling_plan_resources_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     scaling_plan_version =
-       value_for_key_or ~default:0L scaling_plan_version_of_yojson "ScalingPlanVersion" _list path;
-     scaling_plan_name =
-       value_for_key_or ~default:"" scaling_plan_name_of_yojson "ScalingPlanName" _list path;
-   }
-    : describe_scaling_plan_resources_request)
-
 let delete_scaling_plan_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_scaling_plan_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     scaling_plan_version =
-       value_for_key_or ~default:0L scaling_plan_version_of_yojson "ScalingPlanVersion" _list path;
-     scaling_plan_name =
-       value_for_key_or ~default:"" scaling_plan_name_of_yojson "ScalingPlanName" _list path;
-   }
-    : delete_scaling_plan_request)
 
 let create_scaling_plan_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -596,17 +494,3 @@ let create_scaling_plan_response_of_yojson tree path =
        value_for_key_or ~default:0L scaling_plan_version_of_yojson "ScalingPlanVersion" _list path;
    }
     : create_scaling_plan_response)
-
-let create_scaling_plan_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     scaling_instructions =
-       value_for_key_or ~default:[] scaling_instructions_of_yojson "ScalingInstructions" _list path;
-     application_source =
-       value_for_key_or
-         ~default:({ tag_filters = None; cloud_formation_stack_ar_n = None } : application_source)
-         application_source_of_yojson "ApplicationSource" _list path;
-     scaling_plan_name =
-       value_for_key_or ~default:"" scaling_plan_name_of_yojson "ScalingPlanName" _list path;
-   }
-    : create_scaling_plan_request)

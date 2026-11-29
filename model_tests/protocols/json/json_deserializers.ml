@@ -75,20 +75,6 @@ let simple_scalar_properties_input_output_of_yojson tree path =
    }
     : simple_scalar_properties_input_output)
 
-let put_with_content_encoding_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     data =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "data")
-         _list path;
-     encoding =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "encoding")
-         _list path;
-   }
-    : put_with_content_encoding_input)
-
 let document_of_yojson = json_of_yojson
 
 let put_and_get_inline_documents_input_output_of_yojson tree path =
@@ -108,16 +94,6 @@ let operation_with_optional_input_output_output_of_yojson tree path =
          _list path;
    }
     : operation_with_optional_input_output_output)
-
-let operation_with_optional_input_output_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     value =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Value")
-         _list path;
-   }
-    : operation_with_optional_input_output_input)
 
 let null_operation_input_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -396,15 +372,6 @@ let fractional_seconds_output_of_yojson tree path =
    }
     : fractional_seconds_output)
 
-let host_label_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     label =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "label" _list path;
-   }
-    : host_label_input)
-
 let datetime_offsets_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -418,13 +385,3 @@ let datetime_offsets_output_of_yojson tree path =
 let content_type_parameters_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let content_type_parameters_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     value =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "value")
-         _list path;
-   }
-    : content_type_parameters_input)

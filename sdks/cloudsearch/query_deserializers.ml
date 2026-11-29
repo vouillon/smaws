@@ -156,30 +156,6 @@ let update_service_access_policies_response_of_xml i =
 
 let domain_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
-let update_service_access_policies_request_of_xml i =
-  let r_access_policies = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "AccessPolicies"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "AccessPolicies" ->
-          r_access_policies :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AccessPolicies"
-                 (fun i _ -> policy_document_of_xml i)
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     access_policies = Stdlib.Option.value (( ! ) r_access_policies) ~default:"";
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : update_service_access_policies_request)
-
 let resource_not_found_exception_of_xml i =
   let r_message = ref None in
   let r_code = ref None in
@@ -390,38 +366,6 @@ let update_scaling_parameters_response_of_xml i =
    }
     : update_scaling_parameters_response)
 
-let update_scaling_parameters_request_of_xml i =
-  let r_scaling_parameters = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ScalingParameters"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "ScalingParameters" ->
-          r_scaling_parameters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ScalingParameters"
-                 (fun i _ -> scaling_parameters_of_xml i)
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     scaling_parameters =
-       Stdlib.Option.value (( ! ) r_scaling_parameters)
-         ~default:
-           ({
-              desired_partition_count = Some 0;
-              desired_replication_count = Some 0;
-              desired_instance_type = None;
-            }
-             : scaling_parameters);
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : update_scaling_parameters_request)
-
 let tls_security_policy_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
   (match s with
@@ -497,33 +441,6 @@ let update_domain_endpoint_options_response_of_xml i =
   ({ domain_endpoint_options = ( ! ) r_domain_endpoint_options }
     : update_domain_endpoint_options_response)
 
-let update_domain_endpoint_options_request_of_xml i =
-  let r_domain_endpoint_options = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DomainEndpointOptions"; "DomainName" ]
-    (fun tag _ ->
-      match tag with
-      | "DomainEndpointOptions" ->
-          r_domain_endpoint_options :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainEndpointOptions"
-                 (fun i _ -> domain_endpoint_options_of_xml i)
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     domain_endpoint_options =
-       Stdlib.Option.value (( ! ) r_domain_endpoint_options)
-         ~default:({ tls_security_policy = None; enforce_http_s = None } : domain_endpoint_options);
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : update_domain_endpoint_options_request)
-
 let disabled_operation_exception_of_xml i =
   let r_message = ref None in
   let r_code = ref None in
@@ -583,27 +500,6 @@ let update_availability_options_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ availability_options = ( ! ) r_availability_options } : update_availability_options_response)
-
-let update_availability_options_request_of_xml i =
-  let r_multi_a_z = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MultiAZ"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "MultiAZ" ->
-          r_multi_a_z :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "MultiAZ" (fun i _ -> boolean__of_xml i) ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     multi_a_z = Stdlib.Option.value (( ! ) r_multi_a_z) ~default:false;
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : update_availability_options_request)
 
 let field_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let field_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -830,9 +726,6 @@ let suggester_status_of_xml i =
 
 let suggester_status_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> suggester_status_of_xml i) ()
-
-let standard_name_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> standard_name_of_xml i) ()
 
 let service_url_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -1616,20 +1509,6 @@ let index_documents_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ field_names = ( ! ) r_field_names } : index_documents_response)
 
-let index_documents_request_of_xml i =
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DomainName" ] (fun tag _ ->
-      match tag with
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"" }
-    : index_documents_request)
-
 let expression_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let expression_of_xml i =
@@ -1689,9 +1568,6 @@ let expression_status_of_xml i =
 
 let expression_status_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> expression_status_of_xml i) ()
-
-let dynamic_field_name_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> dynamic_field_name_of_xml i) ()
 
 let domain_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let ar_n_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1809,9 +1685,6 @@ let domain_status_of_xml i =
 let domain_status_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> domain_status_of_xml i) ()
 
-let domain_name_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> domain_name_of_xml i) ()
-
 let describe_suggesters_response_of_xml i =
   let r_suggesters = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Suggesters" ] (fun tag _ ->
@@ -1828,39 +1701,6 @@ let describe_suggesters_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ suggesters = Stdlib.Option.value (( ! ) r_suggesters) ~default:[] }
     : describe_suggesters_response)
-
-let describe_suggesters_request_of_xml i =
-  let r_deployed = ref None in
-  let r_suggester_names = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Deployed"; "SuggesterNames"; "DomainName" ]
-    (fun tag _ ->
-      match tag with
-      | "Deployed" ->
-          r_deployed :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Deployed" (fun i _ -> boolean__of_xml i) ())
-      | "SuggesterNames" ->
-          r_suggester_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SuggesterNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> standard_name_of_xml i)
-                     ())
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     deployed = ( ! ) r_deployed;
-     suggester_names = ( ! ) r_suggester_names;
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : describe_suggesters_request)
 
 let describe_service_access_policies_response_of_xml i =
   let r_access_policies = ref None in
@@ -1892,27 +1732,6 @@ let describe_service_access_policies_response_of_xml i =
              : access_policies_status);
    }
     : describe_service_access_policies_response)
-
-let describe_service_access_policies_request_of_xml i =
-  let r_deployed = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Deployed"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "Deployed" ->
-          r_deployed :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Deployed" (fun i _ -> boolean__of_xml i) ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     deployed = ( ! ) r_deployed;
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : describe_service_access_policies_request)
 
 let describe_scaling_parameters_response_of_xml i =
   let r_scaling_parameters = ref None in
@@ -1951,20 +1770,6 @@ let describe_scaling_parameters_response_of_xml i =
    }
     : describe_scaling_parameters_response)
 
-let describe_scaling_parameters_request_of_xml i =
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DomainName" ] (fun tag _ ->
-      match tag with
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"" }
-    : describe_scaling_parameters_request)
-
 let describe_index_fields_response_of_xml i =
   let r_index_fields = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "IndexFields" ] (fun tag _ ->
@@ -1981,39 +1786,6 @@ let describe_index_fields_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ index_fields = Stdlib.Option.value (( ! ) r_index_fields) ~default:[] }
     : describe_index_fields_response)
-
-let describe_index_fields_request_of_xml i =
-  let r_deployed = ref None in
-  let r_field_names = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Deployed"; "FieldNames"; "DomainName" ]
-    (fun tag _ ->
-      match tag with
-      | "Deployed" ->
-          r_deployed :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Deployed" (fun i _ -> boolean__of_xml i) ())
-      | "FieldNames" ->
-          r_field_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "FieldNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> dynamic_field_name_of_xml i)
-                     ())
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     deployed = ( ! ) r_deployed;
-     field_names = ( ! ) r_field_names;
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : describe_index_fields_request)
 
 let describe_expressions_response_of_xml i =
   let r_expressions = ref None in
@@ -2032,39 +1804,6 @@ let describe_expressions_response_of_xml i =
   ({ expressions = Stdlib.Option.value (( ! ) r_expressions) ~default:[] }
     : describe_expressions_response)
 
-let describe_expressions_request_of_xml i =
-  let r_deployed = ref None in
-  let r_expression_names = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Deployed"; "ExpressionNames"; "DomainName" ]
-    (fun tag _ ->
-      match tag with
-      | "Deployed" ->
-          r_deployed :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Deployed" (fun i _ -> boolean__of_xml i) ())
-      | "ExpressionNames" ->
-          r_expression_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExpressionNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> standard_name_of_xml i)
-                     ())
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     deployed = ( ! ) r_deployed;
-     expression_names = ( ! ) r_expression_names;
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : describe_expressions_request)
-
 let describe_domains_response_of_xml i =
   let r_domain_status_list = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DomainStatusList" ] (fun tag _ ->
@@ -2082,22 +1821,6 @@ let describe_domains_response_of_xml i =
   ({ domain_status_list = Stdlib.Option.value (( ! ) r_domain_status_list) ~default:[] }
     : describe_domains_response)
 
-let describe_domains_request_of_xml i =
-  let r_domain_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DomainNames" ] (fun tag _ ->
-      match tag with
-      | "DomainNames" ->
-          r_domain_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> domain_name_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain_names = ( ! ) r_domain_names } : describe_domains_request)
-
 let describe_domain_endpoint_options_response_of_xml i =
   let r_domain_endpoint_options = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DomainEndpointOptions" ] (fun tag _ ->
@@ -2112,27 +1835,6 @@ let describe_domain_endpoint_options_response_of_xml i =
   ({ domain_endpoint_options = ( ! ) r_domain_endpoint_options }
     : describe_domain_endpoint_options_response)
 
-let describe_domain_endpoint_options_request_of_xml i =
-  let r_deployed = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Deployed"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "Deployed" ->
-          r_deployed :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Deployed" (fun i _ -> boolean__of_xml i) ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     deployed = ( ! ) r_deployed;
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : describe_domain_endpoint_options_request)
-
 let describe_availability_options_response_of_xml i =
   let r_availability_options = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "AvailabilityOptions" ] (fun tag _ ->
@@ -2145,27 +1847,6 @@ let describe_availability_options_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ availability_options = ( ! ) r_availability_options } : describe_availability_options_response)
-
-let describe_availability_options_request_of_xml i =
-  let r_deployed = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Deployed"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "Deployed" ->
-          r_deployed :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Deployed" (fun i _ -> boolean__of_xml i) ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     deployed = ( ! ) r_deployed;
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : describe_availability_options_request)
 
 let analysis_scheme_language_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -2363,39 +2044,6 @@ let describe_analysis_schemes_response_of_xml i =
   ({ analysis_schemes = Stdlib.Option.value (( ! ) r_analysis_schemes) ~default:[] }
     : describe_analysis_schemes_response)
 
-let describe_analysis_schemes_request_of_xml i =
-  let r_deployed = ref None in
-  let r_analysis_scheme_names = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Deployed"; "AnalysisSchemeNames"; "DomainName" ]
-    (fun tag _ ->
-      match tag with
-      | "Deployed" ->
-          r_deployed :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Deployed" (fun i _ -> boolean__of_xml i) ())
-      | "AnalysisSchemeNames" ->
-          r_analysis_scheme_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AnalysisSchemeNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> standard_name_of_xml i)
-                     ())
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     deployed = ( ! ) r_deployed;
-     analysis_scheme_names = ( ! ) r_analysis_scheme_names;
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : describe_analysis_schemes_request)
-
 let delete_suggester_response_of_xml i =
   let r_suggester = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Suggester" ] (fun tag _ ->
@@ -2433,30 +2081,6 @@ let delete_suggester_response_of_xml i =
              : suggester_status);
    }
     : delete_suggester_response)
-
-let delete_suggester_request_of_xml i =
-  let r_suggester_name = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "SuggesterName"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "SuggesterName" ->
-          r_suggester_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SuggesterName"
-                 (fun i _ -> standard_name_of_xml i)
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     suggester_name = Stdlib.Option.value (( ! ) r_suggester_name) ~default:"";
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : delete_suggester_request)
 
 let delete_index_field_response_of_xml i =
   let r_index_field = ref None in
@@ -2505,30 +2129,6 @@ let delete_index_field_response_of_xml i =
    }
     : delete_index_field_response)
 
-let delete_index_field_request_of_xml i =
-  let r_index_field_name = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "IndexFieldName"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "IndexFieldName" ->
-          r_index_field_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "IndexFieldName"
-                 (fun i _ -> dynamic_field_name_of_xml i)
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     index_field_name = Stdlib.Option.value (( ! ) r_index_field_name) ~default:"";
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : delete_index_field_request)
-
 let delete_expression_response_of_xml i =
   let r_expression = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Expression" ] (fun tag _ ->
@@ -2560,30 +2160,6 @@ let delete_expression_response_of_xml i =
    }
     : delete_expression_response)
 
-let delete_expression_request_of_xml i =
-  let r_expression_name = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ExpressionName"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "ExpressionName" ->
-          r_expression_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExpressionName"
-                 (fun i _ -> standard_name_of_xml i)
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     expression_name = Stdlib.Option.value (( ! ) r_expression_name) ~default:"";
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : delete_expression_request)
-
 let delete_domain_response_of_xml i =
   let r_domain_status = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DomainStatus" ] (fun tag _ ->
@@ -2596,19 +2172,6 @@ let delete_domain_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ domain_status = ( ! ) r_domain_status } : delete_domain_response)
-
-let delete_domain_request_of_xml i =
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DomainName" ] (fun tag _ ->
-      match tag with
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"" } : delete_domain_request)
 
 let delete_analysis_scheme_response_of_xml i =
   let r_analysis_scheme = ref None in
@@ -2647,30 +2210,6 @@ let delete_analysis_scheme_response_of_xml i =
    }
     : delete_analysis_scheme_response)
 
-let delete_analysis_scheme_request_of_xml i =
-  let r_analysis_scheme_name = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "AnalysisSchemeName"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "AnalysisSchemeName" ->
-          r_analysis_scheme_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AnalysisSchemeName"
-                 (fun i _ -> standard_name_of_xml i)
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     analysis_scheme_name = Stdlib.Option.value (( ! ) r_analysis_scheme_name) ~default:"";
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : delete_analysis_scheme_request)
-
 let define_suggester_response_of_xml i =
   let r_suggester = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Suggester" ] (fun tag _ ->
@@ -2708,37 +2247,6 @@ let define_suggester_response_of_xml i =
              : suggester_status);
    }
     : define_suggester_response)
-
-let define_suggester_request_of_xml i =
-  let r_suggester = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Suggester"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "Suggester" ->
-          r_suggester :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Suggester" (fun i _ -> suggester_of_xml i) ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     suggester =
-       Stdlib.Option.value (( ! ) r_suggester)
-         ~default:
-           ({
-              document_suggester_options =
-                ({ sort_expression = None; fuzzy_matching = None; source_field = "" }
-                  : document_suggester_options);
-              suggester_name = "";
-            }
-             : suggester);
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : define_suggester_request)
 
 let define_index_field_response_of_xml i =
   let r_index_field = ref None in
@@ -2787,48 +2295,6 @@ let define_index_field_response_of_xml i =
    }
     : define_index_field_response)
 
-let define_index_field_request_of_xml i =
-  let r_index_field = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "IndexField"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "IndexField" ->
-          r_index_field :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "IndexField"
-                 (fun i _ -> index_field_of_xml i)
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     index_field =
-       Stdlib.Option.value (( ! ) r_index_field)
-         ~default:
-           ({
-              date_array_options = None;
-              text_array_options = None;
-              literal_array_options = None;
-              double_array_options = None;
-              int_array_options = None;
-              lat_lon_options = None;
-              date_options = None;
-              text_options = None;
-              literal_options = None;
-              double_options = None;
-              int_options = None;
-              index_field_type = (Unknown_value "" : index_field_type);
-              index_field_name = "";
-            }
-             : index_field);
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : define_index_field_request)
-
 let define_expression_response_of_xml i =
   let r_expression = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Expression" ] (fun tag _ ->
@@ -2859,30 +2325,6 @@ let define_expression_response_of_xml i =
              : expression_status);
    }
     : define_expression_response)
-
-let define_expression_request_of_xml i =
-  let r_expression = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Expression"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "Expression" ->
-          r_expression :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Expression" (fun i _ -> expression_of_xml i) ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     expression =
-       Stdlib.Option.value (( ! ) r_expression)
-         ~default:({ expression_value = ""; expression_name = "" } : expression);
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : define_expression_request)
 
 let define_analysis_scheme_response_of_xml i =
   let r_analysis_scheme = ref None in
@@ -2921,38 +2363,6 @@ let define_analysis_scheme_response_of_xml i =
    }
     : define_analysis_scheme_response)
 
-let define_analysis_scheme_request_of_xml i =
-  let r_analysis_scheme = ref None in
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "AnalysisScheme"; "DomainName" ] (fun tag _ ->
-      match tag with
-      | "AnalysisScheme" ->
-          r_analysis_scheme :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AnalysisScheme"
-                 (fun i _ -> analysis_scheme_of_xml i)
-                 ())
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     analysis_scheme =
-       Stdlib.Option.value (( ! ) r_analysis_scheme)
-         ~default:
-           ({
-              analysis_options = None;
-              analysis_scheme_language = (Unknown_value "" : analysis_scheme_language);
-              analysis_scheme_name = "";
-            }
-             : analysis_scheme);
-     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
-   }
-    : define_analysis_scheme_request)
-
 let create_domain_response_of_xml i =
   let r_domain_status = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DomainStatus" ] (fun tag _ ->
@@ -2965,19 +2375,6 @@ let create_domain_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ domain_status = ( ! ) r_domain_status } : create_domain_response)
-
-let create_domain_request_of_xml i =
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DomainName" ] (fun tag _ ->
-      match tag with
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"" } : create_domain_request)
 
 let build_suggesters_response_of_xml i =
   let r_field_names = ref None in
@@ -2992,17 +2389,3 @@ let build_suggesters_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ field_names = ( ! ) r_field_names } : build_suggesters_response)
-
-let build_suggesters_request_of_xml i =
-  let r_domain_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DomainName" ] (fun tag _ ->
-      match tag with
-      | "DomainName" ->
-          r_domain_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DomainName"
-                 (fun i _ -> domain_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"" }
-    : build_suggesters_request)

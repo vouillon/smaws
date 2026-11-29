@@ -72,7 +72,6 @@ let volume_info_of_yojson tree path =
     : volume_info)
 
 let volume_infos_of_yojson tree path = list_of_yojson volume_info_of_yojson tree path
-let volume_ar_ns_of_yojson tree path = list_of_yojson volume_ar_n_of_yojson tree path
 let vtl_device_ar_n_of_yojson = string_of_yojson
 let vtl_device_type_of_yojson = string_of_yojson
 let vtl_device_vendor_of_yojson = string_of_yojson
@@ -114,7 +113,6 @@ let vtl_device_of_yojson tree path =
     : vtl_device)
 
 let vtl_devices_of_yojson tree path = list_of_yojson vtl_device_of_yojson tree path
-let vtl_device_ar_ns_of_yojson tree path = list_of_yojson vtl_device_ar_n_of_yojson tree path
 let user_list_user_of_yojson = string_of_yojson
 let user_list_of_yojson tree path = list_of_yojson user_list_user_of_yojson tree path
 
@@ -125,17 +123,6 @@ let update_vtl_device_type_output_of_yojson tree path =
        option_of_yojson (value_for_key vtl_device_ar_n_of_yojson "VTLDeviceARN") _list path;
    }
     : update_vtl_device_type_output)
-
-let device_type_of_yojson = string_of_yojson
-
-let update_vtl_device_type_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     device_type = value_for_key_or ~default:"" device_type_of_yojson "DeviceType" _list path;
-     vtl_device_ar_n =
-       value_for_key_or ~default:"" vtl_device_ar_n_of_yojson "VTLDeviceARN" _list path;
-   }
-    : update_vtl_device_type_input)
 
 let error_code_of_yojson (tree : t) path =
   ((match tree with
@@ -252,18 +239,6 @@ let tag_of_yojson tree path =
 
 let tags_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 
-let update_snapshot_schedule_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     recurrence_in_hours =
-       value_for_key_or ~default:0 recurrence_in_hours_of_yojson "RecurrenceInHours" _list path;
-     start_at = value_for_key_or ~default:0 hour_of_day_of_yojson "StartAt" _list path;
-     volume_ar_n = value_for_key_or ~default:"" volume_ar_n_of_yojson "VolumeARN" _list path;
-   }
-    : update_snapshot_schedule_input)
-
 let update_smb_security_strategy_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -282,17 +257,6 @@ let smb_security_strategy_of_yojson (tree : t) path =
      : smb_security_strategy)
     : smb_security_strategy)
 
-let update_smb_security_strategy_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     smb_security_strategy =
-       value_for_key_or
-         ~default:(Unknown_value "" : smb_security_strategy)
-         smb_security_strategy_of_yojson "SMBSecurityStrategy" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : update_smb_security_strategy_input)
-
 let update_smb_local_groups_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -308,17 +272,6 @@ let smb_local_groups_of_yojson tree path =
    }
     : smb_local_groups)
 
-let update_smb_local_groups_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     smb_local_groups =
-       value_for_key_or
-         ~default:({ gateway_admins = None } : smb_local_groups)
-         smb_local_groups_of_yojson "SMBLocalGroups" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : update_smb_local_groups_input)
-
 let update_smb_file_share_visibility_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -327,16 +280,6 @@ let update_smb_file_share_visibility_output_of_yojson tree path =
     : update_smb_file_share_visibility_output)
 
 let boolean__of_yojson = bool_of_yojson
-
-let update_smb_file_share_visibility_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     file_shares_visible =
-       value_for_key_or ~default:false boolean__of_yojson "FileSharesVisible" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : update_smb_file_share_visibility_input)
-
 let file_share_ar_n_of_yojson = string_of_yojson
 
 let update_smb_file_share_output_of_yojson tree path =
@@ -400,50 +343,6 @@ let cache_attributes_of_yojson tree path =
 
 let notification_policy_of_yojson = string_of_yojson
 
-let update_smb_file_share_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     oplocks_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "OplocksEnabled") _list path;
-     notification_policy =
-       option_of_yojson
-         (value_for_key notification_policy_of_yojson "NotificationPolicy")
-         _list path;
-     cache_attributes =
-       option_of_yojson (value_for_key cache_attributes_of_yojson "CacheAttributes") _list path;
-     file_share_name =
-       option_of_yojson (value_for_key file_share_name_of_yojson "FileShareName") _list path;
-     case_sensitivity =
-       option_of_yojson (value_for_key case_sensitivity_of_yojson "CaseSensitivity") _list path;
-     audit_destination_ar_n =
-       option_of_yojson
-         (value_for_key audit_destination_ar_n_of_yojson "AuditDestinationARN")
-         _list path;
-     invalid_user_list =
-       option_of_yojson (value_for_key user_list_of_yojson "InvalidUserList") _list path;
-     valid_user_list =
-       option_of_yojson (value_for_key user_list_of_yojson "ValidUserList") _list path;
-     admin_user_list =
-       option_of_yojson (value_for_key user_list_of_yojson "AdminUserList") _list path;
-     access_based_enumeration =
-       option_of_yojson (value_for_key boolean__of_yojson "AccessBasedEnumeration") _list path;
-     smbacl_enabled = option_of_yojson (value_for_key boolean__of_yojson "SMBACLEnabled") _list path;
-     requester_pays = option_of_yojson (value_for_key boolean__of_yojson "RequesterPays") _list path;
-     guess_mime_type_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "GuessMIMETypeEnabled") _list path;
-     read_only = option_of_yojson (value_for_key boolean__of_yojson "ReadOnly") _list path;
-     object_ac_l = option_of_yojson (value_for_key object_ac_l_of_yojson "ObjectACL") _list path;
-     default_storage_class =
-       option_of_yojson (value_for_key storage_class_of_yojson "DefaultStorageClass") _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     kms_encrypted = option_of_yojson (value_for_key boolean__of_yojson "KMSEncrypted") _list path;
-     encryption_type =
-       option_of_yojson (value_for_key encryption_type_of_yojson "EncryptionType") _list path;
-     file_share_ar_n =
-       value_for_key_or ~default:"" file_share_ar_n_of_yojson "FileShareARN" _list path;
-   }
-    : update_smb_file_share_input)
-
 let update_nfs_file_share_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -472,44 +371,6 @@ let file_share_client_list_of_yojson tree path =
   list_of_yojson ipv4_or_ipv6_address_cid_r_of_yojson tree path
 
 let squash_of_yojson = string_of_yojson
-
-let update_nfs_file_share_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     audit_destination_ar_n =
-       option_of_yojson
-         (value_for_key audit_destination_ar_n_of_yojson "AuditDestinationARN")
-         _list path;
-     notification_policy =
-       option_of_yojson
-         (value_for_key notification_policy_of_yojson "NotificationPolicy")
-         _list path;
-     cache_attributes =
-       option_of_yojson (value_for_key cache_attributes_of_yojson "CacheAttributes") _list path;
-     file_share_name =
-       option_of_yojson (value_for_key file_share_name_of_yojson "FileShareName") _list path;
-     requester_pays = option_of_yojson (value_for_key boolean__of_yojson "RequesterPays") _list path;
-     guess_mime_type_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "GuessMIMETypeEnabled") _list path;
-     read_only = option_of_yojson (value_for_key boolean__of_yojson "ReadOnly") _list path;
-     squash = option_of_yojson (value_for_key squash_of_yojson "Squash") _list path;
-     client_list =
-       option_of_yojson (value_for_key file_share_client_list_of_yojson "ClientList") _list path;
-     object_ac_l = option_of_yojson (value_for_key object_ac_l_of_yojson "ObjectACL") _list path;
-     default_storage_class =
-       option_of_yojson (value_for_key storage_class_of_yojson "DefaultStorageClass") _list path;
-     nfs_file_share_defaults =
-       option_of_yojson
-         (value_for_key nfs_file_share_defaults_of_yojson "NFSFileShareDefaults")
-         _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     kms_encrypted = option_of_yojson (value_for_key boolean__of_yojson "KMSEncrypted") _list path;
-     encryption_type =
-       option_of_yojson (value_for_key encryption_type_of_yojson "EncryptionType") _list path;
-     file_share_ar_n =
-       value_for_key_or ~default:"" file_share_ar_n_of_yojson "FileShareARN" _list path;
-   }
-    : update_nfs_file_share_input)
 
 let update_maintenance_start_time_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -541,33 +402,12 @@ let software_update_preferences_of_yojson tree path =
    }
     : software_update_preferences)
 
-let update_maintenance_start_time_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     software_update_preferences =
-       option_of_yojson
-         (value_for_key software_update_preferences_of_yojson "SoftwareUpdatePreferences")
-         _list path;
-     day_of_month = option_of_yojson (value_for_key day_of_month_of_yojson "DayOfMonth") _list path;
-     day_of_week = option_of_yojson (value_for_key day_of_week_of_yojson "DayOfWeek") _list path;
-     minute_of_hour =
-       option_of_yojson (value_for_key minute_of_hour_of_yojson "MinuteOfHour") _list path;
-     hour_of_day = option_of_yojson (value_for_key hour_of_day_of_yojson "HourOfDay") _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : update_maintenance_start_time_input)
-
 let update_gateway_software_now_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : update_gateway_software_now_output)
-
-let update_gateway_software_now_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : update_gateway_software_now_input)
 
 let update_gateway_information_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -577,7 +417,6 @@ let update_gateway_information_output_of_yojson tree path =
    }
     : update_gateway_information_output)
 
-let gateway_name_of_yojson = string_of_yojson
 let gateway_timezone_of_yojson = string_of_yojson
 let cloud_watch_log_group_ar_n_of_yojson = string_of_yojson
 
@@ -591,22 +430,6 @@ let gateway_capacity_of_yojson (tree : t) path =
      : gateway_capacity)
     : gateway_capacity)
 
-let update_gateway_information_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     gateway_capacity =
-       option_of_yojson (value_for_key gateway_capacity_of_yojson "GatewayCapacity") _list path;
-     cloud_watch_log_group_ar_n =
-       option_of_yojson
-         (value_for_key cloud_watch_log_group_ar_n_of_yojson "CloudWatchLogGroupARN")
-         _list path;
-     gateway_timezone =
-       option_of_yojson (value_for_key gateway_timezone_of_yojson "GatewayTimezone") _list path;
-     gateway_name = option_of_yojson (value_for_key gateway_name_of_yojson "GatewayName") _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : update_gateway_information_input)
-
 let file_system_association_ar_n_of_yojson = string_of_yojson
 
 let update_file_system_association_output_of_yojson tree path =
@@ -619,27 +442,6 @@ let update_file_system_association_output_of_yojson tree path =
    }
     : update_file_system_association_output)
 
-let domain_user_name_of_yojson = string_of_yojson
-let domain_user_password_of_yojson = string_of_yojson
-
-let update_file_system_association_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cache_attributes =
-       option_of_yojson (value_for_key cache_attributes_of_yojson "CacheAttributes") _list path;
-     audit_destination_ar_n =
-       option_of_yojson
-         (value_for_key audit_destination_ar_n_of_yojson "AuditDestinationARN")
-         _list path;
-     password =
-       option_of_yojson (value_for_key domain_user_password_of_yojson "Password") _list path;
-     user_name = option_of_yojson (value_for_key domain_user_name_of_yojson "UserName") _list path;
-     file_system_association_ar_n =
-       value_for_key_or ~default:"" file_system_association_ar_n_of_yojson
-         "FileSystemAssociationARN" _list path;
-   }
-    : update_file_system_association_input)
-
 let iqn_name_of_yojson = string_of_yojson
 
 let update_chap_credentials_output_of_yojson tree path =
@@ -651,20 +453,6 @@ let update_chap_credentials_output_of_yojson tree path =
     : update_chap_credentials_output)
 
 let chap_secret_of_yojson = string_of_yojson
-
-let update_chap_credentials_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     secret_to_authenticate_target =
-       option_of_yojson
-         (value_for_key chap_secret_of_yojson "SecretToAuthenticateTarget")
-         _list path;
-     initiator_name = value_for_key_or ~default:"" iqn_name_of_yojson "InitiatorName" _list path;
-     secret_to_authenticate_initiator =
-       value_for_key_or ~default:"" chap_secret_of_yojson "SecretToAuthenticateInitiator" _list path;
-     target_ar_n = value_for_key_or ~default:"" target_ar_n_of_yojson "TargetARN" _list path;
-   }
-    : update_chap_credentials_input)
 
 let update_bandwidth_rate_limit_schedule_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -703,38 +491,12 @@ let bandwidth_rate_limit_interval_of_yojson tree path =
 let bandwidth_rate_limit_intervals_of_yojson tree path =
   list_of_yojson bandwidth_rate_limit_interval_of_yojson tree path
 
-let update_bandwidth_rate_limit_schedule_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     bandwidth_rate_limit_intervals =
-       value_for_key_or ~default:[] bandwidth_rate_limit_intervals_of_yojson
-         "BandwidthRateLimitIntervals" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : update_bandwidth_rate_limit_schedule_input)
-
 let update_bandwidth_rate_limit_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : update_bandwidth_rate_limit_output)
-
-let update_bandwidth_rate_limit_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     average_download_rate_limit_in_bits_per_sec =
-       option_of_yojson
-         (value_for_key bandwidth_download_rate_limit_of_yojson
-            "AverageDownloadRateLimitInBitsPerSec")
-         _list path;
-     average_upload_rate_limit_in_bits_per_sec =
-       option_of_yojson
-         (value_for_key bandwidth_upload_rate_limit_of_yojson "AverageUploadRateLimitInBitsPerSec")
-         _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : update_bandwidth_rate_limit_input)
 
 let update_automatic_tape_creation_policy_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -765,17 +527,6 @@ let automatic_tape_creation_rule_of_yojson tree path =
 let automatic_tape_creation_rules_of_yojson tree path =
   list_of_yojson automatic_tape_creation_rule_of_yojson tree path
 
-let update_automatic_tape_creation_policy_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-     automatic_tape_creation_rules =
-       value_for_key_or ~default:[] automatic_tape_creation_rules_of_yojson
-         "AutomaticTapeCreationRules" _list path;
-   }
-    : update_automatic_tape_creation_policy_input)
-
-let timeout_in_seconds_of_yojson = int_of_yojson
 let time_of_yojson = timestamp_epoch_seconds_of_yojson
 let target_name_of_yojson = string_of_yojson
 let tape_ar_n_of_yojson = string_of_yojson
@@ -853,7 +604,6 @@ let tape_info_of_yojson tree path =
     : tape_info)
 
 let tape_infos_of_yojson tree path = list_of_yojson tape_info_of_yojson tree path
-let tape_drive_type_of_yojson = string_of_yojson
 let tape_archive_status_of_yojson = string_of_yojson
 
 let tape_archive_of_yojson tree path =
@@ -882,7 +632,6 @@ let tape_archive_of_yojson tree path =
 
 let tape_archives_of_yojson tree path = list_of_yojson tape_archive_of_yojson tree path
 let tape_ar_ns_of_yojson tree path = list_of_yojson tape_ar_n_of_yojson tree path
-let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
 
 let supported_gateway_capacities_of_yojson tree path =
   list_of_yojson gateway_capacity_of_yojson tree path
@@ -936,11 +685,6 @@ let start_gateway_output_of_yojson tree path =
    }
     : start_gateway_output)
 
-let start_gateway_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : start_gateway_input)
-
 let cache_report_ar_n_of_yojson = string_of_yojson
 
 let start_cache_report_output_of_yojson tree path =
@@ -984,42 +728,12 @@ let cache_report_filter_of_yojson tree path =
 let cache_report_filter_list_of_yojson tree path =
   list_of_yojson cache_report_filter_of_yojson tree path
 
-let client_token_of_yojson = string_of_yojson
-
-let start_cache_report_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-     exclusion_filters =
-       option_of_yojson
-         (value_for_key cache_report_filter_list_of_yojson "ExclusionFilters")
-         _list path;
-     inclusion_filters =
-       option_of_yojson
-         (value_for_key cache_report_filter_list_of_yojson "InclusionFilters")
-         _list path;
-     vpc_endpoint_dns_name =
-       option_of_yojson (value_for_key dns_host_name_of_yojson "VPCEndpointDNSName") _list path;
-     bucket_region = value_for_key_or ~default:"" region_id_of_yojson "BucketRegion" _list path;
-     location_ar_n = value_for_key_or ~default:"" location_ar_n_of_yojson "LocationARN" _list path;
-     role = value_for_key_or ~default:"" role_of_yojson "Role" _list path;
-     file_share_ar_n =
-       value_for_key_or ~default:"" file_share_ar_n_of_yojson "FileShareARN" _list path;
-   }
-    : start_cache_report_input)
-
 let start_availability_monitor_test_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : start_availability_monitor_test_output)
-
-let start_availability_monitor_test_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : start_availability_monitor_test_input)
 
 let shutdown_gateway_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1028,27 +742,12 @@ let shutdown_gateway_output_of_yojson tree path =
    }
     : shutdown_gateway_output)
 
-let shutdown_gateway_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : shutdown_gateway_input)
-
 let set_smb_guest_password_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : set_smb_guest_password_output)
-
-let smb_guest_password_of_yojson = string_of_yojson
-
-let set_smb_guest_password_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     password = value_for_key_or ~default:"" smb_guest_password_of_yojson "Password" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : set_smb_guest_password_input)
 
 let set_local_console_password_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1057,43 +756,15 @@ let set_local_console_password_output_of_yojson tree path =
    }
     : set_local_console_password_output)
 
-let local_console_password_of_yojson = string_of_yojson
-
-let set_local_console_password_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     local_console_password =
-       value_for_key_or ~default:"" local_console_password_of_yojson "LocalConsolePassword" _list
-         path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : set_local_console_password_input)
-
 let retrieve_tape_recovery_point_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tape_ar_n = option_of_yojson (value_for_key tape_ar_n_of_yojson "TapeARN") _list path }
     : retrieve_tape_recovery_point_output)
 
-let retrieve_tape_recovery_point_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-     tape_ar_n = value_for_key_or ~default:"" tape_ar_n_of_yojson "TapeARN" _list path;
-   }
-    : retrieve_tape_recovery_point_input)
-
 let retrieve_tape_archive_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tape_ar_n = option_of_yojson (value_for_key tape_ar_n_of_yojson "TapeARN") _list path }
     : retrieve_tape_archive_output)
-
-let retrieve_tape_archive_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-     tape_ar_n = value_for_key_or ~default:"" tape_ar_n_of_yojson "TapeARN" _list path;
-   }
-    : retrieve_tape_archive_input)
 
 let reset_cache_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1101,11 +772,6 @@ let reset_cache_output_of_yojson tree path =
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : reset_cache_output)
-
-let reset_cache_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : reset_cache_input)
 
 let resource_ar_n_of_yojson = string_of_yojson
 
@@ -1116,14 +782,6 @@ let remove_tags_from_resource_output_of_yojson tree path =
        option_of_yojson (value_for_key resource_ar_n_of_yojson "ResourceARN") _list path;
    }
     : remove_tags_from_resource_output)
-
-let remove_tags_from_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "TagKeys" _list path;
-     resource_ar_n = value_for_key_or ~default:"" resource_ar_n_of_yojson "ResourceARN" _list path;
-   }
-    : remove_tags_from_resource_input)
 
 let notification_id_of_yojson = string_of_yojson
 
@@ -1137,19 +795,6 @@ let refresh_cache_output_of_yojson tree path =
    }
     : refresh_cache_output)
 
-let folder_of_yojson = string_of_yojson
-let folder_list_of_yojson tree path = list_of_yojson folder_of_yojson tree path
-
-let refresh_cache_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recursive = option_of_yojson (value_for_key boolean__of_yojson "Recursive") _list path;
-     folder_list = option_of_yojson (value_for_key folder_list_of_yojson "FolderList") _list path;
-     file_share_ar_n =
-       value_for_key_or ~default:"" file_share_ar_n_of_yojson "FileShareARN" _list path;
-   }
-    : refresh_cache_input)
-
 let notify_when_uploaded_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1159,14 +804,6 @@ let notify_when_uploaded_output_of_yojson tree path =
        option_of_yojson (value_for_key file_share_ar_n_of_yojson "FileShareARN") _list path;
    }
     : notify_when_uploaded_output)
-
-let notify_when_uploaded_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     file_share_ar_n =
-       value_for_key_or ~default:"" file_share_ar_n_of_yojson "FileShareARN" _list path;
-   }
-    : notify_when_uploaded_input)
 
 let marker_of_yojson = string_of_yojson
 
@@ -1179,15 +816,6 @@ let list_volumes_output_of_yojson tree path =
    }
     : list_volumes_output)
 
-let list_volumes_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key positive_int_object_of_yojson "Limit") _list path;
-     marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
-   }
-    : list_volumes_input)
-
 let list_volume_recovery_points_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1199,11 +827,6 @@ let list_volume_recovery_points_output_of_yojson tree path =
    }
     : list_volume_recovery_points_output)
 
-let list_volume_recovery_points_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : list_volume_recovery_points_input)
-
 let initiator_of_yojson = string_of_yojson
 let initiators_of_yojson tree path = list_of_yojson initiator_of_yojson tree path
 
@@ -1212,11 +835,6 @@ let list_volume_initiators_output_of_yojson tree path =
   ({ initiators = option_of_yojson (value_for_key initiators_of_yojson "Initiators") _list path }
     : list_volume_initiators_output)
 
-let list_volume_initiators_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ volume_ar_n = value_for_key_or ~default:"" volume_ar_n_of_yojson "VolumeARN" _list path }
-    : list_volume_initiators_input)
-
 let list_tapes_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1224,15 +842,6 @@ let list_tapes_output_of_yojson tree path =
      tape_infos = option_of_yojson (value_for_key tape_infos_of_yojson "TapeInfos") _list path;
    }
     : list_tapes_output)
-
-let list_tapes_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key positive_int_object_of_yojson "Limit") _list path;
-     marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     tape_ar_ns = option_of_yojson (value_for_key tape_ar_ns_of_yojson "TapeARNs") _list path;
-   }
-    : list_tapes_input)
 
 let pool_ar_n_of_yojson = string_of_yojson
 let pool_name_of_yojson = string_of_yojson
@@ -1285,17 +894,6 @@ let list_tape_pools_output_of_yojson tree path =
    }
     : list_tape_pools_output)
 
-let pool_ar_ns_of_yojson tree path = list_of_yojson pool_ar_n_of_yojson tree path
-
-let list_tape_pools_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key positive_int_object_of_yojson "Limit") _list path;
-     marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     pool_ar_ns = option_of_yojson (value_for_key pool_ar_ns_of_yojson "PoolARNs") _list path;
-   }
-    : list_tape_pools_input)
-
 let list_tags_for_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1305,15 +903,6 @@ let list_tags_for_resource_output_of_yojson tree path =
        option_of_yojson (value_for_key resource_ar_n_of_yojson "ResourceARN") _list path;
    }
     : list_tags_for_resource_output)
-
-let list_tags_for_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key positive_int_object_of_yojson "Limit") _list path;
-     marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     resource_ar_n = value_for_key_or ~default:"" resource_ar_n_of_yojson "ResourceARN" _list path;
-   }
-    : list_tags_for_resource_input)
 
 let disk_allocation_type_of_yojson = string_of_yojson
 let disk_attribute_of_yojson = string_of_yojson
@@ -1348,11 +937,6 @@ let list_local_disks_output_of_yojson tree path =
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : list_local_disks_output)
-
-let list_local_disks_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : list_local_disks_input)
 
 let gateway_type_of_yojson = string_of_yojson
 let gateway_operational_state_of_yojson = string_of_yojson
@@ -1412,14 +996,6 @@ let list_gateways_output_of_yojson tree path =
    }
     : list_gateways_output)
 
-let list_gateways_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key positive_int_object_of_yojson "Limit") _list path;
-     marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-   }
-    : list_gateways_input)
-
 let file_system_association_id_of_yojson = string_of_yojson
 let file_system_association_status_of_yojson = string_of_yojson
 
@@ -1457,15 +1033,6 @@ let list_file_system_associations_output_of_yojson tree path =
      marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
    }
     : list_file_system_associations_output)
-
-let list_file_system_associations_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     limit = option_of_yojson (value_for_key positive_int_object_of_yojson "Limit") _list path;
-     gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
-   }
-    : list_file_system_associations_input)
 
 let file_share_type_of_yojson (tree : t) path =
   ((match tree with
@@ -1507,15 +1074,6 @@ let list_file_shares_output_of_yojson tree path =
      marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
    }
     : list_file_shares_output)
-
-let list_file_shares_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     limit = option_of_yojson (value_for_key positive_int_object_of_yojson "Limit") _list path;
-     gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
-   }
-    : list_file_shares_input)
 
 let cache_report_status_of_yojson (tree : t) path =
   ((match tree with
@@ -1575,11 +1133,6 @@ let list_cache_reports_output_of_yojson tree path =
    }
     : list_cache_reports_output)
 
-let list_cache_reports_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path }
-    : list_cache_reports_input)
-
 let automatic_tape_creation_policy_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1604,13 +1157,6 @@ let list_automatic_tape_creation_policies_output_of_yojson tree path =
          _list path;
    }
     : list_automatic_tape_creation_policies_output)
-
-let list_automatic_tape_creation_policies_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
-   }
-    : list_automatic_tape_creation_policies_input)
 
 let active_directory_status_of_yojson (tree : t) path =
   ((match tree with
@@ -1639,27 +1185,6 @@ let join_domain_output_of_yojson tree path =
     : join_domain_output)
 
 let domain_name_of_yojson = string_of_yojson
-let organizational_unit_of_yojson = string_of_yojson
-let host_of_yojson = string_of_yojson
-let hosts_of_yojson tree path = list_of_yojson host_of_yojson tree path
-
-let join_domain_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     password = value_for_key_or ~default:"" domain_user_password_of_yojson "Password" _list path;
-     user_name = value_for_key_or ~default:"" domain_user_name_of_yojson "UserName" _list path;
-     timeout_in_seconds =
-       option_of_yojson (value_for_key timeout_in_seconds_of_yojson "TimeoutInSeconds") _list path;
-     domain_controllers =
-       option_of_yojson (value_for_key hosts_of_yojson "DomainControllers") _list path;
-     organizational_unit =
-       option_of_yojson
-         (value_for_key organizational_unit_of_yojson "OrganizationalUnit")
-         _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : join_domain_input)
 
 let evict_files_failing_upload_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1668,15 +1193,6 @@ let evict_files_failing_upload_output_of_yojson tree path =
        option_of_yojson (value_for_key string__of_yojson "NotificationId") _list path;
    }
     : evict_files_failing_upload_output)
-
-let evict_files_failing_upload_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     force_remove = option_of_yojson (value_for_key boolean2_of_yojson "ForceRemove") _list path;
-     file_share_ar_n =
-       value_for_key_or ~default:"" file_share_ar_n_of_yojson "FileShareARN" _list path;
-   }
-    : evict_files_failing_upload_input)
 
 let disassociate_file_system_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1688,16 +1204,6 @@ let disassociate_file_system_output_of_yojson tree path =
    }
     : disassociate_file_system_output)
 
-let disassociate_file_system_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     force_delete = option_of_yojson (value_for_key boolean2_of_yojson "ForceDelete") _list path;
-     file_system_association_ar_n =
-       value_for_key_or ~default:"" file_system_association_ar_n_of_yojson
-         "FileSystemAssociationARN" _list path;
-   }
-    : disassociate_file_system_input)
-
 let disable_gateway_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1705,23 +1211,10 @@ let disable_gateway_output_of_yojson tree path =
    }
     : disable_gateway_output)
 
-let disable_gateway_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : disable_gateway_input)
-
 let detach_volume_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ volume_ar_n = option_of_yojson (value_for_key volume_ar_n_of_yojson "VolumeARN") _list path }
     : detach_volume_output)
-
-let detach_volume_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     force_detach = option_of_yojson (value_for_key boolean__of_yojson "ForceDetach") _list path;
-     volume_ar_n = value_for_key_or ~default:"" volume_ar_n_of_yojson "VolumeARN" _list path;
-   }
-    : detach_volume_input)
 
 let disk_ids_of_yojson tree path = list_of_yojson disk_id_of_yojson tree path
 
@@ -1738,11 +1231,6 @@ let describe_working_storage_output_of_yojson tree path =
    }
     : describe_working_storage_output)
 
-let describe_working_storage_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : describe_working_storage_input)
-
 let describe_vtl_devices_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1751,17 +1239,6 @@ let describe_vtl_devices_output_of_yojson tree path =
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : describe_vtl_devices_output)
-
-let describe_vtl_devices_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key positive_int_object_of_yojson "Limit") _list path;
-     marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     vtl_device_ar_ns =
-       option_of_yojson (value_for_key vtl_device_ar_ns_of_yojson "VTLDeviceARNs") _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : describe_vtl_devices_input)
 
 let describe_upload_buffer_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1775,11 +1252,6 @@ let describe_upload_buffer_output_of_yojson tree path =
    }
     : describe_upload_buffer_output)
 
-let describe_upload_buffer_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : describe_upload_buffer_input)
-
 let describe_tapes_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1787,16 +1259,6 @@ let describe_tapes_output_of_yojson tree path =
      tapes = option_of_yojson (value_for_key tapes_of_yojson "Tapes") _list path;
    }
     : describe_tapes_output)
-
-let describe_tapes_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key positive_int_object_of_yojson "Limit") _list path;
-     marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     tape_ar_ns = option_of_yojson (value_for_key tape_ar_ns_of_yojson "TapeARNs") _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : describe_tapes_input)
 
 let describe_tape_recovery_points_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1810,15 +1272,6 @@ let describe_tape_recovery_points_output_of_yojson tree path =
    }
     : describe_tape_recovery_points_output)
 
-let describe_tape_recovery_points_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key positive_int_object_of_yojson "Limit") _list path;
-     marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : describe_tape_recovery_points_input)
-
 let describe_tape_archives_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1827,15 +1280,6 @@ let describe_tape_archives_output_of_yojson tree path =
        option_of_yojson (value_for_key tape_archives_of_yojson "TapeArchives") _list path;
    }
     : describe_tape_archives_output)
-
-let describe_tape_archives_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key positive_int_object_of_yojson "Limit") _list path;
-     marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     tape_ar_ns = option_of_yojson (value_for_key tape_ar_ns_of_yojson "TapeARNs") _list path;
-   }
-    : describe_tape_archives_input)
 
 let describe_storedi_scsi_volumes_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1846,11 +1290,6 @@ let describe_storedi_scsi_volumes_output_of_yojson tree path =
          _list path;
    }
     : describe_storedi_scsi_volumes_output)
-
-let describe_storedi_scsi_volumes_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ volume_ar_ns = value_for_key_or ~default:[] volume_ar_ns_of_yojson "VolumeARNs" _list path }
-    : describe_storedi_scsi_volumes_input)
 
 let describe_snapshot_schedule_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1864,11 +1303,6 @@ let describe_snapshot_schedule_output_of_yojson tree path =
      volume_ar_n = option_of_yojson (value_for_key volume_ar_n_of_yojson "VolumeARN") _list path;
    }
     : describe_snapshot_schedule_output)
-
-let describe_snapshot_schedule_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ volume_ar_n = value_for_key_or ~default:"" volume_ar_n_of_yojson "VolumeARN" _list path }
-    : describe_snapshot_schedule_input)
 
 let describe_smb_settings_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1891,11 +1325,6 @@ let describe_smb_settings_output_of_yojson tree path =
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : describe_smb_settings_output)
-
-let describe_smb_settings_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : describe_smb_settings_input)
 
 let path_of_yojson = string_of_yojson
 let authentication_of_yojson = string_of_yojson
@@ -1973,16 +1402,6 @@ let describe_smb_file_shares_output_of_yojson tree path =
    }
     : describe_smb_file_shares_output)
 
-let file_share_arn_list_of_yojson tree path = list_of_yojson file_share_ar_n_of_yojson tree path
-
-let describe_smb_file_shares_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     file_share_arn_list =
-       value_for_key_or ~default:[] file_share_arn_list_of_yojson "FileShareARNList" _list path;
-   }
-    : describe_smb_file_shares_input)
-
 let nfs_file_share_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2048,14 +1467,6 @@ let describe_nfs_file_shares_output_of_yojson tree path =
    }
     : describe_nfs_file_shares_output)
 
-let describe_nfs_file_shares_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     file_share_arn_list =
-       value_for_key_or ~default:[] file_share_arn_list_of_yojson "FileShareARNList" _list path;
-   }
-    : describe_nfs_file_shares_input)
-
 let describe_maintenance_start_time_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2072,11 +1483,6 @@ let describe_maintenance_start_time_output_of_yojson tree path =
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : describe_maintenance_start_time_output)
-
-let describe_maintenance_start_time_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : describe_maintenance_start_time_input)
 
 let gateway_state_of_yojson = string_of_yojson
 
@@ -2153,11 +1559,6 @@ let describe_gateway_information_output_of_yojson tree path =
    }
     : describe_gateway_information_output)
 
-let describe_gateway_information_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : describe_gateway_information_input)
-
 let file_system_location_ar_n_of_yojson = string_of_yojson
 let ipv4_address_of_yojson = string_of_yojson
 let ip_address_list_of_yojson tree path = list_of_yojson ipv4_address_of_yojson tree path
@@ -2231,18 +1632,6 @@ let describe_file_system_associations_output_of_yojson tree path =
    }
     : describe_file_system_associations_output)
 
-let file_system_association_arn_list_of_yojson tree path =
-  list_of_yojson file_system_association_ar_n_of_yojson tree path
-
-let describe_file_system_associations_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     file_system_association_arn_list =
-       value_for_key_or ~default:[] file_system_association_arn_list_of_yojson
-         "FileSystemAssociationARNList" _list path;
-   }
-    : describe_file_system_associations_input)
-
 let chap_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2269,11 +1658,6 @@ let describe_chap_credentials_output_of_yojson tree path =
    }
     : describe_chap_credentials_output)
 
-let describe_chap_credentials_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ target_ar_n = value_for_key_or ~default:"" target_ar_n_of_yojson "TargetARN" _list path }
-    : describe_chap_credentials_input)
-
 let describe_cache_report_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2281,14 +1665,6 @@ let describe_cache_report_output_of_yojson tree path =
        option_of_yojson (value_for_key cache_report_info_of_yojson "CacheReportInfo") _list path;
    }
     : describe_cache_report_output)
-
-let describe_cache_report_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cache_report_ar_n =
-       value_for_key_or ~default:"" cache_report_ar_n_of_yojson "CacheReportARN" _list path;
-   }
-    : describe_cache_report_input)
 
 let cachedi_scsi_volume_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2335,11 +1711,6 @@ let describe_cachedi_scsi_volumes_output_of_yojson tree path =
    }
     : describe_cachedi_scsi_volumes_output)
 
-let describe_cachedi_scsi_volumes_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ volume_ar_ns = value_for_key_or ~default:[] volume_ar_ns_of_yojson "VolumeARNs" _list path }
-    : describe_cachedi_scsi_volumes_input)
-
 let describe_cache_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2358,11 +1729,6 @@ let describe_cache_output_of_yojson tree path =
    }
     : describe_cache_output)
 
-let describe_cache_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : describe_cache_input)
-
 let describe_bandwidth_rate_limit_schedule_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2373,11 +1739,6 @@ let describe_bandwidth_rate_limit_schedule_output_of_yojson tree path =
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : describe_bandwidth_rate_limit_schedule_output)
-
-let describe_bandwidth_rate_limit_schedule_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : describe_bandwidth_rate_limit_schedule_input)
 
 let describe_bandwidth_rate_limit_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2394,11 +1755,6 @@ let describe_bandwidth_rate_limit_output_of_yojson tree path =
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : describe_bandwidth_rate_limit_output)
-
-let describe_bandwidth_rate_limit_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : describe_bandwidth_rate_limit_input)
 
 let availability_monitor_test_status_of_yojson (tree : t) path =
   ((match tree with
@@ -2422,69 +1778,30 @@ let describe_availability_monitor_test_output_of_yojson tree path =
    }
     : describe_availability_monitor_test_output)
 
-let describe_availability_monitor_test_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : describe_availability_monitor_test_input)
-
 let delete_volume_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ volume_ar_n = option_of_yojson (value_for_key volume_ar_n_of_yojson "VolumeARN") _list path }
     : delete_volume_output)
-
-let delete_volume_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ volume_ar_n = value_for_key_or ~default:"" volume_ar_n_of_yojson "VolumeARN" _list path }
-    : delete_volume_input)
 
 let delete_tape_pool_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ pool_ar_n = option_of_yojson (value_for_key pool_ar_n_of_yojson "PoolARN") _list path }
     : delete_tape_pool_output)
 
-let delete_tape_pool_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ pool_ar_n = value_for_key_or ~default:"" pool_ar_n_of_yojson "PoolARN" _list path }
-    : delete_tape_pool_input)
-
 let delete_tape_archive_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tape_ar_n = option_of_yojson (value_for_key tape_ar_n_of_yojson "TapeARN") _list path }
     : delete_tape_archive_output)
-
-let delete_tape_archive_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     bypass_governance_retention =
-       option_of_yojson (value_for_key boolean2_of_yojson "BypassGovernanceRetention") _list path;
-     tape_ar_n = value_for_key_or ~default:"" tape_ar_n_of_yojson "TapeARN" _list path;
-   }
-    : delete_tape_archive_input)
 
 let delete_tape_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tape_ar_n = option_of_yojson (value_for_key tape_ar_n_of_yojson "TapeARN") _list path }
     : delete_tape_output)
 
-let delete_tape_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     bypass_governance_retention =
-       option_of_yojson (value_for_key boolean2_of_yojson "BypassGovernanceRetention") _list path;
-     tape_ar_n = value_for_key_or ~default:"" tape_ar_n_of_yojson "TapeARN" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : delete_tape_input)
-
 let delete_snapshot_schedule_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ volume_ar_n = option_of_yojson (value_for_key volume_ar_n_of_yojson "VolumeARN") _list path }
     : delete_snapshot_schedule_output)
-
-let delete_snapshot_schedule_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ volume_ar_n = value_for_key_or ~default:"" volume_ar_n_of_yojson "VolumeARN" _list path }
-    : delete_snapshot_schedule_input)
 
 let delete_gateway_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2492,11 +1809,6 @@ let delete_gateway_output_of_yojson tree path =
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : delete_gateway_output)
-
-let delete_gateway_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : delete_gateway_input)
 
 let delete_file_share_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2506,15 +1818,6 @@ let delete_file_share_output_of_yojson tree path =
    }
     : delete_file_share_output)
 
-let delete_file_share_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     force_delete = option_of_yojson (value_for_key boolean2_of_yojson "ForceDelete") _list path;
-     file_share_ar_n =
-       value_for_key_or ~default:"" file_share_ar_n_of_yojson "FileShareARN" _list path;
-   }
-    : delete_file_share_input)
-
 let delete_chap_credentials_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2522,14 +1825,6 @@ let delete_chap_credentials_output_of_yojson tree path =
      target_ar_n = option_of_yojson (value_for_key target_ar_n_of_yojson "TargetARN") _list path;
    }
     : delete_chap_credentials_output)
-
-let delete_chap_credentials_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     initiator_name = value_for_key_or ~default:"" iqn_name_of_yojson "InitiatorName" _list path;
-     target_ar_n = value_for_key_or ~default:"" target_ar_n_of_yojson "TargetARN" _list path;
-   }
-    : delete_chap_credentials_input)
 
 let delete_cache_report_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2539,31 +1834,12 @@ let delete_cache_report_output_of_yojson tree path =
    }
     : delete_cache_report_output)
 
-let delete_cache_report_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cache_report_ar_n =
-       value_for_key_or ~default:"" cache_report_ar_n_of_yojson "CacheReportARN" _list path;
-   }
-    : delete_cache_report_input)
-
 let delete_bandwidth_rate_limit_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : delete_bandwidth_rate_limit_output)
-
-let bandwidth_type_of_yojson = string_of_yojson
-
-let delete_bandwidth_rate_limit_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     bandwidth_type =
-       value_for_key_or ~default:"" bandwidth_type_of_yojson "BandwidthType" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : delete_bandwidth_rate_limit_input)
 
 let delete_automatic_tape_creation_policy_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2572,79 +1848,20 @@ let delete_automatic_tape_creation_policy_output_of_yojson tree path =
    }
     : delete_automatic_tape_creation_policy_output)
 
-let delete_automatic_tape_creation_policy_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path }
-    : delete_automatic_tape_creation_policy_input)
-
 let create_tape_with_barcode_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tape_ar_n = option_of_yojson (value_for_key tape_ar_n_of_yojson "TapeARN") _list path }
     : create_tape_with_barcode_output)
-
-let create_tape_with_barcode_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     worm = option_of_yojson (value_for_key boolean2_of_yojson "Worm") _list path;
-     pool_id = option_of_yojson (value_for_key pool_id_of_yojson "PoolId") _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     kms_encrypted = option_of_yojson (value_for_key boolean__of_yojson "KMSEncrypted") _list path;
-     tape_barcode = value_for_key_or ~default:"" tape_barcode_of_yojson "TapeBarcode" _list path;
-     tape_size_in_bytes =
-       value_for_key_or ~default:0L tape_size_of_yojson "TapeSizeInBytes" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : create_tape_with_barcode_input)
 
 let create_tapes_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tape_ar_ns = option_of_yojson (value_for_key tape_ar_ns_of_yojson "TapeARNs") _list path }
     : create_tapes_output)
 
-let num_tapes_to_create_of_yojson = int_of_yojson
-
-let create_tapes_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     worm = option_of_yojson (value_for_key boolean2_of_yojson "Worm") _list path;
-     pool_id = option_of_yojson (value_for_key pool_id_of_yojson "PoolId") _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     kms_encrypted = option_of_yojson (value_for_key boolean__of_yojson "KMSEncrypted") _list path;
-     tape_barcode_prefix =
-       value_for_key_or ~default:"" tape_barcode_prefix_of_yojson "TapeBarcodePrefix" _list path;
-     num_tapes_to_create =
-       value_for_key_or ~default:0 num_tapes_to_create_of_yojson "NumTapesToCreate" _list path;
-     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-     tape_size_in_bytes =
-       value_for_key_or ~default:0L tape_size_of_yojson "TapeSizeInBytes" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : create_tapes_input)
-
 let create_tape_pool_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ pool_ar_n = option_of_yojson (value_for_key pool_ar_n_of_yojson "PoolARN") _list path }
     : create_tape_pool_output)
-
-let create_tape_pool_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     retention_lock_time_in_days =
-       option_of_yojson
-         (value_for_key retention_lock_time_in_days_of_yojson "RetentionLockTimeInDays")
-         _list path;
-     retention_lock_type =
-       option_of_yojson (value_for_key retention_lock_type_of_yojson "RetentionLockType") _list path;
-     storage_class =
-       value_for_key_or
-         ~default:(Unknown_value "" : tape_storage_class)
-         tape_storage_class_of_yojson "StorageClass" _list path;
-     pool_name = value_for_key_or ~default:"" pool_name_of_yojson "PoolName" _list path;
-   }
-    : create_tape_pool_input)
 
 let create_storedi_scsi_volume_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2655,23 +1872,6 @@ let create_storedi_scsi_volume_output_of_yojson tree path =
      volume_ar_n = option_of_yojson (value_for_key volume_ar_n_of_yojson "VolumeARN") _list path;
    }
     : create_storedi_scsi_volume_output)
-
-let create_storedi_scsi_volume_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     kms_encrypted = option_of_yojson (value_for_key boolean__of_yojson "KMSEncrypted") _list path;
-     network_interface_id =
-       value_for_key_or ~default:"" network_interface_id_of_yojson "NetworkInterfaceId" _list path;
-     target_name = value_for_key_or ~default:"" target_name_of_yojson "TargetName" _list path;
-     preserve_existing_data =
-       value_for_key_or ~default:false boolean2_of_yojson "PreserveExistingData" _list path;
-     snapshot_id = option_of_yojson (value_for_key snapshot_id_of_yojson "SnapshotId") _list path;
-     disk_id = value_for_key_or ~default:"" disk_id_of_yojson "DiskId" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : create_storedi_scsi_volume_input)
 
 let service_unavailable_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2691,18 +1891,6 @@ let create_snapshot_from_volume_recovery_point_output_of_yojson tree path =
    }
     : create_snapshot_from_volume_recovery_point_output)
 
-let snapshot_description_of_yojson = string_of_yojson
-
-let create_snapshot_from_volume_recovery_point_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     snapshot_description =
-       value_for_key_or ~default:"" snapshot_description_of_yojson "SnapshotDescription" _list path;
-     volume_ar_n = value_for_key_or ~default:"" volume_ar_n_of_yojson "VolumeARN" _list path;
-   }
-    : create_snapshot_from_volume_recovery_point_input)
-
 let create_snapshot_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2710,16 +1898,6 @@ let create_snapshot_output_of_yojson tree path =
      volume_ar_n = option_of_yojson (value_for_key volume_ar_n_of_yojson "VolumeARN") _list path;
    }
     : create_snapshot_output)
-
-let create_snapshot_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     snapshot_description =
-       value_for_key_or ~default:"" snapshot_description_of_yojson "SnapshotDescription" _list path;
-     volume_ar_n = value_for_key_or ~default:"" volume_ar_n_of_yojson "VolumeARN" _list path;
-   }
-    : create_snapshot_input)
 
 let create_smb_file_share_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2729,58 +1907,6 @@ let create_smb_file_share_output_of_yojson tree path =
    }
     : create_smb_file_share_output)
 
-let create_smb_file_share_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     oplocks_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "OplocksEnabled") _list path;
-     bucket_region = option_of_yojson (value_for_key region_id_of_yojson "BucketRegion") _list path;
-     vpc_endpoint_dns_name =
-       option_of_yojson (value_for_key dns_host_name_of_yojson "VPCEndpointDNSName") _list path;
-     notification_policy =
-       option_of_yojson
-         (value_for_key notification_policy_of_yojson "NotificationPolicy")
-         _list path;
-     cache_attributes =
-       option_of_yojson (value_for_key cache_attributes_of_yojson "CacheAttributes") _list path;
-     file_share_name =
-       option_of_yojson (value_for_key file_share_name_of_yojson "FileShareName") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     case_sensitivity =
-       option_of_yojson (value_for_key case_sensitivity_of_yojson "CaseSensitivity") _list path;
-     authentication =
-       option_of_yojson (value_for_key authentication_of_yojson "Authentication") _list path;
-     audit_destination_ar_n =
-       option_of_yojson
-         (value_for_key audit_destination_ar_n_of_yojson "AuditDestinationARN")
-         _list path;
-     invalid_user_list =
-       option_of_yojson (value_for_key user_list_of_yojson "InvalidUserList") _list path;
-     valid_user_list =
-       option_of_yojson (value_for_key user_list_of_yojson "ValidUserList") _list path;
-     admin_user_list =
-       option_of_yojson (value_for_key user_list_of_yojson "AdminUserList") _list path;
-     access_based_enumeration =
-       option_of_yojson (value_for_key boolean__of_yojson "AccessBasedEnumeration") _list path;
-     smbacl_enabled = option_of_yojson (value_for_key boolean__of_yojson "SMBACLEnabled") _list path;
-     requester_pays = option_of_yojson (value_for_key boolean__of_yojson "RequesterPays") _list path;
-     guess_mime_type_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "GuessMIMETypeEnabled") _list path;
-     read_only = option_of_yojson (value_for_key boolean__of_yojson "ReadOnly") _list path;
-     object_ac_l = option_of_yojson (value_for_key object_ac_l_of_yojson "ObjectACL") _list path;
-     default_storage_class =
-       option_of_yojson (value_for_key storage_class_of_yojson "DefaultStorageClass") _list path;
-     location_ar_n = value_for_key_or ~default:"" location_ar_n_of_yojson "LocationARN" _list path;
-     role = value_for_key_or ~default:"" role_of_yojson "Role" _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     kms_encrypted = option_of_yojson (value_for_key boolean__of_yojson "KMSEncrypted") _list path;
-     encryption_type =
-       option_of_yojson (value_for_key encryption_type_of_yojson "EncryptionType") _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-   }
-    : create_smb_file_share_input)
-
 let create_nfs_file_share_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2788,50 +1914,6 @@ let create_nfs_file_share_output_of_yojson tree path =
        option_of_yojson (value_for_key file_share_ar_n_of_yojson "FileShareARN") _list path;
    }
     : create_nfs_file_share_output)
-
-let create_nfs_file_share_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     audit_destination_ar_n =
-       option_of_yojson
-         (value_for_key audit_destination_ar_n_of_yojson "AuditDestinationARN")
-         _list path;
-     bucket_region = option_of_yojson (value_for_key region_id_of_yojson "BucketRegion") _list path;
-     vpc_endpoint_dns_name =
-       option_of_yojson (value_for_key dns_host_name_of_yojson "VPCEndpointDNSName") _list path;
-     notification_policy =
-       option_of_yojson
-         (value_for_key notification_policy_of_yojson "NotificationPolicy")
-         _list path;
-     cache_attributes =
-       option_of_yojson (value_for_key cache_attributes_of_yojson "CacheAttributes") _list path;
-     file_share_name =
-       option_of_yojson (value_for_key file_share_name_of_yojson "FileShareName") _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     requester_pays = option_of_yojson (value_for_key boolean__of_yojson "RequesterPays") _list path;
-     guess_mime_type_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "GuessMIMETypeEnabled") _list path;
-     read_only = option_of_yojson (value_for_key boolean__of_yojson "ReadOnly") _list path;
-     squash = option_of_yojson (value_for_key squash_of_yojson "Squash") _list path;
-     client_list =
-       option_of_yojson (value_for_key file_share_client_list_of_yojson "ClientList") _list path;
-     object_ac_l = option_of_yojson (value_for_key object_ac_l_of_yojson "ObjectACL") _list path;
-     default_storage_class =
-       option_of_yojson (value_for_key storage_class_of_yojson "DefaultStorageClass") _list path;
-     location_ar_n = value_for_key_or ~default:"" location_ar_n_of_yojson "LocationARN" _list path;
-     role = value_for_key_or ~default:"" role_of_yojson "Role" _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     kms_encrypted = option_of_yojson (value_for_key boolean__of_yojson "KMSEncrypted") _list path;
-     encryption_type =
-       option_of_yojson (value_for_key encryption_type_of_yojson "EncryptionType") _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-     nfs_file_share_defaults =
-       option_of_yojson
-         (value_for_key nfs_file_share_defaults_of_yojson "NFSFileShareDefaults")
-         _list path;
-     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-   }
-    : create_nfs_file_share_input)
 
 let create_cachedi_scsi_volume_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2841,37 +1923,10 @@ let create_cachedi_scsi_volume_output_of_yojson tree path =
    }
     : create_cachedi_scsi_volume_output)
 
-let create_cachedi_scsi_volume_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     kms_key = option_of_yojson (value_for_key kms_key_of_yojson "KMSKey") _list path;
-     kms_encrypted = option_of_yojson (value_for_key boolean__of_yojson "KMSEncrypted") _list path;
-     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-     network_interface_id =
-       value_for_key_or ~default:"" network_interface_id_of_yojson "NetworkInterfaceId" _list path;
-     source_volume_ar_n =
-       option_of_yojson (value_for_key volume_ar_n_of_yojson "SourceVolumeARN") _list path;
-     target_name = value_for_key_or ~default:"" target_name_of_yojson "TargetName" _list path;
-     snapshot_id = option_of_yojson (value_for_key snapshot_id_of_yojson "SnapshotId") _list path;
-     volume_size_in_bytes =
-       value_for_key_or ~default:0L long_of_yojson "VolumeSizeInBytes" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : create_cachedi_scsi_volume_input)
-
 let cancel_retrieval_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tape_ar_n = option_of_yojson (value_for_key tape_ar_n_of_yojson "TapeARN") _list path }
     : cancel_retrieval_output)
-
-let cancel_retrieval_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tape_ar_n = value_for_key_or ~default:"" tape_ar_n_of_yojson "TapeARN" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : cancel_retrieval_input)
 
 let cancel_cache_report_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2881,26 +1936,10 @@ let cancel_cache_report_output_of_yojson tree path =
    }
     : cancel_cache_report_output)
 
-let cancel_cache_report_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cache_report_ar_n =
-       value_for_key_or ~default:"" cache_report_ar_n_of_yojson "CacheReportARN" _list path;
-   }
-    : cancel_cache_report_input)
-
 let cancel_archival_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tape_ar_n = option_of_yojson (value_for_key tape_ar_n_of_yojson "TapeARN") _list path }
     : cancel_archival_output)
-
-let cancel_archival_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tape_ar_n = value_for_key_or ~default:"" tape_ar_n_of_yojson "TapeARN" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : cancel_archival_input)
 
 let attach_volume_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2909,18 +1948,6 @@ let attach_volume_output_of_yojson tree path =
      volume_ar_n = option_of_yojson (value_for_key volume_ar_n_of_yojson "VolumeARN") _list path;
    }
     : attach_volume_output)
-
-let attach_volume_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     disk_id = option_of_yojson (value_for_key disk_id_of_yojson "DiskId") _list path;
-     network_interface_id =
-       value_for_key_or ~default:"" network_interface_id_of_yojson "NetworkInterfaceId" _list path;
-     volume_ar_n = value_for_key_or ~default:"" volume_ar_n_of_yojson "VolumeARN" _list path;
-     target_name = option_of_yojson (value_for_key target_name_of_yojson "TargetName") _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : attach_volume_input)
 
 let associate_file_system_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2932,43 +1959,10 @@ let associate_file_system_output_of_yojson tree path =
    }
     : associate_file_system_output)
 
-let associate_file_system_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     endpoint_network_configuration =
-       option_of_yojson
-         (value_for_key endpoint_network_configuration_of_yojson "EndpointNetworkConfiguration")
-         _list path;
-     cache_attributes =
-       option_of_yojson (value_for_key cache_attributes_of_yojson "CacheAttributes") _list path;
-     audit_destination_ar_n =
-       option_of_yojson
-         (value_for_key audit_destination_ar_n_of_yojson "AuditDestinationARN")
-         _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     location_ar_n =
-       value_for_key_or ~default:"" file_system_location_ar_n_of_yojson "LocationARN" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
-     password = value_for_key_or ~default:"" domain_user_password_of_yojson "Password" _list path;
-     user_name = value_for_key_or ~default:"" domain_user_name_of_yojson "UserName" _list path;
-   }
-    : associate_file_system_input)
-
 let assign_tape_pool_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tape_ar_n = option_of_yojson (value_for_key tape_ar_n_of_yojson "TapeARN") _list path }
     : assign_tape_pool_output)
-
-let assign_tape_pool_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     bypass_governance_retention =
-       option_of_yojson (value_for_key boolean2_of_yojson "BypassGovernanceRetention") _list path;
-     pool_id = value_for_key_or ~default:"" pool_id_of_yojson "PoolId" _list path;
-     tape_ar_n = value_for_key_or ~default:"" tape_ar_n_of_yojson "TapeARN" _list path;
-   }
-    : assign_tape_pool_input)
 
 let add_working_storage_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2977,28 +1971,12 @@ let add_working_storage_output_of_yojson tree path =
    }
     : add_working_storage_output)
 
-let add_working_storage_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     disk_ids = value_for_key_or ~default:[] disk_ids_of_yojson "DiskIds" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : add_working_storage_input)
-
 let add_upload_buffer_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : add_upload_buffer_output)
-
-let add_upload_buffer_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     disk_ids = value_for_key_or ~default:[] disk_ids_of_yojson "DiskIds" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : add_upload_buffer_input)
 
 let add_tags_to_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3008,14 +1986,6 @@ let add_tags_to_resource_output_of_yojson tree path =
    }
     : add_tags_to_resource_output)
 
-let add_tags_to_resource_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tags_of_yojson "Tags" _list path;
-     resource_ar_n = value_for_key_or ~default:"" resource_ar_n_of_yojson "ResourceARN" _list path;
-   }
-    : add_tags_to_resource_input)
-
 let add_cache_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3023,38 +1993,9 @@ let add_cache_output_of_yojson tree path =
    }
     : add_cache_output)
 
-let add_cache_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     disk_ids = value_for_key_or ~default:[] disk_ids_of_yojson "DiskIds" _list path;
-     gateway_ar_n = value_for_key_or ~default:"" gateway_ar_n_of_yojson "GatewayARN" _list path;
-   }
-    : add_cache_input)
-
 let activate_gateway_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      gateway_ar_n = option_of_yojson (value_for_key gateway_ar_n_of_yojson "GatewayARN") _list path;
    }
     : activate_gateway_output)
-
-let activation_key_of_yojson = string_of_yojson
-let medium_changer_type_of_yojson = string_of_yojson
-
-let activate_gateway_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     medium_changer_type =
-       option_of_yojson (value_for_key medium_changer_type_of_yojson "MediumChangerType") _list path;
-     tape_drive_type =
-       option_of_yojson (value_for_key tape_drive_type_of_yojson "TapeDriveType") _list path;
-     gateway_type = option_of_yojson (value_for_key gateway_type_of_yojson "GatewayType") _list path;
-     gateway_region = value_for_key_or ~default:"" region_id_of_yojson "GatewayRegion" _list path;
-     gateway_timezone =
-       value_for_key_or ~default:"" gateway_timezone_of_yojson "GatewayTimezone" _list path;
-     gateway_name = value_for_key_or ~default:"" gateway_name_of_yojson "GatewayName" _list path;
-     activation_key =
-       value_for_key_or ~default:"" activation_key_of_yojson "ActivationKey" _list path;
-   }
-    : activate_gateway_input)

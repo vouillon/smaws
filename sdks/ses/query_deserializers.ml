@@ -29,31 +29,6 @@ let workmail_action_of_xml i =
 
 let verify_email_identity_response_of_xml i = ()
 let address_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let verify_email_identity_request_of_xml i =
-  let r_email_address = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EmailAddress" ] (fun tag _ ->
-      match tag with
-      | "EmailAddress" ->
-          r_email_address :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EmailAddress" (fun i _ -> address_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ email_address = Stdlib.Option.value (( ! ) r_email_address) ~default:"" }
-    : verify_email_identity_request)
-
-let verify_email_address_request_of_xml i =
-  let r_email_address = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EmailAddress" ] (fun tag _ ->
-      match tag with
-      | "EmailAddress" ->
-          r_email_address :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EmailAddress" (fun i _ -> address_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ email_address = Stdlib.Option.value (( ! ) r_email_address) ~default:"" }
-    : verify_email_address_request)
-
 let verification_token_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let verify_domain_identity_response_of_xml i =
@@ -69,18 +44,6 @@ let verify_domain_identity_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ verification_token = Stdlib.Option.value (( ! ) r_verification_token) ~default:"" }
     : verify_domain_identity_response)
-
-let domain_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let verify_domain_identity_request_of_xml i =
-  let r_domain = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Domain" ] (fun tag _ ->
-      match tag with
-      | "Domain" ->
-          r_domain :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Domain" (fun i _ -> domain_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain = Stdlib.Option.value (( ! ) r_domain) ~default:"" } : verify_domain_identity_request)
 
 let verification_token_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> verification_token_of_xml i) ()
@@ -101,16 +64,6 @@ let verify_domain_dkim_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ dkim_tokens = Stdlib.Option.value (( ! ) r_dkim_tokens) ~default:[] }
     : verify_domain_dkim_response)
-
-let verify_domain_dkim_request_of_xml i =
-  let r_domain = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Domain" ] (fun tag _ ->
-      match tag with
-      | "Domain" ->
-          r_domain :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Domain" (fun i _ -> domain_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain = Stdlib.Option.value (( ! ) r_domain) ~default:"" } : verify_domain_dkim_request)
 
 let verification_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -204,23 +157,6 @@ let template_of_xml i =
      template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
    }
     : template)
-
-let update_template_request_of_xml i =
-  let r_template = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Template" ] (fun tag _ ->
-      match tag with
-      | "Template" ->
-          r_template :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Template" (fun i _ -> template_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     template =
-       Stdlib.Option.value (( ! ) r_template)
-         ~default:
-           ({ html_part = None; text_part = None; subject_part = None; template_name = "" }
-             : template);
-   }
-    : update_template_request)
 
 let error_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -656,38 +592,6 @@ let receipt_rule_of_xml i =
    }
     : receipt_rule)
 
-let update_receipt_rule_request_of_xml i =
-  let r_rule = ref None in
-  let r_rule_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Rule"; "RuleSetName" ] (fun tag _ ->
-      match tag with
-      | "Rule" ->
-          r_rule :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Rule" (fun i _ -> receipt_rule_of_xml i) ())
-      | "RuleSetName" ->
-          r_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     rule =
-       Stdlib.Option.value (( ! ) r_rule)
-         ~default:
-           ({
-              scan_enabled = Some false;
-              actions = None;
-              recipients = None;
-              tls_policy = None;
-              enabled = Some false;
-              name = "";
-            }
-             : receipt_rule);
-     rule_set_name = Stdlib.Option.value (( ! ) r_rule_set_name) ~default:"";
-   }
-    : update_receipt_rule_request)
-
 let rule_or_rule_set_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let rule_set_does_not_exist_exception_of_xml i =
@@ -796,70 +700,6 @@ let template_content_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let success_redirection_ur_l_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let failure_redirection_ur_l_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
-let update_custom_verification_email_template_request_of_xml i =
-  let r_failure_redirection_ur_l = ref None in
-  let r_success_redirection_ur_l = ref None in
-  let r_template_content = ref None in
-  let r_template_subject = ref None in
-  let r_from_email_address = ref None in
-  let r_template_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "FailureRedirectionURL";
-      "SuccessRedirectionURL";
-      "TemplateContent";
-      "TemplateSubject";
-      "FromEmailAddress";
-      "TemplateName";
-    ] (fun tag _ ->
-      match tag with
-      | "FailureRedirectionURL" ->
-          r_failure_redirection_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "FailureRedirectionURL"
-                 (fun i _ -> failure_redirection_ur_l_of_xml i)
-                 ())
-      | "SuccessRedirectionURL" ->
-          r_success_redirection_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SuccessRedirectionURL"
-                 (fun i _ -> success_redirection_ur_l_of_xml i)
-                 ())
-      | "TemplateContent" ->
-          r_template_content :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateContent"
-                 (fun i _ -> template_content_of_xml i)
-                 ())
-      | "TemplateSubject" ->
-          r_template_subject :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateSubject"
-                 (fun i _ -> subject_of_xml i)
-                 ())
-      | "FromEmailAddress" ->
-          r_from_email_address :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "FromEmailAddress"
-                 (fun i _ -> from_address_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> template_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     failure_redirection_ur_l = ( ! ) r_failure_redirection_ur_l;
-     success_redirection_ur_l = ( ! ) r_success_redirection_ur_l;
-     template_content = ( ! ) r_template_content;
-     template_subject = ( ! ) r_template_subject;
-     from_email_address = ( ! ) r_from_email_address;
-     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
-   }
-    : update_custom_verification_email_template_request)
-
 let from_email_address_not_verified_exception_of_xml i =
   let r_message = ref None in
   let r_from_email_address = ref None in
@@ -930,33 +770,6 @@ let tracking_options_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ custom_redirect_domain = ( ! ) r_custom_redirect_domain } : tracking_options)
 
-let update_configuration_set_tracking_options_request_of_xml i =
-  let r_tracking_options = ref None in
-  let r_configuration_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TrackingOptions"; "ConfigurationSetName" ]
-    (fun tag _ ->
-      match tag with
-      | "TrackingOptions" ->
-          r_tracking_options :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TrackingOptions"
-                 (fun i _ -> tracking_options_of_xml i)
-                 ())
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tracking_options =
-       Stdlib.Option.value (( ! ) r_tracking_options)
-         ~default:({ custom_redirect_domain = None } : tracking_options);
-     configuration_set_name = Stdlib.Option.value (( ! ) r_configuration_set_name) ~default:"";
-   }
-    : update_configuration_set_tracking_options_request)
-
 let tracking_options_does_not_exist_exception_of_xml i =
   let r_message = ref None in
   let r_configuration_set_name = ref None in
@@ -1005,48 +818,6 @@ let configuration_set_does_not_exist_exception_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message; configuration_set_name = ( ! ) r_configuration_set_name }
     : configuration_set_does_not_exist_exception)
-
-let update_configuration_set_sending_enabled_request_of_xml i =
-  let r_enabled = ref None in
-  let r_configuration_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Enabled"; "ConfigurationSetName" ] (fun tag _ ->
-      match tag with
-      | "Enabled" ->
-          r_enabled :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Enabled" (fun i _ -> enabled_of_xml i) ())
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false;
-     configuration_set_name = Stdlib.Option.value (( ! ) r_configuration_set_name) ~default:"";
-   }
-    : update_configuration_set_sending_enabled_request)
-
-let update_configuration_set_reputation_metrics_enabled_request_of_xml i =
-  let r_enabled = ref None in
-  let r_configuration_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Enabled"; "ConfigurationSetName" ] (fun tag _ ->
-      match tag with
-      | "Enabled" ->
-          r_enabled :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Enabled" (fun i _ -> enabled_of_xml i) ())
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false;
-     configuration_set_name = Stdlib.Option.value (( ! ) r_configuration_set_name) ~default:"";
-   }
-    : update_configuration_set_reputation_metrics_enabled_request)
 
 let update_configuration_set_event_destination_response_of_xml i = ()
 let event_destination_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1237,42 +1008,6 @@ let event_destination_of_xml i =
    }
     : event_destination)
 
-let update_configuration_set_event_destination_request_of_xml i =
-  let r_event_destination = ref None in
-  let r_configuration_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EventDestination"; "ConfigurationSetName" ]
-    (fun tag _ ->
-      match tag with
-      | "EventDestination" ->
-          r_event_destination :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EventDestination"
-                 (fun i _ -> event_destination_of_xml i)
-                 ())
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     event_destination =
-       Stdlib.Option.value (( ! ) r_event_destination)
-         ~default:
-           ({
-              sns_destination = None;
-              cloud_watch_destination = None;
-              kinesis_firehose_destination = None;
-              matching_event_types = [];
-              enabled = Some false;
-              name = "";
-            }
-             : event_destination);
-     configuration_set_name = Stdlib.Option.value (( ! ) r_configuration_set_name) ~default:"";
-   }
-    : update_configuration_set_event_destination_request)
-
 let invalid_sns_destination_exception_of_xml i =
   let r_message = ref None in
   let r_event_destination_name = ref None in
@@ -1397,16 +1132,6 @@ let event_destination_does_not_exist_exception_of_xml i =
    }
     : event_destination_does_not_exist_exception)
 
-let update_account_sending_enabled_request_of_xml i =
-  let r_enabled = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Enabled" ] (fun tag _ ->
-      match tag with
-      | "Enabled" ->
-          r_enabled :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Enabled" (fun i _ -> enabled_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ enabled = ( ! ) r_enabled } : update_account_sending_enabled_request)
-
 let tracking_options_already_exists_exception_of_xml i =
   let r_message = ref None in
   let r_configuration_set_name = ref None in
@@ -1443,32 +1168,6 @@ let test_render_template_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ rendered_template = ( ! ) r_rendered_template } : test_render_template_response)
-
-let template_data_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let test_render_template_request_of_xml i =
-  let r_template_data = ref None in
-  let r_template_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TemplateData"; "TemplateName" ] (fun tag _ ->
-      match tag with
-      | "TemplateData" ->
-          r_template_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateData"
-                 (fun i _ -> template_data_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> template_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     template_data = Stdlib.Option.value (( ! ) r_template_data) ~default:"";
-     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
-   }
-    : test_render_template_request)
 
 let missing_rendering_attribute_exception_of_xml i =
   let r_message = ref None in
@@ -1529,84 +1228,8 @@ let template_metadata_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> template_metadata_of_xml i) ()
 
 let set_receipt_rule_position_response_of_xml i = ()
-
-let set_receipt_rule_position_request_of_xml i =
-  let r_after = ref None in
-  let r_rule_name = ref None in
-  let r_rule_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "After"; "RuleName"; "RuleSetName" ] (fun tag _ ->
-      match tag with
-      | "After" ->
-          r_after :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "After"
-                 (fun i _ -> receipt_rule_name_of_xml i)
-                 ())
-      | "RuleName" ->
-          r_rule_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleName"
-                 (fun i _ -> receipt_rule_name_of_xml i)
-                 ())
-      | "RuleSetName" ->
-          r_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     after = ( ! ) r_after;
-     rule_name = Stdlib.Option.value (( ! ) r_rule_name) ~default:"";
-     rule_set_name = Stdlib.Option.value (( ! ) r_rule_set_name) ~default:"";
-   }
-    : set_receipt_rule_position_request)
-
 let set_identity_notification_topic_response_of_xml i = ()
-
-let notification_type_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "Delivery" -> Delivery
-   | "Complaint" -> Complaint
-   | "Bounce" -> Bounce
-   | _ -> Unknown_value s
-    : notification_type)
-
 let notification_topic_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let set_identity_notification_topic_request_of_xml i =
-  let r_sns_topic = ref None in
-  let r_notification_type = ref None in
-  let r_identity = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "SnsTopic"; "NotificationType"; "Identity" ]
-    (fun tag _ ->
-      match tag with
-      | "SnsTopic" ->
-          r_sns_topic :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SnsTopic"
-                 (fun i _ -> notification_topic_of_xml i)
-                 ())
-      | "NotificationType" ->
-          r_notification_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NotificationType"
-                 (fun i _ -> notification_type_of_xml i)
-                 ())
-      | "Identity" ->
-          r_identity :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     sns_topic = ( ! ) r_sns_topic;
-     notification_type =
-       Stdlib.Option.value (( ! ) r_notification_type)
-         ~default:(Unknown_value "" : notification_type);
-     identity = Stdlib.Option.value (( ! ) r_identity) ~default:"";
-   }
-    : set_identity_notification_topic_request)
-
 let set_identity_mail_from_domain_response_of_xml i = ()
 let mail_from_domain_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -1618,125 +1241,10 @@ let behavior_on_mx_failure_of_xml i =
    | _ -> Unknown_value s
     : behavior_on_mx_failure)
 
-let set_identity_mail_from_domain_request_of_xml i =
-  let r_behavior_on_mx_failure = ref None in
-  let r_mail_from_domain = ref None in
-  let r_identity = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "BehaviorOnMXFailure"; "MailFromDomain"; "Identity" ] (fun tag _ ->
-      match tag with
-      | "BehaviorOnMXFailure" ->
-          r_behavior_on_mx_failure :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "BehaviorOnMXFailure"
-                 (fun i _ -> behavior_on_mx_failure_of_xml i)
-                 ())
-      | "MailFromDomain" ->
-          r_mail_from_domain :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MailFromDomain"
-                 (fun i _ -> mail_from_domain_name_of_xml i)
-                 ())
-      | "Identity" ->
-          r_identity :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     behavior_on_mx_failure = ( ! ) r_behavior_on_mx_failure;
-     mail_from_domain = ( ! ) r_mail_from_domain;
-     identity = Stdlib.Option.value (( ! ) r_identity) ~default:"";
-   }
-    : set_identity_mail_from_domain_request)
-
 let set_identity_headers_in_notifications_enabled_response_of_xml i = ()
-
-let set_identity_headers_in_notifications_enabled_request_of_xml i =
-  let r_enabled = ref None in
-  let r_notification_type = ref None in
-  let r_identity = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Enabled"; "NotificationType"; "Identity" ]
-    (fun tag _ ->
-      match tag with
-      | "Enabled" ->
-          r_enabled :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Enabled" (fun i _ -> enabled_of_xml i) ())
-      | "NotificationType" ->
-          r_notification_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NotificationType"
-                 (fun i _ -> notification_type_of_xml i)
-                 ())
-      | "Identity" ->
-          r_identity :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false;
-     notification_type =
-       Stdlib.Option.value (( ! ) r_notification_type)
-         ~default:(Unknown_value "" : notification_type);
-     identity = Stdlib.Option.value (( ! ) r_identity) ~default:"";
-   }
-    : set_identity_headers_in_notifications_enabled_request)
-
 let set_identity_feedback_forwarding_enabled_response_of_xml i = ()
-
-let set_identity_feedback_forwarding_enabled_request_of_xml i =
-  let r_forwarding_enabled = ref None in
-  let r_identity = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ForwardingEnabled"; "Identity" ] (fun tag _ ->
-      match tag with
-      | "ForwardingEnabled" ->
-          r_forwarding_enabled :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ForwardingEnabled"
-                 (fun i _ -> enabled_of_xml i)
-                 ())
-      | "Identity" ->
-          r_identity :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     forwarding_enabled = Stdlib.Option.value (( ! ) r_forwarding_enabled) ~default:false;
-     identity = Stdlib.Option.value (( ! ) r_identity) ~default:"";
-   }
-    : set_identity_feedback_forwarding_enabled_request)
-
 let set_identity_dkim_enabled_response_of_xml i = ()
-
-let set_identity_dkim_enabled_request_of_xml i =
-  let r_dkim_enabled = ref None in
-  let r_identity = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DkimEnabled"; "Identity" ] (fun tag _ ->
-      match tag with
-      | "DkimEnabled" ->
-          r_dkim_enabled :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DkimEnabled" (fun i _ -> enabled_of_xml i) ())
-      | "Identity" ->
-          r_identity :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     dkim_enabled = Stdlib.Option.value (( ! ) r_dkim_enabled) ~default:false;
-     identity = Stdlib.Option.value (( ! ) r_identity) ~default:"";
-   }
-    : set_identity_dkim_enabled_request)
-
 let set_active_receipt_rule_set_response_of_xml i = ()
-
-let set_active_receipt_rule_set_request_of_xml i =
-  let r_rule_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RuleSetName" ] (fun tag _ ->
-      match tag with
-      | "RuleSetName" ->
-          r_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ rule_set_name = ( ! ) r_rule_set_name } : set_active_receipt_rule_set_request)
 
 let message_rejected_of_xml i =
   let r_message = ref None in
@@ -1807,179 +1315,6 @@ let send_templated_email_response_of_xml i =
 let address_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> address_of_xml i) ()
 
-let destination_of_xml i =
-  let r_bcc_addresses = ref None in
-  let r_cc_addresses = ref None in
-  let r_to_addresses = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "BccAddresses"; "CcAddresses"; "ToAddresses" ]
-    (fun tag _ ->
-      match tag with
-      | "BccAddresses" ->
-          r_bcc_addresses :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "BccAddresses"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> address_of_xml i) ())
-                 ())
-      | "CcAddresses" ->
-          r_cc_addresses :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "CcAddresses"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> address_of_xml i) ())
-                 ())
-      | "ToAddresses" ->
-          r_to_addresses :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ToAddresses"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> address_of_xml i) ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     bcc_addresses = ( ! ) r_bcc_addresses;
-     cc_addresses = ( ! ) r_cc_addresses;
-     to_addresses = ( ! ) r_to_addresses;
-   }
-    : destination)
-
-let message_tag_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let message_tag_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let message_tag_of_xml i =
-  let r_value = ref None in
-  let r_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Value"; "Name" ] (fun tag _ ->
-      match tag with
-      | "Value" ->
-          r_value :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Value"
-                 (fun i _ -> message_tag_value_of_xml i)
-                 ())
-      | "Name" ->
-          r_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> message_tag_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     value = Stdlib.Option.value (( ! ) r_value) ~default:"";
-     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
-   }
-    : message_tag)
-
-let message_tag_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> message_tag_of_xml i) ()
-
-let send_templated_email_request_of_xml i =
-  let r_template_data = ref None in
-  let r_template_arn = ref None in
-  let r_template = ref None in
-  let r_configuration_set_name = ref None in
-  let r_tags = ref None in
-  let r_return_path_arn = ref None in
-  let r_source_arn = ref None in
-  let r_return_path = ref None in
-  let r_reply_to_addresses = ref None in
-  let r_destination = ref None in
-  let r_source = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "TemplateData";
-      "TemplateArn";
-      "Template";
-      "ConfigurationSetName";
-      "Tags";
-      "ReturnPathArn";
-      "SourceArn";
-      "ReturnPath";
-      "ReplyToAddresses";
-      "Destination";
-      "Source";
-    ] (fun tag _ ->
-      match tag with
-      | "TemplateData" ->
-          r_template_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateData"
-                 (fun i _ -> template_data_of_xml i)
-                 ())
-      | "TemplateArn" ->
-          r_template_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "Template" ->
-          r_template :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Template"
-                 (fun i _ -> template_name_of_xml i)
-                 ())
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> message_tag_of_xml i)
-                     ())
-                 ())
-      | "ReturnPathArn" ->
-          r_return_path_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ReturnPathArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "SourceArn" ->
-          r_source_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SourceArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "ReturnPath" ->
-          r_return_path :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "ReturnPath" (fun i _ -> address_of_xml i) ())
-      | "ReplyToAddresses" ->
-          r_reply_to_addresses :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ReplyToAddresses"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> address_of_xml i) ())
-                 ())
-      | "Destination" ->
-          r_destination :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Destination"
-                 (fun i _ -> destination_of_xml i)
-                 ())
-      | "Source" ->
-          r_source :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Source" (fun i _ -> address_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     template_data = Stdlib.Option.value (( ! ) r_template_data) ~default:"";
-     template_arn = ( ! ) r_template_arn;
-     template = Stdlib.Option.value (( ! ) r_template) ~default:"";
-     configuration_set_name = ( ! ) r_configuration_set_name;
-     tags = ( ! ) r_tags;
-     return_path_arn = ( ! ) r_return_path_arn;
-     source_arn = ( ! ) r_source_arn;
-     return_path = ( ! ) r_return_path;
-     reply_to_addresses = ( ! ) r_reply_to_addresses;
-     destination =
-       Stdlib.Option.value (( ! ) r_destination)
-         ~default:({ bcc_addresses = None; cc_addresses = None; to_addresses = None } : destination);
-     source = Stdlib.Option.value (( ! ) r_source) ~default:"";
-   }
-    : send_templated_email_request)
-
 let send_raw_email_response_of_xml i =
   let r_message_id = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MessageId" ] (fun tag _ ->
@@ -1991,105 +1326,6 @@ let send_raw_email_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message_id = Stdlib.Option.value (( ! ) r_message_id) ~default:"" } : send_raw_email_response)
 
-let raw_message_data_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.blob_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let raw_message_of_xml i =
-  let r_data = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Data" ] (fun tag _ ->
-      match tag with
-      | "Data" ->
-          r_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Data" (fun i _ -> raw_message_data_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ data = Stdlib.Option.value (( ! ) r_data) ~default:Stdlib.Bytes.empty } : raw_message)
-
-let send_raw_email_request_of_xml i =
-  let r_configuration_set_name = ref None in
-  let r_tags = ref None in
-  let r_return_path_arn = ref None in
-  let r_source_arn = ref None in
-  let r_from_arn = ref None in
-  let r_raw_message = ref None in
-  let r_destinations = ref None in
-  let r_source = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "ConfigurationSetName";
-      "Tags";
-      "ReturnPathArn";
-      "SourceArn";
-      "FromArn";
-      "RawMessage";
-      "Destinations";
-      "Source";
-    ] (fun tag _ ->
-      match tag with
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> message_tag_of_xml i)
-                     ())
-                 ())
-      | "ReturnPathArn" ->
-          r_return_path_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ReturnPathArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "SourceArn" ->
-          r_source_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SourceArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "FromArn" ->
-          r_from_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "FromArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "RawMessage" ->
-          r_raw_message :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RawMessage"
-                 (fun i _ -> raw_message_of_xml i)
-                 ())
-      | "Destinations" ->
-          r_destinations :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Destinations"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> address_of_xml i) ())
-                 ())
-      | "Source" ->
-          r_source :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Source" (fun i _ -> address_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     configuration_set_name = ( ! ) r_configuration_set_name;
-     tags = ( ! ) r_tags;
-     return_path_arn = ( ! ) r_return_path_arn;
-     source_arn = ( ! ) r_source_arn;
-     from_arn = ( ! ) r_from_arn;
-     raw_message =
-       Stdlib.Option.value (( ! ) r_raw_message)
-         ~default:({ data = Stdlib.Bytes.empty } : raw_message);
-     destinations = ( ! ) r_destinations;
-     source = ( ! ) r_source;
-   }
-    : send_raw_email_request)
-
 let send_email_response_of_xml i =
   let r_message_id = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MessageId" ] (fun tag _ ->
@@ -2100,150 +1336,6 @@ let send_email_response_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "MessageId" (fun i _ -> message_id_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message_id = Stdlib.Option.value (( ! ) r_message_id) ~default:"" } : send_email_response)
-
-let message_data_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let charset_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let content_of_xml i =
-  let r_charset = ref None in
-  let r_data = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Charset"; "Data" ] (fun tag _ ->
-      match tag with
-      | "Charset" ->
-          r_charset :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Charset" (fun i _ -> charset_of_xml i) ())
-      | "Data" ->
-          r_data :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Data" (fun i _ -> message_data_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ charset = ( ! ) r_charset; data = Stdlib.Option.value (( ! ) r_data) ~default:"" } : content)
-
-let body_of_xml i =
-  let r_html = ref None in
-  let r_text = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Html"; "Text" ] (fun tag _ ->
-      match tag with
-      | "Html" ->
-          r_html :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Html" (fun i _ -> content_of_xml i) ())
-      | "Text" ->
-          r_text :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Text" (fun i _ -> content_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ html = ( ! ) r_html; text = ( ! ) r_text } : body)
-
-let message_of_xml i =
-  let r_body = ref None in
-  let r_subject = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Body"; "Subject" ] (fun tag _ ->
-      match tag with
-      | "Body" ->
-          r_body := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Body" (fun i _ -> body_of_xml i) ())
-      | "Subject" ->
-          r_subject :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Subject" (fun i _ -> content_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     body = Stdlib.Option.value (( ! ) r_body) ~default:({ html = None; text = None } : body);
-     subject =
-       Stdlib.Option.value (( ! ) r_subject) ~default:({ charset = None; data = "" } : content);
-   }
-    : message)
-
-let send_email_request_of_xml i =
-  let r_configuration_set_name = ref None in
-  let r_tags = ref None in
-  let r_return_path_arn = ref None in
-  let r_source_arn = ref None in
-  let r_return_path = ref None in
-  let r_reply_to_addresses = ref None in
-  let r_message = ref None in
-  let r_destination = ref None in
-  let r_source = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "ConfigurationSetName";
-      "Tags";
-      "ReturnPathArn";
-      "SourceArn";
-      "ReturnPath";
-      "ReplyToAddresses";
-      "Message";
-      "Destination";
-      "Source";
-    ] (fun tag _ ->
-      match tag with
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> message_tag_of_xml i)
-                     ())
-                 ())
-      | "ReturnPathArn" ->
-          r_return_path_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ReturnPathArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "SourceArn" ->
-          r_source_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SourceArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "ReturnPath" ->
-          r_return_path :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "ReturnPath" (fun i _ -> address_of_xml i) ())
-      | "ReplyToAddresses" ->
-          r_reply_to_addresses :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ReplyToAddresses"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> address_of_xml i) ())
-                 ())
-      | "Message" ->
-          r_message :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> message_of_xml i) ())
-      | "Destination" ->
-          r_destination :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Destination"
-                 (fun i _ -> destination_of_xml i)
-                 ())
-      | "Source" ->
-          r_source :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Source" (fun i _ -> address_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     configuration_set_name = ( ! ) r_configuration_set_name;
-     tags = ( ! ) r_tags;
-     return_path_arn = ( ! ) r_return_path_arn;
-     source_arn = ( ! ) r_source_arn;
-     return_path = ( ! ) r_return_path;
-     reply_to_addresses = ( ! ) r_reply_to_addresses;
-     message =
-       Stdlib.Option.value (( ! ) r_message)
-         ~default:
-           ({
-              body = ({ html = None; text = None } : body);
-              subject = ({ charset = None; data = "" } : content);
-            }
-             : message);
-     destination =
-       Stdlib.Option.value (( ! ) r_destination)
-         ~default:({ bcc_addresses = None; cc_addresses = None; to_addresses = None } : destination);
-     source = Stdlib.Option.value (( ! ) r_source) ~default:"";
-   }
-    : send_email_request)
 
 let production_access_not_granted_exception_of_xml i =
   let r_message = ref None in
@@ -2266,37 +1358,6 @@ let send_custom_verification_email_response_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "MessageId" (fun i _ -> message_id_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message_id = ( ! ) r_message_id } : send_custom_verification_email_response)
-
-let send_custom_verification_email_request_of_xml i =
-  let r_configuration_set_name = ref None in
-  let r_template_name = ref None in
-  let r_email_address = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "ConfigurationSetName"; "TemplateName"; "EmailAddress" ] (fun tag _ ->
-      match tag with
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> template_name_of_xml i)
-                 ())
-      | "EmailAddress" ->
-          r_email_address :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EmailAddress" (fun i _ -> address_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     configuration_set_name = ( ! ) r_configuration_set_name;
-     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
-     email_address = Stdlib.Option.value (( ! ) r_email_address) ~default:"";
-   }
-    : send_custom_verification_email_request)
 
 let bulk_email_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -2365,157 +1426,6 @@ let send_bulk_templated_email_response_of_xml i =
   ({ status = Stdlib.Option.value (( ! ) r_status) ~default:[] }
     : send_bulk_templated_email_response)
 
-let bulk_email_destination_of_xml i =
-  let r_replacement_template_data = ref None in
-  let r_replacement_tags = ref None in
-  let r_destination = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "ReplacementTemplateData"; "ReplacementTags"; "Destination" ] (fun tag _ ->
-      match tag with
-      | "ReplacementTemplateData" ->
-          r_replacement_template_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ReplacementTemplateData"
-                 (fun i _ -> template_data_of_xml i)
-                 ())
-      | "ReplacementTags" ->
-          r_replacement_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ReplacementTags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> message_tag_of_xml i)
-                     ())
-                 ())
-      | "Destination" ->
-          r_destination :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Destination"
-                 (fun i _ -> destination_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     replacement_template_data = ( ! ) r_replacement_template_data;
-     replacement_tags = ( ! ) r_replacement_tags;
-     destination =
-       Stdlib.Option.value (( ! ) r_destination)
-         ~default:({ bcc_addresses = None; cc_addresses = None; to_addresses = None } : destination);
-   }
-    : bulk_email_destination)
-
-let bulk_email_destination_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> bulk_email_destination_of_xml i) ()
-
-let send_bulk_templated_email_request_of_xml i =
-  let r_destinations = ref None in
-  let r_default_template_data = ref None in
-  let r_template_arn = ref None in
-  let r_template = ref None in
-  let r_default_tags = ref None in
-  let r_configuration_set_name = ref None in
-  let r_return_path_arn = ref None in
-  let r_return_path = ref None in
-  let r_reply_to_addresses = ref None in
-  let r_source_arn = ref None in
-  let r_source = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "Destinations";
-      "DefaultTemplateData";
-      "TemplateArn";
-      "Template";
-      "DefaultTags";
-      "ConfigurationSetName";
-      "ReturnPathArn";
-      "ReturnPath";
-      "ReplyToAddresses";
-      "SourceArn";
-      "Source";
-    ] (fun tag _ ->
-      match tag with
-      | "Destinations" ->
-          r_destinations :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Destinations"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> bulk_email_destination_of_xml i)
-                     ())
-                 ())
-      | "DefaultTemplateData" ->
-          r_default_template_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DefaultTemplateData"
-                 (fun i _ -> template_data_of_xml i)
-                 ())
-      | "TemplateArn" ->
-          r_template_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "Template" ->
-          r_template :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Template"
-                 (fun i _ -> template_name_of_xml i)
-                 ())
-      | "DefaultTags" ->
-          r_default_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DefaultTags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> message_tag_of_xml i)
-                     ())
-                 ())
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | "ReturnPathArn" ->
-          r_return_path_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ReturnPathArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "ReturnPath" ->
-          r_return_path :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "ReturnPath" (fun i _ -> address_of_xml i) ())
-      | "ReplyToAddresses" ->
-          r_reply_to_addresses :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ReplyToAddresses"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> address_of_xml i) ())
-                 ())
-      | "SourceArn" ->
-          r_source_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SourceArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "Source" ->
-          r_source :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Source" (fun i _ -> address_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     destinations = Stdlib.Option.value (( ! ) r_destinations) ~default:[];
-     default_template_data = Stdlib.Option.value (( ! ) r_default_template_data) ~default:"";
-     template_arn = ( ! ) r_template_arn;
-     template = Stdlib.Option.value (( ! ) r_template) ~default:"";
-     default_tags = ( ! ) r_default_tags;
-     configuration_set_name = ( ! ) r_configuration_set_name;
-     return_path_arn = ( ! ) r_return_path_arn;
-     return_path = ( ! ) r_return_path;
-     reply_to_addresses = ( ! ) r_reply_to_addresses;
-     source_arn = ( ! ) r_source_arn;
-     source = Stdlib.Option.value (( ! ) r_source) ~default:"";
-   }
-    : send_bulk_templated_email_request)
-
 let send_bounce_response_of_xml i =
   let r_message_id = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MessageId" ] (fun tag _ ->
@@ -2527,314 +1437,7 @@ let send_bounce_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message_id = ( ! ) r_message_id } : send_bounce_response)
 
-let explanation_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let reporting_mta_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let arrival_date_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.timestamp_iso_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let extension_field_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let extension_field_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let extension_field_of_xml i =
-  let r_value = ref None in
-  let r_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Value"; "Name" ] (fun tag _ ->
-      match tag with
-      | "Value" ->
-          r_value :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Value"
-                 (fun i _ -> extension_field_value_of_xml i)
-                 ())
-      | "Name" ->
-          r_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Name"
-                 (fun i _ -> extension_field_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     value = Stdlib.Option.value (( ! ) r_value) ~default:"";
-     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
-   }
-    : extension_field)
-
-let extension_field_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> extension_field_of_xml i) ()
-
-let message_dsn_of_xml i =
-  let r_extension_fields = ref None in
-  let r_arrival_date = ref None in
-  let r_reporting_mta = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ExtensionFields"; "ArrivalDate"; "ReportingMta" ]
-    (fun tag _ ->
-      match tag with
-      | "ExtensionFields" ->
-          r_extension_fields :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExtensionFields"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> extension_field_of_xml i)
-                     ())
-                 ())
-      | "ArrivalDate" ->
-          r_arrival_date :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ArrivalDate"
-                 (fun i _ -> arrival_date_of_xml i)
-                 ())
-      | "ReportingMta" ->
-          r_reporting_mta :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ReportingMta"
-                 (fun i _ -> reporting_mta_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     extension_fields = ( ! ) r_extension_fields;
-     arrival_date = ( ! ) r_arrival_date;
-     reporting_mta = Stdlib.Option.value (( ! ) r_reporting_mta) ~default:"";
-   }
-    : message_dsn)
-
-let bounce_type_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "TemporaryFailure" -> TemporaryFailure
-   | "Undefined" -> Undefined
-   | "ContentRejected" -> ContentRejected
-   | "ExceededQuota" -> ExceededQuota
-   | "MessageTooLarge" -> MessageTooLarge
-   | "DoesNotExist" -> DoesNotExist
-   | _ -> Unknown_value s
-    : bounce_type)
-
-let dsn_action_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "expanded" -> EXPANDED
-   | "relayed" -> RELAYED
-   | "delivered" -> DELIVERED
-   | "delayed" -> DELAYED
-   | "failed" -> FAILED
-   | _ -> Unknown_value s
-    : dsn_action)
-
-let remote_mta_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let dsn_status_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let diagnostic_code_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let last_attempt_date_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.timestamp_iso_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let recipient_dsn_fields_of_xml i =
-  let r_extension_fields = ref None in
-  let r_last_attempt_date = ref None in
-  let r_diagnostic_code = ref None in
-  let r_status = ref None in
-  let r_remote_mta = ref None in
-  let r_action = ref None in
-  let r_final_recipient = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "ExtensionFields";
-      "LastAttemptDate";
-      "DiagnosticCode";
-      "Status";
-      "RemoteMta";
-      "Action";
-      "FinalRecipient";
-    ] (fun tag _ ->
-      match tag with
-      | "ExtensionFields" ->
-          r_extension_fields :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExtensionFields"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> extension_field_of_xml i)
-                     ())
-                 ())
-      | "LastAttemptDate" ->
-          r_last_attempt_date :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LastAttemptDate"
-                 (fun i _ -> last_attempt_date_of_xml i)
-                 ())
-      | "DiagnosticCode" ->
-          r_diagnostic_code :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DiagnosticCode"
-                 (fun i _ -> diagnostic_code_of_xml i)
-                 ())
-      | "Status" ->
-          r_status :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Status" (fun i _ -> dsn_status_of_xml i) ())
-      | "RemoteMta" ->
-          r_remote_mta :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RemoteMta" (fun i _ -> remote_mta_of_xml i) ())
-      | "Action" ->
-          r_action :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Action" (fun i _ -> dsn_action_of_xml i) ())
-      | "FinalRecipient" ->
-          r_final_recipient :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "FinalRecipient"
-                 (fun i _ -> address_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     extension_fields = ( ! ) r_extension_fields;
-     last_attempt_date = ( ! ) r_last_attempt_date;
-     diagnostic_code = ( ! ) r_diagnostic_code;
-     status = Stdlib.Option.value (( ! ) r_status) ~default:"";
-     remote_mta = ( ! ) r_remote_mta;
-     action = Stdlib.Option.value (( ! ) r_action) ~default:(Unknown_value "" : dsn_action);
-     final_recipient = ( ! ) r_final_recipient;
-   }
-    : recipient_dsn_fields)
-
-let bounced_recipient_info_of_xml i =
-  let r_recipient_dsn_fields = ref None in
-  let r_bounce_type = ref None in
-  let r_recipient_arn = ref None in
-  let r_recipient = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "RecipientDsnFields"; "BounceType"; "RecipientArn"; "Recipient" ] (fun tag _ ->
-      match tag with
-      | "RecipientDsnFields" ->
-          r_recipient_dsn_fields :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RecipientDsnFields"
-                 (fun i _ -> recipient_dsn_fields_of_xml i)
-                 ())
-      | "BounceType" ->
-          r_bounce_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "BounceType"
-                 (fun i _ -> bounce_type_of_xml i)
-                 ())
-      | "RecipientArn" ->
-          r_recipient_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RecipientArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "Recipient" ->
-          r_recipient :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Recipient" (fun i _ -> address_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     recipient_dsn_fields = ( ! ) r_recipient_dsn_fields;
-     bounce_type = ( ! ) r_bounce_type;
-     recipient_arn = ( ! ) r_recipient_arn;
-     recipient = Stdlib.Option.value (( ! ) r_recipient) ~default:"";
-   }
-    : bounced_recipient_info)
-
-let bounced_recipient_info_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> bounced_recipient_info_of_xml i) ()
-
-let send_bounce_request_of_xml i =
-  let r_bounce_sender_arn = ref None in
-  let r_bounced_recipient_info_list = ref None in
-  let r_message_dsn = ref None in
-  let r_explanation = ref None in
-  let r_bounce_sender = ref None in
-  let r_original_message_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "BounceSenderArn";
-      "BouncedRecipientInfoList";
-      "MessageDsn";
-      "Explanation";
-      "BounceSender";
-      "OriginalMessageId";
-    ] (fun tag _ ->
-      match tag with
-      | "BounceSenderArn" ->
-          r_bounce_sender_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "BounceSenderArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "BouncedRecipientInfoList" ->
-          r_bounced_recipient_info_list :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "BouncedRecipientInfoList"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> bounced_recipient_info_of_xml i)
-                     ())
-                 ())
-      | "MessageDsn" ->
-          r_message_dsn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MessageDsn"
-                 (fun i _ -> message_dsn_of_xml i)
-                 ())
-      | "Explanation" ->
-          r_explanation :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Explanation"
-                 (fun i _ -> explanation_of_xml i)
-                 ())
-      | "BounceSender" ->
-          r_bounce_sender :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "BounceSender" (fun i _ -> address_of_xml i) ())
-      | "OriginalMessageId" ->
-          r_original_message_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OriginalMessageId"
-                 (fun i _ -> message_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     bounce_sender_arn = ( ! ) r_bounce_sender_arn;
-     bounced_recipient_info_list =
-       Stdlib.Option.value (( ! ) r_bounced_recipient_info_list) ~default:[];
-     message_dsn = ( ! ) r_message_dsn;
-     explanation = ( ! ) r_explanation;
-     bounce_sender = Stdlib.Option.value (( ! ) r_bounce_sender) ~default:"";
-     original_message_id = Stdlib.Option.value (( ! ) r_original_message_id) ~default:"";
-   }
-    : send_bounce_request)
-
 let reorder_receipt_rule_set_response_of_xml i = ()
-
-let receipt_rule_names_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> receipt_rule_name_of_xml i) ()
-
-let reorder_receipt_rule_set_request_of_xml i =
-  let r_rule_names = ref None in
-  let r_rule_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RuleNames"; "RuleSetName" ] (fun tag _ ->
-      match tag with
-      | "RuleNames" ->
-          r_rule_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> receipt_rule_name_of_xml i)
-                     ())
-                 ())
-      | "RuleSetName" ->
-          r_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     rule_names = Stdlib.Option.value (( ! ) r_rule_names) ~default:[];
-     rule_set_name = Stdlib.Option.value (( ! ) r_rule_set_name) ~default:"";
-   }
-    : reorder_receipt_rule_set_request)
 
 let invalid_policy_exception_of_xml i =
   let r_message = ref None in
@@ -2850,32 +1453,6 @@ let invalid_policy_exception_of_xml i =
 let put_identity_policy_response_of_xml i = ()
 let policy_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let policy_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let put_identity_policy_request_of_xml i =
-  let r_policy = ref None in
-  let r_policy_name = ref None in
-  let r_identity = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Policy"; "PolicyName"; "Identity" ] (fun tag _ ->
-      match tag with
-      | "Policy" ->
-          r_policy :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Policy" (fun i _ -> policy_of_xml i) ())
-      | "PolicyName" ->
-          r_policy_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PolicyName"
-                 (fun i _ -> policy_name_of_xml i)
-                 ())
-      | "Identity" ->
-          r_identity :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     policy = Stdlib.Option.value (( ! ) r_policy) ~default:"";
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     identity = Stdlib.Option.value (( ! ) r_identity) ~default:"";
-   }
-    : put_identity_policy_request)
 
 let invalid_delivery_options_exception_of_xml i =
   let r_message = ref None in
@@ -2900,31 +1477,6 @@ let delivery_options_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "TlsPolicy" (fun i _ -> tls_policy_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ tls_policy = ( ! ) r_tls_policy } : delivery_options)
-
-let put_configuration_set_delivery_options_request_of_xml i =
-  let r_delivery_options = ref None in
-  let r_configuration_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DeliveryOptions"; "ConfigurationSetName" ]
-    (fun tag _ ->
-      match tag with
-      | "DeliveryOptions" ->
-          r_delivery_options :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeliveryOptions"
-                 (fun i _ -> delivery_options_of_xml i)
-                 ())
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     delivery_options = ( ! ) r_delivery_options;
-     configuration_set_name = Stdlib.Option.value (( ! ) r_configuration_set_name) ~default:"";
-   }
-    : put_configuration_set_delivery_options_request)
 
 let list_verified_email_addresses_response_of_xml i =
   let r_verified_email_addresses = ref None in
@@ -2964,24 +1516,6 @@ let list_templates_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; templates_metadata = ( ! ) r_templates_metadata }
     : list_templates_response)
-
-let max_items_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let list_templates_request_of_xml i =
-  let r_max_items = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MaxItems"; "NextToken" ] (fun tag _ ->
-      match tag with
-      | "MaxItems" ->
-          r_max_items :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "MaxItems" (fun i _ -> max_items_of_xml i) ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ max_items = ( ! ) r_max_items; next_token = ( ! ) r_next_token } : list_templates_request)
 
 let receipt_rule_set_metadata_of_xml i =
   let r_created_timestamp = ref None in
@@ -3028,17 +1562,6 @@ let list_receipt_rule_sets_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; rule_sets = ( ! ) r_rule_sets }
     : list_receipt_rule_sets_response)
-
-let list_receipt_rule_sets_request_of_xml i =
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ next_token = ( ! ) r_next_token } : list_receipt_rule_sets_request)
 
 let receipt_filter_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -3116,8 +1639,6 @@ let list_receipt_filters_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ filters = ( ! ) r_filters } : list_receipt_filters_response)
 
-let list_receipt_filters_request_of_xml i = ()
-
 let policy_name_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> policy_name_of_xml i) ()
 
@@ -3137,17 +1658,6 @@ let list_identity_policies_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ policy_names = Stdlib.Option.value (( ! ) r_policy_names) ~default:[] }
     : list_identity_policies_response)
-
-let list_identity_policies_request_of_xml i =
-  let r_identity = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Identity" ] (fun tag _ ->
-      match tag with
-      | "Identity" ->
-          r_identity :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ identity = Stdlib.Option.value (( ! ) r_identity) ~default:"" }
-    : list_identity_policies_request)
 
 let identity_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> identity_of_xml i) ()
@@ -3174,39 +1684,6 @@ let list_identities_response_of_xml i =
      identities = Stdlib.Option.value (( ! ) r_identities) ~default:[];
    }
     : list_identities_response)
-
-let identity_type_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "Domain" -> Domain | "EmailAddress" -> EmailAddress | _ -> Unknown_value s
-    : identity_type)
-
-let list_identities_request_of_xml i =
-  let r_max_items = ref None in
-  let r_next_token = ref None in
-  let r_identity_type = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MaxItems"; "NextToken"; "IdentityType" ]
-    (fun tag _ ->
-      match tag with
-      | "MaxItems" ->
-          r_max_items :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "MaxItems" (fun i _ -> max_items_of_xml i) ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "IdentityType" ->
-          r_identity_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "IdentityType"
-                 (fun i _ -> identity_type_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     max_items = ( ! ) r_max_items;
-     next_token = ( ! ) r_next_token;
-     identity_type = ( ! ) r_identity_type;
-   }
-    : list_identities_request)
 
 let custom_verification_email_template_of_xml i =
   let r_failure_redirection_ur_l = ref None in
@@ -3294,28 +1771,6 @@ let list_custom_verification_email_templates_response_of_xml i =
    }
     : list_custom_verification_email_templates_response)
 
-let max_results_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let list_custom_verification_email_templates_request_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MaxResults"; "NextToken" ] (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ max_results = ( ! ) r_max_results; next_token = ( ! ) r_next_token }
-    : list_custom_verification_email_templates_request)
-
 let configuration_set_of_xml i =
   let r_name = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Name" ] (fun tag _ ->
@@ -3354,22 +1809,6 @@ let list_configuration_sets_response_of_xml i =
   ({ next_token = ( ! ) r_next_token; configuration_sets = ( ! ) r_configuration_sets }
     : list_configuration_sets_response)
 
-let list_configuration_sets_request_of_xml i =
-  let r_max_items = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MaxItems"; "NextToken" ] (fun tag _ ->
-      match tag with
-      | "MaxItems" ->
-          r_max_items :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "MaxItems" (fun i _ -> max_items_of_xml i) ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ max_items = ( ! ) r_max_items; next_token = ( ! ) r_next_token }
-    : list_configuration_sets_request)
-
 let get_template_response_of_xml i =
   let r_template = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Template" ] (fun tag _ ->
@@ -3379,20 +1818,6 @@ let get_template_response_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Template" (fun i _ -> template_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ template = ( ! ) r_template } : get_template_response)
-
-let get_template_request_of_xml i =
-  let r_template_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TemplateName" ] (fun tag _ ->
-      match tag with
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> template_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"" }
-    : get_template_request)
 
 let counter_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.long_of_string (Smaws_Lib.Xml.Parse.Read.data i)
@@ -3522,21 +1947,6 @@ let get_identity_verification_attributes_response_of_xml i =
   ({ verification_attributes = Stdlib.Option.value (( ! ) r_verification_attributes) ~default:[] }
     : get_identity_verification_attributes_response)
 
-let get_identity_verification_attributes_request_of_xml i =
-  let r_identities = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Identities" ] (fun tag _ ->
-      match tag with
-      | "Identities" ->
-          r_identities :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Identities"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> identity_of_xml i) ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ identities = Stdlib.Option.value (( ! ) r_identities) ~default:[] }
-    : get_identity_verification_attributes_request)
-
 let policy_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
@@ -3570,30 +1980,6 @@ let get_identity_policies_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ policies = Stdlib.Option.value (( ! ) r_policies) ~default:[] }
     : get_identity_policies_response)
-
-let get_identity_policies_request_of_xml i =
-  let r_policy_names = ref None in
-  let r_identity = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PolicyNames"; "Identity" ] (fun tag _ ->
-      match tag with
-      | "PolicyNames" ->
-          r_policy_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PolicyNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> policy_name_of_xml i)
-                     ())
-                 ())
-      | "Identity" ->
-          r_identity :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     policy_names = Stdlib.Option.value (( ! ) r_policy_names) ~default:[];
-     identity = Stdlib.Option.value (( ! ) r_identity) ~default:"";
-   }
-    : get_identity_policies_request)
 
 let identity_notification_attributes_of_xml i =
   let r_headers_in_delivery_notifications_enabled = ref None in
@@ -3710,21 +2096,6 @@ let get_identity_notification_attributes_response_of_xml i =
   ({ notification_attributes = Stdlib.Option.value (( ! ) r_notification_attributes) ~default:[] }
     : get_identity_notification_attributes_response)
 
-let get_identity_notification_attributes_request_of_xml i =
-  let r_identities = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Identities" ] (fun tag _ ->
-      match tag with
-      | "Identities" ->
-          r_identities :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Identities"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> identity_of_xml i) ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ identities = Stdlib.Option.value (( ! ) r_identities) ~default:[] }
-    : get_identity_notification_attributes_request)
-
 let custom_mail_from_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
   (match s with
@@ -3813,21 +2184,6 @@ let get_identity_mail_from_domain_attributes_response_of_xml i =
    }
     : get_identity_mail_from_domain_attributes_response)
 
-let get_identity_mail_from_domain_attributes_request_of_xml i =
-  let r_identities = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Identities" ] (fun tag _ ->
-      match tag with
-      | "Identities" ->
-          r_identities :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Identities"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> identity_of_xml i) ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ identities = Stdlib.Option.value (( ! ) r_identities) ~default:[] }
-    : get_identity_mail_from_domain_attributes_request)
-
 let identity_dkim_attributes_of_xml i =
   let r_dkim_tokens = ref None in
   let r_dkim_verification_status = ref None in
@@ -3903,21 +2259,6 @@ let get_identity_dkim_attributes_response_of_xml i =
   ({ dkim_attributes = Stdlib.Option.value (( ! ) r_dkim_attributes) ~default:[] }
     : get_identity_dkim_attributes_response)
 
-let get_identity_dkim_attributes_request_of_xml i =
-  let r_identities = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Identities" ] (fun tag _ ->
-      match tag with
-      | "Identities" ->
-          r_identities :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Identities"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> identity_of_xml i) ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ identities = Stdlib.Option.value (( ! ) r_identities) ~default:[] }
-    : get_identity_dkim_attributes_request)
-
 let get_custom_verification_email_template_response_of_xml i =
   let r_failure_redirection_ur_l = ref None in
   let r_success_redirection_ur_l = ref None in
@@ -3982,20 +2323,6 @@ let get_custom_verification_email_template_response_of_xml i =
    }
     : get_custom_verification_email_template_response)
 
-let get_custom_verification_email_template_request_of_xml i =
-  let r_template_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TemplateName" ] (fun tag _ ->
-      match tag with
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> template_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"" }
-    : get_custom_verification_email_template_request)
-
 let get_account_sending_enabled_response_of_xml i =
   let r_enabled = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Enabled" ] (fun tag _ ->
@@ -4033,20 +2360,6 @@ let describe_receipt_rule_set_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ rules = ( ! ) r_rules; metadata = ( ! ) r_metadata } : describe_receipt_rule_set_response)
 
-let describe_receipt_rule_set_request_of_xml i =
-  let r_rule_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RuleSetName" ] (fun tag _ ->
-      match tag with
-      | "RuleSetName" ->
-          r_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ rule_set_name = Stdlib.Option.value (( ! ) r_rule_set_name) ~default:"" }
-    : describe_receipt_rule_set_request)
-
 let describe_receipt_rule_response_of_xml i =
   let r_rule = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Rule" ] (fun tag _ ->
@@ -4056,30 +2369,6 @@ let describe_receipt_rule_response_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Rule" (fun i _ -> receipt_rule_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ rule = ( ! ) r_rule } : describe_receipt_rule_response)
-
-let describe_receipt_rule_request_of_xml i =
-  let r_rule_name = ref None in
-  let r_rule_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RuleName"; "RuleSetName" ] (fun tag _ ->
-      match tag with
-      | "RuleName" ->
-          r_rule_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleName"
-                 (fun i _ -> receipt_rule_name_of_xml i)
-                 ())
-      | "RuleSetName" ->
-          r_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     rule_name = Stdlib.Option.value (( ! ) r_rule_name) ~default:"";
-     rule_set_name = Stdlib.Option.value (( ! ) r_rule_set_name) ~default:"";
-   }
-    : describe_receipt_rule_request)
 
 let event_destinations_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> event_destination_of_xml i) ()
@@ -4179,47 +2468,6 @@ let describe_configuration_set_response_of_xml i =
    }
     : describe_configuration_set_response)
 
-let configuration_set_attribute_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "reputationOptions" -> REPUTATION_OPTIONS
-   | "deliveryOptions" -> DELIVERY_OPTIONS
-   | "trackingOptions" -> TRACKING_OPTIONS
-   | "eventDestinations" -> EVENT_DESTINATIONS
-   | _ -> Unknown_value s
-    : configuration_set_attribute)
-
-let configuration_set_attribute_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> configuration_set_attribute_of_xml i) ()
-
-let describe_configuration_set_request_of_xml i =
-  let r_configuration_set_attribute_names = ref None in
-  let r_configuration_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "ConfigurationSetAttributeNames"; "ConfigurationSetName" ] (fun tag _ ->
-      match tag with
-      | "ConfigurationSetAttributeNames" ->
-          r_configuration_set_attribute_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetAttributeNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> configuration_set_attribute_of_xml i)
-                     ())
-                 ())
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     configuration_set_attribute_names = ( ! ) r_configuration_set_attribute_names;
-     configuration_set_name = Stdlib.Option.value (( ! ) r_configuration_set_name) ~default:"";
-   }
-    : describe_configuration_set_request)
-
 let describe_active_receipt_rule_set_response_of_xml i =
   let r_rules = ref None in
   let r_metadata = ref None in
@@ -4244,35 +2492,7 @@ let describe_active_receipt_rule_set_response_of_xml i =
   ({ rules = ( ! ) r_rules; metadata = ( ! ) r_metadata }
     : describe_active_receipt_rule_set_response)
 
-let describe_active_receipt_rule_set_request_of_xml i = ()
-
-let delete_verified_email_address_request_of_xml i =
-  let r_email_address = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EmailAddress" ] (fun tag _ ->
-      match tag with
-      | "EmailAddress" ->
-          r_email_address :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EmailAddress" (fun i _ -> address_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ email_address = Stdlib.Option.value (( ! ) r_email_address) ~default:"" }
-    : delete_verified_email_address_request)
-
 let delete_template_response_of_xml i = ()
-
-let delete_template_request_of_xml i =
-  let r_template_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TemplateName" ] (fun tag _ ->
-      match tag with
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> template_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"" }
-    : delete_template_request)
 
 let cannot_delete_exception_of_xml i =
   let r_message = ref None in
@@ -4293,170 +2513,13 @@ let cannot_delete_exception_of_xml i =
   ({ message = ( ! ) r_message; name = ( ! ) r_name } : cannot_delete_exception)
 
 let delete_receipt_rule_set_response_of_xml i = ()
-
-let delete_receipt_rule_set_request_of_xml i =
-  let r_rule_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RuleSetName" ] (fun tag _ ->
-      match tag with
-      | "RuleSetName" ->
-          r_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ rule_set_name = Stdlib.Option.value (( ! ) r_rule_set_name) ~default:"" }
-    : delete_receipt_rule_set_request)
-
 let delete_receipt_rule_response_of_xml i = ()
-
-let delete_receipt_rule_request_of_xml i =
-  let r_rule_name = ref None in
-  let r_rule_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RuleName"; "RuleSetName" ] (fun tag _ ->
-      match tag with
-      | "RuleName" ->
-          r_rule_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleName"
-                 (fun i _ -> receipt_rule_name_of_xml i)
-                 ())
-      | "RuleSetName" ->
-          r_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     rule_name = Stdlib.Option.value (( ! ) r_rule_name) ~default:"";
-     rule_set_name = Stdlib.Option.value (( ! ) r_rule_set_name) ~default:"";
-   }
-    : delete_receipt_rule_request)
-
 let delete_receipt_filter_response_of_xml i = ()
-
-let delete_receipt_filter_request_of_xml i =
-  let r_filter_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "FilterName" ] (fun tag _ ->
-      match tag with
-      | "FilterName" ->
-          r_filter_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "FilterName"
-                 (fun i _ -> receipt_filter_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ filter_name = Stdlib.Option.value (( ! ) r_filter_name) ~default:"" }
-    : delete_receipt_filter_request)
-
 let delete_identity_policy_response_of_xml i = ()
-
-let delete_identity_policy_request_of_xml i =
-  let r_policy_name = ref None in
-  let r_identity = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PolicyName"; "Identity" ] (fun tag _ ->
-      match tag with
-      | "PolicyName" ->
-          r_policy_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PolicyName"
-                 (fun i _ -> policy_name_of_xml i)
-                 ())
-      | "Identity" ->
-          r_identity :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     identity = Stdlib.Option.value (( ! ) r_identity) ~default:"";
-   }
-    : delete_identity_policy_request)
-
 let delete_identity_response_of_xml i = ()
-
-let delete_identity_request_of_xml i =
-  let r_identity = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Identity" ] (fun tag _ ->
-      match tag with
-      | "Identity" ->
-          r_identity :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Identity" (fun i _ -> identity_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ identity = Stdlib.Option.value (( ! ) r_identity) ~default:"" } : delete_identity_request)
-
-let delete_custom_verification_email_template_request_of_xml i =
-  let r_template_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TemplateName" ] (fun tag _ ->
-      match tag with
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> template_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"" }
-    : delete_custom_verification_email_template_request)
-
 let delete_configuration_set_tracking_options_response_of_xml i = ()
-
-let delete_configuration_set_tracking_options_request_of_xml i =
-  let r_configuration_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ConfigurationSetName" ] (fun tag _ ->
-      match tag with
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ configuration_set_name = Stdlib.Option.value (( ! ) r_configuration_set_name) ~default:"" }
-    : delete_configuration_set_tracking_options_request)
-
 let delete_configuration_set_event_destination_response_of_xml i = ()
-
-let delete_configuration_set_event_destination_request_of_xml i =
-  let r_event_destination_name = ref None in
-  let r_configuration_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EventDestinationName"; "ConfigurationSetName" ]
-    (fun tag _ ->
-      match tag with
-      | "EventDestinationName" ->
-          r_event_destination_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EventDestinationName"
-                 (fun i _ -> event_destination_name_of_xml i)
-                 ())
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     event_destination_name = Stdlib.Option.value (( ! ) r_event_destination_name) ~default:"";
-     configuration_set_name = Stdlib.Option.value (( ! ) r_configuration_set_name) ~default:"";
-   }
-    : delete_configuration_set_event_destination_request)
-
 let delete_configuration_set_response_of_xml i = ()
-
-let delete_configuration_set_request_of_xml i =
-  let r_configuration_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ConfigurationSetName" ] (fun tag _ ->
-      match tag with
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ configuration_set_name = Stdlib.Option.value (( ! ) r_configuration_set_name) ~default:"" }
-    : delete_configuration_set_request)
 
 let already_exists_exception_of_xml i =
   let r_message = ref None in
@@ -4477,106 +2540,9 @@ let already_exists_exception_of_xml i =
   ({ message = ( ! ) r_message; name = ( ! ) r_name } : already_exists_exception)
 
 let create_template_response_of_xml i = ()
-
-let create_template_request_of_xml i =
-  let r_template = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Template" ] (fun tag _ ->
-      match tag with
-      | "Template" ->
-          r_template :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Template" (fun i _ -> template_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     template =
-       Stdlib.Option.value (( ! ) r_template)
-         ~default:
-           ({ html_part = None; text_part = None; subject_part = None; template_name = "" }
-             : template);
-   }
-    : create_template_request)
-
 let create_receipt_rule_set_response_of_xml i = ()
-
-let create_receipt_rule_set_request_of_xml i =
-  let r_rule_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RuleSetName" ] (fun tag _ ->
-      match tag with
-      | "RuleSetName" ->
-          r_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ rule_set_name = Stdlib.Option.value (( ! ) r_rule_set_name) ~default:"" }
-    : create_receipt_rule_set_request)
-
 let create_receipt_rule_response_of_xml i = ()
-
-let create_receipt_rule_request_of_xml i =
-  let r_rule = ref None in
-  let r_after = ref None in
-  let r_rule_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Rule"; "After"; "RuleSetName" ] (fun tag _ ->
-      match tag with
-      | "Rule" ->
-          r_rule :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Rule" (fun i _ -> receipt_rule_of_xml i) ())
-      | "After" ->
-          r_after :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "After"
-                 (fun i _ -> receipt_rule_name_of_xml i)
-                 ())
-      | "RuleSetName" ->
-          r_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     rule =
-       Stdlib.Option.value (( ! ) r_rule)
-         ~default:
-           ({
-              scan_enabled = Some false;
-              actions = None;
-              recipients = None;
-              tls_policy = None;
-              enabled = Some false;
-              name = "";
-            }
-             : receipt_rule);
-     after = ( ! ) r_after;
-     rule_set_name = Stdlib.Option.value (( ! ) r_rule_set_name) ~default:"";
-   }
-    : create_receipt_rule_request)
-
 let create_receipt_filter_response_of_xml i = ()
-
-let create_receipt_filter_request_of_xml i =
-  let r_filter = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Filter" ] (fun tag _ ->
-      match tag with
-      | "Filter" ->
-          r_filter :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Filter" (fun i _ -> receipt_filter_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     filter =
-       Stdlib.Option.value (( ! ) r_filter)
-         ~default:
-           ({
-              ip_filter =
-                ({ cidr = ""; policy = (Unknown_value "" : receipt_filter_policy) }
-                  : receipt_ip_filter);
-              name = "";
-            }
-             : receipt_filter);
-   }
-    : create_receipt_filter_request)
 
 let custom_verification_email_template_already_exists_exception_of_xml i =
   let r_message = ref None in
@@ -4601,98 +2567,7 @@ let custom_verification_email_template_already_exists_exception_of_xml i =
    }
     : custom_verification_email_template_already_exists_exception)
 
-let create_custom_verification_email_template_request_of_xml i =
-  let r_failure_redirection_ur_l = ref None in
-  let r_success_redirection_ur_l = ref None in
-  let r_template_content = ref None in
-  let r_template_subject = ref None in
-  let r_from_email_address = ref None in
-  let r_template_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "FailureRedirectionURL";
-      "SuccessRedirectionURL";
-      "TemplateContent";
-      "TemplateSubject";
-      "FromEmailAddress";
-      "TemplateName";
-    ] (fun tag _ ->
-      match tag with
-      | "FailureRedirectionURL" ->
-          r_failure_redirection_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "FailureRedirectionURL"
-                 (fun i _ -> failure_redirection_ur_l_of_xml i)
-                 ())
-      | "SuccessRedirectionURL" ->
-          r_success_redirection_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SuccessRedirectionURL"
-                 (fun i _ -> success_redirection_ur_l_of_xml i)
-                 ())
-      | "TemplateContent" ->
-          r_template_content :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateContent"
-                 (fun i _ -> template_content_of_xml i)
-                 ())
-      | "TemplateSubject" ->
-          r_template_subject :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateSubject"
-                 (fun i _ -> subject_of_xml i)
-                 ())
-      | "FromEmailAddress" ->
-          r_from_email_address :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "FromEmailAddress"
-                 (fun i _ -> from_address_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> template_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     failure_redirection_ur_l = Stdlib.Option.value (( ! ) r_failure_redirection_ur_l) ~default:"";
-     success_redirection_ur_l = Stdlib.Option.value (( ! ) r_success_redirection_ur_l) ~default:"";
-     template_content = Stdlib.Option.value (( ! ) r_template_content) ~default:"";
-     template_subject = Stdlib.Option.value (( ! ) r_template_subject) ~default:"";
-     from_email_address = Stdlib.Option.value (( ! ) r_from_email_address) ~default:"";
-     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
-   }
-    : create_custom_verification_email_template_request)
-
 let create_configuration_set_tracking_options_response_of_xml i = ()
-
-let create_configuration_set_tracking_options_request_of_xml i =
-  let r_tracking_options = ref None in
-  let r_configuration_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TrackingOptions"; "ConfigurationSetName" ]
-    (fun tag _ ->
-      match tag with
-      | "TrackingOptions" ->
-          r_tracking_options :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TrackingOptions"
-                 (fun i _ -> tracking_options_of_xml i)
-                 ())
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tracking_options =
-       Stdlib.Option.value (( ! ) r_tracking_options)
-         ~default:({ custom_redirect_domain = None } : tracking_options);
-     configuration_set_name = Stdlib.Option.value (( ! ) r_configuration_set_name) ~default:"";
-   }
-    : create_configuration_set_tracking_options_request)
 
 let event_destination_already_exists_exception_of_xml i =
   let r_message = ref None in
@@ -4727,42 +2602,6 @@ let event_destination_already_exists_exception_of_xml i =
 
 let create_configuration_set_event_destination_response_of_xml i = ()
 
-let create_configuration_set_event_destination_request_of_xml i =
-  let r_event_destination = ref None in
-  let r_configuration_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EventDestination"; "ConfigurationSetName" ]
-    (fun tag _ ->
-      match tag with
-      | "EventDestination" ->
-          r_event_destination :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EventDestination"
-                 (fun i _ -> event_destination_of_xml i)
-                 ())
-      | "ConfigurationSetName" ->
-          r_configuration_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSetName"
-                 (fun i _ -> configuration_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     event_destination =
-       Stdlib.Option.value (( ! ) r_event_destination)
-         ~default:
-           ({
-              sns_destination = None;
-              cloud_watch_destination = None;
-              kinesis_firehose_destination = None;
-              matching_event_types = [];
-              enabled = Some false;
-              name = "";
-            }
-             : event_destination);
-     configuration_set_name = Stdlib.Option.value (( ! ) r_configuration_set_name) ~default:"";
-   }
-    : create_configuration_set_event_destination_request)
-
 let invalid_configuration_set_exception_of_xml i =
   let r_message = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "message" ] (fun tag _ ->
@@ -4794,47 +2633,4 @@ let configuration_set_already_exists_exception_of_xml i =
     : configuration_set_already_exists_exception)
 
 let create_configuration_set_response_of_xml i = ()
-
-let create_configuration_set_request_of_xml i =
-  let r_configuration_set = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ConfigurationSet" ] (fun tag _ ->
-      match tag with
-      | "ConfigurationSet" ->
-          r_configuration_set :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationSet"
-                 (fun i _ -> configuration_set_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     configuration_set =
-       Stdlib.Option.value (( ! ) r_configuration_set) ~default:({ name = "" } : configuration_set);
-   }
-    : create_configuration_set_request)
-
 let clone_receipt_rule_set_response_of_xml i = ()
-
-let clone_receipt_rule_set_request_of_xml i =
-  let r_original_rule_set_name = ref None in
-  let r_rule_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "OriginalRuleSetName"; "RuleSetName" ]
-    (fun tag _ ->
-      match tag with
-      | "OriginalRuleSetName" ->
-          r_original_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OriginalRuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | "RuleSetName" ->
-          r_rule_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleSetName"
-                 (fun i _ -> receipt_rule_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     original_rule_set_name = Stdlib.Option.value (( ! ) r_original_rule_set_name) ~default:"";
-     rule_set_name = Stdlib.Option.value (( ! ) r_rule_set_name) ~default:"";
-   }
-    : clone_receipt_rule_set_request)

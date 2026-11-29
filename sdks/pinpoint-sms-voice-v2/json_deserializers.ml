@@ -1,19 +1,6 @@
 open Smaws_Lib.Json.DeserializeHelpers
 open Types
 
-let voice_message_origination_identity_of_yojson = string_of_yojson
-
-let voice_message_body_text_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TEXT" -> TEXT
-    | `String "SSML" -> SSML
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "VoiceMessageBodyTextType")
-     : voice_message_body_text_type)
-    : voice_message_body_text_type)
-
-let voice_message_body_of_yojson = string_of_yojson
-
 let voice_id_of_yojson (tree : t) path =
   ((match tree with
     | `String "AMY" -> AMY
@@ -115,20 +102,6 @@ let verify_destination_number_result_of_yojson tree path =
          "VerifiedDestinationNumberArn" _list path;
    }
     : verify_destination_number_result)
-
-let verified_destination_number_id_or_arn_of_yojson = string_of_yojson
-let verification_code_of_yojson = string_of_yojson
-
-let verify_destination_number_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     verification_code =
-       value_for_key_or ~default:"" verification_code_of_yojson "VerificationCode" _list path;
-     verified_destination_number_id =
-       value_for_key_or ~default:"" verified_destination_number_id_or_arn_of_yojson
-         "VerifiedDestinationNumberId" _list path;
-   }
-    : verify_destination_number_request)
 
 let validation_exception_reason_of_yojson (tree : t) path =
   ((match tree with
@@ -401,46 +374,6 @@ let verified_destination_number_information_of_yojson tree path =
 let verified_destination_number_information_list_of_yojson tree path =
   list_of_yojson verified_destination_number_information_of_yojson tree path
 
-let verified_destination_number_id_list_of_yojson tree path =
-  list_of_yojson verified_destination_number_id_or_arn_of_yojson tree path
-
-let verified_destination_number_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "status" -> STATUS
-    | `String "rcs-agent-id" -> RCS_AGENT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "VerifiedDestinationNumberFilterName")
-     : verified_destination_number_filter_name)
-    : verified_destination_number_filter_name)
-
-let filter_value_of_yojson = string_of_yojson
-let filter_value_list_of_yojson tree path = list_of_yojson filter_value_of_yojson tree path
-
-let verified_destination_number_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : verified_destination_number_filter_name)
-         verified_destination_number_filter_name_of_yojson "Name" _list path;
-   }
-    : verified_destination_number_filter)
-
-let verified_destination_number_filter_list_of_yojson tree path =
-  list_of_yojson verified_destination_number_filter_of_yojson tree path
-
-let verification_message_origination_identity_of_yojson = string_of_yojson
-
-let verification_channel_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TEXT" -> TEXT
-    | `String "VOICE" -> VOICE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "VerificationChannel")
-     : verification_channel)
-    : verification_channel)
-
 let sender_id_of_yojson = string_of_yojson
 let iso_country_code_of_yojson = string_of_yojson
 
@@ -482,22 +415,6 @@ let update_sender_id_result_of_yojson tree path =
          "SenderIdArn" _list path;
    }
     : update_sender_id_result)
-
-let sender_id_or_arn_of_yojson = string_of_yojson
-
-let update_sender_id_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-     iso_country_code =
-       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key_or ~default:"" sender_id_or_arn_of_yojson "SenderId" _list path;
-   }
-    : update_sender_id_request)
 
 let rcs_agent_status_of_yojson (tree : t) path =
   ((match tree with
@@ -573,57 +490,6 @@ let update_rcs_agent_result_of_yojson tree path =
    }
     : update_rcs_agent_result)
 
-let rcs_agent_id_or_arn_of_yojson = string_of_yojson
-let opt_out_list_name_or_arn_of_yojson = string_of_yojson
-let two_way_media_s3_bucket_name_or_unset_of_yojson = string_of_yojson
-let iam_role_arn_or_unset_of_yojson = string_of_yojson
-
-let update_rcs_agent_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     two_way_rcs_events_enabled =
-       option_of_yojson
-         (value_for_key rcs_event_type_list_of_yojson "TwoWayRcsEventsEnabled")
-         _list path;
-     two_way_media_s3_role =
-       option_of_yojson
-         (value_for_key iam_role_arn_or_unset_of_yojson "TwoWayMediaS3Role")
-         _list path;
-     two_way_media_s3_key_prefix =
-       option_of_yojson
-         (value_for_key two_way_media_s3_key_prefix_of_yojson "TwoWayMediaS3KeyPrefix")
-         _list path;
-     two_way_media_s3_bucket_name =
-       option_of_yojson
-         (value_for_key two_way_media_s3_bucket_name_or_unset_of_yojson "TwoWayMediaS3BucketName")
-         _list path;
-     two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "TwoWayEnabled")
-         _list path;
-     two_way_channel_role =
-       option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
-     two_way_channel_arn =
-       option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
-     self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
-     opt_out_list_name =
-       option_of_yojson
-         (value_for_key opt_out_list_name_or_arn_of_yojson "OptOutListName")
-         _list path;
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-     rcs_agent_id =
-       value_for_key_or ~default:"" rcs_agent_id_or_arn_of_yojson "RcsAgentId" _list path;
-   }
-    : update_rcs_agent_request)
-
 let protect_configuration_arn_of_yojson = string_of_yojson
 let protect_configuration_id_of_yojson = string_of_yojson
 
@@ -653,20 +519,6 @@ let update_protect_configuration_result_of_yojson tree path =
     : update_protect_configuration_result)
 
 let protect_configuration_id_or_arn_of_yojson = string_of_yojson
-
-let update_protect_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-     protect_configuration_id =
-       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
-         "ProtectConfigurationId" _list path;
-   }
-    : update_protect_configuration_request)
 
 let number_capability_of_yojson (tree : t) path =
   ((match tree with
@@ -722,22 +574,6 @@ let update_protect_configuration_country_rule_set_result_of_yojson tree path =
          _list path;
    }
     : update_protect_configuration_country_rule_set_result)
-
-let update_protect_configuration_country_rule_set_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     country_rule_set_updates =
-       value_for_key_or ~default:[] protect_configuration_country_rule_set_of_yojson
-         "CountryRuleSetUpdates" _list path;
-     number_capability =
-       value_for_key_or
-         ~default:(Unknown_value "" : number_capability)
-         number_capability_of_yojson "NumberCapability" _list path;
-     protect_configuration_id =
-       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
-         "ProtectConfigurationId" _list path;
-   }
-    : update_protect_configuration_country_rule_set_request)
 
 let pool_status_of_yojson (tree : t) path =
   ((match tree with
@@ -795,42 +631,6 @@ let update_pool_result_of_yojson tree path =
          _list path;
    }
     : update_pool_result)
-
-let pool_id_or_arn_of_yojson = string_of_yojson
-
-let update_pool_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-     shared_routes_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "SharedRoutesEnabled")
-         _list path;
-     opt_out_list_name =
-       option_of_yojson
-         (value_for_key opt_out_list_name_or_arn_of_yojson "OptOutListName")
-         _list path;
-     self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
-     two_way_channel_role =
-       option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
-     two_way_channel_arn =
-       option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
-     two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "TwoWayEnabled")
-         _list path;
-     pool_id = value_for_key_or ~default:"" pool_id_or_arn_of_yojson "PoolId" _list path;
-   }
-    : update_pool_request)
 
 let number_status_of_yojson (tree : t) path =
   ((match tree with
@@ -922,43 +722,6 @@ let update_phone_number_result_of_yojson tree path =
          _list path;
    }
     : update_phone_number_result)
-
-let phone_number_id_or_arn_of_yojson = string_of_yojson
-
-let update_phone_number_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-     international_sending_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "InternationalSendingEnabled")
-         _list path;
-     opt_out_list_name =
-       option_of_yojson
-         (value_for_key opt_out_list_name_or_arn_of_yojson "OptOutListName")
-         _list path;
-     self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
-     two_way_channel_role =
-       option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
-     two_way_channel_arn =
-       option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
-     two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "TwoWayEnabled")
-         _list path;
-     phone_number_id =
-       value_for_key_or ~default:"" phone_number_id_or_arn_of_yojson "PhoneNumberId" _list path;
-   }
-    : update_phone_number_request)
 
 let notify_configuration_arn_of_yojson = string_of_yojson
 let notify_configuration_id_of_yojson = string_of_yojson
@@ -1065,35 +828,6 @@ let update_notify_configuration_result_of_yojson tree path =
          _list path;
    }
     : update_notify_configuration_result)
-
-let notify_configuration_id_or_arn_of_yojson = string_of_yojson
-let notify_pool_id_or_unset_of_yojson = string_of_yojson
-
-let update_notify_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-     enabled_channels =
-       option_of_yojson
-         (value_for_key notify_enabled_channels_list_of_yojson "EnabledChannels")
-         _list path;
-     enabled_countries =
-       option_of_yojson
-         (value_for_key iso_country_code_list_of_yojson "EnabledCountries")
-         _list path;
-     pool_id =
-       option_of_yojson (value_for_key notify_pool_id_or_unset_of_yojson "PoolId") _list path;
-     default_template_id =
-       option_of_yojson (value_for_key notify_template_id_of_yojson "DefaultTemplateId") _list path;
-     notify_configuration_id =
-       value_for_key_or ~default:"" notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId"
-         _list path;
-   }
-    : update_notify_configuration_request)
 
 let configuration_set_name_of_yojson = string_of_yojson
 let event_destination_name_of_yojson = string_of_yojson
@@ -1227,54 +961,12 @@ let update_event_destination_result_of_yojson tree path =
    }
     : update_event_destination_result)
 
-let configuration_set_name_or_arn_of_yojson = string_of_yojson
-
-let update_event_destination_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sns_destination =
-       option_of_yojson (value_for_key sns_destination_of_yojson "SnsDestination") _list path;
-     kinesis_firehose_destination =
-       option_of_yojson
-         (value_for_key kinesis_firehose_destination_of_yojson "KinesisFirehoseDestination")
-         _list path;
-     cloud_watch_logs_destination =
-       option_of_yojson
-         (value_for_key cloud_watch_logs_destination_of_yojson "CloudWatchLogsDestination")
-         _list path;
-     matching_event_types =
-       option_of_yojson (value_for_key event_type_list_of_yojson "MatchingEventTypes") _list path;
-     enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "Enabled")
-         _list path;
-     event_destination_name =
-       value_for_key_or ~default:"" event_destination_name_of_yojson "EventDestinationName" _list
-         path;
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
-         _list path;
-   }
-    : update_event_destination_request)
-
 let untag_resource_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let amazon_resource_name_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : untag_resource_request)
-
-let time_to_live_of_yojson = int_of_yojson
 let text_value_of_yojson = string_of_yojson
 
 let text_validation_of_yojson tree path =
@@ -1291,9 +983,6 @@ let text_validation_of_yojson tree path =
          "MinLength" _list path;
    }
     : text_validation)
-
-let text_message_origination_identity_of_yojson = string_of_yojson
-let text_message_body_of_yojson = string_of_yojson
 
 let testing_agent_status_of_yojson (tree : t) path =
   ((match tree with
@@ -1388,12 +1077,6 @@ let template_variables_map_of_yojson tree path =
   map_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
     template_variable_metadata_of_yojson tree path
 
-let template_variable_value_of_yojson = string_of_yojson
-let template_variable_name_of_yojson = string_of_yojson
-
-let template_variable_substitution_map_of_yojson tree path =
-  map_of_yojson template_variable_name_of_yojson template_variable_value_of_yojson tree path
-
 let template_content_of_yojson = string_of_yojson
 let tag_value_of_yojson = string_of_yojson
 
@@ -1408,17 +1091,6 @@ let tag_of_yojson tree path =
      key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
-
-let non_empty_tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] non_empty_tag_list_of_yojson "Tags" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : tag_resource_request)
 
 let service_quota_exceeded_exception_reason_of_yojson (tree : t) path =
   ((match tree with
@@ -1628,21 +1300,6 @@ let submit_registration_version_result_of_yojson tree path =
    }
     : submit_registration_version_result)
 
-let registration_id_or_arn_of_yojson = string_of_yojson
-
-let submit_registration_version_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     aws_review =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "AwsReview")
-         _list path;
-     registration_id =
-       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
-   }
-    : submit_registration_version_request)
-
 let string_map_of_yojson tree path =
   map_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
     Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson tree path
@@ -1692,13 +1349,6 @@ let set_voice_message_spend_limit_override_result_of_yojson tree path =
    }
     : set_voice_message_spend_limit_override_result)
 
-let set_voice_message_spend_limit_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     monthly_limit = value_for_key_or ~default:0L monthly_limit_of_yojson "MonthlyLimit" _list path;
-   }
-    : set_voice_message_spend_limit_override_request)
-
 let set_text_message_spend_limit_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1706,13 +1356,6 @@ let set_text_message_spend_limit_override_result_of_yojson tree path =
        option_of_yojson (value_for_key monthly_limit_of_yojson "MonthlyLimit") _list path;
    }
     : set_text_message_spend_limit_override_result)
-
-let set_text_message_spend_limit_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     monthly_limit = value_for_key_or ~default:0L monthly_limit_of_yojson "MonthlyLimit" _list path;
-   }
-    : set_text_message_spend_limit_override_request)
 
 let set_rcs_message_spend_limit_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1722,13 +1365,6 @@ let set_rcs_message_spend_limit_override_result_of_yojson tree path =
    }
     : set_rcs_message_spend_limit_override_result)
 
-let set_rcs_message_spend_limit_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     monthly_limit = value_for_key_or ~default:0L monthly_limit_of_yojson "MonthlyLimit" _list path;
-   }
-    : set_rcs_message_spend_limit_override_request)
-
 let set_notify_message_spend_limit_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1737,13 +1373,6 @@ let set_notify_message_spend_limit_override_result_of_yojson tree path =
    }
     : set_notify_message_spend_limit_override_result)
 
-let set_notify_message_spend_limit_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     monthly_limit = value_for_key_or ~default:0L monthly_limit_of_yojson "MonthlyLimit" _list path;
-   }
-    : set_notify_message_spend_limit_override_request)
-
 let set_media_message_spend_limit_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1751,13 +1380,6 @@ let set_media_message_spend_limit_override_result_of_yojson tree path =
        option_of_yojson (value_for_key monthly_limit_of_yojson "MonthlyLimit") _list path;
    }
     : set_media_message_spend_limit_override_result)
-
-let set_media_message_spend_limit_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     monthly_limit = value_for_key_or ~default:0L monthly_limit_of_yojson "MonthlyLimit" _list path;
-   }
-    : set_media_message_spend_limit_override_request)
 
 let set_default_sender_id_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1775,16 +1397,6 @@ let set_default_sender_id_result_of_yojson tree path =
    }
     : set_default_sender_id_result)
 
-let set_default_sender_id_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sender_id = value_for_key_or ~default:"" sender_id_of_yojson "SenderId" _list path;
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
-         _list path;
-   }
-    : set_default_sender_id_request)
-
 let set_default_message_type_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1800,19 +1412,6 @@ let set_default_message_type_result_of_yojson tree path =
          _list path;
    }
     : set_default_message_type_result)
-
-let set_default_message_type_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : message_type)
-         message_type_of_yojson "MessageType" _list path;
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
-         _list path;
-   }
-    : set_default_message_type_request)
 
 let set_default_message_feedback_enabled_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1834,18 +1433,6 @@ let set_default_message_feedback_enabled_result_of_yojson tree path =
    }
     : set_default_message_feedback_enabled_result)
 
-let set_default_message_feedback_enabled_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message_feedback_enabled =
-       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-         "MessageFeedbackEnabled" _list path;
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
-         _list path;
-   }
-    : set_default_message_feedback_enabled_request)
-
 let set_account_default_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1857,26 +1444,6 @@ let set_account_default_protect_configuration_result_of_yojson tree path =
          "DefaultProtectConfigurationArn" _list path;
    }
     : set_account_default_protect_configuration_result)
-
-let set_account_default_protect_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     protect_configuration_id =
-       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
-         "ProtectConfigurationId" _list path;
-   }
-    : set_account_default_protect_configuration_request)
-
-let sender_id_and_country_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     iso_country_code =
-       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key_or ~default:"" sender_id_or_arn_of_yojson "SenderId" _list path;
-   }
-    : sender_id_and_country)
-
-let sender_id_list_of_yojson tree path = list_of_yojson sender_id_and_country_of_yojson tree path
 
 let sender_id_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1909,31 +1476,6 @@ let sender_id_information_of_yojson tree path =
 let sender_id_information_list_of_yojson tree path =
   list_of_yojson sender_id_information_of_yojson tree path
 
-let sender_id_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "sender-id" -> SENDER_ID
-    | `String "iso-country-code" -> ISO_COUNTRY_CODE
-    | `String "message-type" -> MESSAGE_TYPE
-    | `String "deletion-protection-enabled" -> DELETION_PROTECTION_ENABLED
-    | `String "registered" -> REGISTERED
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SenderIdFilterName")
-     : sender_id_filter_name)
-    : sender_id_filter_name)
-
-let sender_id_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : sender_id_filter_name)
-         sender_id_filter_name_of_yojson "Name" _list path;
-   }
-    : sender_id_filter)
-
-let sender_id_filter_list_of_yojson tree path = list_of_yojson sender_id_filter_of_yojson tree path
-
 let send_voice_message_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1943,52 +1485,6 @@ let send_voice_message_result_of_yojson tree path =
          _list path;
    }
     : send_voice_message_result)
-
-let max_price_of_yojson = string_of_yojson
-let context_value_of_yojson = string_of_yojson
-let context_key_of_yojson = string_of_yojson
-
-let context_map_of_yojson tree path =
-  map_of_yojson context_key_of_yojson context_value_of_yojson tree path
-
-let send_voice_message_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message_feedback_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "MessageFeedbackEnabled")
-         _list path;
-     protect_configuration_id =
-       option_of_yojson
-         (value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId")
-         _list path;
-     dry_run =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "DryRun")
-         _list path;
-     context = option_of_yojson (value_for_key context_map_of_yojson "Context") _list path;
-     time_to_live = option_of_yojson (value_for_key time_to_live_of_yojson "TimeToLive") _list path;
-     max_price_per_minute =
-       option_of_yojson (value_for_key max_price_of_yojson "MaxPricePerMinute") _list path;
-     configuration_set_name =
-       option_of_yojson
-         (value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName")
-         _list path;
-     voice_id = option_of_yojson (value_for_key voice_id_of_yojson "VoiceId") _list path;
-     message_body_text_type =
-       option_of_yojson
-         (value_for_key voice_message_body_text_type_of_yojson "MessageBodyTextType")
-         _list path;
-     message_body =
-       option_of_yojson (value_for_key voice_message_body_of_yojson "MessageBody") _list path;
-     origination_identity =
-       value_for_key_or ~default:"" voice_message_origination_identity_of_yojson
-         "OriginationIdentity" _list path;
-     destination_phone_number =
-       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
-   }
-    : send_voice_message_request)
 
 let send_text_message_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2001,60 +1497,6 @@ let send_text_message_result_of_yojson tree path =
     : send_text_message_result)
 
 let keyword_of_yojson = string_of_yojson
-let destination_country_parameter_value_of_yojson = string_of_yojson
-
-let destination_country_parameter_key_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "IN_TEMPLATE_ID" -> IN_TEMPLATE_ID
-    | `String "IN_ENTITY_ID" -> IN_ENTITY_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "DestinationCountryParameterKey")
-     : destination_country_parameter_key)
-    : destination_country_parameter_key)
-
-let destination_country_parameters_of_yojson tree path =
-  map_of_yojson destination_country_parameter_key_of_yojson
-    destination_country_parameter_value_of_yojson tree path
-
-let send_text_message_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message_feedback_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "MessageFeedbackEnabled")
-         _list path;
-     protect_configuration_id =
-       option_of_yojson
-         (value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId")
-         _list path;
-     dry_run =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "DryRun")
-         _list path;
-     destination_country_parameters =
-       option_of_yojson
-         (value_for_key destination_country_parameters_of_yojson "DestinationCountryParameters")
-         _list path;
-     context = option_of_yojson (value_for_key context_map_of_yojson "Context") _list path;
-     time_to_live = option_of_yojson (value_for_key time_to_live_of_yojson "TimeToLive") _list path;
-     max_price = option_of_yojson (value_for_key max_price_of_yojson "MaxPrice") _list path;
-     configuration_set_name =
-       option_of_yojson
-         (value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName")
-         _list path;
-     keyword = option_of_yojson (value_for_key keyword_of_yojson "Keyword") _list path;
-     message_type = option_of_yojson (value_for_key message_type_of_yojson "MessageType") _list path;
-     message_body =
-       option_of_yojson (value_for_key text_message_body_of_yojson "MessageBody") _list path;
-     origination_identity =
-       option_of_yojson
-         (value_for_key text_message_origination_identity_of_yojson "OriginationIdentity")
-         _list path;
-     destination_phone_number =
-       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
-   }
-    : send_text_message_request)
 
 let send_rcs_message_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2065,330 +1507,6 @@ let send_rcs_message_result_of_yojson tree path =
          _list path;
    }
     : send_rcs_message_result)
-
-let rcs_message_origination_identity_of_yojson = string_of_yojson
-let rcs_text_body_of_yojson = string_of_yojson
-
-let rcs_text_message_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ body = value_for_key_or ~default:"" rcs_text_body_of_yojson "Body" _list path }
-    : rcs_text_message)
-
-let rcs_media_url_of_yojson = string_of_yojson
-
-let rcs_file_message_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     thumbnail_url =
-       option_of_yojson (value_for_key rcs_media_url_of_yojson "ThumbnailUrl") _list path;
-     file_url = value_for_key_or ~default:"" rcs_media_url_of_yojson "FileUrl" _list path;
-   }
-    : rcs_file_message)
-
-let rcs_card_title_of_yojson = string_of_yojson
-let rcs_card_description_of_yojson = string_of_yojson
-
-let rcs_card_media_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     height =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Height")
-         _list path;
-     thumbnail_url =
-       option_of_yojson (value_for_key rcs_media_url_of_yojson "ThumbnailUrl") _list path;
-     file_url = value_for_key_or ~default:"" rcs_media_url_of_yojson "FileUrl" _list path;
-   }
-    : rcs_card_media)
-
-let rcs_suggested_action_text_of_yojson = string_of_yojson
-let rcs_postback_data_of_yojson = string_of_yojson
-
-let rcs_reply_action_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     postback_data =
-       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
-   }
-    : rcs_reply_action)
-
-let rcs_open_url_value_of_yojson = string_of_yojson
-
-let rcs_open_url_action_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     webview_view_mode =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "WebviewViewMode")
-         _list path;
-     application =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Application")
-         _list path;
-     url = value_for_key_or ~default:"" rcs_open_url_value_of_yojson "Url" _list path;
-     postback_data =
-       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
-   }
-    : rcs_open_url_action)
-
-let rcs_dial_phone_action_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     phone_number = value_for_key_or ~default:"" phone_number_of_yojson "PhoneNumber" _list path;
-     postback_data =
-       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
-   }
-    : rcs_dial_phone_action)
-
-let rcs_location_label_of_yojson = string_of_yojson
-
-let rcs_show_location_action_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     label = option_of_yojson (value_for_key rcs_location_label_of_yojson "Label") _list path;
-     longitude =
-       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
-         "Longitude" _list path;
-     latitude =
-       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
-         "Latitude" _list path;
-     postback_data =
-       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
-   }
-    : rcs_show_location_action)
-
-let rcs_request_location_action_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     postback_data =
-       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
-   }
-    : rcs_request_location_action)
-
-let rcs_calendar_event_title_of_yojson = string_of_yojson
-let rcs_calendar_event_description_of_yojson = string_of_yojson
-
-let rcs_create_calendar_event_action_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     description =
-       option_of_yojson
-         (value_for_key rcs_calendar_event_description_of_yojson "Description")
-         _list path;
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "EndTime" _list
-         path;
-     start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "StartTime" _list
-         path;
-     title = value_for_key_or ~default:"" rcs_calendar_event_title_of_yojson "Title" _list path;
-     postback_data =
-       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
-   }
-    : rcs_create_calendar_event_action)
-
-let rcs_suggested_action_of_yojson (tree : t) path =
-  let key, value_ = union_member_of_yojson tree path in
-  (match key with
-   | "CreateCalendarEvent" ->
-       CreateCalendarEvent (rcs_create_calendar_event_action_of_yojson value_ path)
-   | "RequestLocation" -> RequestLocation (rcs_request_location_action_of_yojson value_ path)
-   | "ShowLocation" -> ShowLocation (rcs_show_location_action_of_yojson value_ path)
-   | "DialPhone" -> DialPhone (rcs_dial_phone_action_of_yojson value_ path)
-   | "OpenUrl" -> OpenUrl (rcs_open_url_action_of_yojson value_ path)
-   | "Reply" -> Reply (rcs_reply_action_of_yojson value_ path)
-   | unknown -> Unknown_value unknown
-    : rcs_suggested_action)
-
-let rcs_card_suggested_action_list_of_yojson tree path =
-  list_of_yojson rcs_suggested_action_of_yojson tree path
-
-let rcs_card_content_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     suggestions =
-       option_of_yojson
-         (value_for_key rcs_card_suggested_action_list_of_yojson "Suggestions")
-         _list path;
-     media = option_of_yojson (value_for_key rcs_card_media_of_yojson "Media") _list path;
-     description =
-       option_of_yojson (value_for_key rcs_card_description_of_yojson "Description") _list path;
-     title = option_of_yojson (value_for_key rcs_card_title_of_yojson "Title") _list path;
-   }
-    : rcs_card_content)
-
-let rcs_standalone_card_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     card_content =
-       value_for_key_or
-         ~default:
-           ({ suggestions = None; media = None; description = None; title = None }
-             : rcs_card_content)
-         rcs_card_content_of_yojson "CardContent" _list path;
-     thumbnail_image_alignment =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-            "ThumbnailImageAlignment")
-         _list path;
-     card_orientation =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "CardOrientation" _list path;
-   }
-    : rcs_standalone_card)
-
-let rcs_carousel_card_media_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     height =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Height")
-         _list path;
-     thumbnail_url =
-       option_of_yojson (value_for_key rcs_media_url_of_yojson "ThumbnailUrl") _list path;
-     file_url = value_for_key_or ~default:"" rcs_media_url_of_yojson "FileUrl" _list path;
-   }
-    : rcs_carousel_card_media)
-
-let rcs_carousel_card_content_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     suggestions =
-       option_of_yojson
-         (value_for_key rcs_card_suggested_action_list_of_yojson "Suggestions")
-         _list path;
-     media = option_of_yojson (value_for_key rcs_carousel_card_media_of_yojson "Media") _list path;
-     description =
-       option_of_yojson (value_for_key rcs_card_description_of_yojson "Description") _list path;
-     title = option_of_yojson (value_for_key rcs_card_title_of_yojson "Title") _list path;
-   }
-    : rcs_carousel_card_content)
-
-let rcs_carousel_card_content_list_of_yojson tree path =
-  list_of_yojson rcs_carousel_card_content_of_yojson tree path
-
-let rcs_carousel_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     card_contents =
-       value_for_key_or ~default:[] rcs_carousel_card_content_list_of_yojson "CardContents" _list
-         path;
-     card_width =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "CardWidth" _list path;
-   }
-    : rcs_carousel)
-
-let rcs_content_of_yojson (tree : t) path =
-  let key, value_ = union_member_of_yojson tree path in
-  (match key with
-   | "Carousel" -> Carousel (rcs_carousel_of_yojson value_ path)
-   | "RichCard" -> RichCard (rcs_standalone_card_of_yojson value_ path)
-   | "FileMessage" -> FileMessage (rcs_file_message_of_yojson value_ path)
-   | "TextMessage" -> TextMessage (rcs_text_message_of_yojson value_ path)
-   | unknown -> Unknown_value unknown
-    : rcs_content)
-
-let rcs_suggested_action_list_of_yojson tree path =
-  list_of_yojson rcs_suggested_action_of_yojson tree path
-
-let rcs_message_content_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     suggestions =
-       option_of_yojson (value_for_key rcs_suggested_action_list_of_yojson "Suggestions") _list path;
-     content =
-       value_for_key_or
-         ~default:(Unknown_value "" : rcs_content)
-         rcs_content_of_yojson "Content" _list path;
-   }
-    : rcs_message_content)
-
-let rcs_time_to_live_of_yojson = int_of_yojson
-let rcs_message_traffic_type_of_yojson = string_of_yojson
-
-let rcs_fallback_channel_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "SMS" -> SMS
-    | `String "MMS" -> MMS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RcsFallbackChannel")
-     : rcs_fallback_channel)
-    : rcs_fallback_channel)
-
-let rcs_fallback_message_body_of_yojson = string_of_yojson
-let media_url_value_of_yojson = string_of_yojson
-let media_url_list_of_yojson tree path = list_of_yojson media_url_value_of_yojson tree path
-let rcs_fallback_origination_identity_of_yojson = string_of_yojson
-
-let rcs_fallback_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     origination_identity =
-       option_of_yojson
-         (value_for_key rcs_fallback_origination_identity_of_yojson "OriginationIdentity")
-         _list path;
-     media_urls = option_of_yojson (value_for_key media_url_list_of_yojson "MediaUrls") _list path;
-     message_body =
-       option_of_yojson (value_for_key rcs_fallback_message_body_of_yojson "MessageBody") _list path;
-     channel =
-       value_for_key_or
-         ~default:(Unknown_value "" : rcs_fallback_channel)
-         rcs_fallback_channel_of_yojson "Channel" _list path;
-   }
-    : rcs_fallback_configuration)
-
-let send_rcs_message_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message_feedback_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "MessageFeedbackEnabled")
-         _list path;
-     context = option_of_yojson (value_for_key context_map_of_yojson "Context") _list path;
-     dry_run =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "DryRun")
-         _list path;
-     max_price = option_of_yojson (value_for_key max_price_of_yojson "MaxPrice") _list path;
-     configuration_set_name =
-       option_of_yojson
-         (value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName")
-         _list path;
-     protect_configuration_id =
-       option_of_yojson
-         (value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId")
-         _list path;
-     fallback_configuration =
-       option_of_yojson
-         (value_for_key rcs_fallback_configuration_of_yojson "FallbackConfiguration")
-         _list path;
-     message_traffic_type =
-       option_of_yojson
-         (value_for_key rcs_message_traffic_type_of_yojson "MessageTrafficType")
-         _list path;
-     time_to_live =
-       option_of_yojson (value_for_key rcs_time_to_live_of_yojson "TimeToLive") _list path;
-     rcs_message_content =
-       option_of_yojson (value_for_key rcs_message_content_of_yojson "RcsMessageContent") _list path;
-     origination_identity =
-       value_for_key_or ~default:"" rcs_message_origination_identity_of_yojson "OriginationIdentity"
-         _list path;
-     destination_phone_number =
-       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
-   }
-    : send_rcs_message_request)
 
 let send_notify_voice_message_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2407,38 +1525,6 @@ let send_notify_voice_message_result_of_yojson tree path =
    }
     : send_notify_voice_message_result)
 
-let send_notify_voice_message_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message_feedback_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "MessageFeedbackEnabled")
-         _list path;
-     dry_run =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "DryRun")
-         _list path;
-     configuration_set_name =
-       option_of_yojson
-         (value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName")
-         _list path;
-     context = option_of_yojson (value_for_key context_map_of_yojson "Context") _list path;
-     time_to_live = option_of_yojson (value_for_key time_to_live_of_yojson "TimeToLive") _list path;
-     voice_id = option_of_yojson (value_for_key voice_id_of_yojson "VoiceId") _list path;
-     template_variables =
-       value_for_key_or ~default:[] template_variable_substitution_map_of_yojson "TemplateVariables"
-         _list path;
-     template_id =
-       option_of_yojson (value_for_key notify_template_id_of_yojson "TemplateId") _list path;
-     destination_phone_number =
-       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
-     notify_configuration_id =
-       value_for_key_or ~default:"" notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId"
-         _list path;
-   }
-    : send_notify_voice_message_request)
-
 let send_notify_text_message_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2456,37 +1542,6 @@ let send_notify_text_message_result_of_yojson tree path =
    }
     : send_notify_text_message_result)
 
-let send_notify_text_message_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message_feedback_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "MessageFeedbackEnabled")
-         _list path;
-     dry_run =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "DryRun")
-         _list path;
-     configuration_set_name =
-       option_of_yojson
-         (value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName")
-         _list path;
-     context = option_of_yojson (value_for_key context_map_of_yojson "Context") _list path;
-     time_to_live = option_of_yojson (value_for_key time_to_live_of_yojson "TimeToLive") _list path;
-     template_variables =
-       value_for_key_or ~default:[] template_variable_substitution_map_of_yojson "TemplateVariables"
-         _list path;
-     template_id =
-       option_of_yojson (value_for_key notify_template_id_of_yojson "TemplateId") _list path;
-     destination_phone_number =
-       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
-     notify_configuration_id =
-       value_for_key_or ~default:"" notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId"
-         _list path;
-   }
-    : send_notify_text_message_request)
-
 let send_media_message_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2497,42 +1552,6 @@ let send_media_message_result_of_yojson tree path =
    }
     : send_media_message_result)
 
-let media_message_origination_identity_of_yojson = string_of_yojson
-
-let send_media_message_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message_feedback_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "MessageFeedbackEnabled")
-         _list path;
-     protect_configuration_id =
-       option_of_yojson
-         (value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId")
-         _list path;
-     dry_run =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "DryRun")
-         _list path;
-     context = option_of_yojson (value_for_key context_map_of_yojson "Context") _list path;
-     time_to_live = option_of_yojson (value_for_key time_to_live_of_yojson "TimeToLive") _list path;
-     max_price = option_of_yojson (value_for_key max_price_of_yojson "MaxPrice") _list path;
-     configuration_set_name =
-       option_of_yojson
-         (value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName")
-         _list path;
-     media_urls = option_of_yojson (value_for_key media_url_list_of_yojson "MediaUrls") _list path;
-     message_body =
-       option_of_yojson (value_for_key text_message_body_of_yojson "MessageBody") _list path;
-     origination_identity =
-       value_for_key_or ~default:"" media_message_origination_identity_of_yojson
-         "OriginationIdentity" _list path;
-     destination_phone_number =
-       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
-   }
-    : send_media_message_request)
-
 let send_destination_number_verification_code_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2541,54 +1560,6 @@ let send_destination_number_verification_code_result_of_yojson tree path =
          "MessageId" _list path;
    }
     : send_destination_number_verification_code_result)
-
-let language_code_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "DE_DE" -> DE_DE
-    | `String "EN_GB" -> EN_GB
-    | `String "EN_US" -> EN_US
-    | `String "ES_419" -> ES_419
-    | `String "ES_ES" -> ES_ES
-    | `String "FR_CA" -> FR_CA
-    | `String "FR_FR" -> FR_FR
-    | `String "IT_IT" -> IT_IT
-    | `String "JA_JP" -> JA_JP
-    | `String "KO_KR" -> KO_KR
-    | `String "PT_BR" -> PT_BR
-    | `String "ZH_CN" -> ZH_CN
-    | `String "ZH_TW" -> ZH_TW
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "LanguageCode")
-     : language_code)
-    : language_code)
-
-let send_destination_number_verification_code_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     destination_country_parameters =
-       option_of_yojson
-         (value_for_key destination_country_parameters_of_yojson "DestinationCountryParameters")
-         _list path;
-     context = option_of_yojson (value_for_key context_map_of_yojson "Context") _list path;
-     configuration_set_name =
-       option_of_yojson
-         (value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName")
-         _list path;
-     origination_identity =
-       option_of_yojson
-         (value_for_key verification_message_origination_identity_of_yojson "OriginationIdentity")
-         _list path;
-     language_code =
-       option_of_yojson (value_for_key language_code_of_yojson "LanguageCode") _list path;
-     verification_channel =
-       value_for_key_or
-         ~default:(Unknown_value "" : verification_channel)
-         verification_channel_of_yojson "VerificationChannel" _list path;
-     verified_destination_number_id =
-       value_for_key_or ~default:"" verified_destination_number_id_or_arn_of_yojson
-         "VerifiedDestinationNumberId" _list path;
-   }
-    : send_destination_number_verification_code_request)
 
 let select_validation_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2626,9 +1597,7 @@ let select_option_descriptions_list_of_yojson tree path =
 let select_choice_of_yojson = string_of_yojson
 let select_choice_list_of_yojson tree path = list_of_yojson select_choice_of_yojson tree path
 let section_path_of_yojson = string_of_yojson
-let section_path_list_of_yojson tree path = list_of_yojson section_path_of_yojson tree path
 let resource_policy_of_yojson = string_of_yojson
-let resource_id_or_arn_of_yojson = string_of_yojson
 
 let requestable_number_type_of_yojson (tree : t) path =
   ((match tree with
@@ -2665,26 +1634,6 @@ let request_sender_id_result_of_yojson tree path =
          "SenderIdArn" _list path;
    }
     : request_sender_id_result)
-
-let client_token_of_yojson = string_of_yojson
-
-let request_sender_id_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-     message_types =
-       option_of_yojson (value_for_key message_type_list_of_yojson "MessageTypes") _list path;
-     iso_country_code =
-       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key_or ~default:"" sender_id_of_yojson "SenderId" _list path;
-   }
-    : request_sender_id_request)
 
 let request_phone_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2756,43 +1705,6 @@ let request_phone_number_result_of_yojson tree path =
    }
     : request_phone_number_result)
 
-let request_phone_number_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-     international_sending_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "InternationalSendingEnabled")
-         _list path;
-     registration_id =
-       option_of_yojson (value_for_key registration_id_or_arn_of_yojson "RegistrationId") _list path;
-     pool_id = option_of_yojson (value_for_key pool_id_or_arn_of_yojson "PoolId") _list path;
-     opt_out_list_name =
-       option_of_yojson
-         (value_for_key opt_out_list_name_or_arn_of_yojson "OptOutListName")
-         _list path;
-     number_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : requestable_number_type)
-         requestable_number_type_of_yojson "NumberType" _list path;
-     number_capabilities =
-       value_for_key_or ~default:[] number_capability_list_of_yojson "NumberCapabilities" _list path;
-     message_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : message_type)
-         message_type_of_yojson "MessageType" _list path;
-     iso_country_code =
-       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
-   }
-    : request_phone_number_request)
-
 let release_sender_id_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2816,15 +1728,6 @@ let release_sender_id_result_of_yojson tree path =
          "SenderIdArn" _list path;
    }
     : release_sender_id_result)
-
-let release_sender_id_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     iso_country_code =
-       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key_or ~default:"" sender_id_or_arn_of_yojson "SenderId" _list path;
-   }
-    : release_sender_id_request)
 
 let release_phone_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2879,17 +1782,6 @@ let release_phone_number_result_of_yojson tree path =
          _list path;
    }
     : release_phone_number_result)
-
-let release_phone_number_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     phone_number_id =
-       value_for_key_or ~default:"" phone_number_id_or_arn_of_yojson "PhoneNumberId" _list path;
-   }
-    : release_phone_number_request)
-
-let registration_version_number_list_of_yojson tree path =
-  list_of_yojson registration_version_number_of_yojson tree path
 
 let registration_denied_reason_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2960,55 +1852,7 @@ let registration_version_information_of_yojson tree path =
 let registration_version_information_list_of_yojson tree path =
   list_of_yojson registration_version_information_of_yojson tree path
 
-let registration_version_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "registration-version-status" -> REGISTRATION_VERSION_STATUS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RegistrationVersionFilterName")
-     : registration_version_filter_name)
-    : registration_version_filter_name)
-
-let registration_version_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : registration_version_filter_name)
-         registration_version_filter_name_of_yojson "Name" _list path;
-   }
-    : registration_version_filter)
-
-let registration_version_filter_list_of_yojson tree path =
-  list_of_yojson registration_version_filter_of_yojson tree path
-
 let registration_type_of_yojson = string_of_yojson
-
-let registration_type_list_of_yojson tree path =
-  list_of_yojson registration_type_of_yojson tree path
-
-let registration_type_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "supported-association-resource-type" -> SUPPORTED_ASSOCIATION_RESOURCE_TYPE
-    | `String "supported-association-iso-country-code" -> SUPPORTED_ASSOCIATION_ISO_COUNTRY_CODE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RegistrationTypeFilterName")
-     : registration_type_filter_name)
-    : registration_type_filter_name)
-
-let registration_type_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : registration_type_filter_name)
-         registration_type_filter_name_of_yojson "Name" _list path;
-   }
-    : registration_type_filter)
-
-let registration_type_filter_list_of_yojson tree path =
-  list_of_yojson registration_type_filter_of_yojson tree path
 
 let registration_type_display_hints_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3167,32 +2011,6 @@ let registration_information_of_yojson tree path =
 
 let registration_information_list_of_yojson tree path =
   list_of_yojson registration_information_of_yojson tree path
-
-let registration_id_list_of_yojson tree path =
-  list_of_yojson registration_id_or_arn_of_yojson tree path
-
-let registration_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "registration-type" -> REGISTRATION_TYPE
-    | `String "registration-status" -> REGISTRATION_STATUS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RegistrationFilterName")
-     : registration_filter_name)
-    : registration_filter_name)
-
-let registration_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : registration_filter_name)
-         registration_filter_name_of_yojson "Name" _list path;
-   }
-    : registration_filter)
-
-let registration_filter_list_of_yojson tree path =
-  list_of_yojson registration_filter_of_yojson tree path
 
 let field_path_of_yojson = string_of_yojson
 let registration_attachment_id_or_arn_of_yojson = string_of_yojson
@@ -3370,31 +2188,6 @@ let registration_attachments_information_of_yojson tree path =
 let registration_attachments_information_list_of_yojson tree path =
   list_of_yojson registration_attachments_information_of_yojson tree path
 
-let registration_attachment_id_list_of_yojson tree path =
-  list_of_yojson registration_id_or_arn_of_yojson tree path
-
-let registration_attachment_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "attachment-status" -> ATTACHMENT_STATUS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RegistrationAttachmentFilterName")
-     : registration_attachment_filter_name)
-    : registration_attachment_filter_name)
-
-let registration_attachment_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : registration_attachment_filter_name)
-         registration_attachment_filter_name_of_yojson "Name" _list path;
-   }
-    : registration_attachment_filter)
-
-let registration_attachment_filter_list_of_yojson tree path =
-  list_of_yojson registration_attachment_filter_of_yojson tree path
-
 let registration_association_metadata_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3415,29 +2208,6 @@ let registration_association_metadata_of_yojson tree path =
 
 let registration_association_metadata_list_of_yojson tree path =
   list_of_yojson registration_association_metadata_of_yojson tree path
-
-let registration_association_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "resource-type" -> RESOURCE_TYPE
-    | `String "iso-country-code" -> ISO_COUNTRY_CODE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RegistrationAssociationFilterName")
-     : registration_association_filter_name)
-    : registration_association_filter_name)
-
-let registration_association_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : registration_association_filter_name)
-         registration_association_filter_name_of_yojson "Name" _list path;
-   }
-    : registration_association_filter)
-
-let registration_association_filter_list_of_yojson tree path =
-  list_of_yojson registration_association_filter_of_yojson tree path
 
 let rcs_agent_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3503,34 +2273,6 @@ let rcs_agent_information_of_yojson tree path =
 let rcs_agent_information_list_of_yojson tree path =
   list_of_yojson rcs_agent_information_of_yojson tree path
 
-let rcs_agent_id_list_of_yojson tree path = list_of_yojson rcs_agent_id_or_arn_of_yojson tree path
-
-let rcs_agent_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "status" -> STATUS
-    | `String "two-way-enabled" -> TWO_WAY_ENABLED
-    | `String "self-managed-opt-outs-enabled" -> SELF_MANAGED_OPT_OUTS_ENABLED
-    | `String "opt-out-list-name" -> OPT_OUT_LIST_NAME
-    | `String "deletion-protection-enabled" -> DELETION_PROTECTION_ENABLED
-    | `String "two-way-channel-arn" -> TWO_WAY_CHANNEL_ARN
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "RcsAgentFilterName")
-     : rcs_agent_filter_name)
-    : rcs_agent_filter_name)
-
-let rcs_agent_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : rcs_agent_filter_name)
-         rcs_agent_filter_name_of_yojson "Name" _list path;
-   }
-    : rcs_agent_filter)
-
-let rcs_agent_filter_list_of_yojson tree path = list_of_yojson rcs_agent_filter_of_yojson tree path
-
 let put_resource_policy_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3544,15 +2286,6 @@ let put_resource_policy_result_of_yojson tree path =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "ResourceArn") _list path;
    }
     : put_resource_policy_result)
-
-let put_resource_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policy = value_for_key_or ~default:"" resource_policy_of_yojson "Policy" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : put_resource_policy_request)
 
 let put_registration_field_value_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3576,22 +2309,6 @@ let put_registration_field_value_result_of_yojson tree path =
          "RegistrationArn" _list path;
    }
     : put_registration_field_value_result)
-
-let put_registration_field_value_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     registration_attachment_id =
-       option_of_yojson
-         (value_for_key registration_attachment_id_or_arn_of_yojson "RegistrationAttachmentId")
-         _list path;
-     text_value = option_of_yojson (value_for_key text_value_of_yojson "TextValue") _list path;
-     select_choices =
-       option_of_yojson (value_for_key select_choice_list_of_yojson "SelectChoices") _list path;
-     field_path = value_for_key_or ~default:"" field_path_of_yojson "FieldPath" _list path;
-     registration_id =
-       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
-   }
-    : put_registration_field_value_request)
 
 let protect_configuration_rule_override_action_of_yojson (tree : t) path =
   ((match tree with
@@ -3632,27 +2349,6 @@ let put_protect_configuration_rule_set_number_override_result_of_yojson tree pat
    }
     : put_protect_configuration_rule_set_number_override_result)
 
-let put_protect_configuration_rule_set_number_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     expiration_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "ExpirationTimestamp")
-         _list path;
-     action =
-       value_for_key_or
-         ~default:(Unknown_value "" : protect_configuration_rule_override_action)
-         protect_configuration_rule_override_action_of_yojson "Action" _list path;
-     destination_phone_number =
-       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
-     protect_configuration_id =
-       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
-         "ProtectConfigurationId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-   }
-    : put_protect_configuration_rule_set_number_override_request)
-
 let put_opted_out_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3677,16 +2373,6 @@ let put_opted_out_number_result_of_yojson tree path =
    }
     : put_opted_out_number_result)
 
-let put_opted_out_number_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     opted_out_number =
-       value_for_key_or ~default:"" phone_number_of_yojson "OptedOutNumber" _list path;
-     opt_out_list_name =
-       value_for_key_or ~default:"" opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
-   }
-    : put_opted_out_number_request)
-
 let message_id_of_yojson = string_of_yojson
 
 let message_feedback_status_of_yojson (tree : t) path =
@@ -3708,17 +2394,6 @@ let put_message_feedback_result_of_yojson tree path =
      message_id = value_for_key_or ~default:"" message_id_of_yojson "MessageId" _list path;
    }
     : put_message_feedback_result)
-
-let put_message_feedback_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message_feedback_status =
-       value_for_key_or
-         ~default:(Unknown_value "" : message_feedback_status)
-         message_feedback_status_of_yojson "MessageFeedbackStatus" _list path;
-     message_id = value_for_key_or ~default:"" message_id_of_yojson "MessageId" _list path;
-   }
-    : put_message_feedback_request)
 
 let keyword_message_of_yojson = string_of_yojson
 
@@ -3753,22 +2428,6 @@ let put_keyword_result_of_yojson tree path =
    }
     : put_keyword_result)
 
-let phone_or_pool_id_or_arn_of_yojson = string_of_yojson
-
-let put_keyword_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     keyword_action =
-       option_of_yojson (value_for_key keyword_action_of_yojson "KeywordAction") _list path;
-     keyword_message =
-       value_for_key_or ~default:"" keyword_message_of_yojson "KeywordMessage" _list path;
-     keyword = value_for_key_or ~default:"" keyword_of_yojson "Keyword" _list path;
-     origination_identity =
-       value_for_key_or ~default:"" phone_or_pool_id_or_arn_of_yojson "OriginationIdentity" _list
-         path;
-   }
-    : put_keyword_request)
-
 let protect_configuration_rule_set_number_override_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3795,33 +2454,6 @@ let protect_configuration_rule_set_number_override_of_yojson tree path =
 
 let protect_configuration_rule_set_number_override_list_of_yojson tree path =
   list_of_yojson protect_configuration_rule_set_number_override_of_yojson tree path
-
-let protect_configuration_rule_set_number_override_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "iso-country-code" -> ISO_COUNTRY_CODE
-    | `String "destination-phone-number-begins-with" -> DESTINATION_PHONE_NUMBER_BEGINS_WITH
-    | `String "action" -> ACTION
-    | `String "expires-before" -> EXPIRES_BEFORE
-    | `String "expires-after" -> EXPIRES_AFTER
-    | `String "created-before" -> CREATED_BEFORE
-    | `String "created-after" -> CREATED_AFTER
-    | `String value -> Unknown_value value
-    | _ ->
-        raise
-          (deserialize_wrong_type_error path "ProtectConfigurationRuleSetNumberOverrideFilterName")
-     : protect_configuration_rule_set_number_override_filter_name)
-    : protect_configuration_rule_set_number_override_filter_name)
-
-let protect_configuration_rule_set_number_override_filter_item_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : protect_configuration_rule_set_number_override_filter_name)
-         protect_configuration_rule_set_number_override_filter_name_of_yojson "Name" _list path;
-   }
-    : protect_configuration_rule_set_number_override_filter_item)
 
 let protect_configuration_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3850,55 +2482,6 @@ let protect_configuration_information_of_yojson tree path =
 
 let protect_configuration_information_list_of_yojson tree path =
   list_of_yojson protect_configuration_information_of_yojson tree path
-
-let protect_configuration_id_list_of_yojson tree path =
-  list_of_yojson protect_configuration_id_or_arn_of_yojson tree path
-
-let protect_configuration_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "account-default" -> ACCOUNT_DEFAULT
-    | `String "deletion-protection-enabled" -> DELETION_PROTECTION_ENABLED
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ProtectConfigurationFilterName")
-     : protect_configuration_filter_name)
-    : protect_configuration_filter_name)
-
-let protect_configuration_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : protect_configuration_filter_name)
-         protect_configuration_filter_name_of_yojson "Name" _list path;
-   }
-    : protect_configuration_filter)
-
-let protect_configuration_filter_list_of_yojson tree path =
-  list_of_yojson protect_configuration_filter_of_yojson tree path
-
-let pool_origination_identities_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "iso-country-code" -> ISO_COUNTRY_CODE
-    | `String "number-capability" -> NUMBER_CAPABILITY
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "PoolOriginationIdentitiesFilterName")
-     : pool_origination_identities_filter_name)
-    : pool_origination_identities_filter_name)
-
-let pool_origination_identities_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : pool_origination_identities_filter_name)
-         pool_origination_identities_filter_name_of_yojson "Name" _list path;
-   }
-    : pool_origination_identities_filter)
-
-let pool_origination_identities_filter_list_of_yojson tree path =
-  list_of_yojson pool_origination_identities_filter_of_yojson tree path
 
 let pool_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3948,35 +2531,6 @@ let pool_information_of_yojson tree path =
     : pool_information)
 
 let pool_information_list_of_yojson tree path = list_of_yojson pool_information_of_yojson tree path
-let pool_id_list_of_yojson tree path = list_of_yojson pool_id_or_arn_of_yojson tree path
-
-let pool_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "status" -> STATUS
-    | `String "message-type" -> MESSAGE_TYPE
-    | `String "two-way-enabled" -> TWO_WAY_ENABLED
-    | `String "self-managed-opt-outs-enabled" -> SELF_MANAGED_OPT_OUTS_ENABLED
-    | `String "opt-out-list-name" -> OPT_OUT_LIST_NAME
-    | `String "shared-routes-enabled" -> SHARED_ROUTES_ENABLED
-    | `String "deletion-protection-enabled" -> DELETION_PROTECTION_ENABLED
-    | `String "two-way-channel-arn" -> TWO_WAY_CHANNEL_ARN
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "PoolFilterName")
-     : pool_filter_name)
-    : pool_filter_name)
-
-let pool_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : pool_filter_name)
-         pool_filter_name_of_yojson "Name" _list path;
-   }
-    : pool_filter)
-
-let pool_filter_list_of_yojson tree path = list_of_yojson pool_filter_of_yojson tree path
 
 let list_tags_for_resource_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3986,14 +2540,6 @@ let list_tags_for_resource_result_of_yojson tree path =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "ResourceArn") _list path;
    }
     : list_tags_for_resource_result)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : list_tags_for_resource_request)
 
 let next_token_of_yojson = string_of_yojson
 
@@ -4015,22 +2561,6 @@ let list_registration_associations_result_of_yojson tree path =
    }
     : list_registration_associations_result)
 
-let max_results_of_yojson = int_of_yojson
-
-let list_registration_associations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key registration_association_filter_list_of_yojson "Filters")
-         _list path;
-     registration_id =
-       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
-   }
-    : list_registration_associations_request)
-
 let list_protect_configuration_rule_set_number_overrides_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4048,25 +2578,6 @@ let list_protect_configuration_rule_set_number_overrides_result_of_yojson tree p
          _list path;
    }
     : list_protect_configuration_rule_set_number_overrides_result)
-
-let list_protect_configuration_rule_set_number_override_filter_of_yojson tree path =
-  list_of_yojson protect_configuration_rule_set_number_override_filter_item_of_yojson tree path
-
-let list_protect_configuration_rule_set_number_overrides_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key list_protect_configuration_rule_set_number_override_filter_of_yojson
-            "Filters")
-         _list path;
-     protect_configuration_id =
-       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
-         "ProtectConfigurationId" _list path;
-   }
-    : list_protect_configuration_rule_set_number_overrides_request)
 
 let origination_identity_metadata_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4106,19 +2617,6 @@ let list_pool_origination_identities_result_of_yojson tree path =
          _list path;
    }
     : list_pool_origination_identities_result)
-
-let list_pool_origination_identities_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key pool_origination_identities_filter_list_of_yojson "Filters")
-         _list path;
-     pool_id = value_for_key_or ~default:"" pool_id_or_arn_of_yojson "PoolId" _list path;
-   }
-    : list_pool_origination_identities_request)
 
 let notify_use_case_list_of_yojson tree path =
   list_of_yojson notify_configuration_use_case_of_yojson tree path
@@ -4162,19 +2660,6 @@ let list_notify_countries_result_of_yojson tree path =
    }
     : list_notify_countries_result)
 
-let list_notify_countries_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     tier = option_of_yojson (value_for_key notify_configuration_tier_of_yojson "Tier") _list path;
-     use_cases =
-       option_of_yojson (value_for_key notify_use_case_list_of_yojson "UseCases") _list path;
-     channels =
-       option_of_yojson (value_for_key notify_enabled_channels_list_of_yojson "Channels") _list path;
-   }
-    : list_notify_countries_request)
-
 let get_resource_policy_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4188,14 +2673,6 @@ let get_resource_policy_result_of_yojson tree path =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "ResourceArn") _list path;
    }
     : get_resource_policy_result)
-
-let get_resource_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : get_resource_policy_request)
 
 let get_protect_configuration_country_rule_set_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4215,19 +2692,6 @@ let get_protect_configuration_country_rule_set_result_of_yojson tree path =
          _list path;
    }
     : get_protect_configuration_country_rule_set_result)
-
-let get_protect_configuration_country_rule_set_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     number_capability =
-       value_for_key_or
-         ~default:(Unknown_value "" : number_capability)
-         number_capability_of_yojson "NumberCapability" _list path;
-     protect_configuration_id =
-       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
-         "ProtectConfigurationId" _list path;
-   }
-    : get_protect_configuration_country_rule_set_request)
 
 let discard_registration_version_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4264,14 +2728,6 @@ let discard_registration_version_result_of_yojson tree path =
    }
     : discard_registration_version_result)
 
-let discard_registration_version_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     registration_id =
-       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
-   }
-    : discard_registration_version_request)
-
 let disassociate_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4289,18 +2745,6 @@ let disassociate_protect_configuration_result_of_yojson tree path =
          "ConfigurationSetArn" _list path;
    }
     : disassociate_protect_configuration_result)
-
-let disassociate_protect_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
-         _list path;
-     protect_configuration_id =
-       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
-         "ProtectConfigurationId" _list path;
-   }
-    : disassociate_protect_configuration_request)
 
 let disassociate_origination_identity_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4328,21 +2772,6 @@ let disassociate_origination_identity_result_of_yojson tree path =
    }
     : disassociate_origination_identity_result)
 
-let phone_or_sender_id_or_arn_of_yojson = string_of_yojson
-
-let disassociate_origination_identity_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     iso_country_code =
-       option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
-     origination_identity =
-       value_for_key_or ~default:"" phone_or_sender_id_or_arn_of_yojson "OriginationIdentity" _list
-         path;
-     pool_id = value_for_key_or ~default:"" pool_id_or_arn_of_yojson "PoolId" _list path;
-   }
-    : disassociate_origination_identity_request)
-
 let describe_verified_destination_numbers_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4353,29 +2782,6 @@ let describe_verified_destination_numbers_result_of_yojson tree path =
    }
     : describe_verified_destination_numbers_result)
 
-let destination_phone_number_list_of_yojson tree path =
-  list_of_yojson phone_number_of_yojson tree path
-
-let describe_verified_destination_numbers_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key verified_destination_number_filter_list_of_yojson "Filters")
-         _list path;
-     destination_phone_numbers =
-       option_of_yojson
-         (value_for_key destination_phone_number_list_of_yojson "DestinationPhoneNumbers")
-         _list path;
-     verified_destination_number_ids =
-       option_of_yojson
-         (value_for_key verified_destination_number_id_list_of_yojson "VerifiedDestinationNumberIds")
-         _list path;
-   }
-    : describe_verified_destination_numbers_request)
-
 let describe_spend_limits_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4385,14 +2791,6 @@ let describe_spend_limits_result_of_yojson tree path =
    }
     : describe_spend_limits_result)
 
-let describe_spend_limits_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-   }
-    : describe_spend_limits_request)
-
 let describe_sender_ids_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4401,26 +2799,6 @@ let describe_sender_ids_result_of_yojson tree path =
        option_of_yojson (value_for_key sender_id_information_list_of_yojson "SenderIds") _list path;
    }
     : describe_sender_ids_result)
-
-let owner_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "SELF" -> SELF
-    | `String "SHARED" -> SHARED
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "Owner")
-     : owner)
-    : owner)
-
-let describe_sender_ids_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     owner = option_of_yojson (value_for_key owner_of_yojson "Owner") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters = option_of_yojson (value_for_key sender_id_filter_list_of_yojson "Filters") _list path;
-     sender_ids = option_of_yojson (value_for_key sender_id_list_of_yojson "SenderIds") _list path;
-   }
-    : describe_sender_ids_request)
 
 let describe_registration_versions_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4438,24 +2816,6 @@ let describe_registration_versions_result_of_yojson tree path =
    }
     : describe_registration_versions_result)
 
-let describe_registration_versions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key registration_version_filter_list_of_yojson "Filters")
-         _list path;
-     version_numbers =
-       option_of_yojson
-         (value_for_key registration_version_number_list_of_yojson "VersionNumbers")
-         _list path;
-     registration_id =
-       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
-   }
-    : describe_registration_versions_request)
-
 let describe_registration_type_definitions_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4465,20 +2825,6 @@ let describe_registration_type_definitions_result_of_yojson tree path =
          "RegistrationTypeDefinitions" _list path;
    }
     : describe_registration_type_definitions_result)
-
-let describe_registration_type_definitions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson (value_for_key registration_type_filter_list_of_yojson "Filters") _list path;
-     registration_types =
-       option_of_yojson
-         (value_for_key registration_type_list_of_yojson "RegistrationTypes")
-         _list path;
-   }
-    : describe_registration_type_definitions_request)
 
 let describe_registration_section_definitions_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4492,18 +2838,6 @@ let describe_registration_section_definitions_result_of_yojson tree path =
    }
     : describe_registration_section_definitions_result)
 
-let describe_registration_section_definitions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     section_paths =
-       option_of_yojson (value_for_key section_path_list_of_yojson "SectionPaths") _list path;
-     registration_type =
-       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
-   }
-    : describe_registration_section_definitions_request)
-
 let describe_registrations_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4513,18 +2847,6 @@ let describe_registrations_result_of_yojson tree path =
          path;
    }
     : describe_registrations_result)
-
-let describe_registrations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson (value_for_key registration_filter_list_of_yojson "Filters") _list path;
-     registration_ids =
-       option_of_yojson (value_for_key registration_id_list_of_yojson "RegistrationIds") _list path;
-   }
-    : describe_registrations_request)
 
 let describe_registration_field_values_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4544,25 +2866,6 @@ let describe_registration_field_values_result_of_yojson tree path =
    }
     : describe_registration_field_values_result)
 
-let field_path_list_of_yojson tree path = list_of_yojson field_path_of_yojson tree path
-
-let describe_registration_field_values_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     field_paths =
-       option_of_yojson (value_for_key field_path_list_of_yojson "FieldPaths") _list path;
-     section_path = option_of_yojson (value_for_key section_path_of_yojson "SectionPath") _list path;
-     version_number =
-       option_of_yojson
-         (value_for_key registration_version_number_of_yojson "VersionNumber")
-         _list path;
-     registration_id =
-       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
-   }
-    : describe_registration_field_values_request)
-
 let describe_registration_field_definitions_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4575,19 +2878,6 @@ let describe_registration_field_definitions_result_of_yojson tree path =
    }
     : describe_registration_field_definitions_result)
 
-let describe_registration_field_definitions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     field_paths =
-       option_of_yojson (value_for_key field_path_list_of_yojson "FieldPaths") _list path;
-     section_path = option_of_yojson (value_for_key section_path_of_yojson "SectionPath") _list path;
-     registration_type =
-       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
-   }
-    : describe_registration_field_definitions_request)
-
 let describe_registration_attachments_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4598,22 +2888,6 @@ let describe_registration_attachments_result_of_yojson tree path =
    }
     : describe_registration_attachments_result)
 
-let describe_registration_attachments_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key registration_attachment_filter_list_of_yojson "Filters")
-         _list path;
-     registration_attachment_ids =
-       option_of_yojson
-         (value_for_key registration_attachment_id_list_of_yojson "RegistrationAttachmentIds")
-         _list path;
-   }
-    : describe_registration_attachments_request)
-
 let describe_rcs_agents_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4622,18 +2896,6 @@ let describe_rcs_agents_result_of_yojson tree path =
        option_of_yojson (value_for_key rcs_agent_information_list_of_yojson "RcsAgents") _list path;
    }
     : describe_rcs_agents_result)
-
-let describe_rcs_agents_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters = option_of_yojson (value_for_key rcs_agent_filter_list_of_yojson "Filters") _list path;
-     owner = option_of_yojson (value_for_key owner_of_yojson "Owner") _list path;
-     rcs_agent_ids =
-       option_of_yojson (value_for_key rcs_agent_id_list_of_yojson "RcsAgentIds") _list path;
-   }
-    : describe_rcs_agents_request)
 
 let country_launch_status_of_yojson (tree : t) path =
   ((match tree with
@@ -4715,44 +2977,6 @@ let describe_rcs_agent_country_launch_status_result_of_yojson tree path =
    }
     : describe_rcs_agent_country_launch_status_result)
 
-let country_launch_status_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "country-launch-status" -> COUNTRY_LAUNCH_STATUS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "CountryLaunchStatusFilterName")
-     : country_launch_status_filter_name)
-    : country_launch_status_filter_name)
-
-let country_launch_status_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : country_launch_status_filter_name)
-         country_launch_status_filter_name_of_yojson "Name" _list path;
-   }
-    : country_launch_status_filter)
-
-let country_launch_status_filter_list_of_yojson tree path =
-  list_of_yojson country_launch_status_filter_of_yojson tree path
-
-let describe_rcs_agent_country_launch_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key country_launch_status_filter_list_of_yojson "Filters")
-         _list path;
-     iso_country_codes =
-       option_of_yojson (value_for_key iso_country_code_list_of_yojson "IsoCountryCodes") _list path;
-     rcs_agent_id =
-       value_for_key_or ~default:"" rcs_agent_id_or_arn_of_yojson "RcsAgentId" _list path;
-   }
-    : describe_rcs_agent_country_launch_status_request)
-
 let describe_protect_configurations_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4764,22 +2988,6 @@ let describe_protect_configurations_result_of_yojson tree path =
    }
     : describe_protect_configurations_result)
 
-let describe_protect_configurations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key protect_configuration_filter_list_of_yojson "Filters")
-         _list path;
-     protect_configuration_ids =
-       option_of_yojson
-         (value_for_key protect_configuration_id_list_of_yojson "ProtectConfigurationIds")
-         _list path;
-   }
-    : describe_protect_configurations_request)
-
 let describe_pools_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4787,17 +2995,6 @@ let describe_pools_result_of_yojson tree path =
      pools = option_of_yojson (value_for_key pool_information_list_of_yojson "Pools") _list path;
    }
     : describe_pools_result)
-
-let describe_pools_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     owner = option_of_yojson (value_for_key owner_of_yojson "Owner") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters = option_of_yojson (value_for_key pool_filter_list_of_yojson "Filters") _list path;
-     pool_ids = option_of_yojson (value_for_key pool_id_list_of_yojson "PoolIds") _list path;
-   }
-    : describe_pools_request)
 
 let phone_number_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4882,53 +3079,6 @@ let describe_phone_numbers_result_of_yojson tree path =
    }
     : describe_phone_numbers_result)
 
-let phone_number_id_list_of_yojson tree path =
-  list_of_yojson phone_number_id_or_arn_of_yojson tree path
-
-let phone_number_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "status" -> STATUS
-    | `String "iso-country-code" -> ISO_COUNTRY_CODE
-    | `String "message-type" -> MESSAGE_TYPE
-    | `String "number-capability" -> NUMBER_CAPABILITY
-    | `String "number-type" -> NUMBER_TYPE
-    | `String "two-way-enabled" -> TWO_WAY_ENABLED
-    | `String "self-managed-opt-outs-enabled" -> SELF_MANAGED_OPT_OUTS_ENABLED
-    | `String "opt-out-list-name" -> OPT_OUT_LIST_NAME
-    | `String "deletion-protection-enabled" -> DELETION_PROTECTION_ENABLED
-    | `String "two-way-channel-arn" -> TWO_WAY_CHANNEL_ARN
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "PhoneNumberFilterName")
-     : phone_number_filter_name)
-    : phone_number_filter_name)
-
-let phone_number_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : phone_number_filter_name)
-         phone_number_filter_name_of_yojson "Name" _list path;
-   }
-    : phone_number_filter)
-
-let phone_number_filter_list_of_yojson tree path =
-  list_of_yojson phone_number_filter_of_yojson tree path
-
-let describe_phone_numbers_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     owner = option_of_yojson (value_for_key owner_of_yojson "Owner") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson (value_for_key phone_number_filter_list_of_yojson "Filters") _list path;
-     phone_number_ids =
-       option_of_yojson (value_for_key phone_number_id_list_of_yojson "PhoneNumberIds") _list path;
-   }
-    : describe_phone_numbers_request)
-
 let opt_out_list_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4958,22 +3108,6 @@ let describe_opt_out_lists_result_of_yojson tree path =
          _list path;
    }
     : describe_opt_out_lists_result)
-
-let opt_out_list_name_list_of_yojson tree path =
-  list_of_yojson opt_out_list_name_or_arn_of_yojson tree path
-
-let describe_opt_out_lists_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     owner = option_of_yojson (value_for_key owner_of_yojson "Owner") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     opt_out_list_names =
-       option_of_yojson
-         (value_for_key opt_out_list_name_list_of_yojson "OptOutListNames")
-         _list path;
-   }
-    : describe_opt_out_lists_request)
 
 let opted_out_number_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5011,42 +3145,6 @@ let describe_opted_out_numbers_result_of_yojson tree path =
          _list path;
    }
     : describe_opted_out_numbers_result)
-
-let opted_out_number_list_of_yojson tree path = list_of_yojson phone_number_of_yojson tree path
-
-let opted_out_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "end-user-opted-out" -> END_USER_OPTED_OUT
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "OptedOutFilterName")
-     : opted_out_filter_name)
-    : opted_out_filter_name)
-
-let opted_out_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : opted_out_filter_name)
-         opted_out_filter_name_of_yojson "Name" _list path;
-   }
-    : opted_out_filter)
-
-let opted_out_filter_list_of_yojson tree path = list_of_yojson opted_out_filter_of_yojson tree path
-
-let describe_opted_out_numbers_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters = option_of_yojson (value_for_key opted_out_filter_list_of_yojson "Filters") _list path;
-     opted_out_numbers =
-       option_of_yojson (value_for_key opted_out_number_list_of_yojson "OptedOutNumbers") _list path;
-     opt_out_list_name =
-       value_for_key_or ~default:"" opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
-   }
-    : describe_opted_out_numbers_request)
 
 let notify_template_version_of_yojson = int_of_yojson
 
@@ -5120,48 +3218,6 @@ let describe_notify_templates_result_of_yojson tree path =
    }
     : describe_notify_templates_result)
 
-let notify_template_id_list_of_yojson tree path =
-  list_of_yojson notify_template_id_of_yojson tree path
-
-let notify_template_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "template-type" -> TEMPLATE_TYPE
-    | `String "channels" -> CHANNELS
-    | `String "tier-access" -> TIER_ACCESS
-    | `String "supported-countries" -> SUPPORTED_COUNTRIES
-    | `String "language-code" -> LANGUAGE_CODE
-    | `String "supported-voice-ids" -> SUPPORTED_VOICE_IDS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "NotifyTemplateFilterName")
-     : notify_template_filter_name)
-    : notify_template_filter_name)
-
-let notify_template_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : notify_template_filter_name)
-         notify_template_filter_name_of_yojson "Name" _list path;
-   }
-    : notify_template_filter)
-
-let notify_template_filter_list_of_yojson tree path =
-  list_of_yojson notify_template_filter_of_yojson tree path
-
-let describe_notify_templates_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson (value_for_key notify_template_filter_list_of_yojson "Filters") _list path;
-     template_ids =
-       option_of_yojson (value_for_key notify_template_id_list_of_yojson "TemplateIds") _list path;
-   }
-    : describe_notify_templates_request)
-
 let notify_configuration_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5233,55 +3289,6 @@ let describe_notify_configurations_result_of_yojson tree path =
    }
     : describe_notify_configurations_result)
 
-let notify_configuration_id_list_of_yojson tree path =
-  list_of_yojson notify_configuration_id_or_arn_of_yojson tree path
-
-let notify_configuration_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "display-name" -> DISPLAY_NAME
-    | `String "enabled-countries" -> ENABLED_COUNTRIES
-    | `String "enabled-channels" -> ENABLED_CHANNELS
-    | `String "default-template" -> DEFAULT_TEMPLATE
-    | `String "default-pool" -> DEFAULT_POOL
-    | `String "use-case" -> USE_CASE
-    | `String "status" -> STATUS
-    | `String "deletion-protection-enabled" -> DELETION_PROTECTION_ENABLED
-    | `String "tier-upgrade-status" -> TIER_UPGRADE_STATUS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "NotifyConfigurationFilterName")
-     : notify_configuration_filter_name)
-    : notify_configuration_filter_name)
-
-let notify_configuration_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : notify_configuration_filter_name)
-         notify_configuration_filter_name_of_yojson "Name" _list path;
-   }
-    : notify_configuration_filter)
-
-let notify_configuration_filter_list_of_yojson tree path =
-  list_of_yojson notify_configuration_filter_of_yojson tree path
-
-let describe_notify_configurations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key notify_configuration_filter_list_of_yojson "Filters")
-         _list path;
-     notify_configuration_ids =
-       option_of_yojson
-         (value_for_key notify_configuration_id_list_of_yojson "NotifyConfigurationIds")
-         _list path;
-   }
-    : describe_notify_configurations_request)
-
 let keyword_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5316,42 +3323,6 @@ let describe_keywords_result_of_yojson tree path =
          _list path;
    }
     : describe_keywords_result)
-
-let keyword_list_of_yojson tree path = list_of_yojson keyword_of_yojson tree path
-
-let keyword_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "keyword-action" -> KEYWORD_ACTION
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "KeywordFilterName")
-     : keyword_filter_name)
-    : keyword_filter_name)
-
-let keyword_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : keyword_filter_name)
-         keyword_filter_name_of_yojson "Name" _list path;
-   }
-    : keyword_filter)
-
-let keyword_filter_list_of_yojson tree path = list_of_yojson keyword_filter_of_yojson tree path
-
-let describe_keywords_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters = option_of_yojson (value_for_key keyword_filter_list_of_yojson "Filters") _list path;
-     keywords = option_of_yojson (value_for_key keyword_list_of_yojson "Keywords") _list path;
-     origination_identity =
-       value_for_key_or ~default:"" phone_or_pool_id_or_arn_of_yojson "OriginationIdentity" _list
-         path;
-   }
-    : describe_keywords_request)
 
 let event_destination_list_of_yojson tree path =
   list_of_yojson event_destination_of_yojson tree path
@@ -5402,50 +3373,6 @@ let describe_configuration_sets_result_of_yojson tree path =
    }
     : describe_configuration_sets_result)
 
-let configuration_set_name_list_of_yojson tree path =
-  list_of_yojson configuration_set_name_or_arn_of_yojson tree path
-
-let configuration_set_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "event-destination-name" -> EVENT_DESTINATION_NAME
-    | `String "matching-event-types" -> MATCHING_EVENT_TYPES
-    | `String "default-message-type" -> DEFAULT_MESSAGE_TYPE
-    | `String "default-sender-id" -> DEFAULT_SENDER_ID
-    | `String "default-message-feedback-enabled" -> DEFAULT_MESSAGE_FEEDBACK_ENABLED
-    | `String "protect-configuration-id" -> PROTECT_CONFIGURATION_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ConfigurationSetFilterName")
-     : configuration_set_filter_name)
-    : configuration_set_filter_name)
-
-let configuration_set_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
-     name =
-       value_for_key_or
-         ~default:(Unknown_value "" : configuration_set_filter_name)
-         configuration_set_filter_name_of_yojson "Name" _list path;
-   }
-    : configuration_set_filter)
-
-let configuration_set_filter_list_of_yojson tree path =
-  list_of_yojson configuration_set_filter_of_yojson tree path
-
-let describe_configuration_sets_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters =
-       option_of_yojson (value_for_key configuration_set_filter_list_of_yojson "Filters") _list path;
-     configuration_set_names =
-       option_of_yojson
-         (value_for_key configuration_set_name_list_of_yojson "ConfigurationSetNames")
-         _list path;
-   }
-    : describe_configuration_sets_request)
-
 let account_limit_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "PHONE_NUMBERS" -> PHONE_NUMBERS
@@ -5488,14 +3415,6 @@ let describe_account_limits_result_of_yojson tree path =
    }
     : describe_account_limits_result)
 
-let describe_account_limits_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-   }
-    : describe_account_limits_request)
-
 let account_attribute_name_of_yojson (tree : t) path =
   ((match tree with
     | `String "ACCOUNT_TIER" -> ACCOUNT_TIER
@@ -5532,14 +3451,6 @@ let describe_account_attributes_result_of_yojson tree path =
    }
     : describe_account_attributes_result)
 
-let describe_account_attributes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-   }
-    : describe_account_attributes_request)
-
 let delete_voice_message_spend_limit_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5547,10 +3458,6 @@ let delete_voice_message_spend_limit_override_result_of_yojson tree path =
        option_of_yojson (value_for_key monthly_limit_of_yojson "MonthlyLimit") _list path;
    }
     : delete_voice_message_spend_limit_override_result)
-
-let delete_voice_message_spend_limit_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let delete_verified_destination_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5571,15 +3478,6 @@ let delete_verified_destination_number_result_of_yojson tree path =
    }
     : delete_verified_destination_number_result)
 
-let delete_verified_destination_number_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     verified_destination_number_id =
-       value_for_key_or ~default:"" verified_destination_number_id_or_arn_of_yojson
-         "VerifiedDestinationNumberId" _list path;
-   }
-    : delete_verified_destination_number_request)
-
 let delete_text_message_spend_limit_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5587,10 +3485,6 @@ let delete_text_message_spend_limit_override_result_of_yojson tree path =
        option_of_yojson (value_for_key monthly_limit_of_yojson "MonthlyLimit") _list path;
    }
     : delete_text_message_spend_limit_override_result)
-
-let delete_text_message_spend_limit_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let delete_resource_policy_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5605,14 +3499,6 @@ let delete_resource_policy_result_of_yojson tree path =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "ResourceArn") _list path;
    }
     : delete_resource_policy_result)
-
-let delete_resource_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : delete_resource_policy_request)
 
 let delete_registration_field_value_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5636,15 +3522,6 @@ let delete_registration_field_value_result_of_yojson tree path =
          "RegistrationArn" _list path;
    }
     : delete_registration_field_value_result)
-
-let delete_registration_field_value_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     field_path = value_for_key_or ~default:"" field_path_of_yojson "FieldPath" _list path;
-     registration_id =
-       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
-   }
-    : delete_registration_field_value_request)
 
 let delete_registration_attachment_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5670,15 +3547,6 @@ let delete_registration_attachment_result_of_yojson tree path =
          "RegistrationAttachmentArn" _list path;
    }
     : delete_registration_attachment_result)
-
-let delete_registration_attachment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     registration_attachment_id =
-       value_for_key_or ~default:"" registration_attachment_id_or_arn_of_yojson
-         "RegistrationAttachmentId" _list path;
-   }
-    : delete_registration_attachment_request)
 
 let delete_registration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5716,14 +3584,6 @@ let delete_registration_result_of_yojson tree path =
    }
     : delete_registration_result)
 
-let delete_registration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     registration_id =
-       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
-   }
-    : delete_registration_request)
-
 let delete_rcs_message_spend_limit_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5731,10 +3591,6 @@ let delete_rcs_message_spend_limit_override_result_of_yojson tree path =
        option_of_yojson (value_for_key monthly_limit_of_yojson "MonthlyLimit") _list path;
    }
     : delete_rcs_message_spend_limit_override_result)
-
-let delete_rcs_message_spend_limit_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let delete_rcs_agent_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5779,14 +3635,6 @@ let delete_rcs_agent_result_of_yojson tree path =
    }
     : delete_rcs_agent_result)
 
-let delete_rcs_agent_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rcs_agent_id =
-       value_for_key_or ~default:"" rcs_agent_id_or_arn_of_yojson "RcsAgentId" _list path;
-   }
-    : delete_rcs_agent_request)
-
 let delete_protect_configuration_rule_set_number_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5817,17 +3665,6 @@ let delete_protect_configuration_rule_set_number_override_result_of_yojson tree 
    }
     : delete_protect_configuration_rule_set_number_override_result)
 
-let delete_protect_configuration_rule_set_number_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     destination_phone_number =
-       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
-     protect_configuration_id =
-       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
-         "ProtectConfigurationId" _list path;
-   }
-    : delete_protect_configuration_rule_set_number_override_request)
-
 let delete_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5852,15 +3689,6 @@ let delete_protect_configuration_result_of_yojson tree path =
          _list path;
    }
     : delete_protect_configuration_result)
-
-let delete_protect_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     protect_configuration_id =
-       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
-         "ProtectConfigurationId" _list path;
-   }
-    : delete_protect_configuration_request)
 
 let delete_pool_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5904,11 +3732,6 @@ let delete_pool_result_of_yojson tree path =
    }
     : delete_pool_result)
 
-let delete_pool_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ pool_id = value_for_key_or ~default:"" pool_id_or_arn_of_yojson "PoolId" _list path }
-    : delete_pool_request)
-
 let delete_opt_out_list_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5925,14 +3748,6 @@ let delete_opt_out_list_result_of_yojson tree path =
          _list path;
    }
     : delete_opt_out_list_result)
-
-let delete_opt_out_list_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     opt_out_list_name =
-       value_for_key_or ~default:"" opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
-   }
-    : delete_opt_out_list_request)
 
 let delete_opted_out_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5958,16 +3773,6 @@ let delete_opted_out_number_result_of_yojson tree path =
    }
     : delete_opted_out_number_result)
 
-let delete_opted_out_number_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     opted_out_number =
-       value_for_key_or ~default:"" phone_number_of_yojson "OptedOutNumber" _list path;
-     opt_out_list_name =
-       value_for_key_or ~default:"" opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
-   }
-    : delete_opted_out_number_request)
-
 let delete_notify_message_spend_limit_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5975,10 +3780,6 @@ let delete_notify_message_spend_limit_override_result_of_yojson tree path =
        option_of_yojson (value_for_key monthly_limit_of_yojson "MonthlyLimit") _list path;
    }
     : delete_notify_message_spend_limit_override_result)
-
-let delete_notify_message_spend_limit_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let delete_notify_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6037,15 +3838,6 @@ let delete_notify_configuration_result_of_yojson tree path =
    }
     : delete_notify_configuration_result)
 
-let delete_notify_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     notify_configuration_id =
-       value_for_key_or ~default:"" notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId"
-         _list path;
-   }
-    : delete_notify_configuration_request)
-
 let delete_media_message_spend_limit_override_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6053,10 +3845,6 @@ let delete_media_message_spend_limit_override_result_of_yojson tree path =
        option_of_yojson (value_for_key monthly_limit_of_yojson "MonthlyLimit") _list path;
    }
     : delete_media_message_spend_limit_override_result)
-
-let delete_media_message_spend_limit_override_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let delete_keyword_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6079,16 +3867,6 @@ let delete_keyword_result_of_yojson tree path =
    }
     : delete_keyword_result)
 
-let delete_keyword_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     keyword = value_for_key_or ~default:"" keyword_of_yojson "Keyword" _list path;
-     origination_identity =
-       value_for_key_or ~default:"" phone_or_pool_id_or_arn_of_yojson "OriginationIdentity" _list
-         path;
-   }
-    : delete_keyword_request)
-
 let delete_event_destination_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6106,18 +3884,6 @@ let delete_event_destination_result_of_yojson tree path =
    }
     : delete_event_destination_result)
 
-let delete_event_destination_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     event_destination_name =
-       value_for_key_or ~default:"" event_destination_name_of_yojson "EventDestinationName" _list
-         path;
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
-         _list path;
-   }
-    : delete_event_destination_request)
-
 let delete_default_sender_id_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6134,15 +3900,6 @@ let delete_default_sender_id_result_of_yojson tree path =
    }
     : delete_default_sender_id_result)
 
-let delete_default_sender_id_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
-         _list path;
-   }
-    : delete_default_sender_id_request)
-
 let delete_default_message_type_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6158,15 +3915,6 @@ let delete_default_message_type_result_of_yojson tree path =
          _list path;
    }
     : delete_default_message_type_result)
-
-let delete_default_message_type_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
-         _list path;
-   }
-    : delete_default_message_type_request)
 
 let delete_configuration_set_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6201,15 +3949,6 @@ let delete_configuration_set_result_of_yojson tree path =
    }
     : delete_configuration_set_result)
 
-let delete_configuration_set_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
-         _list path;
-   }
-    : delete_configuration_set_request)
-
 let delete_account_default_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6221,10 +3960,6 @@ let delete_account_default_protect_configuration_result_of_yojson tree path =
          "DefaultProtectConfigurationArn" _list path;
    }
     : delete_account_default_protect_configuration_result)
-
-let delete_account_default_protect_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let create_verified_destination_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6253,18 +3988,6 @@ let create_verified_destination_number_result_of_yojson tree path =
          "VerifiedDestinationNumberArn" _list path;
    }
     : create_verified_destination_number_result)
-
-let create_verified_destination_number_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     rcs_agent_id =
-       option_of_yojson (value_for_key rcs_agent_id_or_arn_of_yojson "RcsAgentId") _list path;
-     destination_phone_number =
-       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
-   }
-    : create_verified_destination_number_request)
 
 let create_registration_version_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6301,14 +4024,6 @@ let create_registration_version_result_of_yojson tree path =
    }
     : create_registration_version_result)
 
-let create_registration_version_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     registration_id =
-       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
-   }
-    : create_registration_version_request)
-
 let create_registration_attachment_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6330,21 +4045,6 @@ let create_registration_attachment_result_of_yojson tree path =
          "RegistrationAttachmentArn" _list path;
    }
     : create_registration_attachment_result)
-
-let attachment_body_of_yojson = blob_of_yojson
-let attachment_url_of_yojson = string_of_yojson
-
-let create_registration_attachment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     attachment_url =
-       option_of_yojson (value_for_key attachment_url_of_yojson "AttachmentUrl") _list path;
-     attachment_body =
-       option_of_yojson (value_for_key attachment_body_of_yojson "AttachmentBody") _list path;
-   }
-    : create_registration_attachment_request)
 
 let create_registration_association_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6371,15 +4071,6 @@ let create_registration_association_result_of_yojson tree path =
          "RegistrationArn" _list path;
    }
     : create_registration_association_result)
-
-let create_registration_association_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_id = value_for_key_or ~default:"" resource_id_or_arn_of_yojson "ResourceId" _list path;
-     registration_id =
-       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
-   }
-    : create_registration_association_request)
 
 let create_registration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6409,16 +4100,6 @@ let create_registration_result_of_yojson tree path =
          "RegistrationArn" _list path;
    }
     : create_registration_result)
-
-let create_registration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     registration_type =
-       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
-   }
-    : create_registration_request)
 
 let create_rcs_agent_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6474,23 +4155,6 @@ let create_rcs_agent_result_of_yojson tree path =
    }
     : create_rcs_agent_result)
 
-let create_rcs_agent_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     opt_out_list_name =
-       option_of_yojson
-         (value_for_key opt_out_list_name_or_arn_of_yojson "OptOutListName")
-         _list path;
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-   }
-    : create_rcs_agent_request)
-
 let create_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6516,19 +4180,6 @@ let create_protect_configuration_result_of_yojson tree path =
          _list path;
    }
     : create_protect_configuration_result)
-
-let create_protect_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-   }
-    : create_protect_configuration_request)
 
 let create_pool_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6578,28 +4229,6 @@ let create_pool_result_of_yojson tree path =
    }
     : create_pool_result)
 
-let create_pool_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-     message_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : message_type)
-         message_type_of_yojson "MessageType" _list path;
-     iso_country_code =
-       option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
-     origination_identity =
-       value_for_key_or ~default:"" phone_or_sender_id_or_arn_of_yojson "OriginationIdentity" _list
-         path;
-   }
-    : create_pool_request)
-
 let create_opt_out_list_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6617,16 +4246,6 @@ let create_opt_out_list_result_of_yojson tree path =
          _list path;
    }
     : create_opt_out_list_result)
-
-let create_opt_out_list_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     opt_out_list_name =
-       value_for_key_or ~default:"" opt_out_list_name_of_yojson "OptOutListName" _list path;
-   }
-    : create_opt_out_list_request)
 
 let create_notify_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6686,36 +4305,6 @@ let create_notify_configuration_result_of_yojson tree path =
    }
     : create_notify_configuration_result)
 
-let create_notify_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
-     enabled_channels =
-       value_for_key_or ~default:[] notify_enabled_channels_list_of_yojson "EnabledChannels" _list
-         path;
-     enabled_countries =
-       option_of_yojson
-         (value_for_key iso_country_code_list_of_yojson "EnabledCountries")
-         _list path;
-     pool_id = option_of_yojson (value_for_key pool_id_or_arn_of_yojson "PoolId") _list path;
-     default_template_id =
-       option_of_yojson (value_for_key notify_template_id_of_yojson "DefaultTemplateId") _list path;
-     use_case =
-       value_for_key_or
-         ~default:(Unknown_value "" : notify_configuration_use_case)
-         notify_configuration_use_case_of_yojson "UseCase" _list path;
-     display_name =
-       value_for_key_or ~default:"" notify_configuration_display_name_of_yojson "DisplayName" _list
-         path;
-   }
-    : create_notify_configuration_request)
-
 let create_event_destination_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6732,31 +4321,6 @@ let create_event_destination_result_of_yojson tree path =
          _list path;
    }
     : create_event_destination_result)
-
-let create_event_destination_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     sns_destination =
-       option_of_yojson (value_for_key sns_destination_of_yojson "SnsDestination") _list path;
-     kinesis_firehose_destination =
-       option_of_yojson
-         (value_for_key kinesis_firehose_destination_of_yojson "KinesisFirehoseDestination")
-         _list path;
-     cloud_watch_logs_destination =
-       option_of_yojson
-         (value_for_key cloud_watch_logs_destination_of_yojson "CloudWatchLogsDestination")
-         _list path;
-     matching_event_types =
-       value_for_key_or ~default:[] event_type_list_of_yojson "MatchingEventTypes" _list path;
-     event_destination_name =
-       value_for_key_or ~default:"" event_destination_name_of_yojson "EventDestinationName" _list
-         path;
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
-         _list path;
-   }
-    : create_event_destination_request)
 
 let create_configuration_set_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6778,17 +4342,6 @@ let create_configuration_set_result_of_yojson tree path =
          _list path;
    }
     : create_configuration_set_result)
-
-let create_configuration_set_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_of_yojson "ConfigurationSetName" _list
-         path;
-   }
-    : create_configuration_set_request)
 
 let e164_phone_number_type_of_yojson = string_of_yojson
 let dialing_country_code_type_of_yojson = string_of_yojson
@@ -6834,17 +4387,6 @@ let carrier_lookup_result_of_yojson tree path =
    }
     : carrier_lookup_result)
 
-let carrier_lookup_input_phone_number_type_of_yojson = string_of_yojson
-
-let carrier_lookup_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     phone_number =
-       value_for_key_or ~default:"" carrier_lookup_input_phone_number_type_of_yojson "PhoneNumber"
-         _list path;
-   }
-    : carrier_lookup_request)
-
 let associate_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -6862,18 +4404,6 @@ let associate_protect_configuration_result_of_yojson tree path =
          "ConfigurationSetArn" _list path;
    }
     : associate_protect_configuration_result)
-
-let associate_protect_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     configuration_set_name =
-       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
-         _list path;
-     protect_configuration_id =
-       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
-         "ProtectConfigurationId" _list path;
-   }
-    : associate_protect_configuration_request)
 
 let associate_origination_identity_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -6900,16 +4430,3 @@ let associate_origination_identity_result_of_yojson tree path =
          _list path;
    }
     : associate_origination_identity_result)
-
-let associate_origination_identity_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     iso_country_code =
-       option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
-     origination_identity =
-       value_for_key_or ~default:"" phone_or_sender_id_or_arn_of_yojson "OriginationIdentity" _list
-         path;
-     pool_id = value_for_key_or ~default:"" pool_id_or_arn_of_yojson "PoolId" _list path;
-   }
-    : associate_origination_identity_request)

@@ -11,38 +11,8 @@ let view_properties_key_to_yojson = string_to_yojson
 let view_properties_map_to_yojson tree =
   map_to_yojson view_properties_key_to_yojson view_properties_value_to_yojson tree
 
-let widget_to_yojson (x : widget) =
-  assoc_to_yojson
-    [
-      ("ViewProperties", option_to_yojson view_properties_map_to_yojson x.view_properties);
-      ("QueryParameters", option_to_yojson query_parameters_to_yojson x.query_parameters);
-      ("QueryStatement", option_to_yojson query_statement_to_yojson x.query_statement);
-      ("QueryAlias", option_to_yojson query_alias_to_yojson x.query_alias);
-    ]
-
-let widget_list_to_yojson tree = list_to_yojson widget_to_yojson tree
 let string__to_yojson = string_to_yojson
 let boolean__to_yojson = bool_to_yojson
-
-let update_trail_response_to_yojson (x : update_trail_response) =
-  assoc_to_yojson
-    [
-      ("IsOrganizationTrail", option_to_yojson boolean__to_yojson x.is_organization_trail);
-      ("KmsKeyId", option_to_yojson string__to_yojson x.kms_key_id);
-      ("CloudWatchLogsRoleArn", option_to_yojson string__to_yojson x.cloud_watch_logs_role_arn);
-      ( "CloudWatchLogsLogGroupArn",
-        option_to_yojson string__to_yojson x.cloud_watch_logs_log_group_arn );
-      ("LogFileValidationEnabled", option_to_yojson boolean__to_yojson x.log_file_validation_enabled);
-      ("TrailARN", option_to_yojson string__to_yojson x.trail_ar_n);
-      ("IsMultiRegionTrail", option_to_yojson boolean__to_yojson x.is_multi_region_trail);
-      ( "IncludeGlobalServiceEvents",
-        option_to_yojson boolean__to_yojson x.include_global_service_events );
-      ("SnsTopicARN", option_to_yojson string__to_yojson x.sns_topic_ar_n);
-      ("SnsTopicName", option_to_yojson string__to_yojson x.sns_topic_name);
-      ("S3KeyPrefix", option_to_yojson string__to_yojson x.s3_key_prefix);
-      ("S3BucketName", option_to_yojson string__to_yojson x.s3_bucket_name);
-      ("Name", option_to_yojson string__to_yojson x.name);
-    ]
 
 let update_trail_request_to_yojson (x : update_trail_request) =
   assoc_to_yojson
@@ -62,133 +32,8 @@ let update_trail_request_to_yojson (x : update_trail_request) =
       ("Name", Some (string__to_yojson x.name));
     ]
 
-let error_message_to_yojson = string_to_yojson
-
-let unsupported_operation_exception_to_yojson (x : unsupported_operation_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let trail_not_provided_exception_to_yojson (x : trail_not_provided_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let trail_not_found_exception_to_yojson (x : trail_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let throttling_exception_to_yojson (x : throttling_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let s3_bucket_does_not_exist_exception_to_yojson (x : s3_bucket_does_not_exist_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let organizations_not_in_use_exception_to_yojson (x : organizations_not_in_use_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let organization_not_in_all_features_mode_exception_to_yojson
-    (x : organization_not_in_all_features_mode_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let operation_not_permitted_exception_to_yojson (x : operation_not_permitted_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let not_organization_master_account_exception_to_yojson
-    (x : not_organization_master_account_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let no_management_account_slr_exists_exception_to_yojson
-    (x : no_management_account_slr_exists_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let kms_key_not_found_exception_to_yojson (x : kms_key_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let kms_key_disabled_exception_to_yojson (x : kms_key_disabled_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let kms_exception_to_yojson (x : kms_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_trail_name_exception_to_yojson (x : invalid_trail_name_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_sns_topic_name_exception_to_yojson (x : invalid_sns_topic_name_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_s3_prefix_exception_to_yojson (x : invalid_s3_prefix_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_s3_bucket_name_exception_to_yojson (x : invalid_s3_bucket_name_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_parameter_exception_to_yojson (x : invalid_parameter_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_parameter_combination_exception_to_yojson (x : invalid_parameter_combination_exception)
-    =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_kms_key_id_exception_to_yojson (x : invalid_kms_key_id_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_home_region_exception_to_yojson (x : invalid_home_region_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_event_selectors_exception_to_yojson (x : invalid_event_selectors_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_cloud_watch_logs_role_arn_exception_to_yojson
-    (x : invalid_cloud_watch_logs_role_arn_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_cloud_watch_logs_log_group_arn_exception_to_yojson
-    (x : invalid_cloud_watch_logs_log_group_arn_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let insufficient_sns_topic_policy_exception_to_yojson (x : insufficient_sns_topic_policy_exception)
-    =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let insufficient_s3_bucket_policy_exception_to_yojson (x : insufficient_s3_bucket_policy_exception)
-    =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let insufficient_encryption_policy_exception_to_yojson
-    (x : insufficient_encryption_policy_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let insufficient_dependency_service_access_permission_exception_to_yojson
-    (x : insufficient_dependency_service_access_permission_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let conflict_exception_to_yojson (x : conflict_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let cloud_watch_logs_delivery_unavailable_exception_to_yojson
-    (x : cloud_watch_logs_delivery_unavailable_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let cloud_trail_invalid_client_token_id_exception_to_yojson
-    (x : cloud_trail_invalid_client_token_id_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let cloud_trail_arn_invalid_exception_to_yojson (x : cloud_trail_arn_invalid_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let cloud_trail_access_not_enabled_exception_to_yojson
-    (x : cloud_trail_access_not_enabled_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
 let event_data_store_arn_to_yojson = string_to_yojson
 let event_data_store_name_to_yojson = string_to_yojson
-
-let event_data_store_status_to_yojson (x : event_data_store_status) =
-  match x with
-  | STOPPED_INGESTION -> `String "STOPPED_INGESTION"
-  | STOPPING_INGESTION -> `String "STOPPING_INGESTION"
-  | STARTING_INGESTION -> `String "STARTING_INGESTION"
-  | PENDING_DELETION -> `String "PENDING_DELETION"
-  | ENABLED -> `String "ENABLED"
-  | CREATED -> `String "CREATED"
-  | Unknown_value v -> `String v
-
 let selector_name_to_yojson = string_to_yojson
 let selector_field_to_yojson = string_to_yojson
 let operator_value_to_yojson = string_to_yojson
@@ -227,37 +72,7 @@ let billing_mode_to_yojson (x : billing_mode) =
   | EXTENDABLE_RETENTION_PRICING -> `String "EXTENDABLE_RETENTION_PRICING"
   | Unknown_value v -> `String v
 
-let federation_status_to_yojson (x : federation_status) =
-  match x with
-  | DISABLED -> `String "DISABLED"
-  | DISABLING -> `String "DISABLING"
-  | ENABLED -> `String "ENABLED"
-  | ENABLING -> `String "ENABLING"
-  | Unknown_value v -> `String v
-
 let federation_role_arn_to_yojson = string_to_yojson
-
-let update_event_data_store_response_to_yojson (x : update_event_data_store_response) =
-  assoc_to_yojson
-    [
-      ("FederationRoleArn", option_to_yojson federation_role_arn_to_yojson x.federation_role_arn);
-      ("FederationStatus", option_to_yojson federation_status_to_yojson x.federation_status);
-      ("BillingMode", option_to_yojson billing_mode_to_yojson x.billing_mode);
-      ("KmsKeyId", option_to_yojson event_data_store_kms_key_id_to_yojson x.kms_key_id);
-      ("UpdatedTimestamp", option_to_yojson date_to_yojson x.updated_timestamp);
-      ("CreatedTimestamp", option_to_yojson date_to_yojson x.created_timestamp);
-      ( "TerminationProtectionEnabled",
-        option_to_yojson termination_protection_enabled_to_yojson x.termination_protection_enabled
-      );
-      ("RetentionPeriod", option_to_yojson retention_period_to_yojson x.retention_period);
-      ("OrganizationEnabled", option_to_yojson boolean__to_yojson x.organization_enabled);
-      ("MultiRegionEnabled", option_to_yojson boolean__to_yojson x.multi_region_enabled);
-      ( "AdvancedEventSelectors",
-        option_to_yojson advanced_event_selectors_to_yojson x.advanced_event_selectors );
-      ("Status", option_to_yojson event_data_store_status_to_yojson x.status);
-      ("Name", option_to_yojson event_data_store_name_to_yojson x.name);
-      ("EventDataStoreArn", option_to_yojson event_data_store_arn_to_yojson x.event_data_store_arn);
-    ]
 
 let update_event_data_store_request_to_yojson (x : update_event_data_store_request) =
   assoc_to_yojson
@@ -275,26 +90,6 @@ let update_event_data_store_request_to_yojson (x : update_event_data_store_reque
       ("Name", option_to_yojson event_data_store_name_to_yojson x.name);
       ("EventDataStore", Some (event_data_store_arn_to_yojson x.event_data_store));
     ]
-
-let invalid_insight_selectors_exception_to_yojson (x : invalid_insight_selectors_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let inactive_event_data_store_exception_to_yojson (x : inactive_event_data_store_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let event_data_store_not_found_exception_to_yojson (x : event_data_store_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let event_data_store_has_ongoing_import_exception_to_yojson
-    (x : event_data_store_has_ongoing_import_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let event_data_store_arn_invalid_exception_to_yojson (x : event_data_store_arn_invalid_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let event_data_store_already_exists_exception_to_yojson
-    (x : event_data_store_already_exists_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let dashboard_arn_to_yojson = string_to_yojson
 let dashboard_name_to_yojson = string_to_yojson
@@ -333,21 +128,6 @@ let refresh_schedule_to_yojson (x : refresh_schedule) =
       ("Frequency", option_to_yojson refresh_schedule_frequency_to_yojson x.frequency);
     ]
 
-let update_dashboard_response_to_yojson (x : update_dashboard_response) =
-  assoc_to_yojson
-    [
-      ("UpdatedTimestamp", option_to_yojson date_to_yojson x.updated_timestamp);
-      ("CreatedTimestamp", option_to_yojson date_to_yojson x.created_timestamp);
-      ( "TerminationProtectionEnabled",
-        option_to_yojson termination_protection_enabled_to_yojson x.termination_protection_enabled
-      );
-      ("RefreshSchedule", option_to_yojson refresh_schedule_to_yojson x.refresh_schedule);
-      ("Widgets", option_to_yojson widget_list_to_yojson x.widgets);
-      ("Type", option_to_yojson dashboard_type_to_yojson x.type_);
-      ("Name", option_to_yojson dashboard_name_to_yojson x.name);
-      ("DashboardArn", option_to_yojson dashboard_arn_to_yojson x.dashboard_arn);
-    ]
-
 let request_widget_to_yojson (x : request_widget) =
   assoc_to_yojson
     [
@@ -368,15 +148,6 @@ let update_dashboard_request_to_yojson (x : update_dashboard_request) =
       ("Widgets", option_to_yojson request_widget_list_to_yojson x.widgets);
       ("DashboardId", Some (dashboard_arn_to_yojson x.dashboard_id));
     ]
-
-let service_quota_exceeded_exception_to_yojson (x : service_quota_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_query_statement_exception_to_yojson (x : invalid_query_statement_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let channel_arn_to_yojson = string_to_yojson
 let channel_name_to_yojson = string_to_yojson
@@ -399,15 +170,6 @@ let destination_to_yojson (x : destination) =
 
 let destinations_to_yojson tree = list_to_yojson destination_to_yojson tree
 
-let update_channel_response_to_yojson (x : update_channel_response) =
-  assoc_to_yojson
-    [
-      ("Destinations", option_to_yojson destinations_to_yojson x.destinations);
-      ("Source", option_to_yojson source_to_yojson x.source);
-      ("Name", option_to_yojson channel_name_to_yojson x.name);
-      ("ChannelArn", option_to_yojson channel_arn_to_yojson x.channel_arn);
-    ]
-
 let update_channel_request_to_yojson (x : update_channel_request) =
   assoc_to_yojson
     [
@@ -415,19 +177,6 @@ let update_channel_request_to_yojson (x : update_channel_request) =
       ("Destinations", option_to_yojson destinations_to_yojson x.destinations);
       ("Channel", Some (channel_arn_to_yojson x.channel));
     ]
-
-let invalid_event_data_store_category_exception_to_yojson
-    (x : invalid_event_data_store_category_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let channel_not_found_exception_to_yojson (x : channel_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let channel_arn_invalid_exception_to_yojson (x : channel_arn_invalid_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let channel_already_exists_exception_to_yojson (x : channel_already_exists_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let uui_d_to_yojson = string_to_yojson
 
@@ -437,46 +186,7 @@ let type__to_yojson (x : type_) =
   | TagContext -> `String "TagContext"
   | Unknown_value v -> `String v
 
-let trail_info_to_yojson (x : trail_info) =
-  assoc_to_yojson
-    [
-      ("HomeRegion", option_to_yojson string__to_yojson x.home_region);
-      ("Name", option_to_yojson string__to_yojson x.name);
-      ("TrailARN", option_to_yojson string__to_yojson x.trail_ar_n);
-    ]
-
-let trails_to_yojson tree = list_to_yojson trail_info_to_yojson tree
 let trail_name_list_to_yojson tree = list_to_yojson string__to_yojson tree
-
-let trail_to_yojson (x : trail) =
-  assoc_to_yojson
-    [
-      ("IsOrganizationTrail", option_to_yojson boolean__to_yojson x.is_organization_trail);
-      ("HasInsightSelectors", option_to_yojson boolean__to_yojson x.has_insight_selectors);
-      ("HasCustomEventSelectors", option_to_yojson boolean__to_yojson x.has_custom_event_selectors);
-      ("KmsKeyId", option_to_yojson string__to_yojson x.kms_key_id);
-      ("CloudWatchLogsRoleArn", option_to_yojson string__to_yojson x.cloud_watch_logs_role_arn);
-      ( "CloudWatchLogsLogGroupArn",
-        option_to_yojson string__to_yojson x.cloud_watch_logs_log_group_arn );
-      ("LogFileValidationEnabled", option_to_yojson boolean__to_yojson x.log_file_validation_enabled);
-      ("TrailARN", option_to_yojson string__to_yojson x.trail_ar_n);
-      ("HomeRegion", option_to_yojson string__to_yojson x.home_region);
-      ("IsMultiRegionTrail", option_to_yojson boolean__to_yojson x.is_multi_region_trail);
-      ( "IncludeGlobalServiceEvents",
-        option_to_yojson boolean__to_yojson x.include_global_service_events );
-      ("SnsTopicARN", option_to_yojson string__to_yojson x.sns_topic_ar_n);
-      ("SnsTopicName", option_to_yojson string__to_yojson x.sns_topic_name);
-      ("S3KeyPrefix", option_to_yojson string__to_yojson x.s3_key_prefix);
-      ("S3BucketName", option_to_yojson string__to_yojson x.s3_bucket_name);
-      ("Name", option_to_yojson string__to_yojson x.name);
-    ]
-
-let trail_list_to_yojson tree = list_to_yojson trail_to_yojson tree
-
-let trail_already_exists_exception_to_yojson (x : trail_already_exists_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let timestamps_to_yojson tree = list_to_yojson date_to_yojson tree
 
 let template_to_yojson (x : template) =
   match x with
@@ -497,11 +207,6 @@ let tag_to_yojson (x : tag) =
     ]
 
 let tags_list_to_yojson tree = list_to_yojson tag_to_yojson tree
-
-let tags_limit_exceeded_exception_to_yojson (x : tags_limit_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let stop_logging_response_to_yojson = unit_to_yojson
 
 let stop_logging_request_to_yojson (x : stop_logging_request) =
   assoc_to_yojson [ ("Name", Some (string__to_yojson x.name)) ]
@@ -528,58 +233,14 @@ let import_status_to_yojson (x : import_status) =
   | INITIALIZING -> `String "INITIALIZING"
   | Unknown_value v -> `String v
 
-let long_to_yojson = long_to_yojson
-
-let import_statistics_to_yojson (x : import_statistics) =
-  assoc_to_yojson
-    [
-      ("FailedEntries", option_to_yojson long_to_yojson x.failed_entries);
-      ("EventsCompleted", option_to_yojson long_to_yojson x.events_completed);
-      ("FilesCompleted", option_to_yojson long_to_yojson x.files_completed);
-      ("PrefixesCompleted", option_to_yojson long_to_yojson x.prefixes_completed);
-      ("PrefixesFound", option_to_yojson long_to_yojson x.prefixes_found);
-    ]
-
-let stop_import_response_to_yojson (x : stop_import_response) =
-  assoc_to_yojson
-    [
-      ("ImportStatistics", option_to_yojson import_statistics_to_yojson x.import_statistics);
-      ("EndEventTime", option_to_yojson date_to_yojson x.end_event_time);
-      ("StartEventTime", option_to_yojson date_to_yojson x.start_event_time);
-      ("UpdatedTimestamp", option_to_yojson date_to_yojson x.updated_timestamp);
-      ("CreatedTimestamp", option_to_yojson date_to_yojson x.created_timestamp);
-      ("ImportStatus", option_to_yojson import_status_to_yojson x.import_status);
-      ("Destinations", option_to_yojson import_destinations_to_yojson x.destinations);
-      ("ImportSource", option_to_yojson import_source_to_yojson x.import_source);
-      ("ImportId", option_to_yojson uui_d_to_yojson x.import_id);
-    ]
-
 let stop_import_request_to_yojson (x : stop_import_request) =
   assoc_to_yojson [ ("ImportId", Some (uui_d_to_yojson x.import_id)) ]
-
-let import_not_found_exception_to_yojson (x : import_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let stop_event_data_store_ingestion_response_to_yojson = unit_to_yojson
 
 let stop_event_data_store_ingestion_request_to_yojson (x : stop_event_data_store_ingestion_request)
     =
   assoc_to_yojson [ ("EventDataStore", Some (event_data_store_arn_to_yojson x.event_data_store)) ]
 
-let invalid_event_data_store_status_exception_to_yojson
-    (x : invalid_event_data_store_status_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
 let account_id_to_yojson = string_to_yojson
-
-let start_query_response_to_yojson (x : start_query_response) =
-  assoc_to_yojson
-    [
-      ( "EventDataStoreOwnerAccountId",
-        option_to_yojson account_id_to_yojson x.event_data_store_owner_account_id );
-      ("QueryId", option_to_yojson uui_d_to_yojson x.query_id);
-    ]
-
 let delivery_s3_uri_to_yojson = string_to_yojson
 
 let start_query_request_to_yojson (x : start_query_request) =
@@ -593,26 +254,8 @@ let start_query_request_to_yojson (x : start_query_request) =
       ("QueryStatement", option_to_yojson query_statement_to_yojson x.query_statement);
     ]
 
-let max_concurrent_queries_exception_to_yojson (x : max_concurrent_queries_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let start_logging_response_to_yojson = unit_to_yojson
-
 let start_logging_request_to_yojson (x : start_logging_request) =
   assoc_to_yojson [ ("Name", Some (string__to_yojson x.name)) ]
-
-let start_import_response_to_yojson (x : start_import_response) =
-  assoc_to_yojson
-    [
-      ("UpdatedTimestamp", option_to_yojson date_to_yojson x.updated_timestamp);
-      ("CreatedTimestamp", option_to_yojson date_to_yojson x.created_timestamp);
-      ("ImportStatus", option_to_yojson import_status_to_yojson x.import_status);
-      ("EndEventTime", option_to_yojson date_to_yojson x.end_event_time);
-      ("StartEventTime", option_to_yojson date_to_yojson x.start_event_time);
-      ("ImportSource", option_to_yojson import_source_to_yojson x.import_source);
-      ("Destinations", option_to_yojson import_destinations_to_yojson x.destinations);
-      ("ImportId", option_to_yojson uui_d_to_yojson x.import_id);
-    ]
 
 let start_import_request_to_yojson (x : start_import_request) =
   assoc_to_yojson
@@ -624,23 +267,11 @@ let start_import_request_to_yojson (x : start_import_request) =
       ("Destinations", option_to_yojson import_destinations_to_yojson x.destinations);
     ]
 
-let invalid_import_source_exception_to_yojson (x : invalid_import_source_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let account_has_ongoing_import_exception_to_yojson (x : account_has_ongoing_import_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let start_event_data_store_ingestion_response_to_yojson = unit_to_yojson
-
 let start_event_data_store_ingestion_request_to_yojson
     (x : start_event_data_store_ingestion_request) =
   assoc_to_yojson [ ("EventDataStore", Some (event_data_store_arn_to_yojson x.event_data_store)) ]
 
 let refresh_id_to_yojson = string_to_yojson
-
-let start_dashboard_refresh_response_to_yojson (x : start_dashboard_refresh_response) =
-  assoc_to_yojson [ ("RefreshId", option_to_yojson refresh_id_to_yojson x.refresh_id) ]
-
 let query_parameter_value_to_yojson = string_to_yojson
 let query_parameter_key_to_yojson = string_to_yojson
 
@@ -662,43 +293,8 @@ let source_event_category_to_yojson (x : source_event_category) =
   | Unknown_value v -> `String v
 
 let source_event_categories_to_yojson tree = list_to_yojson source_event_category_to_yojson tree
-
-let source_config_to_yojson (x : source_config) =
-  assoc_to_yojson
-    [
-      ( "AdvancedEventSelectors",
-        option_to_yojson advanced_event_selectors_to_yojson x.advanced_event_selectors );
-      ("ApplyToAllRegions", option_to_yojson boolean__to_yojson x.apply_to_all_regions);
-    ]
-
-let sample_query_name_to_yojson = string_to_yojson
-let sample_query_description_to_yojson = string_to_yojson
-let sample_query_sq_l_to_yojson = string_to_yojson
-let sample_query_relevance_to_yojson = float_to_yojson
-
-let search_sample_queries_search_result_to_yojson (x : search_sample_queries_search_result) =
-  assoc_to_yojson
-    [
-      ("Relevance", option_to_yojson sample_query_relevance_to_yojson x.relevance);
-      ("SQL", option_to_yojson sample_query_sq_l_to_yojson x.sq_l);
-      ("Description", option_to_yojson sample_query_description_to_yojson x.description);
-      ("Name", option_to_yojson sample_query_name_to_yojson x.name);
-    ]
-
-let search_sample_queries_search_results_to_yojson tree =
-  list_to_yojson search_sample_queries_search_result_to_yojson tree
-
 let search_sample_queries_search_phrase_to_yojson = string_to_yojson
 let pagination_token_to_yojson = string_to_yojson
-
-let search_sample_queries_response_to_yojson (x : search_sample_queries_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ( "SearchResults",
-        option_to_yojson search_sample_queries_search_results_to_yojson x.search_results );
-    ]
-
 let search_sample_queries_max_results_to_yojson = int_to_yojson
 
 let search_sample_queries_request_to_yojson (x : search_sample_queries_request) =
@@ -709,68 +305,12 @@ let search_sample_queries_request_to_yojson (x : search_sample_queries_request) 
       ("SearchPhrase", Some (search_sample_queries_search_phrase_to_yojson x.search_phrase));
     ]
 
-let restore_event_data_store_response_to_yojson (x : restore_event_data_store_response) =
-  assoc_to_yojson
-    [
-      ("BillingMode", option_to_yojson billing_mode_to_yojson x.billing_mode);
-      ("KmsKeyId", option_to_yojson event_data_store_kms_key_id_to_yojson x.kms_key_id);
-      ("UpdatedTimestamp", option_to_yojson date_to_yojson x.updated_timestamp);
-      ("CreatedTimestamp", option_to_yojson date_to_yojson x.created_timestamp);
-      ( "TerminationProtectionEnabled",
-        option_to_yojson termination_protection_enabled_to_yojson x.termination_protection_enabled
-      );
-      ("RetentionPeriod", option_to_yojson retention_period_to_yojson x.retention_period);
-      ("OrganizationEnabled", option_to_yojson boolean__to_yojson x.organization_enabled);
-      ("MultiRegionEnabled", option_to_yojson boolean__to_yojson x.multi_region_enabled);
-      ( "AdvancedEventSelectors",
-        option_to_yojson advanced_event_selectors_to_yojson x.advanced_event_selectors );
-      ("Status", option_to_yojson event_data_store_status_to_yojson x.status);
-      ("Name", option_to_yojson event_data_store_name_to_yojson x.name);
-      ("EventDataStoreArn", option_to_yojson event_data_store_arn_to_yojson x.event_data_store_arn);
-    ]
-
 let restore_event_data_store_request_to_yojson (x : restore_event_data_store_request) =
   assoc_to_yojson [ ("EventDataStore", Some (event_data_store_arn_to_yojson x.event_data_store)) ]
 
-let event_data_store_max_limit_exceeded_exception_to_yojson
-    (x : event_data_store_max_limit_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let resource_type_not_supported_exception_to_yojson (x : resource_type_not_supported_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let resource_tag_to_yojson (x : resource_tag) =
-  assoc_to_yojson
-    [
-      ("TagsList", option_to_yojson tags_list_to_yojson x.tags_list);
-      ("ResourceId", option_to_yojson string__to_yojson x.resource_id);
-    ]
-
-let resource_tag_list_to_yojson tree = list_to_yojson resource_tag_to_yojson tree
-
-let resource_policy_not_valid_exception_to_yojson (x : resource_policy_not_valid_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let resource_policy_not_found_exception_to_yojson (x : resource_policy_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
 let resource_policy_to_yojson = string_to_yojson
-
-let resource_to_yojson (x : resource) =
-  assoc_to_yojson
-    [
-      ("ResourceName", option_to_yojson string__to_yojson x.resource_name);
-      ("ResourceType", option_to_yojson string__to_yojson x.resource_type);
-    ]
-
-let resource_list_to_yojson tree = list_to_yojson resource_to_yojson tree
 let resource_id_list_to_yojson tree = list_to_yojson string__to_yojson tree
 let resource_arn_to_yojson = string_to_yojson
-
-let resource_arn_not_valid_exception_to_yojson (x : resource_arn_not_valid_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let remove_tags_response_to_yojson = unit_to_yojson
 
 let remove_tags_request_to_yojson (x : remove_tags_request) =
   assoc_to_yojson
@@ -779,36 +319,9 @@ let remove_tags_request_to_yojson (x : remove_tags_request) =
       ("ResourceId", Some (string__to_yojson x.resource_id));
     ]
 
-let invalid_tag_parameter_exception_to_yojson (x : invalid_tag_parameter_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let register_organization_delegated_admin_response_to_yojson = unit_to_yojson
-
 let register_organization_delegated_admin_request_to_yojson
     (x : register_organization_delegated_admin_request) =
   assoc_to_yojson [ ("MemberAccountId", Some (account_id_to_yojson x.member_account_id)) ]
-
-let not_organization_management_account_exception_to_yojson
-    (x : not_organization_management_account_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let insufficient_iam_access_permission_exception_to_yojson
-    (x : insufficient_iam_access_permission_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let delegated_admin_account_limit_exceeded_exception_to_yojson
-    (x : delegated_admin_account_limit_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let cannot_delegate_management_account_exception_to_yojson
-    (x : cannot_delegate_management_account_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let account_registered_exception_to_yojson (x : account_registered_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let account_not_found_exception_to_yojson (x : account_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let read_write_type_to_yojson (x : read_write_type) =
   match x with
@@ -826,57 +339,6 @@ let query_status_to_yojson (x : query_status) =
   | RUNNING -> `String "RUNNING"
   | QUEUED -> `String "QUEUED"
   | Unknown_value v -> `String v
-
-let integer_to_yojson = int_to_yojson
-
-let query_statistics_for_describe_query_to_yojson (x : query_statistics_for_describe_query) =
-  assoc_to_yojson
-    [
-      ("CreationTime", option_to_yojson date_to_yojson x.creation_time);
-      ("ExecutionTimeInMillis", option_to_yojson integer_to_yojson x.execution_time_in_millis);
-      ("BytesScanned", option_to_yojson long_to_yojson x.bytes_scanned);
-      ("EventsScanned", option_to_yojson long_to_yojson x.events_scanned);
-      ("EventsMatched", option_to_yojson long_to_yojson x.events_matched);
-    ]
-
-let query_statistics_to_yojson (x : query_statistics) =
-  assoc_to_yojson
-    [
-      ("BytesScanned", option_to_yojson long_to_yojson x.bytes_scanned);
-      ("TotalResultsCount", option_to_yojson integer_to_yojson x.total_results_count);
-      ("ResultsCount", option_to_yojson integer_to_yojson x.results_count);
-    ]
-
-let query_result_value_to_yojson = string_to_yojson
-let query_result_key_to_yojson = string_to_yojson
-
-let query_result_column_to_yojson tree =
-  map_to_yojson query_result_key_to_yojson query_result_value_to_yojson tree
-
-let query_result_row_to_yojson tree = list_to_yojson query_result_column_to_yojson tree
-let query_result_rows_to_yojson tree = list_to_yojson query_result_row_to_yojson tree
-
-let query_id_not_found_exception_to_yojson (x : query_id_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let query_to_yojson (x : query) =
-  assoc_to_yojson
-    [
-      ("CreationTime", option_to_yojson date_to_yojson x.creation_time);
-      ("QueryStatus", option_to_yojson query_status_to_yojson x.query_status);
-      ("QueryId", option_to_yojson uui_d_to_yojson x.query_id);
-    ]
-
-let queries_to_yojson tree = list_to_yojson query_to_yojson tree
-
-let put_resource_policy_response_to_yojson (x : put_resource_policy_response) =
-  assoc_to_yojson
-    [
-      ( "DelegatedAdminResourcePolicy",
-        option_to_yojson resource_policy_to_yojson x.delegated_admin_resource_policy );
-      ("ResourcePolicy", option_to_yojson resource_policy_to_yojson x.resource_policy);
-      ("ResourceArn", option_to_yojson resource_arn_to_yojson x.resource_arn);
-    ]
 
 let put_resource_policy_request_to_yojson (x : put_resource_policy_request) =
   assoc_to_yojson
@@ -899,15 +361,6 @@ let insight_selector_to_yojson (x : insight_selector) =
     ]
 
 let insight_selectors_to_yojson tree = list_to_yojson insight_selector_to_yojson tree
-
-let put_insight_selectors_response_to_yojson (x : put_insight_selectors_response) =
-  assoc_to_yojson
-    [
-      ("InsightsDestination", option_to_yojson event_data_store_arn_to_yojson x.insights_destination);
-      ("EventDataStoreArn", option_to_yojson event_data_store_arn_to_yojson x.event_data_store_arn);
-      ("InsightSelectors", option_to_yojson insight_selectors_to_yojson x.insight_selectors);
-      ("TrailARN", option_to_yojson string__to_yojson x.trail_ar_n);
-    ]
 
 let put_insight_selectors_request_to_yojson (x : put_insight_selectors_request) =
   assoc_to_yojson
@@ -942,15 +395,6 @@ let event_selector_to_yojson (x : event_selector) =
     ]
 
 let event_selectors_to_yojson tree = list_to_yojson event_selector_to_yojson tree
-
-let put_event_selectors_response_to_yojson (x : put_event_selectors_response) =
-  assoc_to_yojson
-    [
-      ( "AdvancedEventSelectors",
-        option_to_yojson advanced_event_selectors_to_yojson x.advanced_event_selectors );
-      ("EventSelectors", option_to_yojson event_selectors_to_yojson x.event_selectors);
-      ("TrailARN", option_to_yojson string__to_yojson x.trail_ar_n);
-    ]
 
 let put_event_selectors_request_to_yojson (x : put_event_selectors_request) =
   assoc_to_yojson
@@ -992,18 +436,6 @@ let aggregation_configuration_to_yojson (x : aggregation_configuration) =
 let aggregation_configurations_to_yojson tree =
   list_to_yojson aggregation_configuration_to_yojson tree
 
-let put_event_configuration_response_to_yojson (x : put_event_configuration_response) =
-  assoc_to_yojson
-    [
-      ( "AggregationConfigurations",
-        option_to_yojson aggregation_configurations_to_yojson x.aggregation_configurations );
-      ( "ContextKeySelectors",
-        option_to_yojson context_key_selectors_to_yojson x.context_key_selectors );
-      ("MaxEventSize", option_to_yojson max_event_size_to_yojson x.max_event_size);
-      ("EventDataStoreArn", option_to_yojson event_data_store_arn_to_yojson x.event_data_store_arn);
-      ("TrailARN", option_to_yojson string__to_yojson x.trail_ar_n);
-    ]
-
 let put_event_configuration_request_to_yojson (x : put_event_configuration_request) =
   assoc_to_yojson
     [
@@ -1016,61 +448,10 @@ let put_event_configuration_request_to_yojson (x : put_event_configuration_reque
       ("TrailName", option_to_yojson string__to_yojson x.trail_name);
     ]
 
-let byte_buffer_to_yojson = blob_to_yojson
-
-let public_key_to_yojson (x : public_key) =
-  assoc_to_yojson
-    [
-      ("Fingerprint", option_to_yojson string__to_yojson x.fingerprint);
-      ("ValidityEndTime", option_to_yojson date_to_yojson x.validity_end_time);
-      ("ValidityStartTime", option_to_yojson date_to_yojson x.validity_start_time);
-      ("Value", option_to_yojson byte_buffer_to_yojson x.value);
-    ]
-
-let public_key_list_to_yojson tree = list_to_yojson public_key_to_yojson tree
 let prompt_to_yojson = string_to_yojson
-let partition_key_type_to_yojson = string_to_yojson
-let partition_key_name_to_yojson = string_to_yojson
-
-let partition_key_to_yojson (x : partition_key) =
-  assoc_to_yojson
-    [
-      ("Type", Some (partition_key_type_to_yojson x.type_));
-      ("Name", Some (partition_key_name_to_yojson x.name));
-    ]
-
-let partition_key_list_to_yojson tree = list_to_yojson partition_key_to_yojson tree
 let next_token_to_yojson = string_to_yojson
-
-let maximum_number_of_trails_exceeded_exception_to_yojson
-    (x : maximum_number_of_trails_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
 let max_results_to_yojson = int_to_yojson
 let max_query_results_to_yojson = int_to_yojson
-
-let event_to_yojson (x : event) =
-  assoc_to_yojson
-    [
-      ("CloudTrailEvent", option_to_yojson string__to_yojson x.cloud_trail_event);
-      ("Resources", option_to_yojson resource_list_to_yojson x.resources);
-      ("Username", option_to_yojson string__to_yojson x.username);
-      ("EventSource", option_to_yojson string__to_yojson x.event_source);
-      ("EventTime", option_to_yojson date_to_yojson x.event_time);
-      ("AccessKeyId", option_to_yojson string__to_yojson x.access_key_id);
-      ("ReadOnly", option_to_yojson string__to_yojson x.read_only);
-      ("EventName", option_to_yojson string__to_yojson x.event_name);
-      ("EventId", option_to_yojson string__to_yojson x.event_id);
-    ]
-
-let events_list_to_yojson tree = list_to_yojson event_to_yojson tree
-
-let lookup_events_response_to_yojson (x : lookup_events_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Events", option_to_yojson events_list_to_yojson x.events);
-    ]
 
 let lookup_attribute_key_to_yojson (x : lookup_attribute_key) =
   match x with
@@ -1109,53 +490,14 @@ let lookup_events_request_to_yojson (x : lookup_events_request) =
       ("LookupAttributes", option_to_yojson lookup_attributes_list_to_yojson x.lookup_attributes);
     ]
 
-let invalid_time_range_exception_to_yojson (x : invalid_time_range_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_next_token_exception_to_yojson (x : invalid_next_token_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_max_results_exception_to_yojson (x : invalid_max_results_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_lookup_attributes_exception_to_yojson (x : invalid_lookup_attributes_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_event_category_exception_to_yojson (x : invalid_event_category_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let list_trails_response_to_yojson (x : list_trails_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson string__to_yojson x.next_token);
-      ("Trails", option_to_yojson trails_to_yojson x.trails);
-    ]
-
 let list_trails_request_to_yojson (x : list_trails_request) =
   assoc_to_yojson [ ("NextToken", option_to_yojson string__to_yojson x.next_token) ]
-
-let list_tags_response_to_yojson (x : list_tags_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson string__to_yojson x.next_token);
-      ("ResourceTagList", option_to_yojson resource_tag_list_to_yojson x.resource_tag_list);
-    ]
 
 let list_tags_request_to_yojson (x : list_tags_request) =
   assoc_to_yojson
     [
       ("NextToken", option_to_yojson string__to_yojson x.next_token);
       ("ResourceIdList", Some (resource_id_list_to_yojson x.resource_id_list));
-    ]
-
-let invalid_token_exception_to_yojson (x : invalid_token_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let list_queries_response_to_yojson (x : list_queries_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("Queries", option_to_yojson queries_to_yojson x.queries);
     ]
 
 let list_queries_max_results_count_to_yojson = int_to_yojson
@@ -1171,19 +513,6 @@ let list_queries_request_to_yojson (x : list_queries_request) =
       ("EventDataStore", Some (event_data_store_arn_to_yojson x.event_data_store));
     ]
 
-let invalid_query_status_exception_to_yojson (x : invalid_query_status_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let invalid_date_range_exception_to_yojson (x : invalid_date_range_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let list_public_keys_response_to_yojson (x : list_public_keys_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson string__to_yojson x.next_token);
-      ("PublicKeyList", option_to_yojson public_key_list_to_yojson x.public_key_list);
-    ]
-
 let list_public_keys_request_to_yojson (x : list_public_keys_request) =
   assoc_to_yojson
     [
@@ -1195,23 +524,7 @@ let list_public_keys_request_to_yojson (x : list_public_keys_request) =
 let event_source_to_yojson = string_to_yojson
 let event_name_to_yojson = string_to_yojson
 let error_code_to_yojson = string_to_yojson
-let double_to_yojson = double_to_yojson
-let insights_metric_values_to_yojson tree = list_to_yojson double_to_yojson tree
 let insights_metric_next_token_to_yojson = string_to_yojson
-
-let list_insights_metric_data_response_to_yojson (x : list_insights_metric_data_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson insights_metric_next_token_to_yojson x.next_token);
-      ("Values", option_to_yojson insights_metric_values_to_yojson x.values);
-      ("Timestamps", option_to_yojson timestamps_to_yojson x.timestamps);
-      ("ErrorCode", option_to_yojson error_code_to_yojson x.error_code);
-      ("InsightType", option_to_yojson insight_type_to_yojson x.insight_type);
-      ("EventName", option_to_yojson event_name_to_yojson x.event_name);
-      ("EventSource", option_to_yojson event_source_to_yojson x.event_source);
-      ("TrailARN", option_to_yojson string__to_yojson x.trail_ar_n);
-    ]
-
 let insights_metric_period_to_yojson = int_to_yojson
 
 let insights_metric_data_type_to_yojson (x : insights_metric_data_type) =
@@ -1241,13 +554,6 @@ let list_insights_metric_data_request_to_yojson (x : list_insights_metric_data_r
 let list_insights_data_type_to_yojson (x : list_insights_data_type) =
   match x with INSIGHTS_EVENTS -> `String "InsightsEvents" | Unknown_value v -> `String v
 
-let list_insights_data_response_to_yojson (x : list_insights_data_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("Events", option_to_yojson events_list_to_yojson x.events);
-    ]
-
 let list_insights_data_dimension_value_to_yojson = string_to_yojson
 
 let list_insights_data_dimension_key_to_yojson (x : list_insights_data_dimension_key) =
@@ -1275,25 +581,6 @@ let list_insights_data_request_to_yojson (x : list_insights_data_request) =
       ("InsightSource", Some (resource_arn_to_yojson x.insight_source));
     ]
 
-let imports_list_item_to_yojson (x : imports_list_item) =
-  assoc_to_yojson
-    [
-      ("UpdatedTimestamp", option_to_yojson date_to_yojson x.updated_timestamp);
-      ("CreatedTimestamp", option_to_yojson date_to_yojson x.created_timestamp);
-      ("Destinations", option_to_yojson import_destinations_to_yojson x.destinations);
-      ("ImportStatus", option_to_yojson import_status_to_yojson x.import_status);
-      ("ImportId", option_to_yojson uui_d_to_yojson x.import_id);
-    ]
-
-let imports_list_to_yojson tree = list_to_yojson imports_list_item_to_yojson tree
-
-let list_imports_response_to_yojson (x : list_imports_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("Imports", option_to_yojson imports_list_to_yojson x.imports);
-    ]
-
 let list_imports_max_results_count_to_yojson = int_to_yojson
 
 let list_imports_request_to_yojson (x : list_imports_request) =
@@ -1303,32 +590,6 @@ let list_imports_request_to_yojson (x : list_imports_request) =
       ("ImportStatus", option_to_yojson import_status_to_yojson x.import_status);
       ("Destination", option_to_yojson event_data_store_arn_to_yojson x.destination);
       ("MaxResults", option_to_yojson list_imports_max_results_count_to_yojson x.max_results);
-    ]
-
-let import_failure_status_to_yojson (x : import_failure_status) =
-  match x with
-  | SUCCEEDED -> `String "SUCCEEDED"
-  | RETRY -> `String "RETRY"
-  | FAILED -> `String "FAILED"
-  | Unknown_value v -> `String v
-
-let import_failure_list_item_to_yojson (x : import_failure_list_item) =
-  assoc_to_yojson
-    [
-      ("LastUpdatedTime", option_to_yojson date_to_yojson x.last_updated_time);
-      ("ErrorMessage", option_to_yojson string__to_yojson x.error_message);
-      ("ErrorType", option_to_yojson string__to_yojson x.error_type);
-      ("Status", option_to_yojson import_failure_status_to_yojson x.status);
-      ("Location", option_to_yojson string__to_yojson x.location);
-    ]
-
-let import_failure_list_to_yojson tree = list_to_yojson import_failure_list_item_to_yojson tree
-
-let list_import_failures_response_to_yojson (x : list_import_failures_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("Failures", option_to_yojson import_failure_list_to_yojson x.failures);
     ]
 
 let list_import_failures_max_results_count_to_yojson = int_to_yojson
@@ -1341,33 +602,6 @@ let list_import_failures_request_to_yojson (x : list_import_failures_request) =
       ("ImportId", Some (uui_d_to_yojson x.import_id));
     ]
 
-let event_data_store_to_yojson (x : event_data_store) =
-  assoc_to_yojson
-    [
-      ("UpdatedTimestamp", option_to_yojson date_to_yojson x.updated_timestamp);
-      ("CreatedTimestamp", option_to_yojson date_to_yojson x.created_timestamp);
-      ("RetentionPeriod", option_to_yojson retention_period_to_yojson x.retention_period);
-      ("OrganizationEnabled", option_to_yojson boolean__to_yojson x.organization_enabled);
-      ("MultiRegionEnabled", option_to_yojson boolean__to_yojson x.multi_region_enabled);
-      ( "AdvancedEventSelectors",
-        option_to_yojson advanced_event_selectors_to_yojson x.advanced_event_selectors );
-      ("Status", option_to_yojson event_data_store_status_to_yojson x.status);
-      ( "TerminationProtectionEnabled",
-        option_to_yojson termination_protection_enabled_to_yojson x.termination_protection_enabled
-      );
-      ("Name", option_to_yojson event_data_store_name_to_yojson x.name);
-      ("EventDataStoreArn", option_to_yojson event_data_store_arn_to_yojson x.event_data_store_arn);
-    ]
-
-let event_data_stores_to_yojson tree = list_to_yojson event_data_store_to_yojson tree
-
-let list_event_data_stores_response_to_yojson (x : list_event_data_stores_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("EventDataStores", option_to_yojson event_data_stores_to_yojson x.event_data_stores);
-    ]
-
 let list_event_data_stores_max_results_count_to_yojson = int_to_yojson
 
 let list_event_data_stores_request_to_yojson (x : list_event_data_stores_request) =
@@ -1376,22 +610,6 @@ let list_event_data_stores_request_to_yojson (x : list_event_data_stores_request
       ( "MaxResults",
         option_to_yojson list_event_data_stores_max_results_count_to_yojson x.max_results );
       ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
-let dashboard_detail_to_yojson (x : dashboard_detail) =
-  assoc_to_yojson
-    [
-      ("Type", option_to_yojson dashboard_type_to_yojson x.type_);
-      ("DashboardArn", option_to_yojson dashboard_arn_to_yojson x.dashboard_arn);
-    ]
-
-let dashboards_to_yojson tree = list_to_yojson dashboard_detail_to_yojson tree
-
-let list_dashboards_response_to_yojson (x : list_dashboards_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("Dashboards", option_to_yojson dashboards_to_yojson x.dashboards);
     ]
 
 let list_dashboards_max_results_count_to_yojson = int_to_yojson
@@ -1405,22 +623,6 @@ let list_dashboards_request_to_yojson (x : list_dashboards_request) =
       ("NamePrefix", option_to_yojson dashboard_name_to_yojson x.name_prefix);
     ]
 
-let channel_to_yojson (x : channel) =
-  assoc_to_yojson
-    [
-      ("Name", option_to_yojson channel_name_to_yojson x.name);
-      ("ChannelArn", option_to_yojson channel_arn_to_yojson x.channel_arn);
-    ]
-
-let channels_to_yojson tree = list_to_yojson channel_to_yojson tree
-
-let list_channels_response_to_yojson (x : list_channels_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("Channels", option_to_yojson channels_to_yojson x.channels);
-    ]
-
 let list_channels_max_results_count_to_yojson = int_to_yojson
 
 let list_channels_request_to_yojson (x : list_channels_request) =
@@ -1430,87 +632,14 @@ let list_channels_request_to_yojson (x : list_channels_request) =
       ("MaxResults", option_to_yojson list_channels_max_results_count_to_yojson x.max_results);
     ]
 
-let invalid_source_exception_to_yojson (x : invalid_source_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let insight_not_enabled_exception_to_yojson (x : insight_not_enabled_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let ingestion_status_to_yojson (x : ingestion_status) =
-  assoc_to_yojson
-    [
-      ( "LatestIngestionAttemptEventID",
-        option_to_yojson uui_d_to_yojson x.latest_ingestion_attempt_event_i_d );
-      ("LatestIngestionAttemptTime", option_to_yojson date_to_yojson x.latest_ingestion_attempt_time);
-      ( "LatestIngestionErrorCode",
-        option_to_yojson error_message_to_yojson x.latest_ingestion_error_code );
-      ( "LatestIngestionSuccessEventID",
-        option_to_yojson uui_d_to_yojson x.latest_ingestion_success_event_i_d );
-      ("LatestIngestionSuccessTime", option_to_yojson date_to_yojson x.latest_ingestion_success_time);
-    ]
-
-let inactive_query_exception_to_yojson (x : inactive_query_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let get_trail_status_response_to_yojson (x : get_trail_status_response) =
-  assoc_to_yojson
-    [
-      ("TimeLoggingStopped", option_to_yojson string__to_yojson x.time_logging_stopped);
-      ("TimeLoggingStarted", option_to_yojson string__to_yojson x.time_logging_started);
-      ( "LatestDeliveryAttemptSucceeded",
-        option_to_yojson string__to_yojson x.latest_delivery_attempt_succeeded );
-      ( "LatestNotificationAttemptSucceeded",
-        option_to_yojson string__to_yojson x.latest_notification_attempt_succeeded );
-      ( "LatestNotificationAttemptTime",
-        option_to_yojson string__to_yojson x.latest_notification_attempt_time );
-      ( "LatestDeliveryAttemptTime",
-        option_to_yojson string__to_yojson x.latest_delivery_attempt_time );
-      ( "LatestDigestDeliveryError",
-        option_to_yojson string__to_yojson x.latest_digest_delivery_error );
-      ("LatestDigestDeliveryTime", option_to_yojson date_to_yojson x.latest_digest_delivery_time);
-      ( "LatestCloudWatchLogsDeliveryTime",
-        option_to_yojson date_to_yojson x.latest_cloud_watch_logs_delivery_time );
-      ( "LatestCloudWatchLogsDeliveryError",
-        option_to_yojson string__to_yojson x.latest_cloud_watch_logs_delivery_error );
-      ("StopLoggingTime", option_to_yojson date_to_yojson x.stop_logging_time);
-      ("StartLoggingTime", option_to_yojson date_to_yojson x.start_logging_time);
-      ("LatestNotificationTime", option_to_yojson date_to_yojson x.latest_notification_time);
-      ("LatestDeliveryTime", option_to_yojson date_to_yojson x.latest_delivery_time);
-      ("LatestNotificationError", option_to_yojson string__to_yojson x.latest_notification_error);
-      ("LatestDeliveryError", option_to_yojson string__to_yojson x.latest_delivery_error);
-      ("IsLogging", option_to_yojson boolean__to_yojson x.is_logging);
-    ]
-
 let get_trail_status_request_to_yojson (x : get_trail_status_request) =
   assoc_to_yojson [ ("Name", Some (string__to_yojson x.name)) ]
-
-let get_trail_response_to_yojson (x : get_trail_response) =
-  assoc_to_yojson [ ("Trail", option_to_yojson trail_to_yojson x.trail) ]
 
 let get_trail_request_to_yojson (x : get_trail_request) =
   assoc_to_yojson [ ("Name", Some (string__to_yojson x.name)) ]
 
-let get_resource_policy_response_to_yojson (x : get_resource_policy_response) =
-  assoc_to_yojson
-    [
-      ( "DelegatedAdminResourcePolicy",
-        option_to_yojson resource_policy_to_yojson x.delegated_admin_resource_policy );
-      ("ResourcePolicy", option_to_yojson resource_policy_to_yojson x.resource_policy);
-      ("ResourceArn", option_to_yojson resource_arn_to_yojson x.resource_arn);
-    ]
-
 let get_resource_policy_request_to_yojson (x : get_resource_policy_request) =
   assoc_to_yojson [ ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
-
-let get_query_results_response_to_yojson (x : get_query_results_response) =
-  assoc_to_yojson
-    [
-      ("ErrorMessage", option_to_yojson error_message_to_yojson x.error_message);
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("QueryResultRows", option_to_yojson query_result_rows_to_yojson x.query_result_rows);
-      ("QueryStatistics", option_to_yojson query_statistics_to_yojson x.query_statistics);
-      ("QueryStatus", option_to_yojson query_status_to_yojson x.query_status);
-    ]
 
 let get_query_results_request_to_yojson (x : get_query_results_request) =
   assoc_to_yojson
@@ -1523,15 +652,6 @@ let get_query_results_request_to_yojson (x : get_query_results_request) =
       ("EventDataStore", option_to_yojson event_data_store_arn_to_yojson x.event_data_store);
     ]
 
-let get_insight_selectors_response_to_yojson (x : get_insight_selectors_response) =
-  assoc_to_yojson
-    [
-      ("InsightsDestination", option_to_yojson event_data_store_arn_to_yojson x.insights_destination);
-      ("EventDataStoreArn", option_to_yojson event_data_store_arn_to_yojson x.event_data_store_arn);
-      ("InsightSelectors", option_to_yojson insight_selectors_to_yojson x.insight_selectors);
-      ("TrailARN", option_to_yojson string__to_yojson x.trail_ar_n);
-    ]
-
 let get_insight_selectors_request_to_yojson (x : get_insight_selectors_request) =
   assoc_to_yojson
     [
@@ -1539,72 +659,14 @@ let get_insight_selectors_request_to_yojson (x : get_insight_selectors_request) 
       ("TrailName", option_to_yojson string__to_yojson x.trail_name);
     ]
 
-let get_import_response_to_yojson (x : get_import_response) =
-  assoc_to_yojson
-    [
-      ("ImportStatistics", option_to_yojson import_statistics_to_yojson x.import_statistics);
-      ("UpdatedTimestamp", option_to_yojson date_to_yojson x.updated_timestamp);
-      ("CreatedTimestamp", option_to_yojson date_to_yojson x.created_timestamp);
-      ("ImportStatus", option_to_yojson import_status_to_yojson x.import_status);
-      ("EndEventTime", option_to_yojson date_to_yojson x.end_event_time);
-      ("StartEventTime", option_to_yojson date_to_yojson x.start_event_time);
-      ("ImportSource", option_to_yojson import_source_to_yojson x.import_source);
-      ("Destinations", option_to_yojson import_destinations_to_yojson x.destinations);
-      ("ImportId", option_to_yojson uui_d_to_yojson x.import_id);
-    ]
-
 let get_import_request_to_yojson (x : get_import_request) =
   assoc_to_yojson [ ("ImportId", Some (uui_d_to_yojson x.import_id)) ]
-
-let get_event_selectors_response_to_yojson (x : get_event_selectors_response) =
-  assoc_to_yojson
-    [
-      ( "AdvancedEventSelectors",
-        option_to_yojson advanced_event_selectors_to_yojson x.advanced_event_selectors );
-      ("EventSelectors", option_to_yojson event_selectors_to_yojson x.event_selectors);
-      ("TrailARN", option_to_yojson string__to_yojson x.trail_ar_n);
-    ]
 
 let get_event_selectors_request_to_yojson (x : get_event_selectors_request) =
   assoc_to_yojson [ ("TrailName", Some (string__to_yojson x.trail_name)) ]
 
-let get_event_data_store_response_to_yojson (x : get_event_data_store_response) =
-  assoc_to_yojson
-    [
-      ("PartitionKeys", option_to_yojson partition_key_list_to_yojson x.partition_keys);
-      ("FederationRoleArn", option_to_yojson federation_role_arn_to_yojson x.federation_role_arn);
-      ("FederationStatus", option_to_yojson federation_status_to_yojson x.federation_status);
-      ("BillingMode", option_to_yojson billing_mode_to_yojson x.billing_mode);
-      ("KmsKeyId", option_to_yojson event_data_store_kms_key_id_to_yojson x.kms_key_id);
-      ("UpdatedTimestamp", option_to_yojson date_to_yojson x.updated_timestamp);
-      ("CreatedTimestamp", option_to_yojson date_to_yojson x.created_timestamp);
-      ( "TerminationProtectionEnabled",
-        option_to_yojson termination_protection_enabled_to_yojson x.termination_protection_enabled
-      );
-      ("RetentionPeriod", option_to_yojson retention_period_to_yojson x.retention_period);
-      ("OrganizationEnabled", option_to_yojson boolean__to_yojson x.organization_enabled);
-      ("MultiRegionEnabled", option_to_yojson boolean__to_yojson x.multi_region_enabled);
-      ( "AdvancedEventSelectors",
-        option_to_yojson advanced_event_selectors_to_yojson x.advanced_event_selectors );
-      ("Status", option_to_yojson event_data_store_status_to_yojson x.status);
-      ("Name", option_to_yojson event_data_store_name_to_yojson x.name);
-      ("EventDataStoreArn", option_to_yojson event_data_store_arn_to_yojson x.event_data_store_arn);
-    ]
-
 let get_event_data_store_request_to_yojson (x : get_event_data_store_request) =
   assoc_to_yojson [ ("EventDataStore", Some (event_data_store_arn_to_yojson x.event_data_store)) ]
-
-let get_event_configuration_response_to_yojson (x : get_event_configuration_response) =
-  assoc_to_yojson
-    [
-      ( "AggregationConfigurations",
-        option_to_yojson aggregation_configurations_to_yojson x.aggregation_configurations );
-      ( "ContextKeySelectors",
-        option_to_yojson context_key_selectors_to_yojson x.context_key_selectors );
-      ("MaxEventSize", option_to_yojson max_event_size_to_yojson x.max_event_size);
-      ("EventDataStoreArn", option_to_yojson event_data_store_arn_to_yojson x.event_data_store_arn);
-      ("TrailARN", option_to_yojson string__to_yojson x.trail_ar_n);
-    ]
 
 let get_event_configuration_request_to_yojson (x : get_event_configuration_request) =
   assoc_to_yojson
@@ -1613,61 +675,11 @@ let get_event_configuration_request_to_yojson (x : get_event_configuration_reque
       ("TrailName", option_to_yojson string__to_yojson x.trail_name);
     ]
 
-let dashboard_status_to_yojson (x : dashboard_status) =
-  match x with
-  | DELETING -> `String "DELETING"
-  | UPDATED -> `String "UPDATED"
-  | UPDATING -> `String "UPDATING"
-  | CREATED -> `String "CREATED"
-  | CREATING -> `String "CREATING"
-  | Unknown_value v -> `String v
-
-let get_dashboard_response_to_yojson (x : get_dashboard_response) =
-  assoc_to_yojson
-    [
-      ( "TerminationProtectionEnabled",
-        option_to_yojson termination_protection_enabled_to_yojson x.termination_protection_enabled
-      );
-      ( "LastRefreshFailureReason",
-        option_to_yojson error_message_to_yojson x.last_refresh_failure_reason );
-      ("LastRefreshId", option_to_yojson refresh_id_to_yojson x.last_refresh_id);
-      ("UpdatedTimestamp", option_to_yojson date_to_yojson x.updated_timestamp);
-      ("CreatedTimestamp", option_to_yojson date_to_yojson x.created_timestamp);
-      ("RefreshSchedule", option_to_yojson refresh_schedule_to_yojson x.refresh_schedule);
-      ("Widgets", option_to_yojson widget_list_to_yojson x.widgets);
-      ("Status", option_to_yojson dashboard_status_to_yojson x.status);
-      ("Type", option_to_yojson dashboard_type_to_yojson x.type_);
-      ("DashboardArn", option_to_yojson dashboard_arn_to_yojson x.dashboard_arn);
-    ]
-
 let get_dashboard_request_to_yojson (x : get_dashboard_request) =
   assoc_to_yojson [ ("DashboardId", Some (dashboard_arn_to_yojson x.dashboard_id)) ]
 
-let get_channel_response_to_yojson (x : get_channel_response) =
-  assoc_to_yojson
-    [
-      ("IngestionStatus", option_to_yojson ingestion_status_to_yojson x.ingestion_status);
-      ("Destinations", option_to_yojson destinations_to_yojson x.destinations);
-      ("SourceConfig", option_to_yojson source_config_to_yojson x.source_config);
-      ("Source", option_to_yojson source_to_yojson x.source);
-      ("Name", option_to_yojson channel_name_to_yojson x.name);
-      ("ChannelArn", option_to_yojson channel_arn_to_yojson x.channel_arn);
-    ]
-
 let get_channel_request_to_yojson (x : get_channel_request) =
   assoc_to_yojson [ ("Channel", Some (channel_arn_to_yojson x.channel)) ]
-
-let generate_response_exception_to_yojson (x : generate_response_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let generate_query_response_to_yojson (x : generate_query_response) =
-  assoc_to_yojson
-    [
-      ( "EventDataStoreOwnerAccountId",
-        option_to_yojson account_id_to_yojson x.event_data_store_owner_account_id );
-      ("QueryAlias", option_to_yojson query_alias_to_yojson x.query_alias);
-      ("QueryStatement", option_to_yojson query_statement_to_yojson x.query_statement);
-    ]
 
 let event_data_store_list_to_yojson tree = list_to_yojson event_data_store_arn_to_yojson tree
 
@@ -1678,22 +690,6 @@ let generate_query_request_to_yojson (x : generate_query_request) =
       ("EventDataStores", Some (event_data_store_list_to_yojson x.event_data_stores));
     ]
 
-let event_data_store_termination_protected_exception_to_yojson
-    (x : event_data_store_termination_protected_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let event_data_store_federation_enabled_exception_to_yojson
-    (x : event_data_store_federation_enabled_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let enable_federation_response_to_yojson (x : enable_federation_response) =
-  assoc_to_yojson
-    [
-      ("FederationRoleArn", option_to_yojson federation_role_arn_to_yojson x.federation_role_arn);
-      ("FederationStatus", option_to_yojson federation_status_to_yojson x.federation_status);
-      ("EventDataStoreArn", option_to_yojson event_data_store_arn_to_yojson x.event_data_store_arn);
-    ]
-
 let enable_federation_request_to_yojson (x : enable_federation_request) =
   assoc_to_yojson
     [
@@ -1701,59 +697,14 @@ let enable_federation_request_to_yojson (x : enable_federation_request) =
       ("EventDataStore", Some (event_data_store_arn_to_yojson x.event_data_store));
     ]
 
-let concurrent_modification_exception_to_yojson (x : concurrent_modification_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let access_denied_exception_to_yojson (x : access_denied_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let disable_federation_response_to_yojson (x : disable_federation_response) =
-  assoc_to_yojson
-    [
-      ("FederationStatus", option_to_yojson federation_status_to_yojson x.federation_status);
-      ("EventDataStoreArn", option_to_yojson event_data_store_arn_to_yojson x.event_data_store_arn);
-    ]
-
 let disable_federation_request_to_yojson (x : disable_federation_request) =
   assoc_to_yojson [ ("EventDataStore", Some (event_data_store_arn_to_yojson x.event_data_store)) ]
-
-let describe_trails_response_to_yojson (x : describe_trails_response) =
-  assoc_to_yojson [ ("trailList", option_to_yojson trail_list_to_yojson x.trail_list) ]
 
 let describe_trails_request_to_yojson (x : describe_trails_request) =
   assoc_to_yojson
     [
       ("includeShadowTrails", option_to_yojson boolean__to_yojson x.include_shadow_trails);
       ("trailNameList", option_to_yojson trail_name_list_to_yojson x.trail_name_list);
-    ]
-
-let delivery_status_to_yojson (x : delivery_status) =
-  match x with
-  | UNKNOWN -> `String "UNKNOWN"
-  | CANCELLED -> `String "CANCELLED"
-  | ACCESS_DENIED_SIGNING_FILE -> `String "ACCESS_DENIED_SIGNING_FILE"
-  | ACCESS_DENIED -> `String "ACCESS_DENIED"
-  | RESOURCE_NOT_FOUND -> `String "RESOURCE_NOT_FOUND"
-  | PENDING -> `String "PENDING"
-  | FAILED_SIGNING_FILE -> `String "FAILED_SIGNING_FILE"
-  | FAILED -> `String "FAILED"
-  | SUCCESS -> `String "SUCCESS"
-  | Unknown_value v -> `String v
-
-let describe_query_response_to_yojson (x : describe_query_response) =
-  assoc_to_yojson
-    [
-      ( "EventDataStoreOwnerAccountId",
-        option_to_yojson account_id_to_yojson x.event_data_store_owner_account_id );
-      ("Prompt", option_to_yojson prompt_to_yojson x.prompt);
-      ("DeliveryStatus", option_to_yojson delivery_status_to_yojson x.delivery_status);
-      ("DeliveryS3Uri", option_to_yojson delivery_s3_uri_to_yojson x.delivery_s3_uri);
-      ("ErrorMessage", option_to_yojson error_message_to_yojson x.error_message);
-      ( "QueryStatistics",
-        option_to_yojson query_statistics_for_describe_query_to_yojson x.query_statistics );
-      ("QueryStatus", option_to_yojson query_status_to_yojson x.query_status);
-      ("QueryString", option_to_yojson query_statement_to_yojson x.query_string);
-      ("QueryId", option_to_yojson uui_d_to_yojson x.query_id);
     ]
 
 let describe_query_request_to_yojson (x : describe_query_request) =
@@ -1767,63 +718,25 @@ let describe_query_request_to_yojson (x : describe_query_request) =
       ("EventDataStore", option_to_yojson event_data_store_arn_to_yojson x.event_data_store);
     ]
 
-let deregister_organization_delegated_admin_response_to_yojson = unit_to_yojson
-
 let deregister_organization_delegated_admin_request_to_yojson
     (x : deregister_organization_delegated_admin_request) =
   assoc_to_yojson
     [ ("DelegatedAdminAccountId", Some (account_id_to_yojson x.delegated_admin_account_id)) ]
 
-let account_not_registered_exception_to_yojson (x : account_not_registered_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let delete_trail_response_to_yojson = unit_to_yojson
-
 let delete_trail_request_to_yojson (x : delete_trail_request) =
   assoc_to_yojson [ ("Name", Some (string__to_yojson x.name)) ]
-
-let delete_resource_policy_response_to_yojson = unit_to_yojson
 
 let delete_resource_policy_request_to_yojson (x : delete_resource_policy_request) =
   assoc_to_yojson [ ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
 
-let delete_event_data_store_response_to_yojson = unit_to_yojson
-
 let delete_event_data_store_request_to_yojson (x : delete_event_data_store_request) =
   assoc_to_yojson [ ("EventDataStore", Some (event_data_store_arn_to_yojson x.event_data_store)) ]
-
-let channel_exists_for_eds_exception_to_yojson (x : channel_exists_for_eds_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let delete_dashboard_response_to_yojson = unit_to_yojson
 
 let delete_dashboard_request_to_yojson (x : delete_dashboard_request) =
   assoc_to_yojson [ ("DashboardId", Some (dashboard_arn_to_yojson x.dashboard_id)) ]
 
-let delete_channel_response_to_yojson = unit_to_yojson
-
 let delete_channel_request_to_yojson (x : delete_channel_request) =
   assoc_to_yojson [ ("Channel", Some (channel_arn_to_yojson x.channel)) ]
-
-let create_trail_response_to_yojson (x : create_trail_response) =
-  assoc_to_yojson
-    [
-      ("IsOrganizationTrail", option_to_yojson boolean__to_yojson x.is_organization_trail);
-      ("KmsKeyId", option_to_yojson string__to_yojson x.kms_key_id);
-      ("CloudWatchLogsRoleArn", option_to_yojson string__to_yojson x.cloud_watch_logs_role_arn);
-      ( "CloudWatchLogsLogGroupArn",
-        option_to_yojson string__to_yojson x.cloud_watch_logs_log_group_arn );
-      ("LogFileValidationEnabled", option_to_yojson boolean__to_yojson x.log_file_validation_enabled);
-      ("TrailARN", option_to_yojson string__to_yojson x.trail_ar_n);
-      ("IsMultiRegionTrail", option_to_yojson boolean__to_yojson x.is_multi_region_trail);
-      ( "IncludeGlobalServiceEvents",
-        option_to_yojson boolean__to_yojson x.include_global_service_events );
-      ("SnsTopicARN", option_to_yojson string__to_yojson x.sns_topic_ar_n);
-      ("SnsTopicName", option_to_yojson string__to_yojson x.sns_topic_name);
-      ("S3KeyPrefix", option_to_yojson string__to_yojson x.s3_key_prefix);
-      ("S3BucketName", option_to_yojson string__to_yojson x.s3_bucket_name);
-      ("Name", option_to_yojson string__to_yojson x.name);
-    ]
 
 let create_trail_request_to_yojson (x : create_trail_request) =
   assoc_to_yojson
@@ -1844,27 +757,6 @@ let create_trail_request_to_yojson (x : create_trail_request) =
       ("Name", Some (string__to_yojson x.name));
     ]
 
-let create_event_data_store_response_to_yojson (x : create_event_data_store_response) =
-  assoc_to_yojson
-    [
-      ("BillingMode", option_to_yojson billing_mode_to_yojson x.billing_mode);
-      ("KmsKeyId", option_to_yojson event_data_store_kms_key_id_to_yojson x.kms_key_id);
-      ("UpdatedTimestamp", option_to_yojson date_to_yojson x.updated_timestamp);
-      ("CreatedTimestamp", option_to_yojson date_to_yojson x.created_timestamp);
-      ("TagsList", option_to_yojson tags_list_to_yojson x.tags_list);
-      ( "TerminationProtectionEnabled",
-        option_to_yojson termination_protection_enabled_to_yojson x.termination_protection_enabled
-      );
-      ("RetentionPeriod", option_to_yojson retention_period_to_yojson x.retention_period);
-      ("OrganizationEnabled", option_to_yojson boolean__to_yojson x.organization_enabled);
-      ("MultiRegionEnabled", option_to_yojson boolean__to_yojson x.multi_region_enabled);
-      ( "AdvancedEventSelectors",
-        option_to_yojson advanced_event_selectors_to_yojson x.advanced_event_selectors );
-      ("Status", option_to_yojson event_data_store_status_to_yojson x.status);
-      ("Name", option_to_yojson event_data_store_name_to_yojson x.name);
-      ("EventDataStoreArn", option_to_yojson event_data_store_arn_to_yojson x.event_data_store_arn);
-    ]
-
 let create_event_data_store_request_to_yojson (x : create_event_data_store_request) =
   assoc_to_yojson
     [
@@ -1883,20 +775,6 @@ let create_event_data_store_request_to_yojson (x : create_event_data_store_reque
       ("Name", Some (event_data_store_name_to_yojson x.name));
     ]
 
-let create_dashboard_response_to_yojson (x : create_dashboard_response) =
-  assoc_to_yojson
-    [
-      ( "TerminationProtectionEnabled",
-        option_to_yojson termination_protection_enabled_to_yojson x.termination_protection_enabled
-      );
-      ("RefreshSchedule", option_to_yojson refresh_schedule_to_yojson x.refresh_schedule);
-      ("TagsList", option_to_yojson tags_list_to_yojson x.tags_list);
-      ("Widgets", option_to_yojson widget_list_to_yojson x.widgets);
-      ("Type", option_to_yojson dashboard_type_to_yojson x.type_);
-      ("Name", option_to_yojson dashboard_name_to_yojson x.name);
-      ("DashboardArn", option_to_yojson dashboard_arn_to_yojson x.dashboard_arn);
-    ]
-
 let create_dashboard_request_to_yojson (x : create_dashboard_request) =
   assoc_to_yojson
     [
@@ -1909,16 +787,6 @@ let create_dashboard_request_to_yojson (x : create_dashboard_request) =
       ("Name", Some (dashboard_name_to_yojson x.name));
     ]
 
-let create_channel_response_to_yojson (x : create_channel_response) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tags_list_to_yojson x.tags);
-      ("Destinations", option_to_yojson destinations_to_yojson x.destinations);
-      ("Source", option_to_yojson source_to_yojson x.source);
-      ("Name", option_to_yojson channel_name_to_yojson x.name);
-      ("ChannelArn", option_to_yojson channel_arn_to_yojson x.channel_arn);
-    ]
-
 let create_channel_request_to_yojson (x : create_channel_request) =
   assoc_to_yojson
     [
@@ -1926,18 +794,6 @@ let create_channel_request_to_yojson (x : create_channel_request) =
       ("Destinations", Some (destinations_to_yojson x.destinations));
       ("Source", Some (source_to_yojson x.source));
       ("Name", Some (channel_name_to_yojson x.name));
-    ]
-
-let channel_max_limit_exceeded_exception_to_yojson (x : channel_max_limit_exceeded_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let cancel_query_response_to_yojson (x : cancel_query_response) =
-  assoc_to_yojson
-    [
-      ( "EventDataStoreOwnerAccountId",
-        option_to_yojson account_id_to_yojson x.event_data_store_owner_account_id );
-      ("QueryStatus", Some (query_status_to_yojson x.query_status));
-      ("QueryId", Some (uui_d_to_yojson x.query_id));
     ]
 
 let cancel_query_request_to_yojson (x : cancel_query_request) =
@@ -1948,8 +804,6 @@ let cancel_query_request_to_yojson (x : cancel_query_request) =
       ("QueryId", Some (uui_d_to_yojson x.query_id));
       ("EventDataStore", option_to_yojson event_data_store_arn_to_yojson x.event_data_store);
     ]
-
-let add_tags_response_to_yojson = unit_to_yojson
 
 let add_tags_request_to_yojson (x : add_tags_request) =
   assoc_to_yojson

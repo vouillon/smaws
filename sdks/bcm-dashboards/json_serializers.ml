@@ -267,14 +267,7 @@ let widget_list_to_yojson tree = list_to_yojson widget_to_yojson tree
 let widget_id_list_to_yojson tree =
   list_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson tree
 
-let validation_exception_to_yojson (x : validation_exception) =
-  assoc_to_yojson [ ("message", Some (generic_string_to_yojson x.message)) ]
-
 let scheduled_report_arn_to_yojson = string_to_yojson
-
-let update_scheduled_report_response_to_yojson (x : update_scheduled_report_response) =
-  assoc_to_yojson [ ("arn", Some (scheduled_report_arn_to_yojson x.arn)) ]
-
 let scheduled_report_name_to_yojson = string_to_yojson
 let dashboard_arn_to_yojson = string_to_yojson
 let service_role_arn_to_yojson = string_to_yojson
@@ -324,24 +317,6 @@ let update_scheduled_report_request_to_yojson (x : update_scheduled_report_reque
       ("arn", Some (scheduled_report_arn_to_yojson x.arn));
     ]
 
-let throttling_exception_to_yojson (x : throttling_exception) =
-  assoc_to_yojson [ ("message", Some (generic_string_to_yojson x.message)) ]
-
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson [ ("message", Some (generic_string_to_yojson x.message)) ]
-
-let internal_server_exception_to_yojson (x : internal_server_exception) =
-  assoc_to_yojson [ ("message", Some (generic_string_to_yojson x.message)) ]
-
-let conflict_exception_to_yojson (x : conflict_exception) =
-  assoc_to_yojson [ ("message", Some (generic_string_to_yojson x.message)) ]
-
-let access_denied_exception_to_yojson (x : access_denied_exception) =
-  assoc_to_yojson [ ("message", Some (generic_string_to_yojson x.message)) ]
-
-let update_dashboard_response_to_yojson (x : update_dashboard_response) =
-  assoc_to_yojson [ ("arn", Some (dashboard_arn_to_yojson x.arn)) ]
-
 let dashboard_name_to_yojson = string_to_yojson
 
 let update_dashboard_request_to_yojson (x : update_dashboard_request) =
@@ -353,7 +328,6 @@ let update_dashboard_request_to_yojson (x : update_dashboard_request) =
       ("arn", Some (dashboard_arn_to_yojson x.arn));
     ]
 
-let untag_resource_response_to_yojson = unit_to_yojson
 let resource_arn_to_yojson = string_to_yojson
 let resource_tag_key_to_yojson = string_to_yojson
 let resource_tag_key_list_to_yojson tree = list_to_yojson resource_tag_key_to_yojson tree
@@ -365,7 +339,6 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ("resourceArn", Some (resource_arn_to_yojson x.resource_arn));
     ]
 
-let tag_resource_response_to_yojson = unit_to_yojson
 let resource_tag_value_to_yojson = string_to_yojson
 
 let resource_tag_to_yojson (x : resource_tag) =
@@ -384,53 +357,6 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
       ("resourceArn", Some (resource_arn_to_yojson x.resource_arn));
     ]
 
-let status_reason_to_yojson (x : status_reason) =
-  match x with
-  | WIDGET_ID_NOT_FOUND -> `String "WIDGET_ID_NOT_FOUND"
-  | INTERNAL_FAILURE -> `String "INTERNAL_FAILURE"
-  | DASHBOARD_ACCESS_DENIED -> `String "DASHBOARD_ACCESS_DENIED"
-  | DASHBOARD_NOT_FOUND -> `String "DASHBOARD_NOT_FOUND"
-  | EXECUTION_ROLE_INSUFFICIENT_PERMISSIONS -> `String "EXECUTION_ROLE_INSUFFICIENT_PERMISSIONS"
-  | EXECUTION_ROLE_ASSUME_FAILED -> `String "EXECUTION_ROLE_ASSUME_FAILED"
-  | DATA_SOURCE_ACCESS_DENIED -> `String "DATA_SOURCE_ACCESS_DENIED"
-  | Unknown_value v -> `String v
-
-let status_reason_list_to_yojson tree = list_to_yojson status_reason_to_yojson tree
-
-let service_quota_exceeded_exception_to_yojson (x : service_quota_exceeded_exception) =
-  assoc_to_yojson [ ("message", Some (generic_string_to_yojson x.message)) ]
-
-let health_status_code_to_yojson (x : health_status_code) =
-  match x with
-  | UNHEALTHY -> `String "UNHEALTHY"
-  | HEALTHY -> `String "HEALTHY"
-  | Unknown_value v -> `String v
-
-let health_status_to_yojson (x : health_status) =
-  assoc_to_yojson
-    [
-      ("statusReasons", option_to_yojson status_reason_list_to_yojson x.status_reasons);
-      ("lastRefreshedAt", option_to_yojson generic_time_stamp_to_yojson x.last_refreshed_at);
-      ("statusCode", Some (health_status_code_to_yojson x.status_code));
-    ]
-
-let scheduled_report_summary_to_yojson (x : scheduled_report_summary) =
-  assoc_to_yojson
-    [
-      ("widgetIds", option_to_yojson widget_id_list_to_yojson x.widget_ids);
-      ( "scheduleExpressionTimeZone",
-        option_to_yojson generic_string_to_yojson x.schedule_expression_time_zone );
-      ("healthStatus", Some (health_status_to_yojson x.health_status));
-      ("state", Some (schedule_state_to_yojson x.state));
-      ("scheduleExpression", Some (generic_string_to_yojson x.schedule_expression));
-      ("dashboardArn", Some (dashboard_arn_to_yojson x.dashboard_arn));
-      ("name", Some (scheduled_report_name_to_yojson x.name));
-      ("arn", Some (scheduled_report_arn_to_yojson x.arn));
-    ]
-
-let scheduled_report_summary_list_to_yojson tree =
-  list_to_yojson scheduled_report_summary_to_yojson tree
-
 let scheduled_report_input_to_yojson (x : scheduled_report_input) =
   assoc_to_yojson
     [
@@ -445,69 +371,17 @@ let scheduled_report_input_to_yojson (x : scheduled_report_input) =
       ("name", Some (scheduled_report_name_to_yojson x.name));
     ]
 
-let scheduled_report_to_yojson (x : scheduled_report) =
-  assoc_to_yojson
-    [
-      ("healthStatus", option_to_yojson health_status_to_yojson x.health_status);
-      ("lastExecutionAt", option_to_yojson generic_time_stamp_to_yojson x.last_execution_at);
-      ("updatedAt", option_to_yojson generic_time_stamp_to_yojson x.updated_at);
-      ("createdAt", option_to_yojson generic_time_stamp_to_yojson x.created_at);
-      ( "widgetDateRangeOverride",
-        option_to_yojson date_time_range_to_yojson x.widget_date_range_override );
-      ("widgetIds", option_to_yojson widget_id_list_to_yojson x.widget_ids);
-      ("description", option_to_yojson description_to_yojson x.description);
-      ("scheduleConfig", Some (schedule_config_to_yojson x.schedule_config));
-      ( "scheduledReportExecutionRoleArn",
-        Some (service_role_arn_to_yojson x.scheduled_report_execution_role_arn) );
-      ("dashboardArn", Some (dashboard_arn_to_yojson x.dashboard_arn));
-      ("name", Some (scheduled_report_name_to_yojson x.name));
-      ("arn", option_to_yojson scheduled_report_arn_to_yojson x.arn);
-    ]
-
 let next_page_token_to_yojson = string_to_yojson
 let max_results_to_yojson = int_to_yojson
 
-let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
-  assoc_to_yojson [ ("resourceTags", option_to_yojson resource_tag_list_to_yojson x.resource_tags) ]
-
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("resourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
-
-let list_scheduled_reports_response_to_yojson (x : list_scheduled_reports_response) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_page_token_to_yojson x.next_token);
-      ("scheduledReports", Some (scheduled_report_summary_list_to_yojson x.scheduled_reports));
-    ]
 
 let list_scheduled_reports_request_to_yojson (x : list_scheduled_reports_request) =
   assoc_to_yojson
     [
       ("maxResults", option_to_yojson max_results_to_yojson x.max_results);
       ("nextToken", option_to_yojson next_page_token_to_yojson x.next_token);
-    ]
-
-let dashboard_type_to_yojson (x : dashboard_type) =
-  match x with CUSTOM -> `String "CUSTOM" | Unknown_value v -> `String v
-
-let dashboard_reference_to_yojson (x : dashboard_reference) =
-  assoc_to_yojson
-    [
-      ("updatedAt", Some (generic_time_stamp_to_yojson x.updated_at));
-      ("createdAt", Some (generic_time_stamp_to_yojson x.created_at));
-      ("type", Some (dashboard_type_to_yojson x.type_));
-      ("description", option_to_yojson description_to_yojson x.description);
-      ("name", Some (dashboard_name_to_yojson x.name));
-      ("arn", Some (dashboard_arn_to_yojson x.arn));
-    ]
-
-let dashboard_reference_list_to_yojson tree = list_to_yojson dashboard_reference_to_yojson tree
-
-let list_dashboards_response_to_yojson (x : list_dashboards_response) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_page_token_to_yojson x.next_token);
-      ("dashboards", Some (dashboard_reference_list_to_yojson x.dashboards));
     ]
 
 let list_dashboards_request_to_yojson (x : list_dashboards_request) =
@@ -517,45 +391,14 @@ let list_dashboards_request_to_yojson (x : list_dashboards_request) =
       ("maxResults", option_to_yojson max_results_to_yojson x.max_results);
     ]
 
-let get_scheduled_report_response_to_yojson (x : get_scheduled_report_response) =
-  assoc_to_yojson [ ("scheduledReport", Some (scheduled_report_to_yojson x.scheduled_report)) ]
-
 let get_scheduled_report_request_to_yojson (x : get_scheduled_report_request) =
   assoc_to_yojson [ ("arn", Some (scheduled_report_arn_to_yojson x.arn)) ]
-
-let get_resource_policy_response_to_yojson (x : get_resource_policy_response) =
-  assoc_to_yojson
-    [
-      ("policyDocument", Some (generic_string_to_yojson x.policy_document));
-      ("resourceArn", Some (dashboard_arn_to_yojson x.resource_arn));
-    ]
 
 let get_resource_policy_request_to_yojson (x : get_resource_policy_request) =
   assoc_to_yojson [ ("resourceArn", Some (dashboard_arn_to_yojson x.resource_arn)) ]
 
-let get_dashboard_response_to_yojson (x : get_dashboard_response) =
-  assoc_to_yojson
-    [
-      ("updatedAt", Some (generic_time_stamp_to_yojson x.updated_at));
-      ("createdAt", Some (generic_time_stamp_to_yojson x.created_at));
-      ("widgets", Some (widget_list_to_yojson x.widgets));
-      ("type", Some (dashboard_type_to_yojson x.type_));
-      ("description", option_to_yojson description_to_yojson x.description);
-      ("name", Some (dashboard_name_to_yojson x.name));
-      ("arn", Some (dashboard_arn_to_yojson x.arn));
-    ]
-
 let get_dashboard_request_to_yojson (x : get_dashboard_request) =
   assoc_to_yojson [ ("arn", Some (dashboard_arn_to_yojson x.arn)) ]
-
-let execute_scheduled_report_response_to_yojson (x : execute_scheduled_report_response) =
-  assoc_to_yojson
-    [
-      ( "executionTriggered",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.execution_triggered );
-      ("healthStatus", option_to_yojson health_status_to_yojson x.health_status);
-    ]
 
 let client_token_to_yojson = string_to_yojson
 
@@ -570,20 +413,11 @@ let execute_scheduled_report_request_to_yojson (x : execute_scheduled_report_req
       ("arn", Some (scheduled_report_arn_to_yojson x.arn));
     ]
 
-let delete_scheduled_report_response_to_yojson (x : delete_scheduled_report_response) =
-  assoc_to_yojson [ ("arn", Some (scheduled_report_arn_to_yojson x.arn)) ]
-
 let delete_scheduled_report_request_to_yojson (x : delete_scheduled_report_request) =
   assoc_to_yojson [ ("arn", Some (scheduled_report_arn_to_yojson x.arn)) ]
 
-let delete_dashboard_response_to_yojson (x : delete_dashboard_response) =
-  assoc_to_yojson [ ("arn", Some (dashboard_arn_to_yojson x.arn)) ]
-
 let delete_dashboard_request_to_yojson (x : delete_dashboard_request) =
   assoc_to_yojson [ ("arn", Some (dashboard_arn_to_yojson x.arn)) ]
-
-let create_scheduled_report_response_to_yojson (x : create_scheduled_report_response) =
-  assoc_to_yojson [ ("arn", Some (scheduled_report_arn_to_yojson x.arn)) ]
 
 let create_scheduled_report_request_to_yojson (x : create_scheduled_report_request) =
   assoc_to_yojson
@@ -595,9 +429,6 @@ let create_scheduled_report_request_to_yojson (x : create_scheduled_report_reque
       ("resourceTags", option_to_yojson resource_tag_list_to_yojson x.resource_tags);
       ("scheduledReport", Some (scheduled_report_input_to_yojson x.scheduled_report));
     ]
-
-let create_dashboard_response_to_yojson (x : create_dashboard_response) =
-  assoc_to_yojson [ ("arn", Some (dashboard_arn_to_yojson x.arn)) ]
 
 let create_dashboard_request_to_yojson (x : create_dashboard_request) =
   assoc_to_yojson

@@ -23,29 +23,6 @@ let write_records_response_of_yojson tree path =
 
 let resource_name_of_yojson = string_of_yojson
 let schema_name_of_yojson = string_of_yojson
-let schema_value_of_yojson = string_of_yojson
-
-let dimension_value_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "VARCHAR" -> VARCHAR
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "DimensionValueType")
-     : dimension_value_type)
-    : dimension_value_type)
-
-let dimension_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     dimension_value_type =
-       option_of_yojson
-         (value_for_key dimension_value_type_of_yojson "DimensionValueType")
-         _list path;
-     value = value_for_key_or ~default:"" schema_value_of_yojson "Value" _list path;
-     name = value_for_key_or ~default:"" schema_name_of_yojson "Name" _list path;
-   }
-    : dimension)
-
-let dimensions_of_yojson tree path = list_of_yojson dimension_of_yojson tree path
 let string_value2048_of_yojson = string_of_yojson
 
 let measure_value_type_of_yojson (tree : t) path =
@@ -75,51 +52,6 @@ let time_unit_of_yojson (tree : t) path =
     : time_unit)
 
 let record_version_of_yojson = long_of_yojson
-
-let measure_value_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : measure_value_type)
-         measure_value_type_of_yojson "Type" _list path;
-     value = value_for_key_or ~default:"" string_value2048_of_yojson "Value" _list path;
-     name = value_for_key_or ~default:"" schema_name_of_yojson "Name" _list path;
-   }
-    : measure_value)
-
-let measure_values_of_yojson tree path = list_of_yojson measure_value_of_yojson tree path
-
-let record_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     measure_values =
-       option_of_yojson (value_for_key measure_values_of_yojson "MeasureValues") _list path;
-     version = option_of_yojson (value_for_key record_version_of_yojson "Version") _list path;
-     time_unit = option_of_yojson (value_for_key time_unit_of_yojson "TimeUnit") _list path;
-     time = option_of_yojson (value_for_key string_value256_of_yojson "Time") _list path;
-     measure_value_type =
-       option_of_yojson (value_for_key measure_value_type_of_yojson "MeasureValueType") _list path;
-     measure_value =
-       option_of_yojson (value_for_key string_value2048_of_yojson "MeasureValue") _list path;
-     measure_name = option_of_yojson (value_for_key schema_name_of_yojson "MeasureName") _list path;
-     dimensions = option_of_yojson (value_for_key dimensions_of_yojson "Dimensions") _list path;
-   }
-    : record)
-
-let records_of_yojson tree path = list_of_yojson record_of_yojson tree path
-
-let write_records_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     records = value_for_key_or ~default:[] records_of_yojson "Records" _list path;
-     common_attributes =
-       option_of_yojson (value_for_key record_of_yojson "CommonAttributes") _list path;
-     table_name = value_for_key_or ~default:"" resource_name_of_yojson "TableName" _list path;
-     database_name = value_for_key_or ~default:"" resource_name_of_yojson "DatabaseName" _list path;
-   }
-    : write_records_request)
-
 let error_message_of_yojson = string_of_yojson
 
 let validation_exception_of_yojson tree path =
@@ -323,23 +255,6 @@ let update_table_response_of_yojson tree path =
   ({ table = option_of_yojson (value_for_key table_of_yojson "Table") _list path }
     : update_table_response)
 
-let update_table_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     schema = option_of_yojson (value_for_key schema_of_yojson "Schema") _list path;
-     magnetic_store_write_properties =
-       option_of_yojson
-         (value_for_key magnetic_store_write_properties_of_yojson "MagneticStoreWriteProperties")
-         _list path;
-     retention_properties =
-       option_of_yojson
-         (value_for_key retention_properties_of_yojson "RetentionProperties")
-         _list path;
-     table_name = value_for_key_or ~default:"" resource_name_of_yojson "TableName" _list path;
-     database_name = value_for_key_or ~default:"" resource_name_of_yojson "DatabaseName" _list path;
-   }
-    : update_table_request)
-
 let long_of_yojson = long_of_yojson
 
 let database_of_yojson tree path =
@@ -361,14 +276,6 @@ let update_database_response_of_yojson tree path =
   ({ database = option_of_yojson (value_for_key database_of_yojson "Database") _list path }
     : update_database_response)
 
-let update_database_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     kms_key_id = value_for_key_or ~default:"" string_value2048_of_yojson "KmsKeyId" _list path;
-     database_name = value_for_key_or ~default:"" resource_name_of_yojson "DatabaseName" _list path;
-   }
-    : update_database_request)
-
 let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -378,18 +285,7 @@ let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let amazon_resource_name_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : untag_resource_request)
 
 let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -407,38 +303,16 @@ let tag_of_yojson tree path =
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : tag_resource_request)
-
 let resume_batch_load_task_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let batch_load_task_id_of_yojson = string_of_yojson
 
-let resume_batch_load_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ task_id = value_for_key_or ~default:"" batch_load_task_id_of_yojson "TaskId" _list path }
-    : resume_batch_load_task_request)
-
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : list_tags_for_resource_request)
 
 let table_list_of_yojson tree path = list_of_yojson table_of_yojson tree path
 
@@ -450,19 +324,6 @@ let list_tables_response_of_yojson tree path =
    }
     : list_tables_response)
 
-let pagination_limit_of_yojson = int_of_yojson
-
-let list_tables_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key pagination_limit_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     database_name =
-       option_of_yojson (value_for_key resource_name_of_yojson "DatabaseName") _list path;
-   }
-    : list_tables_request)
-
 let database_list_of_yojson tree path = list_of_yojson database_of_yojson tree path
 
 let list_databases_response_of_yojson tree path =
@@ -472,15 +333,6 @@ let list_databases_response_of_yojson tree path =
      databases = option_of_yojson (value_for_key database_list_of_yojson "Databases") _list path;
    }
     : list_databases_response)
-
-let list_databases_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key pagination_limit_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-   }
-    : list_databases_request)
 
 let batch_load_status_of_yojson (tree : t) path =
   ((match tree with
@@ -522,30 +374,10 @@ let list_batch_load_tasks_response_of_yojson tree path =
    }
     : list_batch_load_tasks_response)
 
-let page_limit_of_yojson = int_of_yojson
-
-let list_batch_load_tasks_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task_status =
-       option_of_yojson (value_for_key batch_load_status_of_yojson "TaskStatus") _list path;
-     max_results = option_of_yojson (value_for_key page_limit_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-   }
-    : list_batch_load_tasks_request)
-
 let describe_table_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ table = option_of_yojson (value_for_key table_of_yojson "Table") _list path }
     : describe_table_response)
-
-let describe_table_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     table_name = value_for_key_or ~default:"" resource_name_of_yojson "TableName" _list path;
-     database_name = value_for_key_or ~default:"" resource_name_of_yojson "DatabaseName" _list path;
-   }
-    : describe_table_request)
 
 let endpoint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -563,21 +395,10 @@ let describe_endpoints_response_of_yojson tree path =
   ({ endpoints = value_for_key_or ~default:[] endpoints_of_yojson "Endpoints" _list path }
     : describe_endpoints_response)
 
-let describe_endpoints_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let describe_database_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ database = option_of_yojson (value_for_key database_of_yojson "Database") _list path }
     : describe_database_response)
-
-let describe_database_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     database_name = value_for_key_or ~default:"" resource_name_of_yojson "DatabaseName" _list path;
-   }
-    : describe_database_request)
 
 let s3_object_key_of_yojson = string_of_yojson
 
@@ -845,26 +666,6 @@ let describe_batch_load_task_response_of_yojson tree path =
    }
     : describe_batch_load_task_response)
 
-let describe_batch_load_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ task_id = value_for_key_or ~default:"" batch_load_task_id_of_yojson "TaskId" _list path }
-    : describe_batch_load_task_request)
-
-let delete_table_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     table_name = value_for_key_or ~default:"" resource_name_of_yojson "TableName" _list path;
-     database_name = value_for_key_or ~default:"" resource_name_of_yojson "DatabaseName" _list path;
-   }
-    : delete_table_request)
-
-let delete_database_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     database_name = value_for_key_or ~default:"" resource_name_of_yojson "DatabaseName" _list path;
-   }
-    : delete_database_request)
-
 let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path }
@@ -875,80 +676,12 @@ let create_table_response_of_yojson tree path =
   ({ table = option_of_yojson (value_for_key table_of_yojson "Table") _list path }
     : create_table_response)
 
-let resource_create_api_name_of_yojson = string_of_yojson
-
-let create_table_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     schema = option_of_yojson (value_for_key schema_of_yojson "Schema") _list path;
-     magnetic_store_write_properties =
-       option_of_yojson
-         (value_for_key magnetic_store_write_properties_of_yojson "MagneticStoreWriteProperties")
-         _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     retention_properties =
-       option_of_yojson
-         (value_for_key retention_properties_of_yojson "RetentionProperties")
-         _list path;
-     table_name =
-       value_for_key_or ~default:"" resource_create_api_name_of_yojson "TableName" _list path;
-     database_name =
-       value_for_key_or ~default:"" resource_create_api_name_of_yojson "DatabaseName" _list path;
-   }
-    : create_table_request)
-
 let create_database_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ database = option_of_yojson (value_for_key database_of_yojson "Database") _list path }
     : create_database_response)
 
-let create_database_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     kms_key_id = option_of_yojson (value_for_key string_value2048_of_yojson "KmsKeyId") _list path;
-     database_name =
-       value_for_key_or ~default:"" resource_create_api_name_of_yojson "DatabaseName" _list path;
-   }
-    : create_database_request)
-
 let create_batch_load_task_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ task_id = value_for_key_or ~default:"" batch_load_task_id_of_yojson "TaskId" _list path }
     : create_batch_load_task_response)
-
-let client_request_token_of_yojson = string_of_yojson
-
-let create_batch_load_task_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     record_version =
-       option_of_yojson (value_for_key record_version_of_yojson "RecordVersion") _list path;
-     target_table_name =
-       value_for_key_or ~default:"" resource_create_api_name_of_yojson "TargetTableName" _list path;
-     target_database_name =
-       value_for_key_or ~default:"" resource_create_api_name_of_yojson "TargetDatabaseName" _list
-         path;
-     report_configuration =
-       value_for_key_or
-         ~default:({ report_s3_configuration = None } : report_configuration)
-         report_configuration_of_yojson "ReportConfiguration" _list path;
-     data_source_configuration =
-       value_for_key_or
-         ~default:
-           ({
-              data_format = (Unknown_value "" : batch_load_data_format);
-              csv_configuration = None;
-              data_source_s3_configuration =
-                ({ object_key_prefix = None; bucket_name = "" } : data_source_s3_configuration);
-            }
-             : data_source_configuration)
-         data_source_configuration_of_yojson "DataSourceConfiguration" _list path;
-     data_model_configuration =
-       option_of_yojson
-         (value_for_key data_model_configuration_of_yojson "DataModelConfiguration")
-         _list path;
-     client_token =
-       option_of_yojson (value_for_key client_request_token_of_yojson "ClientToken") _list path;
-   }
-    : create_batch_load_task_request)

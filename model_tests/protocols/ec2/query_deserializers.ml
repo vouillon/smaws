@@ -420,30 +420,6 @@ let xml_blobs_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ data = ( ! ) r_data } : xml_blobs_output)
 
-let rec struct_arg_of_xml i =
-  let r_recursive_arg = ref None in
-  let r_other_arg = ref None in
-  let r_string_arg = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RecursiveArg"; "OtherArg"; "StringArg" ]
-    (fun tag _ ->
-      match tag with
-      | "RecursiveArg" ->
-          r_recursive_arg :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RecursiveArg"
-                 (fun i _ -> struct_arg_of_xml i)
-                 ())
-      | "OtherArg" ->
-          r_other_arg := Some (bool_of_string (Smaws_Lib.Xml.Parse.Read.element i "OtherArg" ()))
-      | "StringArg" -> r_string_arg := Some (Smaws_Lib.Xml.Parse.Read.element i "StringArg" ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     recursive_arg = ( ! ) r_recursive_arg;
-     other_arg = ( ! ) r_other_arg;
-     string_arg = ( ! ) r_string_arg;
-   }
-    : struct_arg)
-
 let simple_scalar_xml_properties_output_of_xml i =
   let r_double_value = ref None in
   let r_float_value = ref None in
@@ -512,89 +488,6 @@ let simple_scalar_xml_properties_output_of_xml i =
    }
     : simple_scalar_xml_properties_output)
 
-let simple_input_params_input_of_xml i =
-  let r_distinct_xml_name = ref None in
-  let r_distinct_query_and_xml_name = ref None in
-  let r_distinct_query_name = ref None in
-  let r_uses_xml_name = ref None in
-  let r_has_query_and_xml_name = ref None in
-  let r_has_query_name = ref None in
-  let r_foo_enum = ref None in
-  let r_qux = ref None in
-  let r_boo = ref None in
-  let r_float_value = ref None in
-  let r_bam = ref None in
-  let r_baz = ref None in
-  let r_bar = ref None in
-  let r_foo = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "xmlNameOnly";
-      "xmlAndQueryName";
-      "DistinctQueryName";
-      "usesXmlName";
-      "hasQueryAndXmlName";
-      "HasQueryName";
-      "FooEnum";
-      "Qux";
-      "Boo";
-      "FloatValue";
-      "Bam";
-      "Baz";
-      "Bar";
-      "Foo";
-    ] (fun tag _ ->
-      match tag with
-      | "xmlNameOnly" ->
-          r_distinct_xml_name := Some (Smaws_Lib.Xml.Parse.Read.element i "xmlNameOnly" ())
-      | "xmlAndQueryName" ->
-          r_distinct_query_and_xml_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.element i "xmlAndQueryName" ())
-      | "DistinctQueryName" ->
-          r_distinct_query_name := Some (Smaws_Lib.Xml.Parse.Read.element i "DistinctQueryName" ())
-      | "usesXmlName" ->
-          r_uses_xml_name := Some (Smaws_Lib.Xml.Parse.Read.element i "usesXmlName" ())
-      | "hasQueryAndXmlName" ->
-          r_has_query_and_xml_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.element i "hasQueryAndXmlName" ())
-      | "HasQueryName" ->
-          r_has_query_name := Some (Smaws_Lib.Xml.Parse.Read.element i "HasQueryName" ())
-      | "FooEnum" ->
-          r_foo_enum :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "FooEnum"
-                 (fun i _ -> Shared.Query_deserializers.foo_enum_of_xml i)
-                 ())
-      | "Qux" ->
-          r_qux :=
-            Some (Bytes.of_string (Base64.decode_exn (Smaws_Lib.Xml.Parse.Read.element i "Qux" ())))
-      | "Boo" -> r_boo := Some (float_of_string (Smaws_Lib.Xml.Parse.Read.element i "Boo" ()))
-      | "FloatValue" ->
-          r_float_value :=
-            Some (float_of_string (Smaws_Lib.Xml.Parse.Read.element i "FloatValue" ()))
-      | "Bam" -> r_bam := Some (int_of_string (Smaws_Lib.Xml.Parse.Read.element i "Bam" ()))
-      | "Baz" -> r_baz := Some (bool_of_string (Smaws_Lib.Xml.Parse.Read.element i "Baz" ()))
-      | "Bar" -> r_bar := Some (Smaws_Lib.Xml.Parse.Read.element i "Bar" ())
-      | "Foo" -> r_foo := Some (Smaws_Lib.Xml.Parse.Read.element i "Foo" ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     distinct_xml_name = ( ! ) r_distinct_xml_name;
-     distinct_query_and_xml_name = ( ! ) r_distinct_query_and_xml_name;
-     distinct_query_name = ( ! ) r_distinct_query_name;
-     uses_xml_name = ( ! ) r_uses_xml_name;
-     has_query_and_xml_name = ( ! ) r_has_query_and_xml_name;
-     has_query_name = ( ! ) r_has_query_name;
-     foo_enum = ( ! ) r_foo_enum;
-     qux = ( ! ) r_qux;
-     boo = ( ! ) r_boo;
-     float_value = ( ! ) r_float_value;
-     bam = ( ! ) r_bam;
-     baz = ( ! ) r_baz;
-     bar = ( ! ) r_bar;
-     foo = ( ! ) r_foo;
-   }
-    : simple_input_params_input)
-
 let rec recursive_xml_shapes_output_nested1_of_xml i =
   let r_nested = ref None in
   let r_foo = ref None in
@@ -639,134 +532,7 @@ let recursive_xml_shapes_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ nested = ( ! ) r_nested } : recursive_xml_shapes_output)
 
-let query_timestamps_input_of_xml i =
-  let r_epoch_target = ref None in
-  let r_epoch_member = ref None in
-  let r_normal_format = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "epochTarget"; "epochMember"; "normalFormat" ]
-    (fun tag _ ->
-      match tag with
-      | "epochTarget" ->
-          r_epoch_target :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "epochTarget"
-                 (fun i _ -> Shared.Query_deserializers.epoch_seconds_of_xml i)
-                 ())
-      | "epochMember" ->
-          r_epoch_member :=
-            Some
-              (Smaws_Lib.Protocols.AwsQuery.Deserialize.timestamp_epoch_of_string
-                 (Smaws_Lib.Xml.Parse.Read.element i "epochMember" ()))
-      | "normalFormat" ->
-          r_normal_format :=
-            Some
-              (Smaws_Lib.Protocols.AwsQuery.Deserialize.timestamp_iso_of_string
-                 (Smaws_Lib.Xml.Parse.Read.element i "normalFormat" ()))
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     epoch_target = ( ! ) r_epoch_target;
-     epoch_member = ( ! ) r_epoch_member;
-     normal_format = ( ! ) r_normal_format;
-   }
-    : query_timestamps_input)
-
-let list_with_xml_name_of_xml i = Smaws_Lib.Xml.Parse.Read.elements i "item" ()
-
-let nested_struct_with_list_of_xml i =
-  let r_list_arg = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ListArg" ] (fun tag _ ->
-      match tag with
-      | "ListArg" ->
-          r_list_arg :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ListArg"
-                 (fun i _ -> Smaws_Lib.Xml.Parse.Read.elements i "member" ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ list_arg = ( ! ) r_list_arg } : nested_struct_with_list)
-
-let query_lists_input_of_xml i =
-  let r_nested_with_list = ref None in
-  let r_list_arg_with_xml_name = ref None in
-  let r_list_arg_with_xml_name_member = ref None in
-  let r_complex_list_arg = ref None in
-  let r_list_arg = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "NestedWithList"; "Hi"; "ListArgWithXmlNameMember"; "ComplexListArg"; "ListArg" ]
-    (fun tag _ ->
-      match tag with
-      | "NestedWithList" ->
-          r_nested_with_list :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NestedWithList"
-                 (fun i _ -> nested_struct_with_list_of_xml i)
-                 ())
-      | "Hi" ->
-          r_list_arg_with_xml_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Hi"
-                 (fun i _ -> Smaws_Lib.Xml.Parse.Read.elements i "item" ())
-                 ())
-      | "ListArgWithXmlNameMember" ->
-          r_list_arg_with_xml_name_member :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ListArgWithXmlNameMember"
-                 (fun i _ -> Smaws_Lib.Xml.Parse.Read.elements i "item" ())
-                 ())
-      | "ComplexListArg" ->
-          r_complex_list_arg :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ComplexListArg"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> Shared.Query_deserializers.greeting_struct_of_xml i)
-                     ())
-                 ())
-      | "ListArg" ->
-          r_list_arg :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ListArg"
-                 (fun i _ -> Smaws_Lib.Xml.Parse.Read.elements i "member" ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     nested_with_list = ( ! ) r_nested_with_list;
-     list_arg_with_xml_name = ( ! ) r_list_arg_with_xml_name;
-     list_arg_with_xml_name_member = ( ! ) r_list_arg_with_xml_name_member;
-     complex_list_arg = ( ! ) r_complex_list_arg;
-     list_arg = ( ! ) r_list_arg;
-   }
-    : query_lists_input)
-
-let query_idempotency_token_auto_fill_input_of_xml i =
-  let r_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "token" ] (fun tag _ ->
-      match tag with
-      | "token" -> r_token := Some (Smaws_Lib.Xml.Parse.Read.element i "token" ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ token = ( ! ) r_token } : query_idempotency_token_auto_fill_input)
-
-let put_with_content_encoding_input_of_xml i =
-  let r_data = ref None in
-  let r_encoding = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "data"; "encoding" ] (fun tag _ ->
-      match tag with
-      | "data" -> r_data := Some (Smaws_Lib.Xml.Parse.Read.element i "data" ())
-      | "encoding" -> r_encoding := Some (Smaws_Lib.Xml.Parse.Read.element i "encoding" ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ data = ( ! ) r_data; encoding = ( ! ) r_encoding } : put_with_content_encoding_input)
-
 let no_input_and_output_output_of_xml i = ()
-
-let nested_structures_input_of_xml i =
-  let r_nested = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Nested" ] (fun tag _ ->
-      match tag with
-      | "Nested" ->
-          r_nested :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Nested" (fun i _ -> struct_arg_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ nested = ( ! ) r_nested } : nested_structures_input)
 
 let invalid_greeting_of_xml i =
   let r_message = ref None in
@@ -783,14 +549,6 @@ let ignores_wrapping_xml_name_output_of_xml i =
       | "foo" -> r_foo := Some (Smaws_Lib.Xml.Parse.Read.element i "foo" ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ foo = ( ! ) r_foo } : ignores_wrapping_xml_name_output)
-
-let host_label_input_of_xml i =
-  let r_label = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "label" ] (fun tag _ ->
-      match tag with
-      | "label" -> r_label := Some (Smaws_Lib.Xml.Parse.Read.element i "label" ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ label = Stdlib.Option.value (( ! ) r_label) ~default:"" } : host_label_input)
 
 let greeting_with_errors_output_of_xml i =
   let r_greeting = ref None in
@@ -837,7 +595,6 @@ let fractional_seconds_output_of_xml i =
   ({ datetime = ( ! ) r_datetime } : fractional_seconds_output)
 
 let empty_input_and_empty_output_output_of_xml i = ()
-let empty_input_and_empty_output_input_of_xml i = ()
 
 let datetime_offsets_output_of_xml i =
   let r_datetime = ref None in

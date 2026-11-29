@@ -4,7 +4,6 @@ open Types
 let vpc_id_of_yojson = string_of_yojson
 let vm_name_of_yojson = string_of_yojson
 let vm_id_of_yojson = string_of_yojson
-let vm_id_list_of_yojson tree path = list_of_yojson vm_id_of_yojson tree path
 let environment_id_of_yojson = string_of_yojson
 let connector_id_of_yojson = string_of_yojson
 
@@ -359,22 +358,6 @@ let update_environment_connector_response_of_yojson tree path =
   ({ connector = option_of_yojson (value_for_key connector_of_yojson "connector") _list path }
     : update_environment_connector_response)
 
-let client_token_of_yojson = string_of_yojson
-
-let update_environment_connector_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     secret_identifier =
-       option_of_yojson (value_for_key secret_identifier_of_yojson "secretIdentifier") _list path;
-     appliance_fqdn =
-       option_of_yojson (value_for_key appliance_fqdn_of_yojson "applianceFqdn") _list path;
-     connector_id = value_for_key_or ~default:"" connector_id_of_yojson "connectorId" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-   }
-    : update_environment_connector_request)
-
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -410,15 +393,6 @@ let untag_resource_response_of_yojson tree path =
 
 let arn_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let tag_policy_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -443,17 +417,6 @@ let tag_value_of_yojson = string_of_yojson
 let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let request_tag_map_of_yojson tree path =
-  map_of_yojson tag_key_of_yojson tag_value_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] request_tag_map_of_yojson "tags" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
-   }
-    : tag_resource_request)
 
 let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -512,8 +475,6 @@ let network_interface_of_yojson tree path =
 let network_interface_list_of_yojson tree path =
   list_of_yojson network_interface_of_yojson tree path
 
-let max_results_of_yojson = int_of_yojson
-
 let list_vm_entitlements_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -523,30 +484,10 @@ let list_vm_entitlements_response_of_yojson tree path =
    }
     : list_vm_entitlements_response)
 
-let list_vm_entitlements_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     entitlement_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : entitlement_type)
-         entitlement_type_of_yojson "entitlementType" _list path;
-     connector_id = value_for_key_or ~default:"" connector_id_of_yojson "connectorId" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-   }
-    : list_vm_entitlements_request)
-
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key response_tag_map_of_yojson "tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path }
-    : list_tags_for_resource_request)
 
 let environment_name_of_yojson = string_of_yojson
 
@@ -602,18 +543,6 @@ let list_environments_response_of_yojson tree path =
    }
     : list_environments_response)
 
-let environment_state_list_of_yojson tree path =
-  list_of_yojson environment_state_of_yojson tree path
-
-let list_environments_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     state = option_of_yojson (value_for_key environment_state_list_of_yojson "state") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-   }
-    : list_environments_request)
-
 let list_environment_vlans_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -622,16 +551,6 @@ let list_environment_vlans_response_of_yojson tree path =
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
    }
     : list_environment_vlans_response)
-
-let list_environment_vlans_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-   }
-    : list_environment_vlans_request)
 
 let key_name_of_yojson = string_of_yojson
 let dedicated_host_id_of_yojson = string_of_yojson
@@ -697,16 +616,6 @@ let list_environment_hosts_response_of_yojson tree path =
    }
     : list_environment_hosts_response)
 
-let list_environment_hosts_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-   }
-    : list_environment_hosts_request)
-
 let connector_list_of_yojson tree path = list_of_yojson connector_of_yojson tree path
 
 let list_environment_connectors_response_of_yojson tree path =
@@ -716,16 +625,6 @@ let list_environment_connectors_response_of_yojson tree path =
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
    }
     : list_environment_connectors_response)
-
-let list_environment_connectors_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-   }
-    : list_environment_connectors_request)
 
 let license_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -763,81 +662,6 @@ let instance_type_esx_versions_info_of_yojson tree path =
 let instance_type_esx_versions_list_of_yojson tree path =
   list_of_yojson instance_type_esx_versions_info_of_yojson tree path
 
-let initial_vlan_info_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ cidr = value_for_key_or ~default:"" cidr_of_yojson "cidr" _list path } : initial_vlan_info)
-
-let initial_vlans_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     hcx_network_acl_id =
-       option_of_yojson (value_for_key network_acl_id_of_yojson "hcxNetworkAclId") _list path;
-     is_hcx_public =
-       Some
-         (value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-            "isHcxPublic" _list path);
-     expansion_vlan2 =
-       value_for_key_or
-         ~default:({ cidr = "" } : initial_vlan_info)
-         initial_vlan_info_of_yojson "expansionVlan2" _list path;
-     expansion_vlan1 =
-       value_for_key_or
-         ~default:({ cidr = "" } : initial_vlan_info)
-         initial_vlan_info_of_yojson "expansionVlan1" _list path;
-     hcx =
-       value_for_key_or
-         ~default:({ cidr = "" } : initial_vlan_info)
-         initial_vlan_info_of_yojson "hcx" _list path;
-     nsx_uplink =
-       value_for_key_or
-         ~default:({ cidr = "" } : initial_vlan_info)
-         initial_vlan_info_of_yojson "nsxUplink" _list path;
-     edge_v_tep =
-       value_for_key_or
-         ~default:({ cidr = "" } : initial_vlan_info)
-         initial_vlan_info_of_yojson "edgeVTep" _list path;
-     v_tep =
-       value_for_key_or
-         ~default:({ cidr = "" } : initial_vlan_info)
-         initial_vlan_info_of_yojson "vTep" _list path;
-     v_san =
-       value_for_key_or
-         ~default:({ cidr = "" } : initial_vlan_info)
-         initial_vlan_info_of_yojson "vSan" _list path;
-     v_motion =
-       value_for_key_or
-         ~default:({ cidr = "" } : initial_vlan_info)
-         initial_vlan_info_of_yojson "vMotion" _list path;
-     vm_management =
-       value_for_key_or
-         ~default:({ cidr = "" } : initial_vlan_info)
-         initial_vlan_info_of_yojson "vmManagement" _list path;
-     vmk_management =
-       value_for_key_or
-         ~default:({ cidr = "" } : initial_vlan_info)
-         initial_vlan_info_of_yojson "vmkManagement" _list path;
-   }
-    : initial_vlans)
-
-let host_info_for_create_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     dedicated_host_id =
-       option_of_yojson (value_for_key dedicated_host_id_of_yojson "dedicatedHostId") _list path;
-     placement_group_id =
-       option_of_yojson (value_for_key placement_group_id_of_yojson "placementGroupId") _list path;
-     instance_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : instance_type)
-         instance_type_of_yojson "instanceType" _list path;
-     key_name = value_for_key_or ~default:"" key_name_of_yojson "keyName" _list path;
-     host_name = value_for_key_or ~default:"" host_name_of_yojson "hostName" _list path;
-   }
-    : host_info_for_create)
-
-let host_info_for_create_list_of_yojson tree path =
-  list_of_yojson host_info_for_create_of_yojson tree path
-
 let get_versions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -847,10 +671,6 @@ let get_versions_response_of_yojson tree path =
      vcf_versions = value_for_key_or ~default:[] vcf_version_list_of_yojson "vcfVersions" _list path;
    }
     : get_versions_response)
-
-let get_versions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let check_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -940,14 +760,6 @@ let get_environment_response_of_yojson tree path =
   ({ environment = option_of_yojson (value_for_key environment_of_yojson "environment") _list path }
     : get_environment_response)
 
-let get_environment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-   }
-    : get_environment_request)
-
 let get_depot_url_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -960,52 +772,15 @@ let get_depot_url_response_of_yojson tree path =
    }
     : get_depot_url_response)
 
-let get_depot_url_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rotate =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "rotate")
-         _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-   }
-    : get_depot_url_request)
-
-let esx_version_of_yojson = string_of_yojson
-
 let disassociate_eip_from_vlan_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ vlan = option_of_yojson (value_for_key vlan_of_yojson "vlan") _list path }
     : disassociate_eip_from_vlan_response)
 
-let disassociate_eip_from_vlan_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     association_id =
-       value_for_key_or ~default:"" association_id_of_yojson "associationId" _list path;
-     vlan_name =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "vlanName" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-   }
-    : disassociate_eip_from_vlan_request)
-
 let delete_environment_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ environment = option_of_yojson (value_for_key environment_of_yojson "environment") _list path }
     : delete_environment_response)
-
-let delete_environment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-   }
-    : delete_environment_request)
 
 let delete_environment_host_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1018,16 +793,6 @@ let delete_environment_host_response_of_yojson tree path =
    }
     : delete_environment_host_response)
 
-let delete_environment_host_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     host_name = value_for_key_or ~default:"" host_name_of_yojson "hostName" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-   }
-    : delete_environment_host_request)
-
 let delete_environment_connector_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1039,16 +804,6 @@ let delete_environment_connector_response_of_yojson tree path =
    }
     : delete_environment_connector_response)
 
-let delete_environment_connector_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     connector_id = value_for_key_or ~default:"" connector_id_of_yojson "connectorId" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-   }
-    : delete_environment_connector_request)
-
 let delete_entitlement_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1057,83 +812,10 @@ let delete_entitlement_response_of_yojson tree path =
    }
     : delete_entitlement_response)
 
-let delete_entitlement_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     vm_ids = value_for_key_or ~default:[] vm_id_list_of_yojson "vmIds" _list path;
-     entitlement_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : entitlement_type)
-         entitlement_type_of_yojson "entitlementType" _list path;
-     connector_id = value_for_key_or ~default:"" connector_id_of_yojson "connectorId" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-   }
-    : delete_entitlement_request)
-
 let create_environment_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ environment = option_of_yojson (value_for_key environment_of_yojson "environment") _list path }
     : create_environment_response)
-
-let create_environment_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     site_id =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "siteId")
-         _list path;
-     vcf_hostnames =
-       option_of_yojson (value_for_key vcf_hostnames_of_yojson "vcfHostnames") _list path;
-     hosts = option_of_yojson (value_for_key host_info_for_create_list_of_yojson "hosts") _list path;
-     license_info =
-       option_of_yojson (value_for_key license_info_list_of_yojson "licenseInfo") _list path;
-     connectivity_info =
-       option_of_yojson (value_for_key connectivity_info_of_yojson "connectivityInfo") _list path;
-     initial_vlans =
-       value_for_key_or
-         ~default:
-           ({
-              hcx_network_acl_id = None;
-              is_hcx_public = Some false;
-              expansion_vlan2 = ({ cidr = "" } : initial_vlan_info);
-              expansion_vlan1 = ({ cidr = "" } : initial_vlan_info);
-              hcx = ({ cidr = "" } : initial_vlan_info);
-              nsx_uplink = ({ cidr = "" } : initial_vlan_info);
-              edge_v_tep = ({ cidr = "" } : initial_vlan_info);
-              v_tep = ({ cidr = "" } : initial_vlan_info);
-              v_san = ({ cidr = "" } : initial_vlan_info);
-              v_motion = ({ cidr = "" } : initial_vlan_info);
-              vm_management = ({ cidr = "" } : initial_vlan_info);
-              vmk_management = ({ cidr = "" } : initial_vlan_info);
-            }
-             : initial_vlans)
-         initial_vlans_of_yojson "initialVlans" _list path;
-     terms_accepted =
-       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-         "termsAccepted" _list path;
-     vcf_version =
-       value_for_key_or
-         ~default:(Unknown_value "" : vcf_version)
-         vcf_version_of_yojson "vcfVersion" _list path;
-     service_access_subnet_id =
-       value_for_key_or ~default:"" subnet_id_of_yojson "serviceAccessSubnetId" _list path;
-     vpc_id = value_for_key_or ~default:"" vpc_id_of_yojson "vpcId" _list path;
-     service_access_security_groups =
-       option_of_yojson
-         (value_for_key service_access_security_groups_of_yojson "serviceAccessSecurityGroups")
-         _list path;
-     tags = option_of_yojson (value_for_key request_tag_map_of_yojson "tags") _list path;
-     kms_key_id =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "kmsKeyId")
-         _list path;
-     environment_name =
-       option_of_yojson (value_for_key environment_name_of_yojson "environmentName") _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-   }
-    : create_environment_request)
 
 let create_environment_host_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1146,49 +828,10 @@ let create_environment_host_response_of_yojson tree path =
    }
     : create_environment_host_response)
 
-let create_environment_host_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     esx_version = option_of_yojson (value_for_key esx_version_of_yojson "esxVersion") _list path;
-     host =
-       value_for_key_or
-         ~default:
-           ({
-              dedicated_host_id = None;
-              placement_group_id = None;
-              instance_type = (Unknown_value "" : instance_type);
-              key_name = "";
-              host_name = "";
-            }
-             : host_info_for_create)
-         host_info_for_create_of_yojson "host" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-   }
-    : create_environment_host_request)
-
 let create_environment_connector_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ connector = option_of_yojson (value_for_key connector_of_yojson "connector") _list path }
     : create_environment_connector_response)
-
-let create_environment_connector_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     secret_identifier =
-       value_for_key_or ~default:"" secret_identifier_of_yojson "secretIdentifier" _list path;
-     appliance_fqdn =
-       value_for_key_or ~default:"" appliance_fqdn_of_yojson "applianceFqdn" _list path;
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : connector_type)
-         connector_type_of_yojson "type" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-   }
-    : create_environment_connector_request)
 
 let create_entitlement_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1198,35 +841,7 @@ let create_entitlement_response_of_yojson tree path =
    }
     : create_entitlement_response)
 
-let create_entitlement_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     vm_ids = value_for_key_or ~default:[] vm_id_list_of_yojson "vmIds" _list path;
-     entitlement_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : entitlement_type)
-         entitlement_type_of_yojson "entitlementType" _list path;
-     connector_id = value_for_key_or ~default:"" connector_id_of_yojson "connectorId" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-   }
-    : create_entitlement_request)
-
 let associate_eip_to_vlan_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ vlan = option_of_yojson (value_for_key vlan_of_yojson "vlan") _list path }
     : associate_eip_to_vlan_response)
-
-let associate_eip_to_vlan_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     allocation_id = value_for_key_or ~default:"" allocation_id_of_yojson "allocationId" _list path;
-     vlan_name =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "vlanName" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-   }
-    : associate_eip_to_vlan_request)

@@ -80,37 +80,6 @@ let procurement_portal_preference_status_of_yojson (tree : t) path =
 
 let basic_string_without_space_of_yojson = string_of_yojson
 
-let update_procurement_portal_preference_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson
-         (value_for_key basic_string_without_space_of_yojson "ClientToken")
-         _list path;
-     purchase_order_retrieval_preference_status_reason =
-       option_of_yojson
-         (value_for_key basic_string_of_yojson "PurchaseOrderRetrievalPreferenceStatusReason")
-         _list path;
-     purchase_order_retrieval_preference_status =
-       option_of_yojson
-         (value_for_key procurement_portal_preference_status_of_yojson
-            "PurchaseOrderRetrievalPreferenceStatus")
-         _list path;
-     einvoice_delivery_preference_status_reason =
-       option_of_yojson
-         (value_for_key basic_string_of_yojson "EinvoiceDeliveryPreferenceStatusReason")
-         _list path;
-     einvoice_delivery_preference_status =
-       option_of_yojson
-         (value_for_key procurement_portal_preference_status_of_yojson
-            "EinvoiceDeliveryPreferenceStatus")
-         _list path;
-     procurement_portal_preference_arn =
-       value_for_key_or ~default:"" procurement_portal_preference_arn_string_of_yojson
-         "ProcurementPortalPreferenceArn" _list path;
-   }
-    : update_procurement_portal_preference_status_request)
-
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key basic_string_of_yojson "message") _list path }
@@ -188,41 +157,11 @@ let invoice_unit_rule_of_yojson tree path =
    }
     : invoice_unit_rule)
 
-let update_invoice_unit_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson
-         (value_for_key basic_string_without_space_of_yojson "ClientToken")
-         _list path;
-     rule = option_of_yojson (value_for_key invoice_unit_rule_of_yojson "Rule") _list path;
-     tax_inheritance_disabled =
-       option_of_yojson
-         (value_for_key tax_inheritance_disabled_flag_of_yojson "TaxInheritanceDisabled")
-         _list path;
-     description =
-       option_of_yojson (value_for_key description_string_of_yojson "Description") _list path;
-     invoice_unit_arn =
-       value_for_key_or ~default:"" invoice_unit_arn_string_of_yojson "InvoiceUnitArn" _list path;
-   }
-    : update_invoice_unit_request)
-
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let tagris_arn_of_yojson = string_of_yojson
 let resource_tag_key_of_yojson = string_of_yojson
-let resource_tag_key_list_of_yojson tree path = list_of_yojson resource_tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tag_keys =
-       value_for_key_or ~default:[] resource_tag_key_list_of_yojson "ResourceTagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" tagris_arn_of_yojson "ResourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let buyer_domain_of_yojson (tree : t) path =
   ((match tree with
@@ -239,34 +178,6 @@ let supplier_domain_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "SupplierDomain")
      : supplier_domain)
     : supplier_domain)
-
-let test_env_preference_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     procurement_portal_instance_endpoint =
-       option_of_yojson
-         (value_for_key basic_string_without_space_of_yojson "ProcurementPortalInstanceEndpoint")
-         _list path;
-     procurement_portal_shared_secret =
-       option_of_yojson
-         (value_for_key basic_string_without_space_of_yojson "ProcurementPortalSharedSecret")
-         _list path;
-     supplier_identifier =
-       value_for_key_or ~default:"" basic_string_without_space_of_yojson "SupplierIdentifier" _list
-         path;
-     supplier_domain =
-       value_for_key_or
-         ~default:(Unknown_value "" : supplier_domain)
-         supplier_domain_of_yojson "SupplierDomain" _list path;
-     buyer_identifier =
-       value_for_key_or ~default:"" basic_string_without_space_of_yojson "BuyerIdentifier" _list
-         path;
-     buyer_domain =
-       value_for_key_or
-         ~default:(Unknown_value "" : buyer_domain)
-         buyer_domain_of_yojson "BuyerDomain" _list path;
-   }
-    : test_env_preference_input)
 
 let test_env_preference_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -345,15 +256,6 @@ let resource_tag_of_yojson tree path =
     : resource_tag)
 
 let resource_tag_list_of_yojson tree path = list_of_yojson resource_tag_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tags =
-       value_for_key_or ~default:[] resource_tag_list_of_yojson "ResourceTags" _list path;
-     resource_arn = value_for_key_or ~default:"" tagris_arn_of_yojson "ResourceArn" _list path;
-   }
-    : tag_resource_request)
 
 let supplemental_document_type_of_yojson (tree : t) path =
   ((match tree with
@@ -559,47 +461,6 @@ let contact_of_yojson tree path =
 
 let contacts_of_yojson tree path = list_of_yojson contact_of_yojson tree path
 
-let put_procurement_portal_preference_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson
-         (value_for_key basic_string_without_space_of_yojson "ClientToken")
-         _list path;
-     contacts = value_for_key_or ~default:[] contacts_of_yojson "Contacts" _list path;
-     purchase_order_retrieval_enabled =
-       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-         "PurchaseOrderRetrievalEnabled" _list path;
-     einvoice_delivery_preference =
-       option_of_yojson
-         (value_for_key einvoice_delivery_preference_of_yojson "EinvoiceDeliveryPreference")
-         _list path;
-     einvoice_delivery_enabled =
-       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-         "EinvoiceDeliveryEnabled" _list path;
-     test_env_preference =
-       option_of_yojson
-         (value_for_key test_env_preference_input_of_yojson "TestEnvPreference")
-         _list path;
-     procurement_portal_instance_endpoint =
-       option_of_yojson
-         (value_for_key basic_string_without_space_of_yojson "ProcurementPortalInstanceEndpoint")
-         _list path;
-     procurement_portal_shared_secret =
-       option_of_yojson
-         (value_for_key sensitive_basic_string_without_space_of_yojson
-            "ProcurementPortalSharedSecret")
-         _list path;
-     selector =
-       option_of_yojson
-         (value_for_key procurement_portal_preference_selector_of_yojson "Selector")
-         _list path;
-     procurement_portal_preference_arn =
-       value_for_key_or ~default:"" procurement_portal_preference_arn_string_of_yojson
-         "ProcurementPortalPreferenceArn" _list path;
-   }
-    : put_procurement_portal_preference_request)
-
 let invoice_profile_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -799,8 +660,6 @@ let procurement_portal_preference_of_yojson tree path =
 
 let next_token_string_of_yojson = string_of_yojson
 let month_of_yojson = int_of_yojson
-let max_results_integer_of_yojson = int_of_yojson
-let max_results_of_yojson = int_of_yojson
 
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -809,11 +668,6 @@ let list_tags_for_resource_response_of_yojson tree path =
        option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
    }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" tagris_arn_of_yojson "ResourceArn" _list path }
-    : list_tags_for_resource_request)
 
 let list_procurement_portal_preferences_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -827,15 +681,6 @@ let list_procurement_portal_preferences_response_of_yojson tree path =
          _list path;
    }
     : list_procurement_portal_preferences_response)
-
-let list_procurement_portal_preferences_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token =
-       option_of_yojson (value_for_key basic_string_without_space_of_yojson "NextToken") _list path;
-   }
-    : list_procurement_portal_preferences_request)
 
 let invoice_unit_name_of_yojson = string_of_yojson
 let last_modified_timestamp_of_yojson = timestamp_epoch_seconds_of_yojson
@@ -873,35 +718,6 @@ let list_invoice_units_response_of_yojson tree path =
        option_of_yojson (value_for_key invoice_units_of_yojson "InvoiceUnits") _list path;
    }
     : list_invoice_units_response)
-
-let invoice_unit_names_of_yojson tree path = list_of_yojson invoice_unit_name_of_yojson tree path
-let account_id_list_of_yojson tree path = list_of_yojson account_id_string_of_yojson tree path
-
-let filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     bill_source_accounts =
-       option_of_yojson (value_for_key account_id_list_of_yojson "BillSourceAccounts") _list path;
-     accounts = option_of_yojson (value_for_key account_id_list_of_yojson "Accounts") _list path;
-     invoice_receivers =
-       option_of_yojson (value_for_key account_id_list_of_yojson "InvoiceReceivers") _list path;
-     names = option_of_yojson (value_for_key invoice_unit_names_of_yojson "Names") _list path;
-   }
-    : filters)
-
-let as_of_timestamp_of_yojson = timestamp_epoch_seconds_of_yojson
-
-let list_invoice_units_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     as_of = option_of_yojson (value_for_key as_of_timestamp_of_yojson "AsOf") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_results_integer_of_yojson "MaxResults") _list path;
-     next_token =
-       option_of_yojson (value_for_key next_token_string_of_yojson "NextToken") _list path;
-     filters = option_of_yojson (value_for_key filters_of_yojson "Filters") _list path;
-   }
-    : list_invoice_units_request)
 
 let bill_source_account_list_of_yojson tree path =
   list_of_yojson account_id_string_of_yojson tree path
@@ -1132,81 +948,6 @@ let list_invoice_summaries_response_of_yojson tree path =
    }
     : list_invoice_summaries_response)
 
-let list_invoice_summaries_resource_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "INVOICE_ID" -> INVOICE_ID
-    | `String "ACCOUNT_ID" -> ACCOUNT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ListInvoiceSummariesResourceType")
-     : list_invoice_summaries_resource_type)
-    : list_invoice_summaries_resource_type)
-
-let invoice_summaries_selector_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     value = value_for_key_or ~default:"" string_without_new_line_of_yojson "Value" _list path;
-     resource_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : list_invoice_summaries_resource_type)
-         list_invoice_summaries_resource_type_of_yojson "ResourceType" _list path;
-   }
-    : invoice_summaries_selector)
-
-let date_interval_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     end_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "EndDate" _list
-         path;
-     start_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "StartDate" _list
-         path;
-   }
-    : date_interval)
-
-let invoice_summaries_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     receiver_role =
-       option_of_yojson (value_for_key receiver_role_of_yojson "ReceiverRole") _list path;
-     invoicing_entity =
-       option_of_yojson (value_for_key basic_string_of_yojson "InvoicingEntity") _list path;
-     billing_period =
-       option_of_yojson (value_for_key billing_period_of_yojson "BillingPeriod") _list path;
-     time_interval =
-       option_of_yojson (value_for_key date_interval_of_yojson "TimeInterval") _list path;
-   }
-    : invoice_summaries_filter)
-
-let invoice_summaries_max_results_of_yojson = int_of_yojson
-
-let list_invoice_summaries_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson
-         (value_for_key invoice_summaries_max_results_of_yojson "MaxResults")
-         _list path;
-     next_token =
-       option_of_yojson (value_for_key next_token_string_of_yojson "NextToken") _list path;
-     filter =
-       option_of_yojson (value_for_key invoice_summaries_filter_of_yojson "Filter") _list path;
-     selector =
-       value_for_key_or
-         ~default:
-           ({
-              value = "";
-              resource_type = (Unknown_value "" : list_invoice_summaries_resource_type);
-            }
-             : invoice_summaries_selector)
-         invoice_summaries_selector_of_yojson "Selector" _list path;
-   }
-    : list_invoice_summaries_request)
-
 let get_procurement_portal_preference_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1243,15 +984,6 @@ let get_procurement_portal_preference_response_of_yojson tree path =
    }
     : get_procurement_portal_preference_response)
 
-let get_procurement_portal_preference_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     procurement_portal_preference_arn =
-       value_for_key_or ~default:"" procurement_portal_preference_arn_string_of_yojson
-         "ProcurementPortalPreferenceArn" _list path;
-   }
-    : get_procurement_portal_preference_request)
-
 let get_invoice_unit_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1273,15 +1005,6 @@ let get_invoice_unit_response_of_yojson tree path =
          _list path;
    }
     : get_invoice_unit_response)
-
-let get_invoice_unit_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     as_of = option_of_yojson (value_for_key as_of_timestamp_of_yojson "AsOf") _list path;
-     invoice_unit_arn =
-       value_for_key_or ~default:"" invoice_unit_arn_string_of_yojson "InvoiceUnitArn" _list path;
-   }
-    : get_invoice_unit_request)
 
 let invoice_pd_f_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1309,14 +1032,6 @@ let get_invoice_pdf_response_of_yojson tree path =
    }
     : get_invoice_pdf_response)
 
-let get_invoice_pdf_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     invoice_id =
-       value_for_key_or ~default:"" string_without_new_line_of_yojson "InvoiceId" _list path;
-   }
-    : get_invoice_pdf_request)
-
 let delete_procurement_portal_preference_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1325,19 +1040,6 @@ let delete_procurement_portal_preference_response_of_yojson tree path =
          "ProcurementPortalPreferenceArn" _list path;
    }
     : delete_procurement_portal_preference_response)
-
-let delete_procurement_portal_preference_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson
-         (value_for_key basic_string_without_space_of_yojson "ClientToken")
-         _list path;
-     procurement_portal_preference_arn =
-       value_for_key_or ~default:"" procurement_portal_preference_arn_string_of_yojson
-         "ProcurementPortalPreferenceArn" _list path;
-   }
-    : delete_procurement_portal_preference_request)
 
 let delete_invoice_unit_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1349,18 +1051,6 @@ let delete_invoice_unit_response_of_yojson tree path =
    }
     : delete_invoice_unit_response)
 
-let delete_invoice_unit_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson
-         (value_for_key basic_string_without_space_of_yojson "ClientToken")
-         _list path;
-     invoice_unit_arn =
-       value_for_key_or ~default:"" invoice_unit_arn_string_of_yojson "InvoiceUnitArn" _list path;
-   }
-    : delete_invoice_unit_request)
-
 let create_procurement_portal_preference_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1369,64 +1059,6 @@ let create_procurement_portal_preference_response_of_yojson tree path =
          "ProcurementPortalPreferenceArn" _list path;
    }
     : create_procurement_portal_preference_response)
-
-let create_procurement_portal_preference_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson
-         (value_for_key basic_string_without_space_of_yojson "ClientToken")
-         _list path;
-     resource_tags =
-       option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
-     contacts = value_for_key_or ~default:[] contacts_of_yojson "Contacts" _list path;
-     purchase_order_retrieval_enabled =
-       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-         "PurchaseOrderRetrievalEnabled" _list path;
-     einvoice_delivery_preference =
-       option_of_yojson
-         (value_for_key einvoice_delivery_preference_of_yojson "EinvoiceDeliveryPreference")
-         _list path;
-     einvoice_delivery_enabled =
-       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-         "EinvoiceDeliveryEnabled" _list path;
-     test_env_preference =
-       option_of_yojson
-         (value_for_key test_env_preference_input_of_yojson "TestEnvPreference")
-         _list path;
-     procurement_portal_instance_endpoint =
-       option_of_yojson
-         (value_for_key basic_string_without_space_of_yojson "ProcurementPortalInstanceEndpoint")
-         _list path;
-     procurement_portal_shared_secret =
-       option_of_yojson
-         (value_for_key sensitive_basic_string_without_space_of_yojson
-            "ProcurementPortalSharedSecret")
-         _list path;
-     selector =
-       option_of_yojson
-         (value_for_key procurement_portal_preference_selector_of_yojson "Selector")
-         _list path;
-     supplier_identifier =
-       value_for_key_or ~default:"" basic_string_without_space_of_yojson "SupplierIdentifier" _list
-         path;
-     supplier_domain =
-       value_for_key_or
-         ~default:(Unknown_value "" : supplier_domain)
-         supplier_domain_of_yojson "SupplierDomain" _list path;
-     buyer_identifier =
-       value_for_key_or ~default:"" basic_string_without_space_of_yojson "BuyerIdentifier" _list
-         path;
-     buyer_domain =
-       value_for_key_or
-         ~default:(Unknown_value "" : buyer_domain)
-         buyer_domain_of_yojson "BuyerDomain" _list path;
-     procurement_portal_name =
-       value_for_key_or
-         ~default:(Unknown_value "" : procurement_portal_name)
-         procurement_portal_name_of_yojson "ProcurementPortalName" _list path;
-   }
-    : create_procurement_portal_preference_request)
 
 let create_invoice_unit_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1438,37 +1070,7 @@ let create_invoice_unit_response_of_yojson tree path =
    }
     : create_invoice_unit_response)
 
-let create_invoice_unit_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token =
-       option_of_yojson
-         (value_for_key basic_string_without_space_of_yojson "ClientToken")
-         _list path;
-     resource_tags =
-       option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
-     rule =
-       value_for_key_or
-         ~default:({ bill_source_accounts = None; linked_accounts = None } : invoice_unit_rule)
-         invoice_unit_rule_of_yojson "Rule" _list path;
-     tax_inheritance_disabled =
-       option_of_yojson
-         (value_for_key tax_inheritance_disabled_flag_of_yojson "TaxInheritanceDisabled")
-         _list path;
-     description =
-       option_of_yojson (value_for_key description_string_of_yojson "Description") _list path;
-     invoice_receiver =
-       value_for_key_or ~default:"" account_id_string_of_yojson "InvoiceReceiver" _list path;
-     name = value_for_key_or ~default:"" invoice_unit_name_of_yojson "Name" _list path;
-   }
-    : create_invoice_unit_request)
-
 let batch_get_invoice_profile_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ profiles = option_of_yojson (value_for_key profile_list_of_yojson "Profiles") _list path }
     : batch_get_invoice_profile_response)
-
-let batch_get_invoice_profile_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ account_ids = value_for_key_or ~default:[] account_id_list_of_yojson "AccountIds" _list path }
-    : batch_get_invoice_profile_request)

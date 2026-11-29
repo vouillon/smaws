@@ -120,7 +120,6 @@ let utilizations_by_time_of_yojson tree path =
   list_of_yojson utilization_by_time_of_yojson tree path
 
 let generic_string_of_yojson = string_of_yojson
-let usage_services_of_yojson tree path = list_of_yojson generic_string_of_yojson tree path
 let arn_of_yojson = string_of_yojson
 
 let update_cost_category_definition_response_of_yojson tree path =
@@ -358,26 +357,6 @@ let cost_category_split_charge_rule_of_yojson tree path =
 let cost_category_split_charge_rules_list_of_yojson tree path =
   list_of_yojson cost_category_split_charge_rule_of_yojson tree path
 
-let update_cost_category_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     split_charge_rules =
-       option_of_yojson
-         (value_for_key cost_category_split_charge_rules_list_of_yojson "SplitChargeRules")
-         _list path;
-     default_value =
-       option_of_yojson (value_for_key cost_category_value_of_yojson "DefaultValue") _list path;
-     rules = value_for_key_or ~default:[] cost_category_rules_list_of_yojson "Rules" _list path;
-     rule_version =
-       value_for_key_or
-         ~default:(Unknown_value "" : cost_category_rule_version)
-         cost_category_rule_version_of_yojson "RuleVersion" _list path;
-     effective_start =
-       option_of_yojson (value_for_key zoned_date_time_of_yojson "EffectiveStart") _list path;
-     cost_category_arn = value_for_key_or ~default:"" arn_of_yojson "CostCategoryArn" _list path;
-   }
-    : update_cost_category_definition_request)
-
 let error_message_of_yojson = string_of_yojson
 
 let service_quota_exceeded_exception_of_yojson tree path =
@@ -428,29 +407,6 @@ let cost_allocation_tag_status_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "CostAllocationTagStatus")
      : cost_allocation_tag_status)
     : cost_allocation_tag_status)
-
-let cost_allocation_tag_status_entry_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : cost_allocation_tag_status)
-         cost_allocation_tag_status_of_yojson "Status" _list path;
-     tag_key = value_for_key_or ~default:"" tag_key_of_yojson "TagKey" _list path;
-   }
-    : cost_allocation_tag_status_entry)
-
-let cost_allocation_tag_status_list_of_yojson tree path =
-  list_of_yojson cost_allocation_tag_status_entry_of_yojson tree path
-
-let update_cost_allocation_tags_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cost_allocation_tags_status =
-       value_for_key_or ~default:[] cost_allocation_tag_status_list_of_yojson
-         "CostAllocationTagsStatus" _list path;
-   }
-    : update_cost_allocation_tags_status_request)
 
 let update_anomaly_subscription_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -504,29 +460,6 @@ let subscriber_of_yojson tree path =
 
 let subscribers_of_yojson tree path = list_of_yojson subscriber_of_yojson tree path
 
-let update_anomaly_subscription_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     threshold_expression =
-       option_of_yojson (value_for_key expression_of_yojson "ThresholdExpression") _list path;
-     subscription_name =
-       option_of_yojson (value_for_key generic_string_of_yojson "SubscriptionName") _list path;
-     subscribers = option_of_yojson (value_for_key subscribers_of_yojson "Subscribers") _list path;
-     monitor_arn_list =
-       option_of_yojson (value_for_key monitor_arn_list_of_yojson "MonitorArnList") _list path;
-     frequency =
-       option_of_yojson
-         (value_for_key anomaly_subscription_frequency_of_yojson "Frequency")
-         _list path;
-     threshold =
-       option_of_yojson
-         (value_for_key nullable_non_negative_double_of_yojson "Threshold")
-         _list path;
-     subscription_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "SubscriptionArn" _list path;
-   }
-    : update_anomaly_subscription_request)
-
 let unknown_subscription_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -542,30 +475,11 @@ let update_anomaly_monitor_response_of_yojson tree path =
   ({ monitor_arn = value_for_key_or ~default:"" generic_string_of_yojson "MonitorArn" _list path }
     : update_anomaly_monitor_response)
 
-let update_anomaly_monitor_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     monitor_name =
-       option_of_yojson (value_for_key generic_string_of_yojson "MonitorName") _list path;
-     monitor_arn = value_for_key_or ~default:"" generic_string_of_yojson "MonitorArn" _list path;
-   }
-    : update_anomaly_monitor_request)
-
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let resource_tag_key_of_yojson = string_of_yojson
-let resource_tag_key_list_of_yojson tree path = list_of_yojson resource_tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tag_keys =
-       value_for_key_or ~default:[] resource_tag_key_list_of_yojson "ResourceTagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let unresolvable_usage_unit_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -574,33 +488,7 @@ let unresolvable_usage_unit_exception_of_yojson tree path =
 
 let total_running_normalized_units_of_yojson = string_of_yojson
 let total_running_hours_of_yojson = string_of_yojson
-
-let numeric_operator_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "BETWEEN" -> BETWEEN
-    | `String "LESS_THAN" -> LESS_THAN
-    | `String "GREATER_THAN" -> GREATER_THAN
-    | `String "LESS_THAN_OR_EQUAL" -> LESS_THAN_OR_EQUAL
-    | `String "GREATER_THAN_OR_EQUAL" -> GREATER_THAN_OR_EQUAL
-    | `String "EQUAL" -> EQUAL
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "NumericOperator")
-     : numeric_operator)
-    : numeric_operator)
-
 let generic_double_of_yojson = double_of_yojson
-
-let total_impact_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     end_value = Some (value_for_key_or ~default:0. generic_double_of_yojson "EndValue" _list path);
-     start_value = value_for_key_or ~default:0. generic_double_of_yojson "StartValue" _list path;
-     numeric_operator =
-       value_for_key_or
-         ~default:(Unknown_value "" : numeric_operator)
-         numeric_operator_of_yojson "NumericOperator" _list path;
-   }
-    : total_impact_filter)
 
 let too_many_tags_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -814,16 +702,6 @@ let resource_tag_of_yojson tree path =
     : resource_tag)
 
 let resource_tag_list_of_yojson tree path = list_of_yojson resource_tag_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tags =
-       value_for_key_or ~default:[] resource_tag_list_of_yojson "ResourceTags" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
-   }
-    : tag_resource_request)
-
 let entity_of_yojson = string_of_yojson
 let tag_list_of_yojson tree path = list_of_yojson entity_of_yojson tree path
 
@@ -853,10 +731,6 @@ let start_savings_plans_purchase_recommendation_generation_response_of_yojson tr
        option_of_yojson (value_for_key recommendation_id_of_yojson "RecommendationId") _list path;
    }
     : start_savings_plans_purchase_recommendation_generation_response)
-
-let start_savings_plans_purchase_recommendation_generation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let generation_exists_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -905,14 +779,6 @@ let start_cost_allocation_tag_backfill_response_of_yojson tree path =
          _list path;
    }
     : start_cost_allocation_tag_backfill_response)
-
-let start_cost_allocation_tag_backfill_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     backfill_from =
-       value_for_key_or ~default:"" zoned_date_time_of_yojson "BackfillFrom" _list path;
-   }
-    : start_cost_allocation_tag_backfill_request)
 
 let backfill_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1036,40 +902,6 @@ let commitment_purchase_analysis_configuration_of_yojson tree path =
    }
     : commitment_purchase_analysis_configuration)
 
-let start_commitment_purchase_analysis_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     commitment_purchase_analysis_configuration =
-       value_for_key_or
-         ~default:
-           ({ savings_plans_purchase_analysis_configuration = None }
-             : commitment_purchase_analysis_configuration)
-         commitment_purchase_analysis_configuration_of_yojson
-         "CommitmentPurchaseAnalysisConfiguration" _list path;
-   }
-    : start_commitment_purchase_analysis_request)
-
-let sort_order_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "DESCENDING" -> DESCENDING
-    | `String "ASCENDING" -> ASCENDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SortOrder")
-     : sort_order)
-    : sort_order)
-
-let sort_definition_key_of_yojson = string_of_yojson
-
-let sort_definition_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sort_order = option_of_yojson (value_for_key sort_order_of_yojson "SortOrder") _list path;
-     key = value_for_key_or ~default:"" sort_definition_key_of_yojson "Key" _list path;
-   }
-    : sort_definition)
-
-let sort_definitions_of_yojson tree path = list_of_yojson sort_definition_of_yojson tree path
-
 let offering_class_of_yojson (tree : t) path =
   ((match tree with
     | `String "CONVERTIBLE" -> CONVERTIBLE
@@ -1094,8 +926,6 @@ let service_specification_of_yojson tree path =
        option_of_yojson (value_for_key ec2_specification_of_yojson "EC2Specification") _list path;
    }
     : service_specification)
-
-let search_string_of_yojson = string_of_yojson
 
 let savings_plans_utilization_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1470,20 +1300,6 @@ let savings_plans_purchase_analysis_details_of_yojson tree path =
    }
     : savings_plans_purchase_analysis_details)
 
-let savings_plans_data_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "SAVINGS" -> SAVINGS
-    | `String "AMORTIZED_COMMITMENT" -> AMORTIZED_COMMITMENT
-    | `String "UTILIZATION" -> UTILIZATION
-    | `String "ATTRIBUTES" -> ATTRIBUTES
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SavingsPlansDataType")
-     : savings_plans_data_type)
-    : savings_plans_data_type)
-
-let savings_plans_data_types_of_yojson tree path =
-  list_of_yojson savings_plans_data_type_of_yojson tree path
-
 let savings_plans_coverage_data_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1737,10 +1553,6 @@ let result_by_time_of_yojson tree path =
 
 let results_by_time_of_yojson tree path = list_of_yojson result_by_time_of_yojson tree path
 let resource_type_of_yojson = string_of_yojson
-
-let resource_types_filter_input_of_yojson tree path =
-  list_of_yojson resource_type_of_yojson tree path
-
 let resource_types_of_yojson tree path = list_of_yojson resource_type_of_yojson tree path
 let reserved_normalized_units_of_yojson = string_of_yojson
 let reserved_hours_of_yojson = string_of_yojson
@@ -2142,11 +1954,6 @@ let request_changed_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
     : request_changed_exception)
 
-let recommendations_page_size_of_yojson = int_of_yojson
-
-let recommendation_id_list_of_yojson tree path =
-  list_of_yojson recommendation_id_of_yojson tree path
-
 let recommendation_detail_data_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2249,18 +2056,6 @@ let anomaly_feedback_type_of_yojson (tree : t) path =
      : anomaly_feedback_type)
     : anomaly_feedback_type)
 
-let provide_anomaly_feedback_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     feedback =
-       value_for_key_or
-         ~default:(Unknown_value "" : anomaly_feedback_type)
-         anomaly_feedback_type_of_yojson "Feedback" _list path;
-     anomaly_id = value_for_key_or ~default:"" generic_string_of_yojson "AnomalyId" _list path;
-   }
-    : provide_anomaly_feedback_request)
-
-let prediction_interval_level_of_yojson = int_of_yojson
 let page_size_of_yojson = int_of_yojson
 let non_negative_long_of_yojson = long_of_yojson
 let non_negative_integer_of_yojson = int_of_yojson
@@ -2286,24 +2081,6 @@ let monitor_dimension_of_yojson (tree : t) path =
      : monitor_dimension)
     : monitor_dimension)
 
-let metric_names_of_yojson tree path = list_of_yojson metric_name_of_yojson tree path
-
-let metric_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "NORMALIZED_USAGE_AMOUNT" -> NORMALIZED_USAGE_AMOUNT
-    | `String "USAGE_QUANTITY" -> USAGE_QUANTITY
-    | `String "NET_AMORTIZED_COST" -> NET_AMORTIZED_COST
-    | `String "NET_UNBLENDED_COST" -> NET_UNBLENDED_COST
-    | `String "AMORTIZED_COST" -> AMORTIZED_COST
-    | `String "UNBLENDED_COST" -> UNBLENDED_COST
-    | `String "BLENDED_COST" -> BLENDED_COST
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "Metric")
-     : metric)
-    : metric)
-
-let max_results_of_yojson = int_of_yojson
-
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2311,11 +2088,6 @@ let list_tags_for_resource_response_of_yojson tree path =
        option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
    }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path }
-    : list_tags_for_resource_request)
 
 let generation_status_of_yojson (tree : t) path =
   ((match tree with
@@ -2362,22 +2134,6 @@ let list_savings_plans_purchase_recommendation_generation_response_of_yojson tre
    }
     : list_savings_plans_purchase_recommendation_generation_response)
 
-let list_savings_plans_purchase_recommendation_generation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     page_size =
-       option_of_yojson (value_for_key recommendations_page_size_of_yojson "PageSize") _list path;
-     recommendation_ids =
-       option_of_yojson
-         (value_for_key recommendation_id_list_of_yojson "RecommendationIds")
-         _list path;
-     generation_status =
-       option_of_yojson (value_for_key generation_status_of_yojson "GenerationStatus") _list path;
-   }
-    : list_savings_plans_purchase_recommendation_generation_request)
-
 let invalid_next_token_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -2409,18 +2165,6 @@ let list_cost_category_resource_associations_response_of_yojson tree path =
          _list path;
    }
     : list_cost_category_resource_associations_response)
-
-let cost_category_max_results_of_yojson = int_of_yojson
-
-let list_cost_category_resource_associations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson (value_for_key cost_category_max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "NextToken") _list path;
-     cost_category_arn = option_of_yojson (value_for_key arn_of_yojson "CostCategoryArn") _list path;
-   }
-    : list_cost_category_resource_associations_request)
 
 let cost_category_status_component_of_yojson (tree : t) path =
   ((match tree with
@@ -2494,21 +2238,6 @@ let list_cost_category_definitions_response_of_yojson tree path =
    }
     : list_cost_category_definitions_response)
 
-let list_cost_category_definitions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     supported_resource_types =
-       option_of_yojson
-         (value_for_key resource_types_filter_input_of_yojson "SupportedResourceTypes")
-         _list path;
-     max_results =
-       option_of_yojson (value_for_key cost_category_max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "NextToken") _list path;
-     effective_on =
-       option_of_yojson (value_for_key zoned_date_time_of_yojson "EffectiveOn") _list path;
-   }
-    : list_cost_category_definitions_request)
-
 let cost_allocation_tag_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "UserDefined" -> USER_DEFINED
@@ -2551,25 +2280,6 @@ let list_cost_allocation_tags_response_of_yojson tree path =
    }
     : list_cost_allocation_tags_response)
 
-let cost_allocation_tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-let cost_allocation_tags_max_results_of_yojson = int_of_yojson
-
-let list_cost_allocation_tags_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson
-         (value_for_key cost_allocation_tags_max_results_of_yojson "MaxResults")
-         _list path;
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "NextToken") _list path;
-     type_ = option_of_yojson (value_for_key cost_allocation_tag_type_of_yojson "Type") _list path;
-     tag_keys =
-       option_of_yojson (value_for_key cost_allocation_tag_key_list_of_yojson "TagKeys") _list path;
-     status =
-       option_of_yojson (value_for_key cost_allocation_tag_status_of_yojson "Status") _list path;
-   }
-    : list_cost_allocation_tags_request)
-
 let cost_allocation_tag_backfill_request_list_of_yojson tree path =
   list_of_yojson cost_allocation_tag_backfill_request_of_yojson tree path
 
@@ -2583,17 +2293,6 @@ let list_cost_allocation_tag_backfill_history_response_of_yojson tree path =
          _list path;
    }
     : list_cost_allocation_tag_backfill_history_response)
-
-let list_cost_allocation_tag_backfill_history_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson
-         (value_for_key cost_allocation_tags_max_results_of_yojson "MaxResults")
-         _list path;
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "NextToken") _list path;
-   }
-    : list_cost_allocation_tag_backfill_history_request)
 
 let analysis_status_of_yojson (tree : t) path =
   ((match tree with
@@ -2656,21 +2355,6 @@ let list_commitment_purchase_analyses_response_of_yojson tree path =
    }
     : list_commitment_purchase_analyses_response)
 
-let analyses_page_size_of_yojson = int_of_yojson
-let analysis_ids_of_yojson tree path = list_of_yojson analysis_id_of_yojson tree path
-
-let list_commitment_purchase_analyses_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     analysis_ids = option_of_yojson (value_for_key analysis_ids_of_yojson "AnalysisIds") _list path;
-     page_size = option_of_yojson (value_for_key analyses_page_size_of_yojson "PageSize") _list path;
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     analysis_status =
-       option_of_yojson (value_for_key analysis_status_of_yojson "AnalysisStatus") _list path;
-   }
-    : list_commitment_purchase_analyses_request)
-
 let impact_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2714,16 +2398,6 @@ let group_definition_of_yojson tree path =
 
 let group_definitions_of_yojson tree path = list_of_yojson group_definition_of_yojson tree path
 
-let granularity_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "HOURLY" -> HOURLY
-    | `String "MONTHLY" -> MONTHLY
-    | `String "DAILY" -> DAILY
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "Granularity")
-     : granularity)
-    : granularity)
-
 let forecast_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2754,31 +2428,6 @@ let get_usage_forecast_response_of_yojson tree path =
    }
     : get_usage_forecast_response)
 
-let billing_view_arn_of_yojson = string_of_yojson
-
-let get_usage_forecast_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     prediction_interval_level =
-       option_of_yojson
-         (value_for_key prediction_interval_level_of_yojson "PredictionIntervalLevel")
-         _list path;
-     billing_view_arn =
-       option_of_yojson (value_for_key billing_view_arn_of_yojson "BillingViewArn") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     granularity =
-       value_for_key_or
-         ~default:(Unknown_value "" : granularity)
-         granularity_of_yojson "Granularity" _list path;
-     metric =
-       value_for_key_or ~default:(Unknown_value "" : metric) metric_of_yojson "Metric" _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-   }
-    : get_usage_forecast_request)
-
 let billing_view_health_status_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -2794,26 +2443,6 @@ let get_tags_response_of_yojson tree path =
        option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
    }
     : get_tags_response)
-
-let get_tags_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     billing_view_arn =
-       option_of_yojson (value_for_key billing_view_arn_of_yojson "BillingViewArn") _list path;
-     sort_by = option_of_yojson (value_for_key sort_definitions_of_yojson "SortBy") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     tag_key = option_of_yojson (value_for_key tag_key_of_yojson "TagKey") _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-     search_string =
-       option_of_yojson (value_for_key search_string_of_yojson "SearchString") _list path;
-   }
-    : get_tags_request)
 
 let bill_expiration_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2848,19 +2477,6 @@ let get_savings_plans_utilization_response_of_yojson tree path =
    }
     : get_savings_plans_utilization_response)
 
-let get_savings_plans_utilization_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sort_by = option_of_yojson (value_for_key sort_definition_of_yojson "SortBy") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     granularity = option_of_yojson (value_for_key granularity_of_yojson "Granularity") _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-   }
-    : get_savings_plans_utilization_request)
-
 let get_savings_plans_utilization_details_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2879,22 +2495,6 @@ let get_savings_plans_utilization_details_response_of_yojson tree path =
    }
     : get_savings_plans_utilization_details_response)
 
-let get_savings_plans_utilization_details_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sort_by = option_of_yojson (value_for_key sort_definition_of_yojson "SortBy") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "NextToken") _list path;
-     data_type =
-       option_of_yojson (value_for_key savings_plans_data_types_of_yojson "DataType") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-   }
-    : get_savings_plans_utilization_details_request)
-
 let get_savings_plans_purchase_recommendation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2912,35 +2512,6 @@ let get_savings_plans_purchase_recommendation_response_of_yojson tree path =
    }
     : get_savings_plans_purchase_recommendation_response)
 
-let get_savings_plans_purchase_recommendation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     lookback_period_in_days =
-       value_for_key_or
-         ~default:(Unknown_value "" : lookback_period_in_days)
-         lookback_period_in_days_of_yojson "LookbackPeriodInDays" _list path;
-     page_size =
-       option_of_yojson (value_for_key recommendations_page_size_of_yojson "PageSize") _list path;
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     account_scope =
-       option_of_yojson (value_for_key account_scope_of_yojson "AccountScope") _list path;
-     payment_option =
-       value_for_key_or
-         ~default:(Unknown_value "" : payment_option)
-         payment_option_of_yojson "PaymentOption" _list path;
-     term_in_years =
-       value_for_key_or
-         ~default:(Unknown_value "" : term_in_years)
-         term_in_years_of_yojson "TermInYears" _list path;
-     savings_plans_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : supported_savings_plans_type)
-         supported_savings_plans_type_of_yojson "SavingsPlansType" _list path;
-   }
-    : get_savings_plans_purchase_recommendation_request)
-
 let get_savings_plans_coverage_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2950,23 +2521,6 @@ let get_savings_plans_coverage_response_of_yojson tree path =
          path;
    }
     : get_savings_plans_coverage_response)
-
-let get_savings_plans_coverage_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sort_by = option_of_yojson (value_for_key sort_definition_of_yojson "SortBy") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "NextToken") _list path;
-     metrics = option_of_yojson (value_for_key metric_names_of_yojson "Metrics") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     granularity = option_of_yojson (value_for_key granularity_of_yojson "Granularity") _list path;
-     group_by = option_of_yojson (value_for_key group_definitions_of_yojson "GroupBy") _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-   }
-    : get_savings_plans_coverage_request)
 
 let get_savings_plan_purchase_recommendation_details_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2981,15 +2535,6 @@ let get_savings_plan_purchase_recommendation_details_response_of_yojson tree pat
          _list path;
    }
     : get_savings_plan_purchase_recommendation_details_response)
-
-let get_savings_plan_purchase_recommendation_details_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     recommendation_detail_id =
-       value_for_key_or ~default:"" recommendation_detail_id_of_yojson "RecommendationDetailId"
-         _list path;
-   }
-    : get_savings_plan_purchase_recommendation_details_request)
 
 let get_rightsizing_recommendation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3015,22 +2560,6 @@ let get_rightsizing_recommendation_response_of_yojson tree path =
    }
     : get_rightsizing_recommendation_response)
 
-let get_rightsizing_recommendation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     page_size =
-       option_of_yojson (value_for_key recommendations_page_size_of_yojson "PageSize") _list path;
-     service = value_for_key_or ~default:"" generic_string_of_yojson "Service" _list path;
-     configuration =
-       option_of_yojson
-         (value_for_key rightsizing_recommendation_configuration_of_yojson "Configuration")
-         _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-   }
-    : get_rightsizing_recommendation_request)
-
 let get_reservation_utilization_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3041,23 +2570,6 @@ let get_reservation_utilization_response_of_yojson tree path =
        value_for_key_or ~default:[] utilizations_by_time_of_yojson "UtilizationsByTime" _list path;
    }
     : get_reservation_utilization_response)
-
-let get_reservation_utilization_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     sort_by = option_of_yojson (value_for_key sort_definition_of_yojson "SortBy") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     granularity = option_of_yojson (value_for_key granularity_of_yojson "Granularity") _list path;
-     group_by = option_of_yojson (value_for_key group_definitions_of_yojson "GroupBy") _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-   }
-    : get_reservation_utilization_request)
 
 let get_reservation_purchase_recommendation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3074,33 +2586,6 @@ let get_reservation_purchase_recommendation_response_of_yojson tree path =
          _list path;
    }
     : get_reservation_purchase_recommendation_response)
-
-let get_reservation_purchase_recommendation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     page_size =
-       option_of_yojson (value_for_key recommendations_page_size_of_yojson "PageSize") _list path;
-     service_specification =
-       option_of_yojson
-         (value_for_key service_specification_of_yojson "ServiceSpecification")
-         _list path;
-     payment_option =
-       option_of_yojson (value_for_key payment_option_of_yojson "PaymentOption") _list path;
-     term_in_years =
-       option_of_yojson (value_for_key term_in_years_of_yojson "TermInYears") _list path;
-     lookback_period_in_days =
-       option_of_yojson
-         (value_for_key lookback_period_in_days_of_yojson "LookbackPeriodInDays")
-         _list path;
-     account_scope =
-       option_of_yojson (value_for_key account_scope_of_yojson "AccountScope") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     service = value_for_key_or ~default:"" generic_string_of_yojson "Service" _list path;
-     account_id = option_of_yojson (value_for_key generic_string_of_yojson "AccountId") _list path;
-   }
-    : get_reservation_purchase_recommendation_request)
 
 let coverage_by_time_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3124,24 +2609,6 @@ let get_reservation_coverage_response_of_yojson tree path =
        value_for_key_or ~default:[] coverages_by_time_of_yojson "CoveragesByTime" _list path;
    }
     : get_reservation_coverage_response)
-
-let get_reservation_coverage_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     sort_by = option_of_yojson (value_for_key sort_definition_of_yojson "SortBy") _list path;
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     metrics = option_of_yojson (value_for_key metric_names_of_yojson "Metrics") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     granularity = option_of_yojson (value_for_key granularity_of_yojson "Granularity") _list path;
-     group_by = option_of_yojson (value_for_key group_definitions_of_yojson "GroupBy") _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-   }
-    : get_reservation_coverage_request)
 
 let dimension_values_with_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3167,40 +2634,6 @@ let get_dimension_values_response_of_yojson tree path =
    }
     : get_dimension_values_response)
 
-let context_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "SAVINGS_PLANS" -> SAVINGS_PLANS
-    | `String "RESERVATIONS" -> RESERVATIONS
-    | `String "COST_AND_USAGE" -> COST_AND_USAGE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "Context")
-     : context)
-    : context)
-
-let get_dimension_values_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     billing_view_arn =
-       option_of_yojson (value_for_key billing_view_arn_of_yojson "BillingViewArn") _list path;
-     sort_by = option_of_yojson (value_for_key sort_definitions_of_yojson "SortBy") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     context = option_of_yojson (value_for_key context_of_yojson "Context") _list path;
-     dimension =
-       value_for_key_or
-         ~default:(Unknown_value "" : dimension)
-         dimension_of_yojson "Dimension" _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-     search_string =
-       option_of_yojson (value_for_key search_string_of_yojson "SearchString") _list path;
-   }
-    : get_dimension_values_request)
-
 let get_cost_forecast_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3211,29 +2644,6 @@ let get_cost_forecast_response_of_yojson tree path =
      total = option_of_yojson (value_for_key metric_value_of_yojson "Total") _list path;
    }
     : get_cost_forecast_response)
-
-let get_cost_forecast_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     prediction_interval_level =
-       option_of_yojson
-         (value_for_key prediction_interval_level_of_yojson "PredictionIntervalLevel")
-         _list path;
-     billing_view_arn =
-       option_of_yojson (value_for_key billing_view_arn_of_yojson "BillingViewArn") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     granularity =
-       value_for_key_or
-         ~default:(Unknown_value "" : granularity)
-         granularity_of_yojson "Granularity" _list path;
-     metric =
-       value_for_key_or ~default:(Unknown_value "" : metric) metric_of_yojson "Metric" _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-   }
-    : get_cost_forecast_request)
 
 let comparison_metric_value_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3289,34 +2699,6 @@ let get_cost_comparison_drivers_response_of_yojson tree path =
    }
     : get_cost_comparison_drivers_response)
 
-let cost_comparison_drivers_max_results_of_yojson = int_of_yojson
-
-let get_cost_comparison_drivers_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key cost_comparison_drivers_max_results_of_yojson "MaxResults")
-         _list path;
-     group_by = option_of_yojson (value_for_key group_definitions_of_yojson "GroupBy") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     metric_for_comparison =
-       value_for_key_or ~default:"" metric_name_of_yojson "MetricForComparison" _list path;
-     comparison_time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "ComparisonTimePeriod" _list path;
-     baseline_time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "BaselineTimePeriod" _list path;
-     billing_view_arn =
-       option_of_yojson (value_for_key billing_view_arn_of_yojson "BillingViewArn") _list path;
-   }
-    : get_cost_comparison_drivers_request)
-
 let cost_category_names_list_of_yojson tree path =
   list_of_yojson cost_category_name_of_yojson tree path
 
@@ -3338,27 +2720,6 @@ let get_cost_categories_response_of_yojson tree path =
    }
     : get_cost_categories_response)
 
-let get_cost_categories_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     billing_view_arn =
-       option_of_yojson (value_for_key billing_view_arn_of_yojson "BillingViewArn") _list path;
-     sort_by = option_of_yojson (value_for_key sort_definitions_of_yojson "SortBy") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     cost_category_name =
-       option_of_yojson (value_for_key cost_category_name_of_yojson "CostCategoryName") _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-     search_string =
-       option_of_yojson (value_for_key search_string_of_yojson "SearchString") _list path;
-   }
-    : get_cost_categories_request)
-
 let get_cost_and_usage_with_resources_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3375,39 +2736,6 @@ let get_cost_and_usage_with_resources_response_of_yojson tree path =
    }
     : get_cost_and_usage_with_resources_response)
 
-let get_cost_and_usage_with_resources_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     billing_view_arn =
-       option_of_yojson (value_for_key billing_view_arn_of_yojson "BillingViewArn") _list path;
-     group_by = option_of_yojson (value_for_key group_definitions_of_yojson "GroupBy") _list path;
-     metrics = option_of_yojson (value_for_key metric_names_of_yojson "Metrics") _list path;
-     filter =
-       value_for_key_or
-         ~default:
-           ({
-              cost_categories = None;
-              tags = None;
-              dimensions = None;
-              not = None;
-              and_ = None;
-              \#or = None;
-            }
-             : expression)
-         expression_of_yojson "Filter" _list path;
-     granularity =
-       value_for_key_or
-         ~default:(Unknown_value "" : granularity)
-         granularity_of_yojson "Granularity" _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-   }
-    : get_cost_and_usage_with_resources_request)
-
 let get_cost_and_usage_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3423,27 +2751,6 @@ let get_cost_and_usage_response_of_yojson tree path =
        option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
    }
     : get_cost_and_usage_response)
-
-let get_cost_and_usage_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     billing_view_arn =
-       option_of_yojson (value_for_key billing_view_arn_of_yojson "BillingViewArn") _list path;
-     group_by = option_of_yojson (value_for_key group_definitions_of_yojson "GroupBy") _list path;
-     metrics = value_for_key_or ~default:[] metric_names_of_yojson "Metrics" _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     granularity =
-       value_for_key_or
-         ~default:(Unknown_value "" : granularity)
-         granularity_of_yojson "Granularity" _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "TimePeriod" _list path;
-   }
-    : get_cost_and_usage_request)
 
 let cost_and_usage_comparison_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3470,34 +2777,6 @@ let get_cost_and_usage_comparisons_response_of_yojson tree path =
          _list path;
    }
     : get_cost_and_usage_comparisons_response)
-
-let cost_and_usage_comparisons_max_results_of_yojson = int_of_yojson
-
-let get_cost_and_usage_comparisons_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key cost_and_usage_comparisons_max_results_of_yojson "MaxResults")
-         _list path;
-     group_by = option_of_yojson (value_for_key group_definitions_of_yojson "GroupBy") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "Filter") _list path;
-     metric_for_comparison =
-       value_for_key_or ~default:"" metric_name_of_yojson "MetricForComparison" _list path;
-     comparison_time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "ComparisonTimePeriod" _list path;
-     baseline_time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : date_interval)
-         date_interval_of_yojson "BaselineTimePeriod" _list path;
-     billing_view_arn =
-       option_of_yojson (value_for_key billing_view_arn_of_yojson "BillingViewArn") _list path;
-   }
-    : get_cost_and_usage_comparisons_request)
 
 let analysis_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3539,11 +2818,6 @@ let get_commitment_purchase_analysis_response_of_yojson tree path =
    }
     : get_commitment_purchase_analysis_response)
 
-let get_commitment_purchase_analysis_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ analysis_id = value_for_key_or ~default:"" analysis_id_of_yojson "AnalysisId" _list path }
-    : get_commitment_purchase_analysis_request)
-
 let analysis_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -3565,30 +2839,6 @@ let get_approximate_usage_records_response_of_yojson tree path =
          _list path;
    }
     : get_approximate_usage_records_response)
-
-let approximation_dimension_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "RESOURCE" -> RESOURCE
-    | `String "SERVICE" -> SERVICE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ApproximationDimension")
-     : approximation_dimension)
-    : approximation_dimension)
-
-let get_approximate_usage_records_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     approximation_dimension =
-       value_for_key_or
-         ~default:(Unknown_value "" : approximation_dimension)
-         approximation_dimension_of_yojson "ApproximationDimension" _list path;
-     services = option_of_yojson (value_for_key usage_services_of_yojson "Services") _list path;
-     granularity =
-       value_for_key_or
-         ~default:(Unknown_value "" : granularity)
-         granularity_of_yojson "Granularity" _list path;
-   }
-    : get_approximate_usage_records_request)
 
 let anomaly_subscription_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3628,18 +2878,6 @@ let get_anomaly_subscriptions_response_of_yojson tree path =
    }
     : get_anomaly_subscriptions_response)
 
-let get_anomaly_subscriptions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key page_size_of_yojson "MaxResults") _list path;
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     monitor_arn = option_of_yojson (value_for_key generic_string_of_yojson "MonitorArn") _list path;
-     subscription_arn_list =
-       option_of_yojson (value_for_key values_of_yojson "SubscriptionArnList") _list path;
-   }
-    : get_anomaly_subscriptions_request)
-
 let anomaly_monitor_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3677,17 +2915,6 @@ let get_anomaly_monitors_response_of_yojson tree path =
        value_for_key_or ~default:[] anomaly_monitors_of_yojson "AnomalyMonitors" _list path;
    }
     : get_anomaly_monitors_response)
-
-let get_anomaly_monitors_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key page_size_of_yojson "MaxResults") _list path;
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     monitor_arn_list =
-       option_of_yojson (value_for_key values_of_yojson "MonitorArnList") _list path;
-   }
-    : get_anomaly_monitors_request)
 
 let anomaly_score_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3741,32 +2968,6 @@ let get_anomalies_response_of_yojson tree path =
    }
     : get_anomalies_response)
 
-let anomaly_date_interval_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     end_date = option_of_yojson (value_for_key year_month_day_of_yojson "EndDate") _list path;
-     start_date = value_for_key_or ~default:"" year_month_day_of_yojson "StartDate" _list path;
-   }
-    : anomaly_date_interval)
-
-let get_anomalies_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key page_size_of_yojson "MaxResults") _list path;
-     next_page_token =
-       option_of_yojson (value_for_key next_page_token_of_yojson "NextPageToken") _list path;
-     total_impact =
-       option_of_yojson (value_for_key total_impact_filter_of_yojson "TotalImpact") _list path;
-     feedback =
-       option_of_yojson (value_for_key anomaly_feedback_type_of_yojson "Feedback") _list path;
-     date_interval =
-       value_for_key_or
-         ~default:({ end_date = None; start_date = "" } : anomaly_date_interval)
-         anomaly_date_interval_of_yojson "DateInterval" _list path;
-     monitor_arn = option_of_yojson (value_for_key generic_string_of_yojson "MonitorArn") _list path;
-   }
-    : get_anomalies_request)
-
 let cost_category_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3802,15 +3003,6 @@ let describe_cost_category_definition_response_of_yojson tree path =
    }
     : describe_cost_category_definition_response)
 
-let describe_cost_category_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     effective_on =
-       option_of_yojson (value_for_key zoned_date_time_of_yojson "EffectiveOn") _list path;
-     cost_category_arn = value_for_key_or ~default:"" arn_of_yojson "CostCategoryArn" _list path;
-   }
-    : describe_cost_category_definition_request)
-
 let delete_cost_category_definition_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3820,31 +3012,13 @@ let delete_cost_category_definition_response_of_yojson tree path =
    }
     : delete_cost_category_definition_response)
 
-let delete_cost_category_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ cost_category_arn = value_for_key_or ~default:"" arn_of_yojson "CostCategoryArn" _list path }
-    : delete_cost_category_definition_request)
-
 let delete_anomaly_subscription_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_anomaly_subscription_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     subscription_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "SubscriptionArn" _list path;
-   }
-    : delete_anomaly_subscription_request)
-
 let delete_anomaly_monitor_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_anomaly_monitor_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ monitor_arn = value_for_key_or ~default:"" generic_string_of_yojson "MonitorArn" _list path }
-    : delete_anomaly_monitor_request)
 
 let create_cost_category_definition_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3855,28 +3029,6 @@ let create_cost_category_definition_response_of_yojson tree path =
    }
     : create_cost_category_definition_response)
 
-let create_cost_category_definition_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tags =
-       option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
-     split_charge_rules =
-       option_of_yojson
-         (value_for_key cost_category_split_charge_rules_list_of_yojson "SplitChargeRules")
-         _list path;
-     default_value =
-       option_of_yojson (value_for_key cost_category_value_of_yojson "DefaultValue") _list path;
-     rules = value_for_key_or ~default:[] cost_category_rules_list_of_yojson "Rules" _list path;
-     rule_version =
-       value_for_key_or
-         ~default:(Unknown_value "" : cost_category_rule_version)
-         cost_category_rule_version_of_yojson "RuleVersion" _list path;
-     effective_start =
-       option_of_yojson (value_for_key zoned_date_time_of_yojson "EffectiveStart") _list path;
-     name = value_for_key_or ~default:"" cost_category_name_of_yojson "Name" _list path;
-   }
-    : create_cost_category_definition_request)
-
 let create_anomaly_subscription_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3885,54 +3037,7 @@ let create_anomaly_subscription_response_of_yojson tree path =
    }
     : create_anomaly_subscription_response)
 
-let create_anomaly_subscription_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tags =
-       option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
-     anomaly_subscription =
-       value_for_key_or
-         ~default:
-           ({
-              threshold_expression = None;
-              subscription_name = "";
-              frequency = (Unknown_value "" : anomaly_subscription_frequency);
-              threshold = None;
-              subscribers = [];
-              monitor_arn_list = [];
-              account_id = None;
-              subscription_arn = None;
-            }
-             : anomaly_subscription)
-         anomaly_subscription_of_yojson "AnomalySubscription" _list path;
-   }
-    : create_anomaly_subscription_request)
-
 let create_anomaly_monitor_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ monitor_arn = value_for_key_or ~default:"" generic_string_of_yojson "MonitorArn" _list path }
     : create_anomaly_monitor_response)
-
-let create_anomaly_monitor_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_tags =
-       option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
-     anomaly_monitor =
-       value_for_key_or
-         ~default:
-           ({
-              dimensional_value_count = Some 0;
-              monitor_specification = None;
-              monitor_dimension = None;
-              monitor_type = (Unknown_value "" : monitor_type);
-              last_evaluated_date = None;
-              last_updated_date = None;
-              creation_date = None;
-              monitor_name = "";
-              monitor_arn = None;
-            }
-             : anomaly_monitor)
-         anomaly_monitor_of_yojson "AnomalyMonitor" _list path;
-   }
-    : create_anomaly_monitor_request)

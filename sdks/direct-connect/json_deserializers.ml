@@ -265,24 +265,6 @@ let virtual_gateways_of_yojson tree path =
 
 let virtual_gateway_region_of_yojson = string_of_yojson
 let vendor_of_yojson = string_of_yojson
-let enable_site_link_of_yojson = bool_of_yojson
-
-let update_virtual_interface_attributes_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rate_limit = option_of_yojson (value_for_key rate_limit_of_yojson "rateLimit") _list path;
-     virtual_interface_name =
-       option_of_yojson
-         (value_for_key virtual_interface_name_of_yojson "virtualInterfaceName")
-         _list path;
-     enable_site_link =
-       option_of_yojson (value_for_key enable_site_link_of_yojson "enableSiteLink") _list path;
-     mtu = option_of_yojson (value_for_key mt_u_of_yojson "mtu") _list path;
-     virtual_interface_id =
-       value_for_key_or ~default:"" virtual_interface_id_of_yojson "virtualInterfaceId" _list path;
-   }
-    : update_virtual_interface_attributes_request)
-
 let error_message_of_yojson = string_of_yojson
 
 let direct_connect_server_exception_of_yojson tree path =
@@ -299,18 +281,6 @@ let lag_id_of_yojson = string_of_yojson
 let lag_name_of_yojson = string_of_yojson
 let count_of_yojson = int_of_yojson
 let encryption_mode_of_yojson = string_of_yojson
-
-let update_lag_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     encryption_mode =
-       option_of_yojson (value_for_key encryption_mode_of_yojson "encryptionMode") _list path;
-     minimum_links = option_of_yojson (value_for_key count_of_yojson "minimumLinks") _list path;
-     lag_name = option_of_yojson (value_for_key lag_name_of_yojson "lagName") _list path;
-     lag_id = value_for_key_or ~default:"" lag_id_of_yojson "lagId" _list path;
-   }
-    : update_lag_request)
-
 let bandwidth_of_yojson = string_of_yojson
 
 let lag_state_of_yojson (tree : t) path =
@@ -548,18 +518,6 @@ let update_direct_connect_gateway_response_of_yojson tree path =
    }
     : update_direct_connect_gateway_response)
 
-let update_direct_connect_gateway_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_direct_connect_gateway_name =
-       value_for_key_or ~default:"" direct_connect_gateway_name_of_yojson
-         "newDirectConnectGatewayName" _list path;
-     direct_connect_gateway_id =
-       value_for_key_or ~default:"" direct_connect_gateway_id_of_yojson "directConnectGatewayId"
-         _list path;
-   }
-    : update_direct_connect_gateway_request)
-
 let direct_connect_gateway_association_state_of_yojson (tree : t) path =
   ((match tree with
     | `String "updating" -> Updating
@@ -666,51 +624,11 @@ let update_direct_connect_gateway_association_result_of_yojson tree path =
    }
     : update_direct_connect_gateway_association_result)
 
-let update_direct_connect_gateway_association_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     remove_allowed_prefixes_to_direct_connect_gateway =
-       option_of_yojson
-         (value_for_key route_filter_prefix_list_of_yojson
-            "removeAllowedPrefixesToDirectConnectGateway")
-         _list path;
-     add_allowed_prefixes_to_direct_connect_gateway =
-       option_of_yojson
-         (value_for_key route_filter_prefix_list_of_yojson
-            "addAllowedPrefixesToDirectConnectGateway")
-         _list path;
-     association_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_association_id_of_yojson "associationId")
-         _list path;
-   }
-    : update_direct_connect_gateway_association_request)
-
-let update_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     encryption_mode =
-       option_of_yojson (value_for_key encryption_mode_of_yojson "encryptionMode") _list path;
-     connection_name =
-       option_of_yojson (value_for_key connection_name_of_yojson "connectionName") _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : update_connection_request)
-
 let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
 let resource_arn_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let too_many_tags_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -720,14 +638,6 @@ let too_many_tags_exception_of_yojson tree path =
 let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
-   }
-    : tag_resource_request)
 
 let duplicate_tag_keys_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -744,14 +654,6 @@ let stop_bgp_failover_test_response_of_yojson tree path =
    }
     : stop_bgp_failover_test_response)
 
-let stop_bgp_failover_test_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     virtual_interface_id =
-       value_for_key_or ~default:"" virtual_interface_id_of_yojson "virtualInterfaceId" _list path;
-   }
-    : stop_bgp_failover_test_request)
-
 let status_of_yojson = string_of_yojson
 
 let start_bgp_failover_test_response_of_yojson tree path =
@@ -763,17 +665,6 @@ let start_bgp_failover_test_response_of_yojson tree path =
          _list path;
    }
     : start_bgp_failover_test_response)
-
-let start_bgp_failover_test_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     test_duration_in_minutes =
-       option_of_yojson (value_for_key test_duration_of_yojson "testDurationInMinutes") _list path;
-     bgp_peers = option_of_yojson (value_for_key bgp_peer_id_list_of_yojson "bgpPeers") _list path;
-     virtual_interface_id =
-       value_for_key_or ~default:"" virtual_interface_id_of_yojson "virtualInterfaceId" _list path;
-   }
-    : start_bgp_failover_test_request)
 
 let software_of_yojson = string_of_yojson
 let router_type_identifier_of_yojson = string_of_yojson
@@ -807,8 +698,6 @@ let resource_tag_of_yojson tree path =
     : resource_tag)
 
 let resource_tag_list_of_yojson tree path = list_of_yojson resource_tag_of_yojson tree path
-let resource_arn_list_of_yojson tree path = list_of_yojson resource_arn_of_yojson tree path
-let request_mac_sec_of_yojson = bool_of_yojson
 let provider_list_of_yojson tree path = list_of_yojson provider_name_of_yojson tree path
 let port_speed_of_yojson = string_of_yojson
 
@@ -823,25 +712,6 @@ let list_virtual_interface_test_history_response_of_yojson tree path =
    }
     : list_virtual_interface_test_history_response)
 
-let max_result_set_size_of_yojson = int_of_yojson
-
-let list_virtual_interface_test_history_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_result_set_size_of_yojson "maxResults") _list path;
-     status =
-       option_of_yojson (value_for_key failure_test_history_status_of_yojson "status") _list path;
-     bgp_peers = option_of_yojson (value_for_key bgp_peer_id_list_of_yojson "bgpPeers") _list path;
-     virtual_interface_id =
-       option_of_yojson
-         (value_for_key virtual_interface_id_of_yojson "virtualInterfaceId")
-         _list path;
-     test_id = option_of_yojson (value_for_key test_id_of_yojson "testId") _list path;
-   }
-    : list_virtual_interface_test_history_request)
-
 let disassociate_mac_sec_key_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -852,37 +722,6 @@ let disassociate_mac_sec_key_response_of_yojson tree path =
    }
     : disassociate_mac_sec_key_response)
 
-let disassociate_mac_sec_key_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     secret_ar_n = value_for_key_or ~default:"" secret_ar_n_of_yojson "secretARN" _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : disassociate_mac_sec_key_request)
-
-let disassociate_connection_from_lag_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     lag_id = value_for_key_or ~default:"" lag_id_of_yojson "lagId" _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : disassociate_connection_from_lag_request)
-
-let describe_virtual_interfaces_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_result_set_size_of_yojson "maxResults") _list path;
-     virtual_interface_id =
-       option_of_yojson
-         (value_for_key virtual_interface_id_of_yojson "virtualInterfaceId")
-         _list path;
-     connection_id =
-       option_of_yojson (value_for_key connection_id_of_yojson "connectionId") _list path;
-   }
-    : describe_virtual_interfaces_request)
-
 let describe_tags_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -890,14 +729,6 @@ let describe_tags_response_of_yojson tree path =
        option_of_yojson (value_for_key resource_tag_list_of_yojson "resourceTags") _list path;
    }
     : describe_tags_response)
-
-let describe_tags_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_arns =
-       value_for_key_or ~default:[] resource_arn_list_of_yojson "resourceArns" _list path;
-   }
-    : describe_tags_request)
 
 let describe_router_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -915,18 +746,6 @@ let describe_router_configuration_response_of_yojson tree path =
        option_of_yojson (value_for_key router_config_of_yojson "customerRouterConfig") _list path;
    }
     : describe_router_configuration_response)
-
-let describe_router_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     router_type_identifier =
-       option_of_yojson
-         (value_for_key router_type_identifier_of_yojson "routerTypeIdentifier")
-         _list path;
-     virtual_interface_id =
-       value_for_key_or ~default:"" virtual_interface_id_of_yojson "virtualInterfaceId" _list path;
-   }
-    : describe_router_configuration_request)
 
 let location_name_of_yojson = string_of_yojson
 let available_port_speeds_of_yojson tree path = list_of_yojson port_speed_of_yojson tree path
@@ -981,17 +800,6 @@ let loa_of_yojson tree path =
    }
     : loa)
 
-let describe_loa_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     loa_content_type =
-       option_of_yojson (value_for_key loa_content_type_of_yojson "loaContentType") _list path;
-     provider_name =
-       option_of_yojson (value_for_key provider_name_of_yojson "providerName") _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : describe_loa_request)
-
 let lag_list_of_yojson tree path = list_of_yojson lag_of_yojson tree path
 
 let lags_of_yojson tree path =
@@ -1001,16 +809,6 @@ let lags_of_yojson tree path =
      lags = option_of_yojson (value_for_key lag_list_of_yojson "lags") _list path;
    }
     : lags)
-
-let describe_lags_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_result_set_size_of_yojson "maxResults") _list path;
-     lag_id = option_of_yojson (value_for_key lag_id_of_yojson "lagId") _list path;
-   }
-    : describe_lags_request)
 
 let interconnect_id_of_yojson = string_of_yojson
 let interconnect_name_of_yojson = string_of_yojson
@@ -1084,33 +882,10 @@ let interconnects_of_yojson tree path =
    }
     : interconnects)
 
-let describe_interconnects_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_result_set_size_of_yojson "maxResults") _list path;
-     interconnect_id =
-       option_of_yojson (value_for_key interconnect_id_of_yojson "interconnectId") _list path;
-   }
-    : describe_interconnects_request)
-
 let describe_interconnect_loa_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ loa = option_of_yojson (value_for_key loa_of_yojson "loa") _list path }
     : describe_interconnect_loa_response)
-
-let describe_interconnect_loa_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     loa_content_type =
-       option_of_yojson (value_for_key loa_content_type_of_yojson "loaContentType") _list path;
-     provider_name =
-       option_of_yojson (value_for_key provider_name_of_yojson "providerName") _list path;
-     interconnect_id =
-       value_for_key_or ~default:"" interconnect_id_of_yojson "interconnectId" _list path;
-   }
-    : describe_interconnect_loa_request)
 
 let connections_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1120,16 +895,6 @@ let connections_of_yojson tree path =
        option_of_yojson (value_for_key connection_list_of_yojson "connections") _list path;
    }
     : connections)
-
-let describe_hosted_connections_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_result_set_size_of_yojson "maxResults") _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : describe_hosted_connections_request)
 
 let direct_connect_gateway_list_of_yojson tree path =
   list_of_yojson direct_connect_gateway_of_yojson tree path
@@ -1144,19 +909,6 @@ let describe_direct_connect_gateways_result_of_yojson tree path =
          _list path;
    }
     : describe_direct_connect_gateways_result)
-
-let describe_direct_connect_gateways_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_result_set_size_of_yojson "maxResults") _list path;
-     direct_connect_gateway_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_id_of_yojson "directConnectGatewayId")
-         _list path;
-   }
-    : describe_direct_connect_gateways_request)
 
 let direct_connect_gateway_attachment_state_of_yojson (tree : t) path =
   ((match tree with
@@ -1225,23 +977,6 @@ let describe_direct_connect_gateway_attachments_result_of_yojson tree path =
    }
     : describe_direct_connect_gateway_attachments_result)
 
-let describe_direct_connect_gateway_attachments_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_result_set_size_of_yojson "maxResults") _list path;
-     virtual_interface_id =
-       option_of_yojson
-         (value_for_key virtual_interface_id_of_yojson "virtualInterfaceId")
-         _list path;
-     direct_connect_gateway_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_id_of_yojson "directConnectGatewayId")
-         _list path;
-   }
-    : describe_direct_connect_gateway_attachments_request)
-
 let direct_connect_gateway_association_list_of_yojson tree path =
   list_of_yojson direct_connect_gateway_association_of_yojson tree path
 
@@ -1256,31 +991,6 @@ let describe_direct_connect_gateway_associations_result_of_yojson tree path =
          _list path;
    }
     : describe_direct_connect_gateway_associations_result)
-
-let associated_gateway_id_of_yojson = string_of_yojson
-
-let describe_direct_connect_gateway_associations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     virtual_gateway_id =
-       option_of_yojson (value_for_key virtual_gateway_id_of_yojson "virtualGatewayId") _list path;
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_result_set_size_of_yojson "maxResults") _list path;
-     direct_connect_gateway_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_id_of_yojson "directConnectGatewayId")
-         _list path;
-     associated_gateway_id =
-       option_of_yojson
-         (value_for_key associated_gateway_id_of_yojson "associatedGatewayId")
-         _list path;
-     association_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_association_id_of_yojson "associationId")
-         _list path;
-   }
-    : describe_direct_connect_gateway_associations_request)
 
 let direct_connect_gateway_association_proposal_id_of_yojson = string_of_yojson
 
@@ -1343,27 +1053,6 @@ let describe_direct_connect_gateway_association_proposals_result_of_yojson tree 
    }
     : describe_direct_connect_gateway_association_proposals_result)
 
-let describe_direct_connect_gateway_association_proposals_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_result_set_size_of_yojson "maxResults") _list path;
-     associated_gateway_id =
-       option_of_yojson
-         (value_for_key associated_gateway_id_of_yojson "associatedGatewayId")
-         _list path;
-     proposal_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_association_proposal_id_of_yojson "proposalId")
-         _list path;
-     direct_connect_gateway_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_id_of_yojson "directConnectGatewayId")
-         _list path;
-   }
-    : describe_direct_connect_gateway_association_proposals_request)
-
 let agreement_name_of_yojson = string_of_yojson
 
 let customer_agreement_of_yojson tree path =
@@ -1396,40 +1085,10 @@ let describe_customer_metadata_response_of_yojson tree path =
    }
     : describe_customer_metadata_response)
 
-let describe_connections_on_interconnect_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     interconnect_id =
-       value_for_key_or ~default:"" interconnect_id_of_yojson "interconnectId" _list path;
-   }
-    : describe_connections_on_interconnect_request)
-
-let describe_connections_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson (value_for_key max_result_set_size_of_yojson "maxResults") _list path;
-     connection_id =
-       option_of_yojson (value_for_key connection_id_of_yojson "connectionId") _list path;
-   }
-    : describe_connections_request)
-
 let describe_connection_loa_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ loa = option_of_yojson (value_for_key loa_of_yojson "loa") _list path }
     : describe_connection_loa_response)
-
-let describe_connection_loa_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     loa_content_type =
-       option_of_yojson (value_for_key loa_content_type_of_yojson "loaContentType") _list path;
-     provider_name =
-       option_of_yojson (value_for_key provider_name_of_yojson "providerName") _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : describe_connection_loa_request)
 
 let delete_virtual_interface_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1441,19 +1100,6 @@ let delete_virtual_interface_response_of_yojson tree path =
    }
     : delete_virtual_interface_response)
 
-let delete_virtual_interface_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     virtual_interface_id =
-       value_for_key_or ~default:"" virtual_interface_id_of_yojson "virtualInterfaceId" _list path;
-   }
-    : delete_virtual_interface_request)
-
-let delete_lag_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ lag_id = value_for_key_or ~default:"" lag_id_of_yojson "lagId" _list path }
-    : delete_lag_request)
-
 let delete_interconnect_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1461,14 +1107,6 @@ let delete_interconnect_response_of_yojson tree path =
        option_of_yojson (value_for_key interconnect_state_of_yojson "interconnectState") _list path;
    }
     : delete_interconnect_response)
-
-let delete_interconnect_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     interconnect_id =
-       value_for_key_or ~default:"" interconnect_id_of_yojson "interconnectId" _list path;
-   }
-    : delete_interconnect_request)
 
 let delete_direct_connect_gateway_association_proposal_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1481,15 +1119,6 @@ let delete_direct_connect_gateway_association_proposal_result_of_yojson tree pat
    }
     : delete_direct_connect_gateway_association_proposal_result)
 
-let delete_direct_connect_gateway_association_proposal_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     proposal_id =
-       value_for_key_or ~default:"" direct_connect_gateway_association_proposal_id_of_yojson
-         "proposalId" _list path;
-   }
-    : delete_direct_connect_gateway_association_proposal_request)
-
 let delete_direct_connect_gateway_association_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1501,22 +1130,6 @@ let delete_direct_connect_gateway_association_result_of_yojson tree path =
    }
     : delete_direct_connect_gateway_association_result)
 
-let delete_direct_connect_gateway_association_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     virtual_gateway_id =
-       option_of_yojson (value_for_key virtual_gateway_id_of_yojson "virtualGatewayId") _list path;
-     direct_connect_gateway_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_id_of_yojson "directConnectGatewayId")
-         _list path;
-     association_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_association_id_of_yojson "associationId")
-         _list path;
-   }
-    : delete_direct_connect_gateway_association_request)
-
 let delete_direct_connect_gateway_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1527,22 +1140,6 @@ let delete_direct_connect_gateway_result_of_yojson tree path =
    }
     : delete_direct_connect_gateway_result)
 
-let delete_direct_connect_gateway_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     direct_connect_gateway_id =
-       value_for_key_or ~default:"" direct_connect_gateway_id_of_yojson "directConnectGatewayId"
-         _list path;
-   }
-    : delete_direct_connect_gateway_request)
-
-let delete_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : delete_connection_request)
-
 let delete_bgp_peer_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1550,21 +1147,6 @@ let delete_bgp_peer_response_of_yojson tree path =
        option_of_yojson (value_for_key virtual_interface_of_yojson "virtualInterface") _list path;
    }
     : delete_bgp_peer_response)
-
-let delete_bgp_peer_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     bgp_peer_id = option_of_yojson (value_for_key bgp_peer_id_of_yojson "bgpPeerId") _list path;
-     customer_address =
-       option_of_yojson (value_for_key customer_address_of_yojson "customerAddress") _list path;
-     asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = option_of_yojson (value_for_key as_n_of_yojson "asn") _list path;
-     virtual_interface_id =
-       option_of_yojson
-         (value_for_key virtual_interface_id_of_yojson "virtualInterfaceId")
-         _list path;
-   }
-    : delete_bgp_peer_request)
 
 let limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1579,207 +1161,6 @@ let create_transit_virtual_interface_result_of_yojson tree path =
    }
     : create_transit_virtual_interface_result)
 
-let new_transit_virtual_interface_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rate_limit = option_of_yojson (value_for_key rate_limit_of_yojson "rateLimit") _list path;
-     enable_site_link =
-       option_of_yojson (value_for_key enable_site_link_of_yojson "enableSiteLink") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     direct_connect_gateway_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_id_of_yojson "directConnectGatewayId")
-         _list path;
-     address_family =
-       option_of_yojson (value_for_key address_family_of_yojson "addressFamily") _list path;
-     customer_address =
-       option_of_yojson (value_for_key customer_address_of_yojson "customerAddress") _list path;
-     amazon_address =
-       option_of_yojson (value_for_key amazon_address_of_yojson "amazonAddress") _list path;
-     auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
-     mtu = option_of_yojson (value_for_key mt_u_of_yojson "mtu") _list path;
-     asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
-     vlan = Some (value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path);
-     virtual_interface_name =
-       option_of_yojson
-         (value_for_key virtual_interface_name_of_yojson "virtualInterfaceName")
-         _list path;
-   }
-    : new_transit_virtual_interface)
-
-let create_transit_virtual_interface_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_transit_virtual_interface =
-       value_for_key_or
-         ~default:
-           ({
-              rate_limit = None;
-              enable_site_link = None;
-              tags = None;
-              direct_connect_gateway_id = None;
-              address_family = None;
-              customer_address = None;
-              amazon_address = None;
-              auth_key = None;
-              mtu = None;
-              asn_long = None;
-              asn = Some 0;
-              vlan = Some 0;
-              virtual_interface_name = None;
-            }
-             : new_transit_virtual_interface)
-         new_transit_virtual_interface_of_yojson "newTransitVirtualInterface" _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : create_transit_virtual_interface_request)
-
-let new_public_virtual_interface_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rate_limit = option_of_yojson (value_for_key rate_limit_of_yojson "rateLimit") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     route_filter_prefixes =
-       option_of_yojson
-         (value_for_key route_filter_prefix_list_of_yojson "routeFilterPrefixes")
-         _list path;
-     address_family =
-       option_of_yojson (value_for_key address_family_of_yojson "addressFamily") _list path;
-     customer_address =
-       option_of_yojson (value_for_key customer_address_of_yojson "customerAddress") _list path;
-     amazon_address =
-       option_of_yojson (value_for_key amazon_address_of_yojson "amazonAddress") _list path;
-     auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
-     asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
-     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
-     virtual_interface_name =
-       value_for_key_or ~default:"" virtual_interface_name_of_yojson "virtualInterfaceName" _list
-         path;
-   }
-    : new_public_virtual_interface)
-
-let create_public_virtual_interface_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_public_virtual_interface =
-       value_for_key_or
-         ~default:
-           ({
-              rate_limit = None;
-              tags = None;
-              route_filter_prefixes = None;
-              address_family = None;
-              customer_address = None;
-              amazon_address = None;
-              auth_key = None;
-              asn_long = None;
-              asn = Some 0;
-              vlan = 0;
-              virtual_interface_name = "";
-            }
-             : new_public_virtual_interface)
-         new_public_virtual_interface_of_yojson "newPublicVirtualInterface" _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : create_public_virtual_interface_request)
-
-let new_private_virtual_interface_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rate_limit = option_of_yojson (value_for_key rate_limit_of_yojson "rateLimit") _list path;
-     enable_site_link =
-       option_of_yojson (value_for_key enable_site_link_of_yojson "enableSiteLink") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     direct_connect_gateway_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_id_of_yojson "directConnectGatewayId")
-         _list path;
-     virtual_gateway_id =
-       option_of_yojson (value_for_key virtual_gateway_id_of_yojson "virtualGatewayId") _list path;
-     address_family =
-       option_of_yojson (value_for_key address_family_of_yojson "addressFamily") _list path;
-     customer_address =
-       option_of_yojson (value_for_key customer_address_of_yojson "customerAddress") _list path;
-     amazon_address =
-       option_of_yojson (value_for_key amazon_address_of_yojson "amazonAddress") _list path;
-     auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
-     mtu = option_of_yojson (value_for_key mt_u_of_yojson "mtu") _list path;
-     asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
-     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
-     virtual_interface_name =
-       value_for_key_or ~default:"" virtual_interface_name_of_yojson "virtualInterfaceName" _list
-         path;
-   }
-    : new_private_virtual_interface)
-
-let create_private_virtual_interface_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_private_virtual_interface =
-       value_for_key_or
-         ~default:
-           ({
-              rate_limit = None;
-              enable_site_link = None;
-              tags = None;
-              direct_connect_gateway_id = None;
-              virtual_gateway_id = None;
-              address_family = None;
-              customer_address = None;
-              amazon_address = None;
-              auth_key = None;
-              mtu = None;
-              asn_long = None;
-              asn = Some 0;
-              vlan = 0;
-              virtual_interface_name = "";
-            }
-             : new_private_virtual_interface)
-         new_private_virtual_interface_of_yojson "newPrivateVirtualInterface" _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : create_private_virtual_interface_request)
-
-let create_lag_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     request_mac_sec =
-       option_of_yojson (value_for_key request_mac_sec_of_yojson "requestMACSec") _list path;
-     provider_name =
-       option_of_yojson (value_for_key provider_name_of_yojson "providerName") _list path;
-     child_connection_tags =
-       option_of_yojson (value_for_key tag_list_of_yojson "childConnectionTags") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     connection_id =
-       option_of_yojson (value_for_key connection_id_of_yojson "connectionId") _list path;
-     lag_name = value_for_key_or ~default:"" lag_name_of_yojson "lagName" _list path;
-     connections_bandwidth =
-       value_for_key_or ~default:"" bandwidth_of_yojson "connectionsBandwidth" _list path;
-     location = value_for_key_or ~default:"" location_code_of_yojson "location" _list path;
-     number_of_connections =
-       value_for_key_or ~default:0 count_of_yojson "numberOfConnections" _list path;
-   }
-    : create_lag_request)
-
-let create_interconnect_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     request_mac_sec =
-       option_of_yojson (value_for_key request_mac_sec_of_yojson "requestMACSec") _list path;
-     provider_name =
-       option_of_yojson (value_for_key provider_name_of_yojson "providerName") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     lag_id = option_of_yojson (value_for_key lag_id_of_yojson "lagId") _list path;
-     location = value_for_key_or ~default:"" location_code_of_yojson "location" _list path;
-     bandwidth = value_for_key_or ~default:"" bandwidth_of_yojson "bandwidth" _list path;
-     interconnect_name =
-       value_for_key_or ~default:"" interconnect_name_of_yojson "interconnectName" _list path;
-   }
-    : create_interconnect_request)
-
 let create_direct_connect_gateway_association_proposal_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1790,32 +1171,6 @@ let create_direct_connect_gateway_association_proposal_result_of_yojson tree pat
          _list path;
    }
     : create_direct_connect_gateway_association_proposal_result)
-
-let gateway_id_to_associate_of_yojson = string_of_yojson
-
-let create_direct_connect_gateway_association_proposal_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     remove_allowed_prefixes_to_direct_connect_gateway =
-       option_of_yojson
-         (value_for_key route_filter_prefix_list_of_yojson
-            "removeAllowedPrefixesToDirectConnectGateway")
-         _list path;
-     add_allowed_prefixes_to_direct_connect_gateway =
-       option_of_yojson
-         (value_for_key route_filter_prefix_list_of_yojson
-            "addAllowedPrefixesToDirectConnectGateway")
-         _list path;
-     gateway_id =
-       value_for_key_or ~default:"" gateway_id_to_associate_of_yojson "gatewayId" _list path;
-     direct_connect_gateway_owner_account =
-       value_for_key_or ~default:"" owner_account_of_yojson "directConnectGatewayOwnerAccount" _list
-         path;
-     direct_connect_gateway_id =
-       value_for_key_or ~default:"" direct_connect_gateway_id_of_yojson "directConnectGatewayId"
-         _list path;
-   }
-    : create_direct_connect_gateway_association_proposal_request)
 
 let create_direct_connect_gateway_association_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1828,24 +1183,6 @@ let create_direct_connect_gateway_association_result_of_yojson tree path =
    }
     : create_direct_connect_gateway_association_result)
 
-let create_direct_connect_gateway_association_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     virtual_gateway_id =
-       option_of_yojson (value_for_key virtual_gateway_id_of_yojson "virtualGatewayId") _list path;
-     add_allowed_prefixes_to_direct_connect_gateway =
-       option_of_yojson
-         (value_for_key route_filter_prefix_list_of_yojson
-            "addAllowedPrefixesToDirectConnectGateway")
-         _list path;
-     gateway_id =
-       option_of_yojson (value_for_key gateway_id_to_associate_of_yojson "gatewayId") _list path;
-     direct_connect_gateway_id =
-       value_for_key_or ~default:"" direct_connect_gateway_id_of_yojson "directConnectGatewayId"
-         _list path;
-   }
-    : create_direct_connect_gateway_association_request)
-
 let create_direct_connect_gateway_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1856,34 +1193,6 @@ let create_direct_connect_gateway_result_of_yojson tree path =
    }
     : create_direct_connect_gateway_result)
 
-let create_direct_connect_gateway_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     amazon_side_asn =
-       option_of_yojson (value_for_key long_asn_of_yojson "amazonSideAsn") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     direct_connect_gateway_name =
-       value_for_key_or ~default:"" direct_connect_gateway_name_of_yojson "directConnectGatewayName"
-         _list path;
-   }
-    : create_direct_connect_gateway_request)
-
-let create_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     request_mac_sec =
-       option_of_yojson (value_for_key request_mac_sec_of_yojson "requestMACSec") _list path;
-     provider_name =
-       option_of_yojson (value_for_key provider_name_of_yojson "providerName") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     lag_id = option_of_yojson (value_for_key lag_id_of_yojson "lagId") _list path;
-     connection_name =
-       value_for_key_or ~default:"" connection_name_of_yojson "connectionName" _list path;
-     bandwidth = value_for_key_or ~default:"" bandwidth_of_yojson "bandwidth" _list path;
-     location = value_for_key_or ~default:"" location_code_of_yojson "location" _list path;
-   }
-    : create_connection_request)
-
 let create_bgp_peer_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1891,32 +1200,6 @@ let create_bgp_peer_response_of_yojson tree path =
        option_of_yojson (value_for_key virtual_interface_of_yojson "virtualInterface") _list path;
    }
     : create_bgp_peer_response)
-
-let new_bgp_peer_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     customer_address =
-       option_of_yojson (value_for_key customer_address_of_yojson "customerAddress") _list path;
-     amazon_address =
-       option_of_yojson (value_for_key amazon_address_of_yojson "amazonAddress") _list path;
-     address_family =
-       option_of_yojson (value_for_key address_family_of_yojson "addressFamily") _list path;
-     auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
-     asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
-   }
-    : new_bgp_peer)
-
-let create_bgp_peer_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_bgp_peer = option_of_yojson (value_for_key new_bgp_peer_of_yojson "newBGPPeer") _list path;
-     virtual_interface_id =
-       option_of_yojson
-         (value_for_key virtual_interface_id_of_yojson "virtualInterfaceId")
-         _list path;
-   }
-    : create_bgp_peer_request)
 
 let confirm_transit_virtual_interface_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1928,17 +1211,6 @@ let confirm_transit_virtual_interface_response_of_yojson tree path =
    }
     : confirm_transit_virtual_interface_response)
 
-let confirm_transit_virtual_interface_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     direct_connect_gateway_id =
-       value_for_key_or ~default:"" direct_connect_gateway_id_of_yojson "directConnectGatewayId"
-         _list path;
-     virtual_interface_id =
-       value_for_key_or ~default:"" virtual_interface_id_of_yojson "virtualInterfaceId" _list path;
-   }
-    : confirm_transit_virtual_interface_request)
-
 let confirm_public_virtual_interface_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1948,14 +1220,6 @@ let confirm_public_virtual_interface_response_of_yojson tree path =
          _list path;
    }
     : confirm_public_virtual_interface_response)
-
-let confirm_public_virtual_interface_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     virtual_interface_id =
-       value_for_key_or ~default:"" virtual_interface_id_of_yojson "virtualInterfaceId" _list path;
-   }
-    : confirm_public_virtual_interface_request)
 
 let confirm_private_virtual_interface_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1967,32 +1231,10 @@ let confirm_private_virtual_interface_response_of_yojson tree path =
    }
     : confirm_private_virtual_interface_response)
 
-let confirm_private_virtual_interface_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     direct_connect_gateway_id =
-       option_of_yojson
-         (value_for_key direct_connect_gateway_id_of_yojson "directConnectGatewayId")
-         _list path;
-     virtual_gateway_id =
-       option_of_yojson (value_for_key virtual_gateway_id_of_yojson "virtualGatewayId") _list path;
-     virtual_interface_id =
-       value_for_key_or ~default:"" virtual_interface_id_of_yojson "virtualInterfaceId" _list path;
-   }
-    : confirm_private_virtual_interface_request)
-
 let confirm_customer_agreement_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ status = option_of_yojson (value_for_key status_of_yojson "status") _list path }
     : confirm_customer_agreement_response)
-
-let confirm_customer_agreement_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     agreement_name =
-       option_of_yojson (value_for_key agreement_name_of_yojson "agreementName") _list path;
-   }
-    : confirm_customer_agreement_request)
 
 let confirm_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2001,22 +1243,6 @@ let confirm_connection_response_of_yojson tree path =
        option_of_yojson (value_for_key connection_state_of_yojson "connectionState") _list path;
    }
     : confirm_connection_response)
-
-let confirm_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : confirm_connection_request)
-
-let associate_virtual_interface_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-     virtual_interface_id =
-       value_for_key_or ~default:"" virtual_interface_id_of_yojson "virtualInterfaceId" _list path;
-   }
-    : associate_virtual_interface_request)
 
 let associate_mac_sec_key_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2028,35 +1254,6 @@ let associate_mac_sec_key_response_of_yojson tree path =
    }
     : associate_mac_sec_key_response)
 
-let cak_of_yojson = string_of_yojson
-
-let associate_mac_sec_key_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     cak = option_of_yojson (value_for_key cak_of_yojson "cak") _list path;
-     ckn = option_of_yojson (value_for_key ckn_of_yojson "ckn") _list path;
-     secret_ar_n = option_of_yojson (value_for_key secret_ar_n_of_yojson "secretARN") _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : associate_mac_sec_key_request)
-
-let associate_hosted_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     parent_connection_id =
-       value_for_key_or ~default:"" connection_id_of_yojson "parentConnectionId" _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : associate_hosted_connection_request)
-
-let associate_connection_with_lag_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     lag_id = value_for_key_or ~default:"" lag_id_of_yojson "lagId" _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : associate_connection_with_lag_request)
-
 let allocate_transit_virtual_interface_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2064,183 +1261,6 @@ let allocate_transit_virtual_interface_result_of_yojson tree path =
        option_of_yojson (value_for_key virtual_interface_of_yojson "virtualInterface") _list path;
    }
     : allocate_transit_virtual_interface_result)
-
-let new_transit_virtual_interface_allocation_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rate_limit = option_of_yojson (value_for_key rate_limit_of_yojson "rateLimit") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     address_family =
-       option_of_yojson (value_for_key address_family_of_yojson "addressFamily") _list path;
-     customer_address =
-       option_of_yojson (value_for_key customer_address_of_yojson "customerAddress") _list path;
-     amazon_address =
-       option_of_yojson (value_for_key amazon_address_of_yojson "amazonAddress") _list path;
-     auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
-     mtu = option_of_yojson (value_for_key mt_u_of_yojson "mtu") _list path;
-     asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
-     vlan = Some (value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path);
-     virtual_interface_name =
-       option_of_yojson
-         (value_for_key virtual_interface_name_of_yojson "virtualInterfaceName")
-         _list path;
-   }
-    : new_transit_virtual_interface_allocation)
-
-let allocate_transit_virtual_interface_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_transit_virtual_interface_allocation =
-       value_for_key_or
-         ~default:
-           ({
-              rate_limit = None;
-              tags = None;
-              address_family = None;
-              customer_address = None;
-              amazon_address = None;
-              auth_key = None;
-              mtu = None;
-              asn_long = None;
-              asn = Some 0;
-              vlan = Some 0;
-              virtual_interface_name = None;
-            }
-             : new_transit_virtual_interface_allocation)
-         new_transit_virtual_interface_allocation_of_yojson "newTransitVirtualInterfaceAllocation"
-         _list path;
-     owner_account = value_for_key_or ~default:"" owner_account_of_yojson "ownerAccount" _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : allocate_transit_virtual_interface_request)
-
-let new_public_virtual_interface_allocation_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rate_limit = option_of_yojson (value_for_key rate_limit_of_yojson "rateLimit") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     route_filter_prefixes =
-       option_of_yojson
-         (value_for_key route_filter_prefix_list_of_yojson "routeFilterPrefixes")
-         _list path;
-     address_family =
-       option_of_yojson (value_for_key address_family_of_yojson "addressFamily") _list path;
-     customer_address =
-       option_of_yojson (value_for_key customer_address_of_yojson "customerAddress") _list path;
-     amazon_address =
-       option_of_yojson (value_for_key amazon_address_of_yojson "amazonAddress") _list path;
-     auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
-     asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
-     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
-     virtual_interface_name =
-       value_for_key_or ~default:"" virtual_interface_name_of_yojson "virtualInterfaceName" _list
-         path;
-   }
-    : new_public_virtual_interface_allocation)
-
-let allocate_public_virtual_interface_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_public_virtual_interface_allocation =
-       value_for_key_or
-         ~default:
-           ({
-              rate_limit = None;
-              tags = None;
-              route_filter_prefixes = None;
-              address_family = None;
-              customer_address = None;
-              amazon_address = None;
-              auth_key = None;
-              asn_long = None;
-              asn = Some 0;
-              vlan = 0;
-              virtual_interface_name = "";
-            }
-             : new_public_virtual_interface_allocation)
-         new_public_virtual_interface_allocation_of_yojson "newPublicVirtualInterfaceAllocation"
-         _list path;
-     owner_account = value_for_key_or ~default:"" owner_account_of_yojson "ownerAccount" _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : allocate_public_virtual_interface_request)
-
-let new_private_virtual_interface_allocation_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rate_limit = option_of_yojson (value_for_key rate_limit_of_yojson "rateLimit") _list path;
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     customer_address =
-       option_of_yojson (value_for_key customer_address_of_yojson "customerAddress") _list path;
-     address_family =
-       option_of_yojson (value_for_key address_family_of_yojson "addressFamily") _list path;
-     amazon_address =
-       option_of_yojson (value_for_key amazon_address_of_yojson "amazonAddress") _list path;
-     auth_key = option_of_yojson (value_for_key bgp_auth_key_of_yojson "authKey") _list path;
-     mtu = option_of_yojson (value_for_key mt_u_of_yojson "mtu") _list path;
-     asn_long = option_of_yojson (value_for_key long_asn_of_yojson "asnLong") _list path;
-     asn = Some (value_for_key_or ~default:0 as_n_of_yojson "asn" _list path);
-     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
-     virtual_interface_name =
-       value_for_key_or ~default:"" virtual_interface_name_of_yojson "virtualInterfaceName" _list
-         path;
-   }
-    : new_private_virtual_interface_allocation)
-
-let allocate_private_virtual_interface_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     new_private_virtual_interface_allocation =
-       value_for_key_or
-         ~default:
-           ({
-              rate_limit = None;
-              tags = None;
-              customer_address = None;
-              address_family = None;
-              amazon_address = None;
-              auth_key = None;
-              mtu = None;
-              asn_long = None;
-              asn = Some 0;
-              vlan = 0;
-              virtual_interface_name = "";
-            }
-             : new_private_virtual_interface_allocation)
-         new_private_virtual_interface_allocation_of_yojson "newPrivateVirtualInterfaceAllocation"
-         _list path;
-     owner_account = value_for_key_or ~default:"" owner_account_of_yojson "ownerAccount" _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : allocate_private_virtual_interface_request)
-
-let allocate_hosted_connection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
-     connection_name =
-       value_for_key_or ~default:"" connection_name_of_yojson "connectionName" _list path;
-     bandwidth = value_for_key_or ~default:"" bandwidth_of_yojson "bandwidth" _list path;
-     owner_account = value_for_key_or ~default:"" owner_account_of_yojson "ownerAccount" _list path;
-     connection_id = value_for_key_or ~default:"" connection_id_of_yojson "connectionId" _list path;
-   }
-    : allocate_hosted_connection_request)
-
-let allocate_connection_on_interconnect_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     vlan = value_for_key_or ~default:0 vla_n_of_yojson "vlan" _list path;
-     interconnect_id =
-       value_for_key_or ~default:"" interconnect_id_of_yojson "interconnectId" _list path;
-     owner_account = value_for_key_or ~default:"" owner_account_of_yojson "ownerAccount" _list path;
-     connection_name =
-       value_for_key_or ~default:"" connection_name_of_yojson "connectionName" _list path;
-     bandwidth = value_for_key_or ~default:"" bandwidth_of_yojson "bandwidth" _list path;
-   }
-    : allocate_connection_on_interconnect_request)
 
 let accept_direct_connect_gateway_association_proposal_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2252,23 +1272,3 @@ let accept_direct_connect_gateway_association_proposal_result_of_yojson tree pat
          _list path;
    }
     : accept_direct_connect_gateway_association_proposal_result)
-
-let accept_direct_connect_gateway_association_proposal_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     override_allowed_prefixes_to_direct_connect_gateway =
-       option_of_yojson
-         (value_for_key route_filter_prefix_list_of_yojson
-            "overrideAllowedPrefixesToDirectConnectGateway")
-         _list path;
-     associated_gateway_owner_account =
-       value_for_key_or ~default:"" owner_account_of_yojson "associatedGatewayOwnerAccount" _list
-         path;
-     proposal_id =
-       value_for_key_or ~default:"" direct_connect_gateway_association_proposal_id_of_yojson
-         "proposalId" _list path;
-     direct_connect_gateway_id =
-       value_for_key_or ~default:"" direct_connect_gateway_id_of_yojson "directConnectGatewayId"
-         _list path;
-   }
-    : accept_direct_connect_gateway_association_proposal_request)

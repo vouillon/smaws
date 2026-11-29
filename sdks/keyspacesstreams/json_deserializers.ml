@@ -75,39 +75,10 @@ let stream_of_yojson tree path =
 
 let stream_list_of_yojson tree path = list_of_yojson stream_of_yojson tree path
 let stream_arn_token_of_yojson = string_of_yojson
-
-let shard_iterator_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "AFTER_SEQUENCE_NUMBER" -> AFTER_SEQUENCE_NUMBER
-    | `String "AT_SEQUENCE_NUMBER" -> AT_SEQUENCE_NUMBER
-    | `String "LATEST" -> LATEST
-    | `String "TRIM_HORIZON" -> TRIM_HORIZON
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ShardIteratorType")
-     : shard_iterator_type)
-    : shard_iterator_type)
-
 let shard_iterator_of_yojson = string_of_yojson
 let shard_id_token_of_yojson = string_of_yojson
 let shard_id_of_yojson = string_of_yojson
 let shard_id_list_of_yojson tree path = list_of_yojson shard_id_of_yojson tree path
-
-let shard_filter_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CHILD_SHARDS" -> CHILD_SHARDS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ShardFilterType")
-     : shard_filter_type)
-    : shard_filter_type)
-
-let shard_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     shard_id = option_of_yojson (value_for_key shard_id_of_yojson "shardId") _list path;
-     type_ = option_of_yojson (value_for_key shard_filter_type_of_yojson "type") _list path;
-   }
-    : shard_filter)
-
 let sequence_number_of_yojson = string_of_yojson
 
 let sequence_number_range_of_yojson tree path =
@@ -285,20 +256,6 @@ let list_streams_output_of_yojson tree path =
    }
     : list_streams_output)
 
-let list_streams_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key stream_arn_token_of_yojson "nextToken") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxResults")
-         _list path;
-     table_name = option_of_yojson (value_for_key table_name_of_yojson "tableName") _list path;
-     keyspace_name =
-       option_of_yojson (value_for_key keyspace_name_of_yojson "keyspaceName") _list path;
-   }
-    : list_streams_input)
-
 let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -345,19 +302,6 @@ let get_stream_output_of_yojson tree path =
    }
     : get_stream_output)
 
-let get_stream_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key shard_id_token_of_yojson "nextToken") _list path;
-     shard_filter = option_of_yojson (value_for_key shard_filter_of_yojson "shardFilter") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxResults")
-         _list path;
-     stream_arn = value_for_key_or ~default:"" stream_arn_of_yojson "streamArn" _list path;
-   }
-    : get_stream_input)
-
 let get_shard_iterator_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -365,20 +309,6 @@ let get_shard_iterator_output_of_yojson tree path =
        option_of_yojson (value_for_key shard_iterator_of_yojson "shardIterator") _list path;
    }
     : get_shard_iterator_output)
-
-let get_shard_iterator_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sequence_number =
-       option_of_yojson (value_for_key sequence_number_of_yojson "sequenceNumber") _list path;
-     shard_iterator_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : shard_iterator_type)
-         shard_iterator_type_of_yojson "shardIteratorType" _list path;
-     shard_id = value_for_key_or ~default:"" shard_id_of_yojson "shardId" _list path;
-     stream_arn = value_for_key_or ~default:"" stream_arn_of_yojson "streamArn" _list path;
-   }
-    : get_shard_iterator_input)
 
 let iterator_position_of_yojson (tree : t) path =
   ((match tree with
@@ -410,15 +340,3 @@ let get_records_output_of_yojson tree path =
        option_of_yojson (value_for_key record_list_of_yojson "changeRecords") _list path;
    }
     : get_records_output)
-
-let get_records_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxResults")
-         _list path;
-     shard_iterator =
-       value_for_key_or ~default:"" shard_iterator_of_yojson "shardIterator" _list path;
-   }
-    : get_records_input)

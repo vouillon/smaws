@@ -75,10 +75,6 @@ let get_home_region_result_of_yojson tree path =
   ({ home_region = option_of_yojson (value_for_key home_region_of_yojson "HomeRegion") _list path }
     : get_home_region_result)
 
-let get_home_region_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
@@ -88,8 +84,6 @@ let dry_run_operation_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
     : dry_run_operation)
-
-let dry_run_of_yojson = bool_of_yojson
 
 let describe_home_region_controls_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -102,30 +96,9 @@ let describe_home_region_controls_result_of_yojson tree path =
    }
     : describe_home_region_controls_result)
 
-let describe_home_region_controls_max_results_of_yojson = int_of_yojson
-
-let describe_home_region_controls_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     max_results =
-       option_of_yojson
-         (value_for_key describe_home_region_controls_max_results_of_yojson "MaxResults")
-         _list path;
-     target = option_of_yojson (value_for_key target_of_yojson "Target") _list path;
-     home_region = option_of_yojson (value_for_key home_region_of_yojson "HomeRegion") _list path;
-     control_id = option_of_yojson (value_for_key control_id_of_yojson "ControlId") _list path;
-   }
-    : describe_home_region_controls_request)
-
 let delete_home_region_control_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_home_region_control_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ control_id = value_for_key_or ~default:"" control_id_of_yojson "ControlId" _list path }
-    : delete_home_region_control_request)
 
 let create_home_region_control_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -134,15 +107,3 @@ let create_home_region_control_result_of_yojson tree path =
        option_of_yojson (value_for_key home_region_control_of_yojson "HomeRegionControl") _list path;
    }
     : create_home_region_control_result)
-
-let create_home_region_control_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
-     target =
-       value_for_key_or
-         ~default:({ id = None; type_ = (Unknown_value "" : target_type) } : target)
-         target_of_yojson "Target" _list path;
-     home_region = value_for_key_or ~default:"" home_region_of_yojson "HomeRegion" _list path;
-   }
-    : create_home_region_control_request)

@@ -16,41 +16,9 @@ let wall_clock_window_of_xml i =
 let datapoint_value_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.float_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
-let values_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> datapoint_value_of_xml i) ()
-
 let untag_resource_output_of_xml i = ()
 let amazon_resource_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let tag_key_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let tag_key_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_key_of_xml i) ()
-
-let untag_resource_input_of_xml i =
-  let r_tag_keys = ref None in
-  let r_resource_ar_n = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TagKeys"; "ResourceARN" ] (fun tag _ ->
-      match tag with
-      | "TagKeys" ->
-          r_tag_keys :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TagKeys"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_key_of_xml i) ())
-                 ())
-      | "ResourceARN" ->
-          r_resource_ar_n :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceARN"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
-     resource_ar_n = Stdlib.Option.value (( ! ) r_resource_ar_n) ~default:"";
-   }
-    : untag_resource_input)
-
 let resource_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let resource_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let fault_description_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -176,65 +144,13 @@ let tag_of_xml i =
 
 let tag_list_of_xml i = Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ()
 
-let tag_resource_input_of_xml i =
-  let r_tags = ref None in
-  let r_resource_ar_n = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Tags"; "ResourceARN" ] (fun tag _ ->
-      match tag with
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "ResourceARN" ->
-          r_resource_ar_n :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceARN"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     resource_ar_n = Stdlib.Option.value (( ! ) r_resource_ar_n) ~default:"";
-   }
-    : tag_resource_input)
-
 let suppressor_period_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
 let string__of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let strict_entity_validation_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let storage_resolution_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
 let stop_o_tel_enrichment_output_of_xml i = ()
-let stop_o_tel_enrichment_input_of_xml i = ()
 let stop_metric_streams_output_of_xml i = ()
 let metric_stream_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let metric_stream_names_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> metric_stream_name_of_xml i) ()
-
-let stop_metric_streams_input_of_xml i =
-  let r_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Names" ] (fun tag _ ->
-      match tag with
-      | "Names" ->
-          r_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Names"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> metric_stream_name_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ names = Stdlib.Option.value (( ! ) r_names) ~default:[] } : stop_metric_streams_input)
 
 let missing_required_parameter_exception_of_xml i =
   let r_message = ref None in
@@ -270,48 +186,6 @@ let statistic_of_xml i =
    | _ -> Unknown_value s
     : statistic)
 
-let statistics_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> statistic_of_xml i) ()
-
-let statistic_set_of_xml i =
-  let r_maximum = ref None in
-  let r_minimum = ref None in
-  let r_sum = ref None in
-  let r_sample_count = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Maximum"; "Minimum"; "Sum"; "SampleCount" ]
-    (fun tag _ ->
-      match tag with
-      | "Maximum" ->
-          r_maximum :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Maximum"
-                 (fun i _ -> datapoint_value_of_xml i)
-                 ())
-      | "Minimum" ->
-          r_minimum :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Minimum"
-                 (fun i _ -> datapoint_value_of_xml i)
-                 ())
-      | "Sum" ->
-          r_sum :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Sum" (fun i _ -> datapoint_value_of_xml i) ())
-      | "SampleCount" ->
-          r_sample_count :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SampleCount"
-                 (fun i _ -> datapoint_value_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     maximum = Stdlib.Option.value (( ! ) r_maximum) ~default:0.;
-     minimum = Stdlib.Option.value (( ! ) r_minimum) ~default:0.;
-     sum = Stdlib.Option.value (( ! ) r_sum) ~default:0.;
-     sample_count = Stdlib.Option.value (( ! ) r_sample_count) ~default:0.;
-   }
-    : statistic_set)
-
 let state_value_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
   (match s with
@@ -329,24 +203,7 @@ let start_time_offset_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.long_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
 let start_o_tel_enrichment_output_of_xml i = ()
-let start_o_tel_enrichment_input_of_xml i = ()
 let start_metric_streams_output_of_xml i = ()
-
-let start_metric_streams_input_of_xml i =
-  let r_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Names" ] (fun tag _ ->
-      match tag with
-      | "Names" ->
-          r_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Names"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> metric_stream_name_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ names = Stdlib.Option.value (( ! ) r_names) ~default:[] } : start_metric_streams_input)
 
 let standard_unit_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -464,46 +321,6 @@ let single_metric_anomaly_detector_of_xml i =
     : single_metric_anomaly_detector)
 
 let alarm_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let set_alarm_state_input_of_xml i =
-  let r_state_reason_data = ref None in
-  let r_state_reason = ref None in
-  let r_state_value = ref None in
-  let r_alarm_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "StateReasonData"; "StateReason"; "StateValue"; "AlarmName" ] (fun tag _ ->
-      match tag with
-      | "StateReasonData" ->
-          r_state_reason_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StateReasonData"
-                 (fun i _ -> state_reason_data_of_xml i)
-                 ())
-      | "StateReason" ->
-          r_state_reason :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StateReason"
-                 (fun i _ -> state_reason_of_xml i)
-                 ())
-      | "StateValue" ->
-          r_state_value :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StateValue"
-                 (fun i _ -> state_value_of_xml i)
-                 ())
-      | "AlarmName" ->
-          r_alarm_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmName" (fun i _ -> alarm_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     state_reason_data = ( ! ) r_state_reason_data;
-     state_reason = Stdlib.Option.value (( ! ) r_state_reason) ~default:"";
-     state_value =
-       Stdlib.Option.value (( ! ) r_state_value) ~default:(Unknown_value "" : state_value);
-     alarm_name = Stdlib.Option.value (( ! ) r_alarm_name) ~default:"";
-   }
-    : set_alarm_state_input)
 
 let resource_not_found_of_xml i =
   let r_message = ref None in
@@ -681,14 +498,6 @@ let schedule_of_xml i =
    }
     : schedule)
 
-let scan_by_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "TimestampAscending" -> TIMESTAMP_ASCENDING
-   | "TimestampDescending" -> TIMESTAMP_DESCENDING
-   | _ -> Unknown_value s
-    : scan_by)
-
 let rule_of_xml i =
   let r_schedule = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Schedule" ] (fun tag _ ->
@@ -725,10 +534,6 @@ let resource_conflict_of_xml i =
 
 let recovery_period_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let recently_active_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "PT3H" -> PT3H | _ -> Unknown_value s : recently_active)
 
 let range_of_xml i =
   let r_end_time = ref None in
@@ -881,109 +686,6 @@ let metric_stream_statistics_configurations_of_xml i =
 let include_linked_accounts_metrics_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
-let put_metric_stream_input_of_xml i =
-  let r_include_linked_accounts_metrics = ref None in
-  let r_statistics_configurations = ref None in
-  let r_tags = ref None in
-  let r_output_format = ref None in
-  let r_role_arn = ref None in
-  let r_firehose_arn = ref None in
-  let r_exclude_filters = ref None in
-  let r_include_filters = ref None in
-  let r_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "IncludeLinkedAccountsMetrics";
-      "StatisticsConfigurations";
-      "Tags";
-      "OutputFormat";
-      "RoleArn";
-      "FirehoseArn";
-      "ExcludeFilters";
-      "IncludeFilters";
-      "Name";
-    ] (fun tag _ ->
-      match tag with
-      | "IncludeLinkedAccountsMetrics" ->
-          r_include_linked_accounts_metrics :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "IncludeLinkedAccountsMetrics"
-                 (fun i _ -> include_linked_accounts_metrics_of_xml i)
-                 ())
-      | "StatisticsConfigurations" ->
-          r_statistics_configurations :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StatisticsConfigurations"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> metric_stream_statistics_configuration_of_xml i)
-                     ())
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "OutputFormat" ->
-          r_output_format :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OutputFormat"
-                 (fun i _ -> metric_stream_output_format_of_xml i)
-                 ())
-      | "RoleArn" ->
-          r_role_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RoleArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "FirehoseArn" ->
-          r_firehose_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "FirehoseArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "ExcludeFilters" ->
-          r_exclude_filters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExcludeFilters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> metric_stream_filter_of_xml i)
-                     ())
-                 ())
-      | "IncludeFilters" ->
-          r_include_filters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "IncludeFilters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> metric_stream_filter_of_xml i)
-                     ())
-                 ())
-      | "Name" ->
-          r_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Name"
-                 (fun i _ -> metric_stream_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     include_linked_accounts_metrics = ( ! ) r_include_linked_accounts_metrics;
-     statistics_configurations = ( ! ) r_statistics_configurations;
-     tags = ( ! ) r_tags;
-     output_format =
-       Stdlib.Option.value (( ! ) r_output_format)
-         ~default:(Unknown_value "" : metric_stream_output_format);
-     role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
-     firehose_arn = Stdlib.Option.value (( ! ) r_firehose_arn) ~default:"";
-     exclude_filters = ( ! ) r_exclude_filters;
-     include_filters = ( ! ) r_include_filters;
-     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
-   }
-    : put_metric_stream_input)
-
 let invalid_parameter_combination_exception_of_xml i =
   let r_message = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "message" ] (fun tag _ ->
@@ -996,257 +698,6 @@ let invalid_parameter_combination_exception_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : invalid_parameter_combination_exception)
-
-let counts_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> datapoint_value_of_xml i) ()
-
-let metric_datum_of_xml i =
-  let r_storage_resolution = ref None in
-  let r_unit_ = ref None in
-  let r_counts = ref None in
-  let r_values = ref None in
-  let r_statistic_values = ref None in
-  let r_value = ref None in
-  let r_timestamp = ref None in
-  let r_dimensions = ref None in
-  let r_metric_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "StorageResolution";
-      "Unit";
-      "Counts";
-      "Values";
-      "StatisticValues";
-      "Value";
-      "Timestamp";
-      "Dimensions";
-      "MetricName";
-    ] (fun tag _ ->
-      match tag with
-      | "StorageResolution" ->
-          r_storage_resolution :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StorageResolution"
-                 (fun i _ -> storage_resolution_of_xml i)
-                 ())
-      | "Unit" ->
-          r_unit_ :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Unit" (fun i _ -> standard_unit_of_xml i) ())
-      | "Counts" ->
-          r_counts :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Counts"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> datapoint_value_of_xml i)
-                     ())
-                 ())
-      | "Values" ->
-          r_values :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Values"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> datapoint_value_of_xml i)
-                     ())
-                 ())
-      | "StatisticValues" ->
-          r_statistic_values :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StatisticValues"
-                 (fun i _ -> statistic_set_of_xml i)
-                 ())
-      | "Value" ->
-          r_value :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Value" (fun i _ -> datapoint_value_of_xml i) ())
-      | "Timestamp" ->
-          r_timestamp :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Timestamp" (fun i _ -> timestamp_of_xml i) ())
-      | "Dimensions" ->
-          r_dimensions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Dimensions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> dimension_of_xml i) ())
-                 ())
-      | "MetricName" ->
-          r_metric_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricName"
-                 (fun i _ -> metric_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     storage_resolution = ( ! ) r_storage_resolution;
-     unit_ = ( ! ) r_unit_;
-     counts = ( ! ) r_counts;
-     values = ( ! ) r_values;
-     statistic_values = ( ! ) r_statistic_values;
-     value = ( ! ) r_value;
-     timestamp = ( ! ) r_timestamp;
-     dimensions = ( ! ) r_dimensions;
-     metric_name = Stdlib.Option.value (( ! ) r_metric_name) ~default:"";
-   }
-    : metric_datum)
-
-let metric_data_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> metric_datum_of_xml i) ()
-
-let entity_key_attributes_map_value_string_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let entity_key_attributes_map_key_string_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let entity_key_attributes_map_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-    (fun i _ ->
-      let k =
-        Smaws_Lib.Xml.Parse.Read.sequence i "key"
-          (fun i _ -> entity_key_attributes_map_key_string_of_xml i)
-          ()
-      in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "value"
-          (fun i _ -> entity_key_attributes_map_value_string_of_xml i)
-          ()
-      in
-      (k, v))
-    ()
-
-let entity_attributes_map_value_string_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let entity_attributes_map_key_string_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let entity_attributes_map_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-    (fun i _ ->
-      let k =
-        Smaws_Lib.Xml.Parse.Read.sequence i "key"
-          (fun i _ -> entity_attributes_map_key_string_of_xml i)
-          ()
-      in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "value"
-          (fun i _ -> entity_attributes_map_value_string_of_xml i)
-          ()
-      in
-      (k, v))
-    ()
-
-let entity_of_xml i =
-  let r_attributes = ref None in
-  let r_key_attributes = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Attributes"; "KeyAttributes" ] (fun tag _ ->
-      match tag with
-      | "Attributes" ->
-          r_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Attributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ -> entity_attributes_map_key_string_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> entity_attributes_map_value_string_of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "KeyAttributes" ->
-          r_key_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "KeyAttributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ -> entity_key_attributes_map_key_string_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> entity_key_attributes_map_value_string_of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ attributes = ( ! ) r_attributes; key_attributes = ( ! ) r_key_attributes } : entity)
-
-let entity_metric_data_of_xml i =
-  let r_metric_data = ref None in
-  let r_entity = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MetricData"; "Entity" ] (fun tag _ ->
-      match tag with
-      | "MetricData" ->
-          r_metric_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricData"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> metric_datum_of_xml i)
-                     ())
-                 ())
-      | "Entity" ->
-          r_entity :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Entity" (fun i _ -> entity_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ metric_data = ( ! ) r_metric_data; entity = ( ! ) r_entity } : entity_metric_data)
-
-let entity_metric_data_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> entity_metric_data_of_xml i) ()
-
-let put_metric_data_input_of_xml i =
-  let r_strict_entity_validation = ref None in
-  let r_entity_metric_data = ref None in
-  let r_metric_data = ref None in
-  let r_namespace = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "StrictEntityValidation"; "EntityMetricData"; "MetricData"; "Namespace" ] (fun tag _ ->
-      match tag with
-      | "StrictEntityValidation" ->
-          r_strict_entity_validation :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StrictEntityValidation"
-                 (fun i _ -> strict_entity_validation_of_xml i)
-                 ())
-      | "EntityMetricData" ->
-          r_entity_metric_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EntityMetricData"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> entity_metric_data_of_xml i)
-                     ())
-                 ())
-      | "MetricData" ->
-          r_metric_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricData"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> metric_datum_of_xml i)
-                     ())
-                 ())
-      | "Namespace" ->
-          r_namespace :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Namespace" (fun i _ -> namespace_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     strict_entity_validation = ( ! ) r_strict_entity_validation;
-     entity_metric_data = ( ! ) r_entity_metric_data;
-     metric_data = ( ! ) r_metric_data;
-     namespace = Stdlib.Option.value (( ! ) r_namespace) ~default:"";
-   }
-    : put_metric_data_input)
 
 let alarm_description_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -1490,241 +941,6 @@ let evaluation_criteria_of_xml i =
 let evaluation_interval_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
-let put_metric_alarm_input_of_xml i =
-  let r_evaluation_interval = ref None in
-  let r_evaluation_criteria = ref None in
-  let r_evaluation_window = ref None in
-  let r_threshold_metric_id = ref None in
-  let r_tags = ref None in
-  let r_metrics = ref None in
-  let r_evaluate_low_sample_count_percentile = ref None in
-  let r_treat_missing_data = ref None in
-  let r_comparison_operator = ref None in
-  let r_threshold = ref None in
-  let r_datapoints_to_alarm = ref None in
-  let r_evaluation_periods = ref None in
-  let r_unit_ = ref None in
-  let r_period = ref None in
-  let r_dimensions = ref None in
-  let r_extended_statistic = ref None in
-  let r_statistic = ref None in
-  let r_namespace = ref None in
-  let r_metric_name = ref None in
-  let r_insufficient_data_actions = ref None in
-  let r_alarm_actions = ref None in
-  let r_ok_actions = ref None in
-  let r_actions_enabled = ref None in
-  let r_alarm_description = ref None in
-  let r_alarm_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "EvaluationInterval";
-      "EvaluationCriteria";
-      "EvaluationWindow";
-      "ThresholdMetricId";
-      "Tags";
-      "Metrics";
-      "EvaluateLowSampleCountPercentile";
-      "TreatMissingData";
-      "ComparisonOperator";
-      "Threshold";
-      "DatapointsToAlarm";
-      "EvaluationPeriods";
-      "Unit";
-      "Period";
-      "Dimensions";
-      "ExtendedStatistic";
-      "Statistic";
-      "Namespace";
-      "MetricName";
-      "InsufficientDataActions";
-      "AlarmActions";
-      "OKActions";
-      "ActionsEnabled";
-      "AlarmDescription";
-      "AlarmName";
-    ] (fun tag _ ->
-      match tag with
-      | "EvaluationInterval" ->
-          r_evaluation_interval :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EvaluationInterval"
-                 (fun i _ -> evaluation_interval_of_xml i)
-                 ())
-      | "EvaluationCriteria" ->
-          r_evaluation_criteria :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EvaluationCriteria"
-                 (fun i _ -> evaluation_criteria_of_xml i)
-                 ())
-      | "EvaluationWindow" ->
-          r_evaluation_window :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EvaluationWindow"
-                 (fun i _ -> evaluation_window_of_xml i)
-                 ())
-      | "ThresholdMetricId" ->
-          r_threshold_metric_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ThresholdMetricId"
-                 (fun i _ -> metric_id_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "Metrics" ->
-          r_metrics :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Metrics"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> metric_data_query_of_xml i)
-                     ())
-                 ())
-      | "EvaluateLowSampleCountPercentile" ->
-          r_evaluate_low_sample_count_percentile :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EvaluateLowSampleCountPercentile"
-                 (fun i _ -> evaluate_low_sample_count_percentile_of_xml i)
-                 ())
-      | "TreatMissingData" ->
-          r_treat_missing_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TreatMissingData"
-                 (fun i _ -> treat_missing_data_of_xml i)
-                 ())
-      | "ComparisonOperator" ->
-          r_comparison_operator :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ComparisonOperator"
-                 (fun i _ -> comparison_operator_of_xml i)
-                 ())
-      | "Threshold" ->
-          r_threshold :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Threshold" (fun i _ -> threshold_of_xml i) ())
-      | "DatapointsToAlarm" ->
-          r_datapoints_to_alarm :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DatapointsToAlarm"
-                 (fun i _ -> datapoints_to_alarm_of_xml i)
-                 ())
-      | "EvaluationPeriods" ->
-          r_evaluation_periods :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EvaluationPeriods"
-                 (fun i _ -> evaluation_periods_of_xml i)
-                 ())
-      | "Unit" ->
-          r_unit_ :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Unit" (fun i _ -> standard_unit_of_xml i) ())
-      | "Period" ->
-          r_period :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Period" (fun i _ -> period_of_xml i) ())
-      | "Dimensions" ->
-          r_dimensions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Dimensions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> dimension_of_xml i) ())
-                 ())
-      | "ExtendedStatistic" ->
-          r_extended_statistic :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExtendedStatistic"
-                 (fun i _ -> extended_statistic_of_xml i)
-                 ())
-      | "Statistic" ->
-          r_statistic :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Statistic" (fun i _ -> statistic_of_xml i) ())
-      | "Namespace" ->
-          r_namespace :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Namespace" (fun i _ -> namespace_of_xml i) ())
-      | "MetricName" ->
-          r_metric_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricName"
-                 (fun i _ -> metric_name_of_xml i)
-                 ())
-      | "InsufficientDataActions" ->
-          r_insufficient_data_actions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "InsufficientDataActions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_name_of_xml i)
-                     ())
-                 ())
-      | "AlarmActions" ->
-          r_alarm_actions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmActions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_name_of_xml i)
-                     ())
-                 ())
-      | "OKActions" ->
-          r_ok_actions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OKActions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_name_of_xml i)
-                     ())
-                 ())
-      | "ActionsEnabled" ->
-          r_actions_enabled :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ActionsEnabled"
-                 (fun i _ -> actions_enabled_of_xml i)
-                 ())
-      | "AlarmDescription" ->
-          r_alarm_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmDescription"
-                 (fun i _ -> alarm_description_of_xml i)
-                 ())
-      | "AlarmName" ->
-          r_alarm_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmName" (fun i _ -> alarm_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     evaluation_interval = ( ! ) r_evaluation_interval;
-     evaluation_criteria = ( ! ) r_evaluation_criteria;
-     evaluation_window = ( ! ) r_evaluation_window;
-     threshold_metric_id = ( ! ) r_threshold_metric_id;
-     tags = ( ! ) r_tags;
-     metrics = ( ! ) r_metrics;
-     evaluate_low_sample_count_percentile = ( ! ) r_evaluate_low_sample_count_percentile;
-     treat_missing_data = ( ! ) r_treat_missing_data;
-     comparison_operator = ( ! ) r_comparison_operator;
-     threshold = ( ! ) r_threshold;
-     datapoints_to_alarm = ( ! ) r_datapoints_to_alarm;
-     evaluation_periods = ( ! ) r_evaluation_periods;
-     unit_ = ( ! ) r_unit_;
-     period = ( ! ) r_period;
-     dimensions = ( ! ) r_dimensions;
-     extended_statistic = ( ! ) r_extended_statistic;
-     statistic = ( ! ) r_statistic;
-     namespace = ( ! ) r_namespace;
-     metric_name = ( ! ) r_metric_name;
-     insufficient_data_actions = ( ! ) r_insufficient_data_actions;
-     alarm_actions = ( ! ) r_alarm_actions;
-     ok_actions = ( ! ) r_ok_actions;
-     actions_enabled = ( ! ) r_actions_enabled;
-     alarm_description = ( ! ) r_alarm_description;
-     alarm_name = Stdlib.Option.value (( ! ) r_alarm_name) ~default:"";
-   }
-    : put_metric_alarm_input)
-
 let limit_exceeded_fault_of_xml i =
   let r_message = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "message" ] (fun tag _ ->
@@ -1801,233 +1017,10 @@ let put_managed_insight_rules_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ failures = ( ! ) r_failures } : put_managed_insight_rules_output)
 
-let managed_rule_of_xml i =
-  let r_tags = ref None in
-  let r_resource_ar_n = ref None in
-  let r_template_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Tags"; "ResourceARN"; "TemplateName" ]
-    (fun tag _ ->
-      match tag with
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "ResourceARN" ->
-          r_resource_ar_n :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceARN"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | "TemplateName" ->
-          r_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateName"
-                 (fun i _ -> template_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tags = ( ! ) r_tags;
-     resource_ar_n = Stdlib.Option.value (( ! ) r_resource_ar_n) ~default:"";
-     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
-   }
-    : managed_rule)
-
-let managed_rules_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> managed_rule_of_xml i) ()
-
-let put_managed_insight_rules_input_of_xml i =
-  let r_managed_rules = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ManagedRules" ] (fun tag _ ->
-      match tag with
-      | "ManagedRules" ->
-          r_managed_rules :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ManagedRules"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> managed_rule_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ managed_rules = Stdlib.Option.value (( ! ) r_managed_rules) ~default:[] }
-    : put_managed_insight_rules_input)
-
 let action_log_line_count_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
 let action_log_line_role_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let put_log_alarm_input_of_xml i =
-  let r_tags = ref None in
-  let r_treat_missing_data = ref None in
-  let r_comparison_operator = ref None in
-  let r_threshold = ref None in
-  let r_query_results_to_alarm = ref None in
-  let r_query_results_to_evaluate = ref None in
-  let r_insufficient_data_actions = ref None in
-  let r_alarm_actions = ref None in
-  let r_ok_actions = ref None in
-  let r_actions_enabled = ref None in
-  let r_action_log_line_role_arn = ref None in
-  let r_action_log_line_count = ref None in
-  let r_scheduled_query_configuration = ref None in
-  let r_alarm_description = ref None in
-  let r_alarm_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "Tags";
-      "TreatMissingData";
-      "ComparisonOperator";
-      "Threshold";
-      "QueryResultsToAlarm";
-      "QueryResultsToEvaluate";
-      "InsufficientDataActions";
-      "AlarmActions";
-      "OKActions";
-      "ActionsEnabled";
-      "ActionLogLineRoleArn";
-      "ActionLogLineCount";
-      "ScheduledQueryConfiguration";
-      "AlarmDescription";
-      "AlarmName";
-    ] (fun tag _ ->
-      match tag with
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "TreatMissingData" ->
-          r_treat_missing_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TreatMissingData"
-                 (fun i _ -> treat_missing_data_of_xml i)
-                 ())
-      | "ComparisonOperator" ->
-          r_comparison_operator :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ComparisonOperator"
-                 (fun i _ -> comparison_operator_of_xml i)
-                 ())
-      | "Threshold" ->
-          r_threshold :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Threshold" (fun i _ -> threshold_of_xml i) ())
-      | "QueryResultsToAlarm" ->
-          r_query_results_to_alarm :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "QueryResultsToAlarm"
-                 (fun i _ -> query_results_to_alarm_of_xml i)
-                 ())
-      | "QueryResultsToEvaluate" ->
-          r_query_results_to_evaluate :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "QueryResultsToEvaluate"
-                 (fun i _ -> query_results_to_evaluate_of_xml i)
-                 ())
-      | "InsufficientDataActions" ->
-          r_insufficient_data_actions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "InsufficientDataActions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_name_of_xml i)
-                     ())
-                 ())
-      | "AlarmActions" ->
-          r_alarm_actions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmActions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_name_of_xml i)
-                     ())
-                 ())
-      | "OKActions" ->
-          r_ok_actions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OKActions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_name_of_xml i)
-                     ())
-                 ())
-      | "ActionsEnabled" ->
-          r_actions_enabled :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ActionsEnabled"
-                 (fun i _ -> actions_enabled_of_xml i)
-                 ())
-      | "ActionLogLineRoleArn" ->
-          r_action_log_line_role_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ActionLogLineRoleArn"
-                 (fun i _ -> action_log_line_role_arn_of_xml i)
-                 ())
-      | "ActionLogLineCount" ->
-          r_action_log_line_count :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ActionLogLineCount"
-                 (fun i _ -> action_log_line_count_of_xml i)
-                 ())
-      | "ScheduledQueryConfiguration" ->
-          r_scheduled_query_configuration :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ScheduledQueryConfiguration"
-                 (fun i _ -> scheduled_query_configuration_of_xml i)
-                 ())
-      | "AlarmDescription" ->
-          r_alarm_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmDescription"
-                 (fun i _ -> alarm_description_of_xml i)
-                 ())
-      | "AlarmName" ->
-          r_alarm_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmName" (fun i _ -> alarm_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tags = ( ! ) r_tags;
-     treat_missing_data = ( ! ) r_treat_missing_data;
-     comparison_operator =
-       Stdlib.Option.value (( ! ) r_comparison_operator)
-         ~default:(Unknown_value "" : comparison_operator);
-     threshold = Stdlib.Option.value (( ! ) r_threshold) ~default:0.;
-     query_results_to_alarm = Stdlib.Option.value (( ! ) r_query_results_to_alarm) ~default:0;
-     query_results_to_evaluate = Stdlib.Option.value (( ! ) r_query_results_to_evaluate) ~default:0;
-     insufficient_data_actions = ( ! ) r_insufficient_data_actions;
-     alarm_actions = ( ! ) r_alarm_actions;
-     ok_actions = ( ! ) r_ok_actions;
-     actions_enabled = ( ! ) r_actions_enabled;
-     action_log_line_role_arn = ( ! ) r_action_log_line_role_arn;
-     action_log_line_count = ( ! ) r_action_log_line_count;
-     scheduled_query_configuration =
-       Stdlib.Option.value
-         (( ! ) r_scheduled_query_configuration)
-         ~default:
-           ({
-              tags = None;
-              aggregation_expression = "";
-              schedule_configuration =
-                ({ end_time_offset = None; start_time_offset = None; schedule_expression = "" }
-                  : schedule_configuration);
-              scheduled_query_role_ar_n = "";
-              query_ar_n = None;
-              log_group_identifiers = None;
-              query_string = "";
-            }
-             : scheduled_query_configuration);
-     alarm_description = ( ! ) r_alarm_description;
-     alarm_name = Stdlib.Option.value (( ! ) r_alarm_name) ~default:"";
-   }
-    : put_log_alarm_input)
-
 let put_insight_rule_output_of_xml i = ()
 let insight_rule_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let insight_rule_state_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -2035,56 +1028,6 @@ let insight_rule_definition_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let insight_rule_on_transformed_logs_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let put_insight_rule_input_of_xml i =
-  let r_apply_on_transformed_logs = ref None in
-  let r_tags = ref None in
-  let r_rule_definition = ref None in
-  let r_rule_state = ref None in
-  let r_rule_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "ApplyOnTransformedLogs"; "Tags"; "RuleDefinition"; "RuleState"; "RuleName" ] (fun tag _ ->
-      match tag with
-      | "ApplyOnTransformedLogs" ->
-          r_apply_on_transformed_logs :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ApplyOnTransformedLogs"
-                 (fun i _ -> insight_rule_on_transformed_logs_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "RuleDefinition" ->
-          r_rule_definition :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleDefinition"
-                 (fun i _ -> insight_rule_definition_of_xml i)
-                 ())
-      | "RuleState" ->
-          r_rule_state :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleState"
-                 (fun i _ -> insight_rule_state_of_xml i)
-                 ())
-      | "RuleName" ->
-          r_rule_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleName"
-                 (fun i _ -> insight_rule_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     apply_on_transformed_logs = ( ! ) r_apply_on_transformed_logs;
-     tags = ( ! ) r_tags;
-     rule_definition = Stdlib.Option.value (( ! ) r_rule_definition) ~default:"";
-     rule_state = ( ! ) r_rule_state;
-     rule_name = Stdlib.Option.value (( ! ) r_rule_name) ~default:"";
-   }
-    : put_insight_rule_input)
 
 let limit_exceeded_exception_of_xml i =
   let r_message = ref None in
@@ -2139,41 +1082,6 @@ let put_dashboard_output_of_xml i =
 
 let dashboard_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let dashboard_body_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let put_dashboard_input_of_xml i =
-  let r_tags = ref None in
-  let r_dashboard_body = ref None in
-  let r_dashboard_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Tags"; "DashboardBody"; "DashboardName" ]
-    (fun tag _ ->
-      match tag with
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "DashboardBody" ->
-          r_dashboard_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DashboardBody"
-                 (fun i _ -> dashboard_body_of_xml i)
-                 ())
-      | "DashboardName" ->
-          r_dashboard_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DashboardName"
-                 (fun i _ -> dashboard_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tags = ( ! ) r_tags;
-     dashboard_body = Stdlib.Option.value (( ! ) r_dashboard_body) ~default:"";
-     dashboard_name = Stdlib.Option.value (( ! ) r_dashboard_name) ~default:"";
-   }
-    : put_dashboard_input)
-
 let dashboard_error_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let dashboard_invalid_input_error_of_xml i =
@@ -2206,122 +1114,6 @@ let dashboard_invalid_input_error_of_xml i =
 
 let alarm_rule_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let alarm_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let put_composite_alarm_input_of_xml i =
-  let r_actions_suppressor_extension_period = ref None in
-  let r_actions_suppressor_wait_period = ref None in
-  let r_actions_suppressor = ref None in
-  let r_tags = ref None in
-  let r_ok_actions = ref None in
-  let r_insufficient_data_actions = ref None in
-  let r_alarm_rule = ref None in
-  let r_alarm_name = ref None in
-  let r_alarm_description = ref None in
-  let r_alarm_actions = ref None in
-  let r_actions_enabled = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "ActionsSuppressorExtensionPeriod";
-      "ActionsSuppressorWaitPeriod";
-      "ActionsSuppressor";
-      "Tags";
-      "OKActions";
-      "InsufficientDataActions";
-      "AlarmRule";
-      "AlarmName";
-      "AlarmDescription";
-      "AlarmActions";
-      "ActionsEnabled";
-    ] (fun tag _ ->
-      match tag with
-      | "ActionsSuppressorExtensionPeriod" ->
-          r_actions_suppressor_extension_period :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ActionsSuppressorExtensionPeriod"
-                 (fun i _ -> suppressor_period_of_xml i)
-                 ())
-      | "ActionsSuppressorWaitPeriod" ->
-          r_actions_suppressor_wait_period :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ActionsSuppressorWaitPeriod"
-                 (fun i _ -> suppressor_period_of_xml i)
-                 ())
-      | "ActionsSuppressor" ->
-          r_actions_suppressor :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ActionsSuppressor"
-                 (fun i _ -> alarm_arn_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "OKActions" ->
-          r_ok_actions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OKActions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_name_of_xml i)
-                     ())
-                 ())
-      | "InsufficientDataActions" ->
-          r_insufficient_data_actions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "InsufficientDataActions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_name_of_xml i)
-                     ())
-                 ())
-      | "AlarmRule" ->
-          r_alarm_rule :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmRule" (fun i _ -> alarm_rule_of_xml i) ())
-      | "AlarmName" ->
-          r_alarm_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmName" (fun i _ -> alarm_name_of_xml i) ())
-      | "AlarmDescription" ->
-          r_alarm_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmDescription"
-                 (fun i _ -> alarm_description_of_xml i)
-                 ())
-      | "AlarmActions" ->
-          r_alarm_actions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmActions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_name_of_xml i)
-                     ())
-                 ())
-      | "ActionsEnabled" ->
-          r_actions_enabled :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ActionsEnabled"
-                 (fun i _ -> actions_enabled_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     actions_suppressor_extension_period = ( ! ) r_actions_suppressor_extension_period;
-     actions_suppressor_wait_period = ( ! ) r_actions_suppressor_wait_period;
-     actions_suppressor = ( ! ) r_actions_suppressor;
-     tags = ( ! ) r_tags;
-     ok_actions = ( ! ) r_ok_actions;
-     insufficient_data_actions = ( ! ) r_insufficient_data_actions;
-     alarm_rule = Stdlib.Option.value (( ! ) r_alarm_rule) ~default:"";
-     alarm_name = Stdlib.Option.value (( ! ) r_alarm_name) ~default:"";
-     alarm_description = ( ! ) r_alarm_description;
-     alarm_actions = ( ! ) r_alarm_actions;
-     actions_enabled = ( ! ) r_actions_enabled;
-   }
-    : put_composite_alarm_input)
-
 let put_anomaly_detector_output_of_xml i = ()
 
 let anomaly_detector_excluded_time_ranges_of_xml i =
@@ -2387,87 +1179,6 @@ let metric_math_anomaly_detector_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ metric_data_queries = ( ! ) r_metric_data_queries } : metric_math_anomaly_detector)
 
-let put_anomaly_detector_input_of_xml i =
-  let r_metric_math_anomaly_detector = ref None in
-  let r_single_metric_anomaly_detector = ref None in
-  let r_metric_characteristics = ref None in
-  let r_configuration = ref None in
-  let r_stat = ref None in
-  let r_dimensions = ref None in
-  let r_metric_name = ref None in
-  let r_namespace = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "MetricMathAnomalyDetector";
-      "SingleMetricAnomalyDetector";
-      "MetricCharacteristics";
-      "Configuration";
-      "Stat";
-      "Dimensions";
-      "MetricName";
-      "Namespace";
-    ] (fun tag _ ->
-      match tag with
-      | "MetricMathAnomalyDetector" ->
-          r_metric_math_anomaly_detector :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricMathAnomalyDetector"
-                 (fun i _ -> metric_math_anomaly_detector_of_xml i)
-                 ())
-      | "SingleMetricAnomalyDetector" ->
-          r_single_metric_anomaly_detector :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SingleMetricAnomalyDetector"
-                 (fun i _ -> single_metric_anomaly_detector_of_xml i)
-                 ())
-      | "MetricCharacteristics" ->
-          r_metric_characteristics :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricCharacteristics"
-                 (fun i _ -> metric_characteristics_of_xml i)
-                 ())
-      | "Configuration" ->
-          r_configuration :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Configuration"
-                 (fun i _ -> anomaly_detector_configuration_of_xml i)
-                 ())
-      | "Stat" ->
-          r_stat :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Stat"
-                 (fun i _ -> anomaly_detector_metric_stat_of_xml i)
-                 ())
-      | "Dimensions" ->
-          r_dimensions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Dimensions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> dimension_of_xml i) ())
-                 ())
-      | "MetricName" ->
-          r_metric_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricName"
-                 (fun i _ -> metric_name_of_xml i)
-                 ())
-      | "Namespace" ->
-          r_namespace :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Namespace" (fun i _ -> namespace_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     metric_math_anomaly_detector = ( ! ) r_metric_math_anomaly_detector;
-     single_metric_anomaly_detector = ( ! ) r_single_metric_anomaly_detector;
-     metric_characteristics = ( ! ) r_metric_characteristics;
-     configuration = ( ! ) r_configuration;
-     stat = ( ! ) r_stat;
-     dimensions = ( ! ) r_dimensions;
-     metric_name = ( ! ) r_metric_name;
-     namespace = ( ! ) r_namespace;
-   }
-    : put_anomaly_detector_input)
-
 let name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let mute_target_alarm_name_list_of_xml i =
@@ -2487,68 +1198,8 @@ let mute_targets_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ alarm_names = Stdlib.Option.value (( ! ) r_alarm_names) ~default:[] } : mute_targets)
 
-let put_alarm_mute_rule_input_of_xml i =
-  let r_expire_date = ref None in
-  let r_start_date = ref None in
-  let r_tags = ref None in
-  let r_mute_targets = ref None in
-  let r_rule = ref None in
-  let r_description = ref None in
-  let r_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "ExpireDate"; "StartDate"; "Tags"; "MuteTargets"; "Rule"; "Description"; "Name" ]
-    (fun tag _ ->
-      match tag with
-      | "ExpireDate" ->
-          r_expire_date :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExpireDate" (fun i _ -> timestamp_of_xml i) ())
-      | "StartDate" ->
-          r_start_date :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StartDate" (fun i _ -> timestamp_of_xml i) ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "MuteTargets" ->
-          r_mute_targets :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MuteTargets"
-                 (fun i _ -> mute_targets_of_xml i)
-                 ())
-      | "Rule" ->
-          r_rule := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Rule" (fun i _ -> rule_of_xml i) ())
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> alarm_description_of_xml i)
-                 ())
-      | "Name" ->
-          r_name := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     expire_date = ( ! ) r_expire_date;
-     start_date = ( ! ) r_start_date;
-     tags = ( ! ) r_tags;
-     mute_targets = ( ! ) r_mute_targets;
-     rule =
-       Stdlib.Option.value (( ! ) r_rule)
-         ~default:
-           ({ schedule = ({ timezone = None; duration = ""; expression = "" } : schedule) } : rule);
-     description = ( ! ) r_description;
-     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
-   }
-    : put_alarm_mute_rule_input)
-
 let owning_accounts_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> account_id_of_xml i) ()
-
-let output_format_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let o_tel_enrichment_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -2562,7 +1213,6 @@ let metrics_of_xml i = Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ ->
 let metric_widget_image_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.blob_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
-let metric_widget_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let metric_stream_state_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let metric_stream_entry_of_xml i =
@@ -3029,12 +1679,6 @@ let metric_alarm_of_xml i =
 let metric_alarms_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> metric_alarm_of_xml i) ()
 
-let max_returned_results_count_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let max_records_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
 let managed_rule_state_of_xml i =
   let r_state = ref None in
   let r_rule_name = ref None in
@@ -3322,20 +1966,6 @@ let list_tags_for_resource_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ tags = ( ! ) r_tags } : list_tags_for_resource_output)
 
-let list_tags_for_resource_input_of_xml i =
-  let r_resource_ar_n = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ResourceARN" ] (fun tag _ ->
-      match tag with
-      | "ResourceARN" ->
-          r_resource_ar_n :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceARN"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_ar_n = Stdlib.Option.value (( ! ) r_resource_ar_n) ~default:"" }
-    : list_tags_for_resource_input)
-
 let list_metrics_output_of_xml i =
   let r_owning_accounts = ref None in
   let r_next_token = ref None in
@@ -3369,101 +1999,6 @@ let list_metrics_output_of_xml i =
    }
     : list_metrics_output)
 
-let dimension_filter_of_xml i =
-  let r_value = ref None in
-  let r_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Value"; "Name" ] (fun tag _ ->
-      match tag with
-      | "Value" ->
-          r_value :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Value" (fun i _ -> dimension_value_of_xml i) ())
-      | "Name" ->
-          r_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> dimension_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ value = ( ! ) r_value; name = Stdlib.Option.value (( ! ) r_name) ~default:"" }
-    : dimension_filter)
-
-let dimension_filters_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> dimension_filter_of_xml i) ()
-
-let include_linked_accounts_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let list_metrics_input_of_xml i =
-  let r_owning_account = ref None in
-  let r_include_linked_accounts = ref None in
-  let r_recently_active = ref None in
-  let r_next_token = ref None in
-  let r_dimensions = ref None in
-  let r_metric_name = ref None in
-  let r_namespace = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "OwningAccount";
-      "IncludeLinkedAccounts";
-      "RecentlyActive";
-      "NextToken";
-      "Dimensions";
-      "MetricName";
-      "Namespace";
-    ] (fun tag _ ->
-      match tag with
-      | "OwningAccount" ->
-          r_owning_account :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OwningAccount"
-                 (fun i _ -> account_id_of_xml i)
-                 ())
-      | "IncludeLinkedAccounts" ->
-          r_include_linked_accounts :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "IncludeLinkedAccounts"
-                 (fun i _ -> include_linked_accounts_of_xml i)
-                 ())
-      | "RecentlyActive" ->
-          r_recently_active :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RecentlyActive"
-                 (fun i _ -> recently_active_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "Dimensions" ->
-          r_dimensions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Dimensions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> dimension_filter_of_xml i)
-                     ())
-                 ())
-      | "MetricName" ->
-          r_metric_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricName"
-                 (fun i _ -> metric_name_of_xml i)
-                 ())
-      | "Namespace" ->
-          r_namespace :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Namespace" (fun i _ -> namespace_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     owning_account = ( ! ) r_owning_account;
-     include_linked_accounts = ( ! ) r_include_linked_accounts;
-     recently_active = ( ! ) r_recently_active;
-     next_token = ( ! ) r_next_token;
-     dimensions = ( ! ) r_dimensions;
-     metric_name = ( ! ) r_metric_name;
-     namespace = ( ! ) r_namespace;
-   }
-    : list_metrics_input)
-
 let list_metric_streams_output_of_xml i =
   let r_entries = ref None in
   let r_next_token = ref None in
@@ -3484,28 +2019,6 @@ let list_metric_streams_output_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ entries = ( ! ) r_entries; next_token = ( ! ) r_next_token } : list_metric_streams_output)
-
-let list_metric_streams_max_results_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let list_metric_streams_input_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MaxResults"; "NextToken" ] (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> list_metric_streams_max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ max_results = ( ! ) r_max_results; next_token = ( ! ) r_next_token }
-    : list_metric_streams_input)
 
 let invalid_next_token_of_xml i =
   let r_message = ref None in
@@ -3539,40 +2052,6 @@ let list_managed_insight_rules_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; managed_rules = ( ! ) r_managed_rules }
     : list_managed_insight_rules_output)
-
-let insight_rule_max_results_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let list_managed_insight_rules_input_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  let r_resource_ar_n = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MaxResults"; "NextToken"; "ResourceARN" ]
-    (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> insight_rule_max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "ResourceARN" ->
-          r_resource_ar_n :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceARN"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-     resource_ar_n = Stdlib.Option.value (( ! ) r_resource_ar_n) ~default:"";
-   }
-    : list_managed_insight_rules_input)
 
 let dashboard_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -3640,27 +2119,6 @@ let list_dashboards_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; dashboard_entries = ( ! ) r_dashboard_entries }
     : list_dashboards_output)
-
-let dashboard_name_prefix_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let list_dashboards_input_of_xml i =
-  let r_next_token = ref None in
-  let r_dashboard_name_prefix = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken"; "DashboardNamePrefix" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "DashboardNamePrefix" ->
-          r_dashboard_name_prefix :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DashboardNamePrefix"
-                 (fun i _ -> dashboard_name_prefix_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ next_token = ( ! ) r_next_token; dashboard_name_prefix = ( ! ) r_dashboard_name_prefix }
-    : list_dashboards_input)
 
 let arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -3743,63 +2201,6 @@ let list_alarm_mute_rules_output_of_xml i =
      alarm_mute_rule_summaries = ( ! ) r_alarm_mute_rule_summaries;
    }
     : list_alarm_mute_rules_output)
-
-let alarm_mute_rule_statuses_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_mute_rule_status_of_xml i) ()
-
-let list_alarm_mute_rules_input_of_xml i =
-  let r_next_token = ref None in
-  let r_max_records = ref None in
-  let r_statuses = ref None in
-  let r_alarm_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "NextToken"; "MaxRecords"; "Statuses"; "AlarmName" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "MaxRecords" ->
-          r_max_records :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxRecords"
-                 (fun i _ -> max_records_of_xml i)
-                 ())
-      | "Statuses" ->
-          r_statuses :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Statuses"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> alarm_mute_rule_status_of_xml i)
-                     ())
-                 ())
-      | "AlarmName" ->
-          r_alarm_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmName" (fun i _ -> name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     max_records = ( ! ) r_max_records;
-     statuses = ( ! ) r_statuses;
-     alarm_name = ( ! ) r_alarm_name;
-   }
-    : list_alarm_mute_rules_input)
-
-let get_metric_data_label_timezone_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let label_options_of_xml i =
-  let r_timezone = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Timezone" ] (fun tag _ ->
-      match tag with
-      | "Timezone" ->
-          r_timezone :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Timezone"
-                 (fun i _ -> get_metric_data_label_timezone_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ timezone = ( ! ) r_timezone } : label_options)
 
 let kms_key_not_found_exception_of_xml i =
   let r_message = ref None in
@@ -3902,21 +2303,8 @@ let insight_rules_of_xml i =
 let insight_rule_unbound_long_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.long_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
-let insight_rule_unbound_integer_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
 let insight_rule_unbound_double_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.float_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let insight_rule_order_by_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let insight_rule_names_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> insight_rule_name_of_xml i) ()
-
-let insight_rule_metric_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let insight_rule_metric_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> insight_rule_metric_name_of_xml i) ()
 
 let insight_rule_metric_datapoint_of_xml i =
   let r_maximum = ref None in
@@ -4124,8 +2512,6 @@ let get_o_tel_enrichment_output_of_xml i =
    }
     : get_o_tel_enrichment_output)
 
-let get_o_tel_enrichment_input_of_xml i = ()
-
 let get_metric_widget_image_output_of_xml i =
   let r_metric_widget_image = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MetricWidgetImage" ] (fun tag _ ->
@@ -4138,30 +2524,6 @@ let get_metric_widget_image_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ metric_widget_image = ( ! ) r_metric_widget_image } : get_metric_widget_image_output)
-
-let get_metric_widget_image_input_of_xml i =
-  let r_output_format = ref None in
-  let r_metric_widget = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "OutputFormat"; "MetricWidget" ] (fun tag _ ->
-      match tag with
-      | "OutputFormat" ->
-          r_output_format :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OutputFormat"
-                 (fun i _ -> output_format_of_xml i)
-                 ())
-      | "MetricWidget" ->
-          r_metric_widget :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricWidget"
-                 (fun i _ -> metric_widget_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     output_format = ( ! ) r_output_format;
-     metric_widget = Stdlib.Option.value (( ! ) r_metric_widget) ~default:"";
-   }
-    : get_metric_widget_image_input)
 
 let get_metric_stream_output_of_xml i =
   let r_include_linked_accounts_metrics = ref None in
@@ -4290,19 +2652,6 @@ let get_metric_stream_output_of_xml i =
    }
     : get_metric_stream_output)
 
-let get_metric_stream_input_of_xml i =
-  let r_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Name" ] (fun tag _ ->
-      match tag with
-      | "Name" ->
-          r_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Name"
-                 (fun i _ -> metric_stream_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ name = Stdlib.Option.value (( ! ) r_name) ~default:"" } : get_metric_stream_input)
-
 let datapoint_value_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
@@ -4425,96 +2774,6 @@ let get_metric_statistics_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ datapoints = ( ! ) r_datapoints; label = ( ! ) r_label } : get_metric_statistics_output)
 
-let extended_statistics_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> extended_statistic_of_xml i) ()
-
-let get_metric_statistics_input_of_xml i =
-  let r_unit_ = ref None in
-  let r_extended_statistics = ref None in
-  let r_statistics = ref None in
-  let r_period = ref None in
-  let r_end_time = ref None in
-  let r_start_time = ref None in
-  let r_dimensions = ref None in
-  let r_metric_name = ref None in
-  let r_namespace = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "Unit";
-      "ExtendedStatistics";
-      "Statistics";
-      "Period";
-      "EndTime";
-      "StartTime";
-      "Dimensions";
-      "MetricName";
-      "Namespace";
-    ] (fun tag _ ->
-      match tag with
-      | "Unit" ->
-          r_unit_ :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Unit" (fun i _ -> standard_unit_of_xml i) ())
-      | "ExtendedStatistics" ->
-          r_extended_statistics :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExtendedStatistics"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> extended_statistic_of_xml i)
-                     ())
-                 ())
-      | "Statistics" ->
-          r_statistics :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Statistics"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> statistic_of_xml i) ())
-                 ())
-      | "Period" ->
-          r_period :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Period" (fun i _ -> period_of_xml i) ())
-      | "EndTime" ->
-          r_end_time :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "EndTime" (fun i _ -> timestamp_of_xml i) ())
-      | "StartTime" ->
-          r_start_time :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StartTime" (fun i _ -> timestamp_of_xml i) ())
-      | "Dimensions" ->
-          r_dimensions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Dimensions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> dimension_of_xml i) ())
-                 ())
-      | "MetricName" ->
-          r_metric_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricName"
-                 (fun i _ -> metric_name_of_xml i)
-                 ())
-      | "Namespace" ->
-          r_namespace :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Namespace" (fun i _ -> namespace_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     unit_ = ( ! ) r_unit_;
-     extended_statistics = ( ! ) r_extended_statistics;
-     statistics = ( ! ) r_statistics;
-     period = Stdlib.Option.value (( ! ) r_period) ~default:0;
-     end_time =
-       Stdlib.Option.value (( ! ) r_end_time)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     start_time =
-       Stdlib.Option.value (( ! ) r_start_time)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     dimensions = ( ! ) r_dimensions;
-     metric_name = Stdlib.Option.value (( ! ) r_metric_name) ~default:"";
-     namespace = Stdlib.Option.value (( ! ) r_namespace) ~default:"";
-   }
-    : get_metric_statistics_input)
-
 let get_metric_data_output_of_xml i =
   let r_messages = ref None in
   let r_next_token = ref None in
@@ -4551,79 +2810,6 @@ let get_metric_data_output_of_xml i =
      metric_data_results = ( ! ) r_metric_data_results;
    }
     : get_metric_data_output)
-
-let get_metric_data_max_datapoints_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let get_metric_data_input_of_xml i =
-  let r_label_options = ref None in
-  let r_max_datapoints = ref None in
-  let r_scan_by = ref None in
-  let r_next_token = ref None in
-  let r_end_time = ref None in
-  let r_start_time = ref None in
-  let r_metric_data_queries = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "LabelOptions";
-      "MaxDatapoints";
-      "ScanBy";
-      "NextToken";
-      "EndTime";
-      "StartTime";
-      "MetricDataQueries";
-    ] (fun tag _ ->
-      match tag with
-      | "LabelOptions" ->
-          r_label_options :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LabelOptions"
-                 (fun i _ -> label_options_of_xml i)
-                 ())
-      | "MaxDatapoints" ->
-          r_max_datapoints :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxDatapoints"
-                 (fun i _ -> get_metric_data_max_datapoints_of_xml i)
-                 ())
-      | "ScanBy" ->
-          r_scan_by :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "ScanBy" (fun i _ -> scan_by_of_xml i) ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "EndTime" ->
-          r_end_time :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "EndTime" (fun i _ -> timestamp_of_xml i) ())
-      | "StartTime" ->
-          r_start_time :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StartTime" (fun i _ -> timestamp_of_xml i) ())
-      | "MetricDataQueries" ->
-          r_metric_data_queries :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricDataQueries"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> metric_data_query_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     label_options = ( ! ) r_label_options;
-     max_datapoints = ( ! ) r_max_datapoints;
-     scan_by = ( ! ) r_scan_by;
-     next_token = ( ! ) r_next_token;
-     end_time =
-       Stdlib.Option.value (( ! ) r_end_time)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     start_time =
-       Stdlib.Option.value (( ! ) r_start_time)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     metric_data_queries = Stdlib.Option.value (( ! ) r_metric_data_queries) ~default:[];
-   }
-    : get_metric_data_input)
 
 let get_insight_rule_report_output_of_xml i =
   let r_metric_datapoints = ref None in
@@ -4698,71 +2884,6 @@ let get_insight_rule_report_output_of_xml i =
    }
     : get_insight_rule_report_output)
 
-let get_insight_rule_report_input_of_xml i =
-  let r_order_by = ref None in
-  let r_metrics = ref None in
-  let r_max_contributor_count = ref None in
-  let r_period = ref None in
-  let r_end_time = ref None in
-  let r_start_time = ref None in
-  let r_rule_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "OrderBy"; "Metrics"; "MaxContributorCount"; "Period"; "EndTime"; "StartTime"; "RuleName" ]
-    (fun tag _ ->
-      match tag with
-      | "OrderBy" ->
-          r_order_by :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OrderBy"
-                 (fun i _ -> insight_rule_order_by_of_xml i)
-                 ())
-      | "Metrics" ->
-          r_metrics :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Metrics"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> insight_rule_metric_name_of_xml i)
-                     ())
-                 ())
-      | "MaxContributorCount" ->
-          r_max_contributor_count :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxContributorCount"
-                 (fun i _ -> insight_rule_unbound_integer_of_xml i)
-                 ())
-      | "Period" ->
-          r_period :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Period" (fun i _ -> period_of_xml i) ())
-      | "EndTime" ->
-          r_end_time :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "EndTime" (fun i _ -> timestamp_of_xml i) ())
-      | "StartTime" ->
-          r_start_time :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StartTime" (fun i _ -> timestamp_of_xml i) ())
-      | "RuleName" ->
-          r_rule_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleName"
-                 (fun i _ -> insight_rule_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     order_by = ( ! ) r_order_by;
-     metrics = ( ! ) r_metrics;
-     max_contributor_count = ( ! ) r_max_contributor_count;
-     period = Stdlib.Option.value (( ! ) r_period) ~default:0;
-     end_time =
-       Stdlib.Option.value (( ! ) r_end_time)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     start_time =
-       Stdlib.Option.value (( ! ) r_start_time)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     rule_name = Stdlib.Option.value (( ! ) r_rule_name) ~default:"";
-   }
-    : get_insight_rule_report_input)
-
 let dataset_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let dataset_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -4790,22 +2911,6 @@ let get_dataset_output_of_xml i =
      dataset_id = Stdlib.Option.value (( ! ) r_dataset_id) ~default:"";
    }
     : get_dataset_output)
-
-let dataset_identifier_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let get_dataset_input_of_xml i =
-  let r_dataset_identifier = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DatasetIdentifier" ] (fun tag _ ->
-      match tag with
-      | "DatasetIdentifier" ->
-          r_dataset_identifier :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DatasetIdentifier"
-                 (fun i _ -> dataset_identifier_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ dataset_identifier = Stdlib.Option.value (( ! ) r_dataset_identifier) ~default:"" }
-    : get_dataset_input)
 
 let dashboard_not_found_error_of_xml i =
   let r_message = ref None in
@@ -4852,20 +2957,6 @@ let get_dashboard_output_of_xml i =
      dashboard_arn = ( ! ) r_dashboard_arn;
    }
     : get_dashboard_output)
-
-let get_dashboard_input_of_xml i =
-  let r_dashboard_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DashboardName" ] (fun tag _ ->
-      match tag with
-      | "DashboardName" ->
-          r_dashboard_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DashboardName"
-                 (fun i _ -> dashboard_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ dashboard_name = Stdlib.Option.value (( ! ) r_dashboard_name) ~default:"" }
-    : get_dashboard_input)
 
 let get_alarm_mute_rule_output_of_xml i =
   let r_mute_type = ref None in
@@ -4950,20 +3041,6 @@ let get_alarm_mute_rule_output_of_xml i =
    }
     : get_alarm_mute_rule_output)
 
-let get_alarm_mute_rule_input_of_xml i =
-  let r_alarm_mute_rule_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "AlarmMuteRuleName" ] (fun tag _ ->
-      match tag with
-      | "AlarmMuteRuleName" ->
-          r_alarm_mute_rule_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmMuteRuleName"
-                 (fun i _ -> name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ alarm_mute_rule_name = Stdlib.Option.value (( ! ) r_alarm_mute_rule_name) ~default:"" }
-    : get_alarm_mute_rule_input)
-
 let enable_insight_rules_output_of_xml i =
   let r_failures = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Failures" ] (fun tag _ ->
@@ -4980,56 +3057,7 @@ let enable_insight_rules_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ failures = ( ! ) r_failures } : enable_insight_rules_output)
 
-let enable_insight_rules_input_of_xml i =
-  let r_rule_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RuleNames" ] (fun tag _ ->
-      match tag with
-      | "RuleNames" ->
-          r_rule_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> insight_rule_name_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ rule_names = Stdlib.Option.value (( ! ) r_rule_names) ~default:[] }
-    : enable_insight_rules_input)
-
-let alarm_names_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_name_of_xml i) ()
-
-let enable_alarm_actions_input_of_xml i =
-  let r_alarm_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "AlarmNames" ] (fun tag _ ->
-      match tag with
-      | "AlarmNames" ->
-          r_alarm_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_name_of_xml i) ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ alarm_names = Stdlib.Option.value (( ! ) r_alarm_names) ~default:[] }
-    : enable_alarm_actions_input)
-
 let disassociate_dataset_kms_key_output_of_xml i = ()
-
-let disassociate_dataset_kms_key_input_of_xml i =
-  let r_dataset_identifier = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DatasetIdentifier" ] (fun tag _ ->
-      match tag with
-      | "DatasetIdentifier" ->
-          r_dataset_identifier :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DatasetIdentifier"
-                 (fun i _ -> dataset_identifier_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ dataset_identifier = Stdlib.Option.value (( ! ) r_dataset_identifier) ~default:"" }
-    : disassociate_dataset_kms_key_input)
 
 let disable_insight_rules_output_of_xml i =
   let r_failures = ref None in
@@ -5046,38 +3074,6 @@ let disable_insight_rules_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ failures = ( ! ) r_failures } : disable_insight_rules_output)
-
-let disable_insight_rules_input_of_xml i =
-  let r_rule_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RuleNames" ] (fun tag _ ->
-      match tag with
-      | "RuleNames" ->
-          r_rule_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> insight_rule_name_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ rule_names = Stdlib.Option.value (( ! ) r_rule_names) ~default:[] }
-    : disable_insight_rules_input)
-
-let disable_alarm_actions_input_of_xml i =
-  let r_alarm_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "AlarmNames" ] (fun tag _ ->
-      match tag with
-      | "AlarmNames" ->
-          r_alarm_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_name_of_xml i) ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ alarm_names = Stdlib.Option.value (( ! ) r_alarm_names) ~default:[] }
-    : disable_alarm_actions_input)
 
 let describe_insight_rules_output_of_xml i =
   let r_insight_rules = ref None in
@@ -5100,25 +3096,6 @@ let describe_insight_rules_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ insight_rules = ( ! ) r_insight_rules; next_token = ( ! ) r_next_token }
     : describe_insight_rules_output)
-
-let describe_insight_rules_input_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MaxResults"; "NextToken" ] (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> insight_rule_max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ max_results = ( ! ) r_max_results; next_token = ( ! ) r_next_token }
-    : describe_insight_rules_input)
 
 let anomaly_detector_state_value_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -5244,75 +3221,6 @@ let describe_anomaly_detectors_output_of_xml i =
   ({ next_token = ( ! ) r_next_token; anomaly_detectors = ( ! ) r_anomaly_detectors }
     : describe_anomaly_detectors_output)
 
-let anomaly_detector_type_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "METRIC_MATH" -> METRIC_MATH
-   | "SINGLE_METRIC" -> SINGLE_METRIC
-   | _ -> Unknown_value s
-    : anomaly_detector_type)
-
-let anomaly_detector_types_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> anomaly_detector_type_of_xml i) ()
-
-let describe_anomaly_detectors_input_of_xml i =
-  let r_anomaly_detector_types = ref None in
-  let r_dimensions = ref None in
-  let r_metric_name = ref None in
-  let r_namespace = ref None in
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "AnomalyDetectorTypes"; "Dimensions"; "MetricName"; "Namespace"; "MaxResults"; "NextToken" ]
-    (fun tag _ ->
-      match tag with
-      | "AnomalyDetectorTypes" ->
-          r_anomaly_detector_types :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AnomalyDetectorTypes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> anomaly_detector_type_of_xml i)
-                     ())
-                 ())
-      | "Dimensions" ->
-          r_dimensions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Dimensions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> dimension_of_xml i) ())
-                 ())
-      | "MetricName" ->
-          r_metric_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricName"
-                 (fun i _ -> metric_name_of_xml i)
-                 ())
-      | "Namespace" ->
-          r_namespace :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Namespace" (fun i _ -> namespace_of_xml i) ())
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_returned_results_count_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     anomaly_detector_types = ( ! ) r_anomaly_detector_types;
-     dimensions = ( ! ) r_dimensions;
-     metric_name = ( ! ) r_metric_name;
-     namespace = ( ! ) r_namespace;
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-   }
-    : describe_anomaly_detectors_input)
-
 let describe_alarms_for_metric_output_of_xml i =
   let r_metric_alarms = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MetricAlarms" ] (fun tag _ ->
@@ -5328,63 +3236,6 @@ let describe_alarms_for_metric_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ metric_alarms = ( ! ) r_metric_alarms } : describe_alarms_for_metric_output)
-
-let describe_alarms_for_metric_input_of_xml i =
-  let r_unit_ = ref None in
-  let r_period = ref None in
-  let r_dimensions = ref None in
-  let r_extended_statistic = ref None in
-  let r_statistic = ref None in
-  let r_namespace = ref None in
-  let r_metric_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "Unit"; "Period"; "Dimensions"; "ExtendedStatistic"; "Statistic"; "Namespace"; "MetricName" ]
-    (fun tag _ ->
-      match tag with
-      | "Unit" ->
-          r_unit_ :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Unit" (fun i _ -> standard_unit_of_xml i) ())
-      | "Period" ->
-          r_period :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Period" (fun i _ -> period_of_xml i) ())
-      | "Dimensions" ->
-          r_dimensions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Dimensions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> dimension_of_xml i) ())
-                 ())
-      | "ExtendedStatistic" ->
-          r_extended_statistic :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExtendedStatistic"
-                 (fun i _ -> extended_statistic_of_xml i)
-                 ())
-      | "Statistic" ->
-          r_statistic :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Statistic" (fun i _ -> statistic_of_xml i) ())
-      | "Namespace" ->
-          r_namespace :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Namespace" (fun i _ -> namespace_of_xml i) ())
-      | "MetricName" ->
-          r_metric_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricName"
-                 (fun i _ -> metric_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     unit_ = ( ! ) r_unit_;
-     period = ( ! ) r_period;
-     dimensions = ( ! ) r_dimensions;
-     extended_statistic = ( ! ) r_extended_statistic;
-     statistic = ( ! ) r_statistic;
-     namespace = Stdlib.Option.value (( ! ) r_namespace) ~default:"";
-     metric_name = Stdlib.Option.value (( ! ) r_metric_name) ~default:"";
-   }
-    : describe_alarms_for_metric_input)
 
 let actions_suppressed_by_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -5629,8 +3480,6 @@ let describe_alarms_output_of_xml i =
    }
     : describe_alarms_output)
 
-let alarm_name_prefix_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
 let alarm_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
   (match s with
@@ -5639,102 +3488,6 @@ let alarm_type_of_xml i =
    | "CompositeAlarm" -> CompositeAlarm
    | _ -> Unknown_value s
     : alarm_type)
-
-let alarm_types_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_type_of_xml i) ()
-
-let action_prefix_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let describe_alarms_input_of_xml i =
-  let r_next_token = ref None in
-  let r_max_records = ref None in
-  let r_action_prefix = ref None in
-  let r_state_value = ref None in
-  let r_parents_of_alarm_name = ref None in
-  let r_children_of_alarm_name = ref None in
-  let r_alarm_types = ref None in
-  let r_alarm_name_prefix = ref None in
-  let r_alarm_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "NextToken";
-      "MaxRecords";
-      "ActionPrefix";
-      "StateValue";
-      "ParentsOfAlarmName";
-      "ChildrenOfAlarmName";
-      "AlarmTypes";
-      "AlarmNamePrefix";
-      "AlarmNames";
-    ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "MaxRecords" ->
-          r_max_records :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxRecords"
-                 (fun i _ -> max_records_of_xml i)
-                 ())
-      | "ActionPrefix" ->
-          r_action_prefix :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ActionPrefix"
-                 (fun i _ -> action_prefix_of_xml i)
-                 ())
-      | "StateValue" ->
-          r_state_value :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StateValue"
-                 (fun i _ -> state_value_of_xml i)
-                 ())
-      | "ParentsOfAlarmName" ->
-          r_parents_of_alarm_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ParentsOfAlarmName"
-                 (fun i _ -> alarm_name_of_xml i)
-                 ())
-      | "ChildrenOfAlarmName" ->
-          r_children_of_alarm_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ChildrenOfAlarmName"
-                 (fun i _ -> alarm_name_of_xml i)
-                 ())
-      | "AlarmTypes" ->
-          r_alarm_types :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmTypes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_type_of_xml i) ())
-                 ())
-      | "AlarmNamePrefix" ->
-          r_alarm_name_prefix :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmNamePrefix"
-                 (fun i _ -> alarm_name_prefix_of_xml i)
-                 ())
-      | "AlarmNames" ->
-          r_alarm_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_name_of_xml i) ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     max_records = ( ! ) r_max_records;
-     action_prefix = ( ! ) r_action_prefix;
-     state_value = ( ! ) r_state_value;
-     parents_of_alarm_name = ( ! ) r_parents_of_alarm_name;
-     children_of_alarm_name = ( ! ) r_children_of_alarm_name;
-     alarm_types = ( ! ) r_alarm_types;
-     alarm_name_prefix = ( ! ) r_alarm_name_prefix;
-     alarm_names = ( ! ) r_alarm_names;
-   }
-    : describe_alarms_input)
 
 let contributor_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let attribute_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -5865,86 +3618,6 @@ let describe_alarm_history_output_of_xml i =
   ({ next_token = ( ! ) r_next_token; alarm_history_items = ( ! ) r_alarm_history_items }
     : describe_alarm_history_output)
 
-let describe_alarm_history_input_of_xml i =
-  let r_scan_by = ref None in
-  let r_next_token = ref None in
-  let r_max_records = ref None in
-  let r_end_date = ref None in
-  let r_start_date = ref None in
-  let r_history_item_type = ref None in
-  let r_alarm_types = ref None in
-  let r_alarm_contributor_id = ref None in
-  let r_alarm_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "ScanBy";
-      "NextToken";
-      "MaxRecords";
-      "EndDate";
-      "StartDate";
-      "HistoryItemType";
-      "AlarmTypes";
-      "AlarmContributorId";
-      "AlarmName";
-    ] (fun tag _ ->
-      match tag with
-      | "ScanBy" ->
-          r_scan_by :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "ScanBy" (fun i _ -> scan_by_of_xml i) ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "MaxRecords" ->
-          r_max_records :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxRecords"
-                 (fun i _ -> max_records_of_xml i)
-                 ())
-      | "EndDate" ->
-          r_end_date :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "EndDate" (fun i _ -> timestamp_of_xml i) ())
-      | "StartDate" ->
-          r_start_date :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StartDate" (fun i _ -> timestamp_of_xml i) ())
-      | "HistoryItemType" ->
-          r_history_item_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "HistoryItemType"
-                 (fun i _ -> history_item_type_of_xml i)
-                 ())
-      | "AlarmTypes" ->
-          r_alarm_types :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmTypes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_type_of_xml i) ())
-                 ())
-      | "AlarmContributorId" ->
-          r_alarm_contributor_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmContributorId"
-                 (fun i _ -> contributor_id_of_xml i)
-                 ())
-      | "AlarmName" ->
-          r_alarm_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmName" (fun i _ -> alarm_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     scan_by = ( ! ) r_scan_by;
-     next_token = ( ! ) r_next_token;
-     max_records = ( ! ) r_max_records;
-     end_date = ( ! ) r_end_date;
-     start_date = ( ! ) r_start_date;
-     history_item_type = ( ! ) r_history_item_type;
-     alarm_types = ( ! ) r_alarm_types;
-     alarm_contributor_id = ( ! ) r_alarm_contributor_id;
-     alarm_name = ( ! ) r_alarm_name;
-   }
-    : describe_alarm_history_input)
-
 let alarm_contributor_of_xml i =
   let r_state_transitioned_timestamp = ref None in
   let r_state_reason = ref None in
@@ -6029,40 +3702,7 @@ let describe_alarm_contributors_output_of_xml i =
    }
     : describe_alarm_contributors_output)
 
-let describe_alarm_contributors_input_of_xml i =
-  let r_next_token = ref None in
-  let r_alarm_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken"; "AlarmName" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "AlarmName" ->
-          r_alarm_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmName" (fun i _ -> alarm_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     alarm_name = Stdlib.Option.value (( ! ) r_alarm_name) ~default:"";
-   }
-    : describe_alarm_contributors_input)
-
 let delete_metric_stream_output_of_xml i = ()
-
-let delete_metric_stream_input_of_xml i =
-  let r_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Name" ] (fun tag _ ->
-      match tag with
-      | "Name" ->
-          r_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Name"
-                 (fun i _ -> metric_stream_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ name = Stdlib.Option.value (( ! ) r_name) ~default:"" } : delete_metric_stream_input)
 
 let delete_insight_rules_output_of_xml i =
   let r_failures = ref None in
@@ -6080,158 +3720,6 @@ let delete_insight_rules_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ failures = ( ! ) r_failures } : delete_insight_rules_output)
 
-let delete_insight_rules_input_of_xml i =
-  let r_rule_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RuleNames" ] (fun tag _ ->
-      match tag with
-      | "RuleNames" ->
-          r_rule_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RuleNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> insight_rule_name_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ rule_names = Stdlib.Option.value (( ! ) r_rule_names) ~default:[] }
-    : delete_insight_rules_input)
-
 let delete_dashboards_output_of_xml i = ()
-
-let dashboard_names_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> dashboard_name_of_xml i) ()
-
-let delete_dashboards_input_of_xml i =
-  let r_dashboard_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DashboardNames" ] (fun tag _ ->
-      match tag with
-      | "DashboardNames" ->
-          r_dashboard_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DashboardNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> dashboard_name_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ dashboard_names = Stdlib.Option.value (( ! ) r_dashboard_names) ~default:[] }
-    : delete_dashboards_input)
-
 let delete_anomaly_detector_output_of_xml i = ()
-
-let delete_anomaly_detector_input_of_xml i =
-  let r_metric_math_anomaly_detector = ref None in
-  let r_single_metric_anomaly_detector = ref None in
-  let r_stat = ref None in
-  let r_dimensions = ref None in
-  let r_metric_name = ref None in
-  let r_namespace = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "MetricMathAnomalyDetector";
-      "SingleMetricAnomalyDetector";
-      "Stat";
-      "Dimensions";
-      "MetricName";
-      "Namespace";
-    ] (fun tag _ ->
-      match tag with
-      | "MetricMathAnomalyDetector" ->
-          r_metric_math_anomaly_detector :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricMathAnomalyDetector"
-                 (fun i _ -> metric_math_anomaly_detector_of_xml i)
-                 ())
-      | "SingleMetricAnomalyDetector" ->
-          r_single_metric_anomaly_detector :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SingleMetricAnomalyDetector"
-                 (fun i _ -> single_metric_anomaly_detector_of_xml i)
-                 ())
-      | "Stat" ->
-          r_stat :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Stat"
-                 (fun i _ -> anomaly_detector_metric_stat_of_xml i)
-                 ())
-      | "Dimensions" ->
-          r_dimensions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Dimensions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> dimension_of_xml i) ())
-                 ())
-      | "MetricName" ->
-          r_metric_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MetricName"
-                 (fun i _ -> metric_name_of_xml i)
-                 ())
-      | "Namespace" ->
-          r_namespace :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Namespace" (fun i _ -> namespace_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     metric_math_anomaly_detector = ( ! ) r_metric_math_anomaly_detector;
-     single_metric_anomaly_detector = ( ! ) r_single_metric_anomaly_detector;
-     stat = ( ! ) r_stat;
-     dimensions = ( ! ) r_dimensions;
-     metric_name = ( ! ) r_metric_name;
-     namespace = ( ! ) r_namespace;
-   }
-    : delete_anomaly_detector_input)
-
-let delete_alarms_input_of_xml i =
-  let r_alarm_names = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "AlarmNames" ] (fun tag _ ->
-      match tag with
-      | "AlarmNames" ->
-          r_alarm_names :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmNames"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_name_of_xml i) ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ alarm_names = Stdlib.Option.value (( ! ) r_alarm_names) ~default:[] } : delete_alarms_input)
-
-let delete_alarm_mute_rule_input_of_xml i =
-  let r_alarm_mute_rule_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "AlarmMuteRuleName" ] (fun tag _ ->
-      match tag with
-      | "AlarmMuteRuleName" ->
-          r_alarm_mute_rule_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AlarmMuteRuleName"
-                 (fun i _ -> name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ alarm_mute_rule_name = Stdlib.Option.value (( ! ) r_alarm_mute_rule_name) ~default:"" }
-    : delete_alarm_mute_rule_input)
-
 let associate_dataset_kms_key_output_of_xml i = ()
-
-let associate_dataset_kms_key_input_of_xml i =
-  let r_kms_key_arn = ref None in
-  let r_dataset_identifier = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "KmsKeyArn"; "DatasetIdentifier" ] (fun tag _ ->
-      match tag with
-      | "KmsKeyArn" ->
-          r_kms_key_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "KmsKeyArn" (fun i _ -> kms_key_arn_of_xml i) ())
-      | "DatasetIdentifier" ->
-          r_dataset_identifier :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DatasetIdentifier"
-                 (fun i _ -> dataset_identifier_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     kms_key_arn = Stdlib.Option.value (( ! ) r_kms_key_arn) ~default:"";
-     dataset_identifier = Stdlib.Option.value (( ! ) r_dataset_identifier) ~default:"";
-   }
-    : associate_dataset_kms_key_input)

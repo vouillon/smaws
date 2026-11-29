@@ -1,8 +1,6 @@
 open Smaws_Lib.Json.DeserializeHelpers
 open Types
 
-let value_of_yojson = string_of_yojson
-let values_of_yojson tree path = list_of_yojson value_of_yojson tree path
 let generic_string_of_yojson = string_of_yojson
 
 let validation_exception_of_yojson tree path =
@@ -46,16 +44,6 @@ let upgrade_account_plan_response_of_yojson tree path =
    }
     : upgrade_account_plan_response)
 
-let upgrade_account_plan_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     account_plan_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : account_plan_type)
-         account_plan_type_of_yojson "accountPlanType" _list path;
-   }
-    : upgrade_account_plan_request)
-
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = value_for_key_or ~default:"" generic_string_of_yojson "message" _list path }
@@ -98,21 +86,6 @@ let monetary_amount_of_yojson tree path =
    }
     : monetary_amount)
 
-let max_results_of_yojson = int_of_yojson
-
-let match_option_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "GREATER_THAN_OR_EQUAL" -> GREATER_THAN_OR_EQUAL
-    | `String "CONTAINS" -> CONTAINS
-    | `String "ENDS_WITH" -> ENDS_WITH
-    | `String "STARTS_WITH" -> STARTS_WITH
-    | `String "EQUALS" -> EQUALS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "MatchOption")
-     : match_option)
-    : match_option)
-
-let match_options_of_yojson tree path = list_of_yojson match_option_of_yojson tree path
 let activity_id_of_yojson = string_of_yojson
 
 let activity_reward_of_yojson (tree : t) path =
@@ -159,43 +132,6 @@ let list_account_activities_response_of_yojson tree path =
    }
     : list_account_activities_response)
 
-let filter_activity_statuses_of_yojson tree path =
-  list_of_yojson activity_status_of_yojson tree path
-
-let language_code_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "tr-TR" -> TR_TR
-    | `String "zh-TW" -> ZH_TW
-    | `String "zh-CN" -> ZH_CN
-    | `String "ko-KR" -> KO_KR
-    | `String "pt-PT" -> PT_PT
-    | `String "it-IT" -> IT_IT
-    | `String "ja-JP" -> JA_JP
-    | `String "fr-FR" -> FR_FR
-    | `String "es-ES" -> ES_ES
-    | `String "de-DE" -> DE_DE
-    | `String "id-ID" -> ID_ID
-    | `String "en-GB" -> EN_GB
-    | `String "en-US" -> EN_US
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "LanguageCode")
-     : language_code)
-    : language_code)
-
-let list_account_activities_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     language_code =
-       option_of_yojson (value_for_key language_code_of_yojson "languageCode") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
-     filter_activity_statuses =
-       option_of_yojson
-         (value_for_key filter_activity_statuses_of_yojson "filterActivityStatuses")
-         _list path;
-   }
-    : list_account_activities_request)
-
 let free_tier_usage_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -228,52 +164,6 @@ let get_free_tier_usage_response_of_yojson tree path =
    }
     : get_free_tier_usage_response)
 
-let dimension_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "USAGE_PERCENTAGE" -> USAGE_PERCENTAGE
-    | `String "DESCRIPTION" -> DESCRIPTION
-    | `String "FREE_TIER_TYPE" -> FREE_TIER_TYPE
-    | `String "REGION" -> REGION
-    | `String "USAGE_TYPE" -> USAGE_TYPE
-    | `String "OPERATION" -> OPERATION
-    | `String "SERVICE" -> SERVICE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "Dimension")
-     : dimension)
-    : dimension)
-
-let dimension_values_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     match_options = value_for_key_or ~default:[] match_options_of_yojson "MatchOptions" _list path;
-     values = value_for_key_or ~default:[] values_of_yojson "Values" _list path;
-     key =
-       value_for_key_or ~default:(Unknown_value "" : dimension) dimension_of_yojson "Key" _list path;
-   }
-    : dimension_values)
-
-let rec expression_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     dimensions =
-       option_of_yojson (value_for_key dimension_values_of_yojson "Dimensions") _list path;
-     not = option_of_yojson (value_for_key expression_of_yojson "Not") _list path;
-     and_ = option_of_yojson (value_for_key expressions_of_yojson "And") _list path;
-     \#or = option_of_yojson (value_for_key expressions_of_yojson "Or") _list path;
-   }
-    : expression)
-
-and expressions_of_yojson tree path = list_of_yojson expression_of_yojson tree path
-
-let get_free_tier_usage_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     filter = option_of_yojson (value_for_key expression_of_yojson "filter") _list path;
-   }
-    : get_free_tier_usage_request)
-
 let get_account_plan_state_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -297,10 +187,6 @@ let get_account_plan_state_response_of_yojson tree path =
      account_id = value_for_key_or ~default:"" account_id_of_yojson "accountId" _list path;
    }
     : get_account_plan_state_response)
-
-let get_account_plan_state_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let get_account_activity_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -340,12 +226,3 @@ let get_account_activity_response_of_yojson tree path =
      activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
    }
     : get_account_activity_response)
-
-let get_account_activity_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     language_code =
-       option_of_yojson (value_for_key language_code_of_yojson "languageCode") _list path;
-     activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
-   }
-    : get_account_activity_request)

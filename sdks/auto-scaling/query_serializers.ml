@@ -40,10 +40,6 @@ let xml_string_max_len1023_to_query path v =
 
 let xml_string_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
-let warm_pool_status_to_query path (x : warm_pool_status) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with PendingDelete -> "PendingDelete" | Unknown_value v -> v)
-
 let warm_pool_state_to_query path (x : warm_pool_state) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
     (match x with
@@ -52,7 +48,6 @@ let warm_pool_state_to_query path (x : warm_pool_state) =
     | Stopped -> "Stopped"
     | Unknown_value v -> v)
 
-let warm_pool_size_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 let warm_pool_min_size_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
 
 let max_group_prepared_capacity_to_query path v =
@@ -66,27 +61,6 @@ let instance_reuse_policy_to_query path (x : instance_reuse_policy) =
       (match x.reuse_on_scale_in with
       | None -> []
       | Some v -> reuse_on_scale_in_to_query (List.append path [ "ReuseOnScaleIn" ]) v);
-    ]
-
-let warm_pool_configuration_to_query path (x : warm_pool_configuration) =
-  List.concat
-    [
-      (match x.instance_reuse_policy with
-      | None -> []
-      | Some v -> instance_reuse_policy_to_query (List.append path [ "InstanceReusePolicy" ]) v);
-      (match x.status with
-      | None -> []
-      | Some v -> warm_pool_status_to_query (List.append path [ "Status" ]) v);
-      (match x.pool_state with
-      | None -> []
-      | Some v -> warm_pool_state_to_query (List.append path [ "PoolState" ]) v);
-      (match x.min_size with
-      | None -> []
-      | Some v -> warm_pool_min_size_to_query (List.append path [ "MinSize" ]) v);
-      (match x.max_group_prepared_capacity with
-      | None -> []
-      | Some v ->
-          max_group_prepared_capacity_to_query (List.append path [ "MaxGroupPreparedCapacity" ]) v);
     ]
 
 let values_to_query path xs =
@@ -815,30 +789,6 @@ let update_auto_scaling_group_type_to_query path (x : update_auto_scaling_group_
         x.auto_scaling_group_name;
     ]
 
-let service_linked_role_failure_to_query path (x : service_linked_role_failure) =
-  List.concat
-    [
-      (match x.message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "message" ]) v);
-    ]
-
-let scaling_activity_in_progress_fault_to_query path (x : scaling_activity_in_progress_fault) =
-  List.concat
-    [
-      (match x.message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "message" ]) v);
-    ]
-
-let resource_contention_fault_to_query path (x : resource_contention_fault) =
-  List.concat
-    [
-      (match x.message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "message" ]) v);
-    ]
-
 let traffic_source_identifier_to_query path (x : traffic_source_identifier) =
   List.concat
     [
@@ -851,27 +801,6 @@ let traffic_source_identifier_to_query path (x : traffic_source_identifier) =
 let traffic_sources_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" traffic_source_identifier_to_query
     path xs
-
-let traffic_source_state_to_query path (x : traffic_source_state) =
-  List.concat
-    [
-      (match x.type_ with
-      | None -> []
-      | Some v -> xml_string_max_len511_to_query (List.append path [ "Type" ]) v);
-      (match x.identifier with
-      | None -> []
-      | Some v -> xml_string_max_len511_to_query (List.append path [ "Identifier" ]) v);
-      (match x.state with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "State" ]) v);
-      (match x.traffic_source with
-      | None -> []
-      | Some v -> xml_string_max_len511_to_query (List.append path [ "TrafficSource" ]) v);
-    ]
-
-let traffic_source_states_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" traffic_source_state_to_query path
-    xs
 
 let timestamp_type_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.timestamp_iso_field path v
@@ -887,73 +816,6 @@ let terminate_instance_in_auto_scaling_group_type_to_query path
         (List.append path [ "ShouldDecrementDesiredCapacity" ])
         x.should_decrement_desired_capacity;
       xml_string_max_len19_to_query (List.append path [ "InstanceId" ]) x.instance_id;
-    ]
-
-let scaling_activity_status_code_to_query path (x : scaling_activity_status_code) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with
-    | InPlaceUpdateInProgress -> "InPlaceUpdateInProgress"
-    | WaitingForInPlaceUpdateToFinalize -> "WaitingForInPlaceUpdateToFinalize"
-    | WaitingForInPlaceUpdateToStart -> "WaitingForInPlaceUpdateToStart"
-    | WaitingForConnectionDraining -> "WaitingForConnectionDraining"
-    | Cancelled -> "Cancelled"
-    | Failed -> "Failed"
-    | Successful -> "Successful"
-    | WaitingForInstanceWarmup -> "WaitingForInstanceWarmup"
-    | MidLifecycleAction -> "MidLifecycleAction"
-    | WaitingForELBConnectionDraining -> "WaitingForELBConnectionDraining"
-    | InProgress -> "InProgress"
-    | PreInService -> "PreInService"
-    | WaitingForInstanceId -> "WaitingForInstanceId"
-    | WaitingForSpotInstanceId -> "WaitingForSpotInstanceId"
-    | WaitingForSpotInstanceRequestId -> "WaitingForSpotInstanceRequestId"
-    | PendingSpotBidPlacement -> "PendingSpotBidPlacement"
-    | Unknown_value v -> v)
-
-let progress_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
-
-let auto_scaling_group_state_to_query path v =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
-
-let activity_to_query path (x : activity) =
-  List.concat
-    [
-      (match x.auto_scaling_group_ar_n with
-      | None -> []
-      | Some v -> resource_name_to_query (List.append path [ "AutoScalingGroupARN" ]) v);
-      (match x.auto_scaling_group_state with
-      | None -> []
-      | Some v -> auto_scaling_group_state_to_query (List.append path [ "AutoScalingGroupState" ]) v);
-      (match x.details with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "Details" ]) v);
-      (match x.progress with
-      | None -> []
-      | Some v -> progress_to_query (List.append path [ "Progress" ]) v);
-      (match x.status_message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "StatusMessage" ]) v);
-      scaling_activity_status_code_to_query (List.append path [ "StatusCode" ]) x.status_code;
-      (match x.end_time with
-      | None -> []
-      | Some v -> timestamp_type_to_query (List.append path [ "EndTime" ]) v);
-      timestamp_type_to_query (List.append path [ "StartTime" ]) x.start_time;
-      xml_string_max_len1023_to_query (List.append path [ "Cause" ]) x.cause;
-      (match x.description with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "Description" ]) v);
-      xml_string_max_len255_to_query
-        (List.append path [ "AutoScalingGroupName" ])
-        x.auto_scaling_group_name;
-      xml_string_to_query (List.append path [ "ActivityId" ]) x.activity_id;
-    ]
-
-let activity_type_to_query path (x : activity_type) =
-  List.concat
-    [
-      (match x.activity with
-      | None -> []
-      | Some v -> activity_to_query (List.append path [ "Activity" ]) v);
     ]
 
 let metric_namespace_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
@@ -1116,38 +978,6 @@ let tag_key_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_fiel
 let tag_value_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 let propagate_at_launch_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
 
-let tag_description_to_query path (x : tag_description) =
-  List.concat
-    [
-      (match x.propagate_at_launch with
-      | None -> []
-      | Some v -> propagate_at_launch_to_query (List.append path [ "PropagateAtLaunch" ]) v);
-      (match x.value with
-      | None -> []
-      | Some v -> tag_value_to_query (List.append path [ "Value" ]) v);
-      (match x.key with None -> [] | Some v -> tag_key_to_query (List.append path [ "Key" ]) v);
-      (match x.resource_type with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "ResourceType" ]) v);
-      (match x.resource_id with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "ResourceId" ]) v);
-    ]
-
-let tag_description_list_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" tag_description_to_query path xs
-
-let tags_type_to_query path (x : tags_type) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      (match x.tags with
-      | None -> []
-      | Some v -> tag_description_list_to_query (List.append path [ "Tags" ]) v);
-    ]
-
 let tag_to_query path (x : tag) =
   List.concat
     [
@@ -1168,28 +998,6 @@ let tag_to_query path (x : tag) =
 
 let tags_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" tag_to_query path xs
-
-let suspended_process_to_query path (x : suspended_process) =
-  List.concat
-    [
-      (match x.suspension_reason with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "SuspensionReason" ]) v);
-      (match x.process_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "ProcessName" ]) v);
-    ]
-
-let suspended_processes_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" suspended_process_to_query path xs
-
-let resource_in_use_fault_to_query path (x : resource_in_use_fault) =
-  List.concat
-    [
-      (match x.message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "message" ]) v);
-    ]
 
 let process_names_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" xml_string_max_len255_to_query path
@@ -1347,30 +1155,6 @@ let start_instance_refresh_type_to_query path (x : start_instance_refresh_type) 
         x.auto_scaling_group_name;
     ]
 
-let start_instance_refresh_answer_to_query path (x : start_instance_refresh_answer) =
-  List.concat
-    [
-      (match x.instance_refresh_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "InstanceRefreshId" ]) v);
-    ]
-
-let limit_exceeded_fault_to_query path (x : limit_exceeded_fault) =
-  List.concat
-    [
-      (match x.message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "message" ]) v);
-    ]
-
-let instance_refresh_in_progress_fault_to_query path (x : instance_refresh_in_progress_fault) =
-  List.concat
-    [
-      (match x.message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "message" ]) v);
-    ]
-
 let spot_price_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
 let should_respect_grace_period_to_query path v =
@@ -1394,8 +1178,6 @@ let set_instance_protection_query_to_query path (x : set_instance_protection_que
         x.auto_scaling_group_name;
       instance_ids_to_query (List.append path [ "InstanceIds" ]) x.instance_ids;
     ]
-
-let set_instance_protection_answer_to_query path _x = []
 
 let set_instance_health_query_to_query path (x : set_instance_health_query) =
   List.concat
@@ -1426,49 +1208,6 @@ let set_desired_capacity_type_to_query path (x : set_desired_capacity_type) =
 
 let security_groups_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" xml_string_to_query path xs
-
-let scheduled_update_group_action_to_query path (x : scheduled_update_group_action) =
-  List.concat
-    [
-      (match x.time_zone with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "TimeZone" ]) v);
-      (match x.desired_capacity with
-      | None -> []
-      | Some v ->
-          auto_scaling_group_desired_capacity_to_query (List.append path [ "DesiredCapacity" ]) v);
-      (match x.max_size with
-      | None -> []
-      | Some v -> auto_scaling_group_max_size_to_query (List.append path [ "MaxSize" ]) v);
-      (match x.min_size with
-      | None -> []
-      | Some v -> auto_scaling_group_min_size_to_query (List.append path [ "MinSize" ]) v);
-      (match x.recurrence with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "Recurrence" ]) v);
-      (match x.end_time with
-      | None -> []
-      | Some v -> timestamp_type_to_query (List.append path [ "EndTime" ]) v);
-      (match x.start_time with
-      | None -> []
-      | Some v -> timestamp_type_to_query (List.append path [ "StartTime" ]) v);
-      (match x.time with
-      | None -> []
-      | Some v -> timestamp_type_to_query (List.append path [ "Time" ]) v);
-      (match x.scheduled_action_ar_n with
-      | None -> []
-      | Some v -> resource_name_to_query (List.append path [ "ScheduledActionARN" ]) v);
-      (match x.scheduled_action_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "ScheduledActionName" ]) v);
-      (match x.auto_scaling_group_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AutoScalingGroupName" ]) v);
-    ]
-
-let scheduled_update_group_actions_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member"
-    scheduled_update_group_action_to_query path xs
 
 let scheduled_update_group_action_request_to_query path (x : scheduled_update_group_action_request)
     =
@@ -1505,20 +1244,6 @@ let scheduled_update_group_action_requests_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member"
     scheduled_update_group_action_request_to_query path xs
 
-let scheduled_actions_type_to_query path (x : scheduled_actions_type) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      (match x.scheduled_update_group_actions with
-      | None -> []
-      | Some v ->
-          scheduled_update_group_actions_to_query
-            (List.append path [ "ScheduledUpdateGroupActions" ])
-            v);
-    ]
-
 let scheduled_action_names_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" xml_string_max_len255_to_query path
     xs
@@ -1533,20 +1258,6 @@ let min_adjustment_magnitude_to_query path v =
 
 let estimated_instance_warmup_to_query path v =
   Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
-
-let alarm_to_query path (x : alarm) =
-  List.concat
-    [
-      (match x.alarm_ar_n with
-      | None -> []
-      | Some v -> resource_name_to_query (List.append path [ "AlarmARN" ]) v);
-      (match x.alarm_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AlarmName" ]) v);
-    ]
-
-let alarms_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" alarm_to_query path xs
 
 let predefined_metric_pair_type_to_query path (x : predefined_metric_pair_type) =
   Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
@@ -1760,162 +1471,12 @@ let predictive_scaling_configuration_to_query path (x : predictive_scaling_confi
         x.metric_specifications;
     ]
 
-let scaling_policy_to_query path (x : scaling_policy) =
-  List.concat
-    [
-      (match x.predictive_scaling_configuration with
-      | None -> []
-      | Some v ->
-          predictive_scaling_configuration_to_query
-            (List.append path [ "PredictiveScalingConfiguration" ])
-            v);
-      (match x.enabled with
-      | None -> []
-      | Some v -> scaling_policy_enabled_to_query (List.append path [ "Enabled" ]) v);
-      (match x.target_tracking_configuration with
-      | None -> []
-      | Some v ->
-          target_tracking_configuration_to_query
-            (List.append path [ "TargetTrackingConfiguration" ])
-            v);
-      (match x.alarms with
-      | None -> []
-      | Some v -> alarms_to_query (List.append path [ "Alarms" ]) v);
-      (match x.estimated_instance_warmup with
-      | None -> []
-      | Some v ->
-          estimated_instance_warmup_to_query (List.append path [ "EstimatedInstanceWarmup" ]) v);
-      (match x.metric_aggregation_type with
-      | None -> []
-      | Some v -> xml_string_max_len32_to_query (List.append path [ "MetricAggregationType" ]) v);
-      (match x.step_adjustments with
-      | None -> []
-      | Some v -> step_adjustments_to_query (List.append path [ "StepAdjustments" ]) v);
-      (match x.cooldown with
-      | None -> []
-      | Some v -> cooldown_to_query (List.append path [ "Cooldown" ]) v);
-      (match x.scaling_adjustment with
-      | None -> []
-      | Some v -> policy_increment_to_query (List.append path [ "ScalingAdjustment" ]) v);
-      (match x.min_adjustment_magnitude with
-      | None -> []
-      | Some v ->
-          min_adjustment_magnitude_to_query (List.append path [ "MinAdjustmentMagnitude" ]) v);
-      (match x.min_adjustment_step with
-      | None -> []
-      | Some v -> min_adjustment_step_to_query (List.append path [ "MinAdjustmentStep" ]) v);
-      (match x.adjustment_type with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AdjustmentType" ]) v);
-      (match x.policy_type with
-      | None -> []
-      | Some v -> xml_string_max_len64_to_query (List.append path [ "PolicyType" ]) v);
-      (match x.policy_ar_n with
-      | None -> []
-      | Some v -> resource_name_to_query (List.append path [ "PolicyARN" ]) v);
-      (match x.policy_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "PolicyName" ]) v);
-      (match x.auto_scaling_group_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AutoScalingGroupName" ]) v);
-    ]
-
-let scaling_policies_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" scaling_policy_to_query path xs
-
 let rollback_instance_refresh_type_to_query path (x : rollback_instance_refresh_type) =
   List.concat
     [
       xml_string_max_len255_to_query
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
-    ]
-
-let rollback_instance_refresh_answer_to_query path (x : rollback_instance_refresh_answer) =
-  List.concat
-    [
-      (match x.instance_refresh_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "InstanceRefreshId" ]) v);
-    ]
-
-let irreversible_instance_refresh_fault_to_query path (x : irreversible_instance_refresh_fault) =
-  List.concat
-    [
-      (match x.message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "message" ]) v);
-    ]
-
-let active_instance_refresh_not_found_fault_to_query path
-    (x : active_instance_refresh_not_found_fault) =
-  List.concat
-    [
-      (match x.message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "message" ]) v);
-    ]
-
-let instances_to_update_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
-
-let instance_refresh_live_pool_progress_to_query path (x : instance_refresh_live_pool_progress) =
-  List.concat
-    [
-      (match x.instances_to_update with
-      | None -> []
-      | Some v -> instances_to_update_to_query (List.append path [ "InstancesToUpdate" ]) v);
-      (match x.percentage_complete with
-      | None -> []
-      | Some v -> int_percent_to_query (List.append path [ "PercentageComplete" ]) v);
-    ]
-
-let instance_refresh_warm_pool_progress_to_query path (x : instance_refresh_warm_pool_progress) =
-  List.concat
-    [
-      (match x.instances_to_update with
-      | None -> []
-      | Some v -> instances_to_update_to_query (List.append path [ "InstancesToUpdate" ]) v);
-      (match x.percentage_complete with
-      | None -> []
-      | Some v -> int_percent_to_query (List.append path [ "PercentageComplete" ]) v);
-    ]
-
-let instance_refresh_progress_details_to_query path (x : instance_refresh_progress_details) =
-  List.concat
-    [
-      (match x.warm_pool_progress with
-      | None -> []
-      | Some v ->
-          instance_refresh_warm_pool_progress_to_query (List.append path [ "WarmPoolProgress" ]) v);
-      (match x.live_pool_progress with
-      | None -> []
-      | Some v ->
-          instance_refresh_live_pool_progress_to_query (List.append path [ "LivePoolProgress" ]) v);
-    ]
-
-let rollback_details_to_query path (x : rollback_details) =
-  List.concat
-    [
-      (match x.progress_details_on_rollback with
-      | None -> []
-      | Some v ->
-          instance_refresh_progress_details_to_query
-            (List.append path [ "ProgressDetailsOnRollback" ])
-            v);
-      (match x.instances_to_update_on_rollback with
-      | None -> []
-      | Some v ->
-          instances_to_update_to_query (List.append path [ "InstancesToUpdateOnRollback" ]) v);
-      (match x.percentage_complete_on_rollback with
-      | None -> []
-      | Some v -> int_percent_to_query (List.append path [ "PercentageCompleteOnRollback" ]) v);
-      (match x.rollback_start_time with
-      | None -> []
-      | Some v -> timestamp_type_to_query (List.append path [ "RollbackStartTime" ]) v);
-      (match x.rollback_reason with
-      | None -> []
-      | Some v -> xml_string_max_len1023_to_query (List.append path [ "RollbackReason" ]) v);
     ]
 
 let retry_strategy_to_query path (x : retry_strategy) =
@@ -1946,8 +1507,6 @@ let record_lifecycle_action_heartbeat_type_to_query path
         x.lifecycle_hook_name;
     ]
 
-let record_lifecycle_action_heartbeat_answer_to_query path _x = []
-
 let put_warm_pool_type_to_query path (x : put_warm_pool_type) =
   List.concat
     [
@@ -1968,8 +1527,6 @@ let put_warm_pool_type_to_query path (x : put_warm_pool_type) =
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
     ]
-
-let put_warm_pool_answer_to_query path _x = []
 
 let put_scheduled_update_group_action_type_to_query path
     (x : put_scheduled_update_group_action_type) =
@@ -2006,14 +1563,6 @@ let put_scheduled_update_group_action_type_to_query path
       xml_string_max_len255_to_query
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
-    ]
-
-let already_exists_fault_to_query path (x : already_exists_fault) =
-  List.concat
-    [
-      (match x.message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "message" ]) v);
     ]
 
 let put_scaling_policy_type_to_query path (x : put_scaling_policy_type) =
@@ -2067,17 +1616,6 @@ let put_scaling_policy_type_to_query path (x : put_scaling_policy_type) =
       xml_string_max_len255_to_query
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
-    ]
-
-let policy_arn_type_to_query path (x : policy_arn_type) =
-  List.concat
-    [
-      (match x.alarms with
-      | None -> []
-      | Some v -> alarms_to_query (List.append path [ "Alarms" ]) v);
-      (match x.policy_ar_n with
-      | None -> []
-      | Some v -> resource_name_to_query (List.append path [ "PolicyARN" ]) v);
     ]
 
 let auto_scaling_notification_types_to_query path xs =
@@ -2145,69 +1683,12 @@ let put_lifecycle_hook_type_to_query path (x : put_lifecycle_hook_type) =
         x.lifecycle_hook_name;
     ]
 
-let put_lifecycle_hook_answer_to_query path _x = []
-
-let process_type_to_query path (x : process_type) =
-  List.concat [ xml_string_max_len255_to_query (List.append path [ "ProcessName" ]) x.process_name ]
-
-let processes_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" process_type_to_query path xs
-
-let processes_type_to_query path (x : processes_type) =
-  List.concat
-    [
-      (match x.processes with
-      | None -> []
-      | Some v -> processes_to_query (List.append path [ "Processes" ]) v);
-    ]
-
-let predictive_scaling_forecast_values_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" metric_scale_to_query path xs
-
-let predictive_scaling_forecast_timestamps_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" timestamp_type_to_query path xs
-
 let policy_types_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" xml_string_max_len64_to_query path
     xs
 
 let policy_names_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" resource_name_to_query path xs
-
-let policies_type_to_query path (x : policies_type) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      (match x.scaling_policies with
-      | None -> []
-      | Some v -> scaling_policies_to_query (List.append path [ "ScalingPolicies" ]) v);
-    ]
-
-let number_of_launch_configurations_to_query path v =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
-
-let number_of_auto_scaling_groups_to_query path v =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
-
-let notification_configuration_to_query path (x : notification_configuration) =
-  List.concat
-    [
-      (match x.notification_type with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "NotificationType" ]) v);
-      (match x.topic_ar_n with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "TopicARN" ]) v);
-      (match x.auto_scaling_group_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AutoScalingGroupName" ]) v);
-    ]
-
-let notification_configurations_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" notification_configuration_to_query
-    path xs
 
 let no_device_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
 let monitoring_enabled_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
@@ -2216,164 +1697,11 @@ let metrics_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" xml_string_max_len255_to_query path
     xs
 
-let metric_granularity_type_to_query path (x : metric_granularity_type) =
-  List.concat
-    [
-      (match x.granularity with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "Granularity" ]) v);
-    ]
-
-let metric_granularity_types_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" metric_granularity_type_to_query
-    path xs
-
-let metric_collection_type_to_query path (x : metric_collection_type) =
-  List.concat
-    [
-      (match x.metric with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "Metric" ]) v);
-    ]
-
-let metric_collection_types_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" metric_collection_type_to_query path
-    xs
-
 let max_records_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
-
-let max_number_of_launch_configurations_to_query path v =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
-
-let max_number_of_auto_scaling_groups_to_query path v =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
-
-let load_forecast_to_query path (x : load_forecast) =
-  List.concat
-    [
-      predictive_scaling_metric_specification_to_query
-        (List.append path [ "MetricSpecification" ])
-        x.metric_specification;
-      predictive_scaling_forecast_values_to_query (List.append path [ "Values" ]) x.values;
-      predictive_scaling_forecast_timestamps_to_query
-        (List.append path [ "Timestamps" ])
-        x.timestamps;
-    ]
-
-let load_forecasts_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" load_forecast_to_query path xs
-
-let load_balancer_target_group_state_to_query path (x : load_balancer_target_group_state) =
-  List.concat
-    [
-      (match x.state with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "State" ]) v);
-      (match x.load_balancer_target_group_ar_n with
-      | None -> []
-      | Some v ->
-          xml_string_max_len511_to_query (List.append path [ "LoadBalancerTargetGroupARN" ]) v);
-    ]
-
-let load_balancer_target_group_states_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member"
-    load_balancer_target_group_state_to_query path xs
-
-let load_balancer_state_to_query path (x : load_balancer_state) =
-  List.concat
-    [
-      (match x.state with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "State" ]) v);
-      (match x.load_balancer_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "LoadBalancerName" ]) v);
-    ]
-
-let load_balancer_states_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" load_balancer_state_to_query path xs
 
 let load_balancer_names_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" xml_string_max_len255_to_query path
     xs
-
-let lifecycle_state_to_query path (x : lifecycle_state) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with
-    | WARMED_HIBERNATED -> "Warmed:Hibernated"
-    | WARMED_RUNNING -> "Warmed:Running"
-    | WARMED_STOPPED -> "Warmed:Stopped"
-    | WARMED_TERMINATED -> "Warmed:Terminated"
-    | WARMED_TERMINATING_RETAINED -> "Warmed:Terminating:Retained"
-    | WARMED_TERMINATING_PROCEED -> "Warmed:Terminating:Proceed"
-    | WARMED_TERMINATING_WAIT -> "Warmed:Terminating:Wait"
-    | WARMED_TERMINATING -> "Warmed:Terminating"
-    | WARMED_PENDING_RETAINED -> "Warmed:Pending:Retained"
-    | WARMED_PENDING_PROCEED -> "Warmed:Pending:Proceed"
-    | WARMED_PENDING_WAIT -> "Warmed:Pending:Wait"
-    | WARMED_PENDING -> "Warmed:Pending"
-    | ROOT_VOLUME_REPLACED -> "RootVolumeReplaced"
-    | REPLACING_ROOT_VOLUME_PROCEED -> "ReplacingRootVolume:Proceed"
-    | REPLACING_ROOT_VOLUME_WAIT -> "ReplacingRootVolume:Wait"
-    | REPLACING_ROOT_VOLUME -> "ReplacingRootVolume"
-    | STANDBY -> "Standby"
-    | ENTERING_STANDBY -> "EnteringStandby"
-    | DETACHED -> "Detached"
-    | DETACHING -> "Detaching"
-    | TERMINATED -> "Terminated"
-    | TERMINATING_RETAINED -> "Terminating:Retained"
-    | TERMINATING_PROCEED -> "Terminating:Proceed"
-    | TERMINATING_WAIT -> "Terminating:Wait"
-    | TERMINATING -> "Terminating"
-    | IN_SERVICE -> "InService"
-    | QUARANTINED -> "Quarantined"
-    | PENDING_PROCEED -> "Pending:Proceed"
-    | PENDING_WAIT -> "Pending:Wait"
-    | PENDING -> "Pending"
-    | Unknown_value v -> v)
-
-let global_timeout_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
-
-let lifecycle_hook_to_query path (x : lifecycle_hook) =
-  List.concat
-    [
-      (match x.default_result with
-      | None -> []
-      | Some v -> lifecycle_action_result_to_query (List.append path [ "DefaultResult" ]) v);
-      (match x.global_timeout with
-      | None -> []
-      | Some v -> global_timeout_to_query (List.append path [ "GlobalTimeout" ]) v);
-      (match x.heartbeat_timeout with
-      | None -> []
-      | Some v -> heartbeat_timeout_to_query (List.append path [ "HeartbeatTimeout" ]) v);
-      (match x.notification_metadata with
-      | None -> []
-      | Some v ->
-          any_printable_ascii_string_max_len4000_to_query
-            (List.append path [ "NotificationMetadata" ])
-            v);
-      (match x.role_ar_n with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "RoleARN" ]) v);
-      (match x.notification_target_ar_n with
-      | None -> []
-      | Some v ->
-          notification_target_resource_name_to_query
-            (List.append path [ "NotificationTargetARN" ])
-            v);
-      (match x.lifecycle_transition with
-      | None -> []
-      | Some v -> lifecycle_transition_to_query (List.append path [ "LifecycleTransition" ]) v);
-      (match x.auto_scaling_group_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AutoScalingGroupName" ]) v);
-      (match x.lifecycle_hook_name with
-      | None -> []
-      | Some v -> ascii_string_max_len255_to_query (List.append path [ "LifecycleHookName" ]) v);
-    ]
-
-let lifecycle_hooks_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" lifecycle_hook_to_query path xs
 
 let lifecycle_hook_specification_to_query path (x : lifecycle_hook_specification) =
   List.concat
@@ -2417,79 +1745,6 @@ let lifecycle_hook_names_to_query path xs =
 
 let client_token_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path v
 
-let instance_collection_to_query path (x : instance_collection) =
-  List.concat
-    [
-      (match x.instance_ids with
-      | None -> []
-      | Some v -> instance_ids_to_query (List.append path [ "InstanceIds" ]) v);
-      (match x.availability_zone_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AvailabilityZoneId" ]) v);
-      (match x.availability_zone with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AvailabilityZone" ]) v);
-      (match x.subnet_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "SubnetId" ]) v);
-      (match x.market_type with
-      | None -> []
-      | Some v -> xml_string_max_len64_to_query (List.append path [ "MarketType" ]) v);
-      (match x.instance_type with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "InstanceType" ]) v);
-    ]
-
-let instance_collections_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" instance_collection_to_query path xs
-
-let launch_instances_error_to_query path (x : launch_instances_error) =
-  List.concat
-    [
-      (match x.error_message with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "ErrorMessage" ]) v);
-      (match x.error_code with
-      | None -> []
-      | Some v -> xml_string_max_len64_to_query (List.append path [ "ErrorCode" ]) v);
-      (match x.availability_zone_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AvailabilityZoneId" ]) v);
-      (match x.availability_zone with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AvailabilityZone" ]) v);
-      (match x.subnet_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "SubnetId" ]) v);
-      (match x.market_type with
-      | None -> []
-      | Some v -> xml_string_max_len64_to_query (List.append path [ "MarketType" ]) v);
-      (match x.instance_type with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "InstanceType" ]) v);
-    ]
-
-let launch_instances_errors_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" launch_instances_error_to_query path
-    xs
-
-let launch_instances_result_to_query path (x : launch_instances_result) =
-  List.concat
-    [
-      (match x.errors with
-      | None -> []
-      | Some v -> launch_instances_errors_to_query (List.append path [ "Errors" ]) v);
-      (match x.instances with
-      | None -> []
-      | Some v -> instance_collections_to_query (List.append path [ "Instances" ]) v);
-      (match x.client_token with
-      | None -> []
-      | Some v -> client_token_to_query (List.append path [ "ClientToken" ]) v);
-      (match x.auto_scaling_group_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AutoScalingGroupName" ]) v);
-    ]
-
 let availability_zones_limit1_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" xml_string_max_len255_to_query path
     xs
@@ -2519,14 +1774,6 @@ let launch_instances_request_to_query path (x : launch_instances_request) =
       xml_string_max_len255_to_query
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
-    ]
-
-let idempotent_parameter_mismatch_error_to_query path (x : idempotent_parameter_mismatch_error) =
-  List.concat
-    [
-      (match x.message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "Message" ]) v);
     ]
 
 let classic_link_vpc_security_groups_to_query path xs =
@@ -2637,84 +1884,6 @@ let instance_metadata_options_to_query path (x : instance_metadata_options) =
       | Some v -> instance_metadata_http_tokens_state_to_query (List.append path [ "HttpTokens" ]) v);
     ]
 
-let launch_configuration_to_query path (x : launch_configuration) =
-  List.concat
-    [
-      (match x.metadata_options with
-      | None -> []
-      | Some v -> instance_metadata_options_to_query (List.append path [ "MetadataOptions" ]) v);
-      (match x.placement_tenancy with
-      | None -> []
-      | Some v -> xml_string_max_len64_to_query (List.append path [ "PlacementTenancy" ]) v);
-      (match x.associate_public_ip_address with
-      | None -> []
-      | Some v ->
-          associate_public_ip_address_to_query (List.append path [ "AssociatePublicIpAddress" ]) v);
-      (match x.ebs_optimized with
-      | None -> []
-      | Some v -> ebs_optimized_to_query (List.append path [ "EbsOptimized" ]) v);
-      timestamp_type_to_query (List.append path [ "CreatedTime" ]) x.created_time;
-      (match x.iam_instance_profile with
-      | None -> []
-      | Some v -> xml_string_max_len1600_to_query (List.append path [ "IamInstanceProfile" ]) v);
-      (match x.spot_price with
-      | None -> []
-      | Some v -> spot_price_to_query (List.append path [ "SpotPrice" ]) v);
-      (match x.instance_monitoring with
-      | None -> []
-      | Some v -> instance_monitoring_to_query (List.append path [ "InstanceMonitoring" ]) v);
-      (match x.block_device_mappings with
-      | None -> []
-      | Some v -> block_device_mappings_to_query (List.append path [ "BlockDeviceMappings" ]) v);
-      (match x.ramdisk_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "RamdiskId" ]) v);
-      (match x.kernel_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "KernelId" ]) v);
-      xml_string_max_len255_to_query (List.append path [ "InstanceType" ]) x.instance_type;
-      (match x.user_data with
-      | None -> []
-      | Some v -> xml_string_user_data_to_query (List.append path [ "UserData" ]) v);
-      (match x.classic_link_vpc_security_groups with
-      | None -> []
-      | Some v ->
-          classic_link_vpc_security_groups_to_query
-            (List.append path [ "ClassicLinkVPCSecurityGroups" ])
-            v);
-      (match x.classic_link_vpc_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "ClassicLinkVPCId" ]) v);
-      (match x.security_groups with
-      | None -> []
-      | Some v -> security_groups_to_query (List.append path [ "SecurityGroups" ]) v);
-      (match x.key_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "KeyName" ]) v);
-      xml_string_max_len255_to_query (List.append path [ "ImageId" ]) x.image_id;
-      (match x.launch_configuration_ar_n with
-      | None -> []
-      | Some v -> resource_name_to_query (List.append path [ "LaunchConfigurationARN" ]) v);
-      xml_string_max_len255_to_query
-        (List.append path [ "LaunchConfigurationName" ])
-        x.launch_configuration_name;
-    ]
-
-let launch_configurations_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" launch_configuration_to_query path
-    xs
-
-let launch_configurations_type_to_query path (x : launch_configurations_type) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      launch_configurations_to_query
-        (List.append path [ "LaunchConfigurations" ])
-        x.launch_configurations;
-    ]
-
 let launch_configuration_names_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" xml_string_max_len255_to_query path
     xs
@@ -2742,110 +1911,6 @@ let launch_configuration_name_type_to_query path (x : launch_configuration_name_
         x.launch_configuration_name;
     ]
 
-let invalid_next_token_to_query path (x : invalid_next_token) =
-  List.concat
-    [
-      (match x.message with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "message" ]) v);
-    ]
-
-let instance_to_query path (x : instance) =
-  List.concat
-    [
-      (match x.weighted_capacity with
-      | None -> []
-      | Some v -> xml_string_max_len32_to_query (List.append path [ "WeightedCapacity" ]) v);
-      instance_protected_to_query
-        (List.append path [ "ProtectedFromScaleIn" ])
-        x.protected_from_scale_in;
-      (match x.image_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "ImageId" ]) v);
-      (match x.launch_template with
-      | None -> []
-      | Some v -> launch_template_specification_to_query (List.append path [ "LaunchTemplate" ]) v);
-      (match x.launch_configuration_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "LaunchConfigurationName" ]) v);
-      xml_string_max_len32_to_query (List.append path [ "HealthStatus" ]) x.health_status;
-      lifecycle_state_to_query (List.append path [ "LifecycleState" ]) x.lifecycle_state;
-      (match x.availability_zone_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AvailabilityZoneId" ]) v);
-      xml_string_max_len255_to_query (List.append path [ "AvailabilityZone" ]) x.availability_zone;
-      (match x.instance_type with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "InstanceType" ]) v);
-      xml_string_max_len19_to_query (List.append path [ "InstanceId" ]) x.instance_id;
-    ]
-
-let instances_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" instance_to_query path xs
-
-let instance_refresh_status_to_query path (x : instance_refresh_status) =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.string_field path
-    (match x with
-    | Baking -> "Baking"
-    | RollbackSuccessful -> "RollbackSuccessful"
-    | RollbackFailed -> "RollbackFailed"
-    | RollbackInProgress -> "RollbackInProgress"
-    | Cancelled -> "Cancelled"
-    | Cancelling -> "Cancelling"
-    | Failed -> "Failed"
-    | Successful -> "Successful"
-    | InProgress -> "InProgress"
-    | Pending -> "Pending"
-    | Unknown_value v -> v)
-
-let instance_refresh_to_query path (x : instance_refresh) =
-  List.concat
-    [
-      (match x.strategy with
-      | None -> []
-      | Some v -> refresh_strategy_to_query (List.append path [ "Strategy" ]) v);
-      (match x.rollback_details with
-      | None -> []
-      | Some v -> rollback_details_to_query (List.append path [ "RollbackDetails" ]) v);
-      (match x.desired_configuration with
-      | None -> []
-      | Some v -> desired_configuration_to_query (List.append path [ "DesiredConfiguration" ]) v);
-      (match x.preferences with
-      | None -> []
-      | Some v -> refresh_preferences_to_query (List.append path [ "Preferences" ]) v);
-      (match x.progress_details with
-      | None -> []
-      | Some v ->
-          instance_refresh_progress_details_to_query (List.append path [ "ProgressDetails" ]) v);
-      (match x.instances_to_update with
-      | None -> []
-      | Some v -> instances_to_update_to_query (List.append path [ "InstancesToUpdate" ]) v);
-      (match x.percentage_complete with
-      | None -> []
-      | Some v -> int_percent_to_query (List.append path [ "PercentageComplete" ]) v);
-      (match x.end_time with
-      | None -> []
-      | Some v -> timestamp_type_to_query (List.append path [ "EndTime" ]) v);
-      (match x.start_time with
-      | None -> []
-      | Some v -> timestamp_type_to_query (List.append path [ "StartTime" ]) v);
-      (match x.status_reason with
-      | None -> []
-      | Some v -> xml_string_max_len1023_to_query (List.append path [ "StatusReason" ]) v);
-      (match x.status with
-      | None -> []
-      | Some v -> instance_refresh_status_to_query (List.append path [ "Status" ]) v);
-      (match x.auto_scaling_group_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AutoScalingGroupName" ]) v);
-      (match x.instance_refresh_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "InstanceRefreshId" ]) v);
-    ]
-
-let instance_refreshes_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" instance_refresh_to_query path xs
-
 let instance_refresh_ids_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" xml_string_max_len255_to_query path
     xs
@@ -2866,24 +1931,6 @@ let get_predictive_scaling_forecast_type_to_query path (x : get_predictive_scali
         x.auto_scaling_group_name;
     ]
 
-let capacity_forecast_to_query path (x : capacity_forecast) =
-  List.concat
-    [
-      predictive_scaling_forecast_values_to_query (List.append path [ "Values" ]) x.values;
-      predictive_scaling_forecast_timestamps_to_query
-        (List.append path [ "Timestamps" ])
-        x.timestamps;
-    ]
-
-let get_predictive_scaling_forecast_answer_to_query path
-    (x : get_predictive_scaling_forecast_answer) =
-  List.concat
-    [
-      timestamp_type_to_query (List.append path [ "UpdateTime" ]) x.update_time;
-      capacity_forecast_to_query (List.append path [ "CapacityForecast" ]) x.capacity_forecast;
-      load_forecasts_to_query (List.append path [ "LoadForecast" ]) x.load_forecast;
-    ]
-
 let force_delete_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
 
 let filter_to_query path (x : filter) =
@@ -2900,25 +1947,6 @@ let filter_to_query path (x : filter) =
 let filters_to_query path xs =
   Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" filter_to_query path xs
 
-let failed_scheduled_update_group_action_request_to_query path
-    (x : failed_scheduled_update_group_action_request) =
-  List.concat
-    [
-      (match x.error_message with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "ErrorMessage" ]) v);
-      (match x.error_code with
-      | None -> []
-      | Some v -> xml_string_max_len64_to_query (List.append path [ "ErrorCode" ]) v);
-      xml_string_max_len255_to_query
-        (List.append path [ "ScheduledActionName" ])
-        x.scheduled_action_name;
-    ]
-
-let failed_scheduled_update_group_action_requests_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member"
-    failed_scheduled_update_group_action_request_to_query path xs
-
 let exit_standby_query_to_query path (x : exit_standby_query) =
   List.concat
     [
@@ -2928,17 +1956,6 @@ let exit_standby_query_to_query path (x : exit_standby_query) =
       (match x.instance_ids with
       | None -> []
       | Some v -> instance_ids_to_query (List.append path [ "InstanceIds" ]) v);
-    ]
-
-let activities_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" activity_to_query path xs
-
-let exit_standby_answer_to_query path (x : exit_standby_answer) =
-  List.concat
-    [
-      (match x.activities with
-      | None -> []
-      | Some v -> activities_to_query (List.append path [ "Activities" ]) v);
     ]
 
 let execute_policy_type_to_query path (x : execute_policy_type) =
@@ -2973,28 +1990,6 @@ let enter_standby_query_to_query path (x : enter_standby_query) =
       | Some v -> instance_ids_to_query (List.append path [ "InstanceIds" ]) v);
     ]
 
-let enter_standby_answer_to_query path (x : enter_standby_answer) =
-  List.concat
-    [
-      (match x.activities with
-      | None -> []
-      | Some v -> activities_to_query (List.append path [ "Activities" ]) v);
-    ]
-
-let enabled_metric_to_query path (x : enabled_metric) =
-  List.concat
-    [
-      (match x.granularity with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "Granularity" ]) v);
-      (match x.metric with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "Metric" ]) v);
-    ]
-
-let enabled_metrics_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" enabled_metric_to_query path xs
-
 let enable_metrics_collection_query_to_query path (x : enable_metrics_collection_query) =
   List.concat
     [
@@ -3027,8 +2022,6 @@ let detach_traffic_sources_type_to_query path (x : detach_traffic_sources_type) 
         x.auto_scaling_group_name;
     ]
 
-let detach_traffic_sources_result_type_to_query path _x = []
-
 let detach_load_balancers_type_to_query path (x : detach_load_balancers_type) =
   List.concat
     [
@@ -3037,8 +2030,6 @@ let detach_load_balancers_type_to_query path (x : detach_load_balancers_type) =
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
     ]
-
-let detach_load_balancers_result_type_to_query path _x = []
 
 let detach_load_balancer_target_groups_type_to_query path
     (x : detach_load_balancer_target_groups_type) =
@@ -3049,8 +2040,6 @@ let detach_load_balancer_target_groups_type_to_query path
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
     ]
-
-let detach_load_balancer_target_groups_result_type_to_query path _x = []
 
 let detach_instances_query_to_query path (x : detach_instances_query) =
   List.concat
@@ -3066,14 +2055,6 @@ let detach_instances_query_to_query path (x : detach_instances_query) =
       | Some v -> instance_ids_to_query (List.append path [ "InstanceIds" ]) v);
     ]
 
-let detach_instances_answer_to_query path (x : detach_instances_answer) =
-  List.concat
-    [
-      (match x.activities with
-      | None -> []
-      | Some v -> activities_to_query (List.append path [ "Activities" ]) v);
-    ]
-
 let describe_warm_pool_type_to_query path (x : describe_warm_pool_type) =
   List.concat
     [
@@ -3086,31 +2067,6 @@ let describe_warm_pool_type_to_query path (x : describe_warm_pool_type) =
       xml_string_max_len255_to_query
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
-    ]
-
-let describe_warm_pool_answer_to_query path (x : describe_warm_pool_answer) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      (match x.instances with
-      | None -> []
-      | Some v -> instances_to_query (List.append path [ "Instances" ]) v);
-      (match x.warm_pool_configuration with
-      | None -> []
-      | Some v -> warm_pool_configuration_to_query (List.append path [ "WarmPoolConfiguration" ]) v);
-    ]
-
-let describe_traffic_sources_response_to_query path (x : describe_traffic_sources_response) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      (match x.traffic_sources with
-      | None -> []
-      | Some v -> traffic_source_states_to_query (List.append path [ "TrafficSources" ]) v);
     ]
 
 let describe_traffic_sources_request_to_query path (x : describe_traffic_sources_request) =
@@ -3128,15 +2084,6 @@ let describe_traffic_sources_request_to_query path (x : describe_traffic_sources
       xml_string_max_len255_to_query
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
-    ]
-
-let describe_termination_policy_types_answer_to_query path
-    (x : describe_termination_policy_types_answer) =
-  List.concat
-    [
-      (match x.termination_policy_types with
-      | None -> []
-      | Some v -> termination_policies_to_query (List.append path [ "TerminationPolicyTypes" ]) v);
     ]
 
 let describe_tags_type_to_query path (x : describe_tags_type) =
@@ -3202,15 +2149,6 @@ let describe_scaling_activities_type_to_query path (x : describe_scaling_activit
       | Some v -> activity_ids_to_query (List.append path [ "ActivityIds" ]) v);
     ]
 
-let activities_type_to_query path (x : activities_type) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      activities_to_query (List.append path [ "Activities" ]) x.activities;
-    ]
-
 let describe_policies_type_to_query path (x : describe_policies_type) =
   List.concat
     [
@@ -3250,41 +2188,6 @@ let describe_notification_configurations_type_to_query path
       | Some v -> auto_scaling_group_names_to_query (List.append path [ "AutoScalingGroupNames" ]) v);
     ]
 
-let describe_notification_configurations_answer_to_query path
-    (x : describe_notification_configurations_answer) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      notification_configurations_to_query
-        (List.append path [ "NotificationConfigurations" ])
-        x.notification_configurations;
-    ]
-
-let describe_metric_collection_types_answer_to_query path
-    (x : describe_metric_collection_types_answer) =
-  List.concat
-    [
-      (match x.granularities with
-      | None -> []
-      | Some v -> metric_granularity_types_to_query (List.append path [ "Granularities" ]) v);
-      (match x.metrics with
-      | None -> []
-      | Some v -> metric_collection_types_to_query (List.append path [ "Metrics" ]) v);
-    ]
-
-let describe_load_balancers_response_to_query path (x : describe_load_balancers_response) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      (match x.load_balancers with
-      | None -> []
-      | Some v -> load_balancer_states_to_query (List.append path [ "LoadBalancers" ]) v);
-    ]
-
 let describe_load_balancers_request_to_query path (x : describe_load_balancers_request) =
   List.concat
     [
@@ -3297,21 +2200,6 @@ let describe_load_balancers_request_to_query path (x : describe_load_balancers_r
       xml_string_max_len255_to_query
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
-    ]
-
-let describe_load_balancer_target_groups_response_to_query path
-    (x : describe_load_balancer_target_groups_response) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      (match x.load_balancer_target_groups with
-      | None -> []
-      | Some v ->
-          load_balancer_target_group_states_to_query
-            (List.append path [ "LoadBalancerTargetGroups" ])
-            v);
     ]
 
 let describe_load_balancer_target_groups_request_to_query path
@@ -3340,23 +2228,6 @@ let describe_lifecycle_hooks_type_to_query path (x : describe_lifecycle_hooks_ty
         x.auto_scaling_group_name;
     ]
 
-let describe_lifecycle_hooks_answer_to_query path (x : describe_lifecycle_hooks_answer) =
-  List.concat
-    [
-      (match x.lifecycle_hooks with
-      | None -> []
-      | Some v -> lifecycle_hooks_to_query (List.append path [ "LifecycleHooks" ]) v);
-    ]
-
-let describe_lifecycle_hook_types_answer_to_query path (x : describe_lifecycle_hook_types_answer) =
-  List.concat
-    [
-      (match x.lifecycle_hook_types with
-      | None -> []
-      | Some v ->
-          auto_scaling_notification_types_to_query (List.append path [ "LifecycleHookTypes" ]) v);
-    ]
-
 let describe_instance_refreshes_type_to_query path (x : describe_instance_refreshes_type) =
   List.concat
     [
@@ -3374,29 +2245,6 @@ let describe_instance_refreshes_type_to_query path (x : describe_instance_refres
         x.auto_scaling_group_name;
     ]
 
-let describe_instance_refreshes_answer_to_query path (x : describe_instance_refreshes_answer) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      (match x.instance_refreshes with
-      | None -> []
-      | Some v -> instance_refreshes_to_query (List.append path [ "InstanceRefreshes" ]) v);
-    ]
-
-let describe_auto_scaling_notification_types_answer_to_query path
-    (x : describe_auto_scaling_notification_types_answer) =
-  List.concat
-    [
-      (match x.auto_scaling_notification_types with
-      | None -> []
-      | Some v ->
-          auto_scaling_notification_types_to_query
-            (List.append path [ "AutoScalingNotificationTypes" ])
-            v);
-    ]
-
 let describe_auto_scaling_instances_type_to_query path (x : describe_auto_scaling_instances_type) =
   List.concat
     [
@@ -3409,201 +2257,6 @@ let describe_auto_scaling_instances_type_to_query path (x : describe_auto_scalin
       (match x.instance_ids with
       | None -> []
       | Some v -> instance_ids_to_query (List.append path [ "InstanceIds" ]) v);
-    ]
-
-let auto_scaling_instance_details_to_query path (x : auto_scaling_instance_details) =
-  List.concat
-    [
-      (match x.weighted_capacity with
-      | None -> []
-      | Some v -> xml_string_max_len32_to_query (List.append path [ "WeightedCapacity" ]) v);
-      instance_protected_to_query
-        (List.append path [ "ProtectedFromScaleIn" ])
-        x.protected_from_scale_in;
-      (match x.image_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "ImageId" ]) v);
-      (match x.launch_template with
-      | None -> []
-      | Some v -> launch_template_specification_to_query (List.append path [ "LaunchTemplate" ]) v);
-      (match x.launch_configuration_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "LaunchConfigurationName" ]) v);
-      xml_string_max_len32_to_query (List.append path [ "HealthStatus" ]) x.health_status;
-      xml_string_max_len32_to_query (List.append path [ "LifecycleState" ]) x.lifecycle_state;
-      (match x.availability_zone_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AvailabilityZoneId" ]) v);
-      xml_string_max_len255_to_query (List.append path [ "AvailabilityZone" ]) x.availability_zone;
-      xml_string_max_len255_to_query
-        (List.append path [ "AutoScalingGroupName" ])
-        x.auto_scaling_group_name;
-      (match x.instance_type with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "InstanceType" ]) v);
-      xml_string_max_len19_to_query (List.append path [ "InstanceId" ]) x.instance_id;
-    ]
-
-let auto_scaling_instances_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member"
-    auto_scaling_instance_details_to_query path xs
-
-let auto_scaling_instances_type_to_query path (x : auto_scaling_instances_type) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      (match x.auto_scaling_instances with
-      | None -> []
-      | Some v -> auto_scaling_instances_to_query (List.append path [ "AutoScalingInstances" ]) v);
-    ]
-
-let auto_scaling_group_predicted_capacity_to_query path v =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.int_field path v
-
-let auto_scaling_group_to_query path (x : auto_scaling_group) =
-  List.concat
-    [
-      (match x.instance_lifecycle_policy with
-      | None -> []
-      | Some v ->
-          instance_lifecycle_policy_to_query (List.append path [ "InstanceLifecyclePolicy" ]) v);
-      (match x.capacity_reservation_specification with
-      | None -> []
-      | Some v ->
-          capacity_reservation_specification_to_query
-            (List.append path [ "CapacityReservationSpecification" ])
-            v);
-      (match x.availability_zone_impairment_policy with
-      | None -> []
-      | Some v ->
-          availability_zone_impairment_policy_to_query
-            (List.append path [ "AvailabilityZoneImpairmentPolicy" ])
-            v);
-      (match x.availability_zone_distribution with
-      | None -> []
-      | Some v ->
-          availability_zone_distribution_to_query
-            (List.append path [ "AvailabilityZoneDistribution" ])
-            v);
-      (match x.deletion_protection with
-      | None -> []
-      | Some v -> deletion_protection_to_query (List.append path [ "DeletionProtection" ]) v);
-      (match x.instance_maintenance_policy with
-      | None -> []
-      | Some v ->
-          instance_maintenance_policy_to_query (List.append path [ "InstanceMaintenancePolicy" ]) v);
-      (match x.traffic_sources with
-      | None -> []
-      | Some v -> traffic_sources_to_query (List.append path [ "TrafficSources" ]) v);
-      (match x.default_instance_warmup with
-      | None -> []
-      | Some v -> default_instance_warmup_to_query (List.append path [ "DefaultInstanceWarmup" ]) v);
-      (match x.desired_capacity_type with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "DesiredCapacityType" ]) v);
-      (match x.context with
-      | None -> []
-      | Some v -> context_to_query (List.append path [ "Context" ]) v);
-      (match x.warm_pool_size with
-      | None -> []
-      | Some v -> warm_pool_size_to_query (List.append path [ "WarmPoolSize" ]) v);
-      (match x.warm_pool_configuration with
-      | None -> []
-      | Some v -> warm_pool_configuration_to_query (List.append path [ "WarmPoolConfiguration" ]) v);
-      (match x.capacity_rebalance with
-      | None -> []
-      | Some v -> capacity_rebalance_enabled_to_query (List.append path [ "CapacityRebalance" ]) v);
-      (match x.max_instance_lifetime with
-      | None -> []
-      | Some v -> max_instance_lifetime_to_query (List.append path [ "MaxInstanceLifetime" ]) v);
-      (match x.service_linked_role_ar_n with
-      | None -> []
-      | Some v -> resource_name_to_query (List.append path [ "ServiceLinkedRoleARN" ]) v);
-      (match x.new_instances_protected_from_scale_in with
-      | None -> []
-      | Some v ->
-          instance_protected_to_query (List.append path [ "NewInstancesProtectedFromScaleIn" ]) v);
-      (match x.termination_policies with
-      | None -> []
-      | Some v -> termination_policies_to_query (List.append path [ "TerminationPolicies" ]) v);
-      (match x.tags with
-      | None -> []
-      | Some v -> tag_description_list_to_query (List.append path [ "Tags" ]) v);
-      (match x.status with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "Status" ]) v);
-      (match x.enabled_metrics with
-      | None -> []
-      | Some v -> enabled_metrics_to_query (List.append path [ "EnabledMetrics" ]) v);
-      (match x.vpc_zone_identifier with
-      | None -> []
-      | Some v -> xml_string_max_len5000_to_query (List.append path [ "VPCZoneIdentifier" ]) v);
-      (match x.placement_group with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "PlacementGroup" ]) v);
-      (match x.suspended_processes with
-      | None -> []
-      | Some v -> suspended_processes_to_query (List.append path [ "SuspendedProcesses" ]) v);
-      timestamp_type_to_query (List.append path [ "CreatedTime" ]) x.created_time;
-      (match x.instances with
-      | None -> []
-      | Some v -> instances_to_query (List.append path [ "Instances" ]) v);
-      (match x.health_check_grace_period with
-      | None -> []
-      | Some v ->
-          health_check_grace_period_to_query (List.append path [ "HealthCheckGracePeriod" ]) v);
-      xml_string_max_len32_to_query (List.append path [ "HealthCheckType" ]) x.health_check_type;
-      (match x.target_group_ar_ns with
-      | None -> []
-      | Some v -> target_group_ar_ns_to_query (List.append path [ "TargetGroupARNs" ]) v);
-      (match x.load_balancer_names with
-      | None -> []
-      | Some v -> load_balancer_names_to_query (List.append path [ "LoadBalancerNames" ]) v);
-      (match x.availability_zone_ids with
-      | None -> []
-      | Some v -> availability_zone_ids_to_query (List.append path [ "AvailabilityZoneIds" ]) v);
-      availability_zones_to_query (List.append path [ "AvailabilityZones" ]) x.availability_zones;
-      cooldown_to_query (List.append path [ "DefaultCooldown" ]) x.default_cooldown;
-      (match x.predicted_capacity with
-      | None -> []
-      | Some v ->
-          auto_scaling_group_predicted_capacity_to_query
-            (List.append path [ "PredictedCapacity" ])
-            v);
-      auto_scaling_group_desired_capacity_to_query
-        (List.append path [ "DesiredCapacity" ])
-        x.desired_capacity;
-      auto_scaling_group_max_size_to_query (List.append path [ "MaxSize" ]) x.max_size;
-      auto_scaling_group_min_size_to_query (List.append path [ "MinSize" ]) x.min_size;
-      (match x.mixed_instances_policy with
-      | None -> []
-      | Some v -> mixed_instances_policy_to_query (List.append path [ "MixedInstancesPolicy" ]) v);
-      (match x.launch_template with
-      | None -> []
-      | Some v -> launch_template_specification_to_query (List.append path [ "LaunchTemplate" ]) v);
-      (match x.launch_configuration_name with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "LaunchConfigurationName" ]) v);
-      (match x.auto_scaling_group_ar_n with
-      | None -> []
-      | Some v -> resource_name_to_query (List.append path [ "AutoScalingGroupARN" ]) v);
-      xml_string_max_len255_to_query
-        (List.append path [ "AutoScalingGroupName" ])
-        x.auto_scaling_group_name;
-    ]
-
-let auto_scaling_groups_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" auto_scaling_group_to_query path xs
-
-let auto_scaling_groups_type_to_query path (x : auto_scaling_groups_type) =
-  List.concat
-    [
-      (match x.next_token with
-      | None -> []
-      | Some v -> xml_string_to_query (List.append path [ "NextToken" ]) v);
-      auto_scaling_groups_to_query (List.append path [ "AutoScalingGroups" ]) x.auto_scaling_groups;
     ]
 
 let auto_scaling_group_names_type_to_query path (x : auto_scaling_group_names_type) =
@@ -3626,54 +2279,6 @@ let auto_scaling_group_names_type_to_query path (x : auto_scaling_group_names_ty
       | Some v -> auto_scaling_group_names_to_query (List.append path [ "AutoScalingGroupNames" ]) v);
     ]
 
-let adjustment_type_to_query path (x : adjustment_type) =
-  List.concat
-    [
-      (match x.adjustment_type with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "AdjustmentType" ]) v);
-    ]
-
-let adjustment_types_to_query path xs =
-  Smaws_Lib.Protocols.AwsQuery.Serialize.list_to_query "member" adjustment_type_to_query path xs
-
-let describe_adjustment_types_answer_to_query path (x : describe_adjustment_types_answer) =
-  List.concat
-    [
-      (match x.adjustment_types with
-      | None -> []
-      | Some v -> adjustment_types_to_query (List.append path [ "AdjustmentTypes" ]) v);
-    ]
-
-let describe_account_limits_answer_to_query path (x : describe_account_limits_answer) =
-  List.concat
-    [
-      (match x.number_of_launch_configurations with
-      | None -> []
-      | Some v ->
-          number_of_launch_configurations_to_query
-            (List.append path [ "NumberOfLaunchConfigurations" ])
-            v);
-      (match x.number_of_auto_scaling_groups with
-      | None -> []
-      | Some v ->
-          number_of_auto_scaling_groups_to_query
-            (List.append path [ "NumberOfAutoScalingGroups" ])
-            v);
-      (match x.max_number_of_launch_configurations with
-      | None -> []
-      | Some v ->
-          max_number_of_launch_configurations_to_query
-            (List.append path [ "MaxNumberOfLaunchConfigurations" ])
-            v);
-      (match x.max_number_of_auto_scaling_groups with
-      | None -> []
-      | Some v ->
-          max_number_of_auto_scaling_groups_to_query
-            (List.append path [ "MaxNumberOfAutoScalingGroups" ])
-            v);
-    ]
-
 let delete_warm_pool_type_to_query path (x : delete_warm_pool_type) =
   List.concat
     [
@@ -3684,8 +2289,6 @@ let delete_warm_pool_type_to_query path (x : delete_warm_pool_type) =
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
     ]
-
-let delete_warm_pool_answer_to_query path _x = []
 
 let delete_tags_type_to_query path (x : delete_tags_type) =
   List.concat [ tags_to_query (List.append path [ "Tags" ]) x.tags ]
@@ -3730,8 +2333,6 @@ let delete_lifecycle_hook_type_to_query path (x : delete_lifecycle_hook_type) =
         (List.append path [ "LifecycleHookName" ])
         x.lifecycle_hook_name;
     ]
-
-let delete_lifecycle_hook_answer_to_query path _x = []
 
 let delete_auto_scaling_group_type_to_query path (x : delete_auto_scaling_group_type) =
   List.concat
@@ -3953,7 +2554,6 @@ let complete_lifecycle_action_type_to_query path (x : complete_lifecycle_action_
         x.lifecycle_hook_name;
     ]
 
-let complete_lifecycle_action_answer_to_query path _x = []
 let boolean_type_to_query path v = Smaws_Lib.Protocols.AwsQuery.Serialize.bool_field path v
 
 let cancel_instance_refresh_type_to_query path (x : cancel_instance_refresh_type) =
@@ -3965,14 +2565,6 @@ let cancel_instance_refresh_type_to_query path (x : cancel_instance_refresh_type
       xml_string_max_len255_to_query
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
-    ]
-
-let cancel_instance_refresh_answer_to_query path (x : cancel_instance_refresh_answer) =
-  List.concat
-    [
-      (match x.instance_refresh_id with
-      | None -> []
-      | Some v -> xml_string_max_len255_to_query (List.append path [ "InstanceRefreshId" ]) v);
     ]
 
 let batch_put_scheduled_update_group_action_type_to_query path
@@ -3987,18 +2579,6 @@ let batch_put_scheduled_update_group_action_type_to_query path
         x.auto_scaling_group_name;
     ]
 
-let batch_put_scheduled_update_group_action_answer_to_query path
-    (x : batch_put_scheduled_update_group_action_answer) =
-  List.concat
-    [
-      (match x.failed_scheduled_update_group_actions with
-      | None -> []
-      | Some v ->
-          failed_scheduled_update_group_action_requests_to_query
-            (List.append path [ "FailedScheduledUpdateGroupActions" ])
-            v);
-    ]
-
 let batch_delete_scheduled_action_type_to_query path (x : batch_delete_scheduled_action_type) =
   List.concat
     [
@@ -4009,19 +2589,6 @@ let batch_delete_scheduled_action_type_to_query path (x : batch_delete_scheduled
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
     ]
-
-let batch_delete_scheduled_action_answer_to_query path (x : batch_delete_scheduled_action_answer) =
-  List.concat
-    [
-      (match x.failed_scheduled_actions with
-      | None -> []
-      | Some v ->
-          failed_scheduled_update_group_action_requests_to_query
-            (List.append path [ "FailedScheduledActions" ])
-            v);
-    ]
-
-let attach_traffic_sources_result_type_to_query path _x = []
 
 let attach_traffic_sources_type_to_query path (x : attach_traffic_sources_type) =
   List.concat
@@ -4036,8 +2603,6 @@ let attach_traffic_sources_type_to_query path (x : attach_traffic_sources_type) 
         x.auto_scaling_group_name;
     ]
 
-let attach_load_balancer_target_groups_result_type_to_query path _x = []
-
 let attach_load_balancer_target_groups_type_to_query path
     (x : attach_load_balancer_target_groups_type) =
   List.concat
@@ -4047,8 +2612,6 @@ let attach_load_balancer_target_groups_type_to_query path
         (List.append path [ "AutoScalingGroupName" ])
         x.auto_scaling_group_name;
     ]
-
-let attach_load_balancers_result_type_to_query path _x = []
 
 let attach_load_balancers_type_to_query path (x : attach_load_balancers_type) =
   List.concat

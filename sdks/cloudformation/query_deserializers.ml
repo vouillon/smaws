@@ -103,10 +103,6 @@ let visibility_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
   (match s with "PRIVATE" -> PRIVATE | "PUBLIC" -> PUBLIC | _ -> Unknown_value s : visibility)
 
-let version_bump_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "MINOR" -> MINOR | "MAJOR" -> MAJOR | _ -> Unknown_value s : version_bump)
-
 let version_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let validation_status_reason_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -243,33 +239,8 @@ let validate_template_output_of_xml i =
     : validate_template_output)
 
 let template_body_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let template_ur_l_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let validate_template_input_of_xml i =
-  let r_template_ur_l = ref None in
-  let r_template_body = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TemplateURL"; "TemplateBody" ] (fun tag _ ->
-      match tag with
-      | "TemplateURL" ->
-          r_template_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateURL"
-                 (fun i _ -> template_ur_l_of_xml i)
-                 ())
-      | "TemplateBody" ->
-          r_template_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateBody"
-                 (fun i _ -> template_body_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ template_ur_l = ( ! ) r_template_ur_l; template_body = ( ! ) r_template_body }
-    : validate_template_input)
 
 let use_previous_value_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let use_previous_template_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
 let url_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -287,34 +258,6 @@ let update_termination_protection_output_of_xml i =
 
 let enable_termination_protection_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let stack_name_or_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let update_termination_protection_input_of_xml i =
-  let r_stack_name = ref None in
-  let r_enable_termination_protection = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackName"; "EnableTerminationProtection" ]
-    (fun tag _ ->
-      match tag with
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | "EnableTerminationProtection" ->
-          r_enable_termination_protection :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnableTerminationProtection"
-                 (fun i _ -> enable_termination_protection_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-     enable_termination_protection =
-       Stdlib.Option.value (( ! ) r_enable_termination_protection) ~default:false;
-   }
-    : update_termination_protection_input)
 
 let client_request_token_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -626,11 +569,6 @@ let auto_deployment_of_xml i =
    }
     : auto_deployment)
 
-let call_as_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "DELEGATED_ADMIN" -> DELEGATED_ADMIN | "SELF" -> SELF | _ -> Unknown_value s
-    : call_as)
-
 let managed_execution_nullable_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
@@ -646,189 +584,6 @@ let managed_execution_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ active = ( ! ) r_active } : managed_execution)
-
-let update_stack_set_input_of_xml i =
-  let r_managed_execution = ref None in
-  let r_call_as = ref None in
-  let r_regions = ref None in
-  let r_accounts = ref None in
-  let r_operation_id = ref None in
-  let r_auto_deployment = ref None in
-  let r_permission_model = ref None in
-  let r_deployment_targets = ref None in
-  let r_execution_role_name = ref None in
-  let r_administration_role_ar_n = ref None in
-  let r_operation_preferences = ref None in
-  let r_tags = ref None in
-  let r_capabilities = ref None in
-  let r_parameters = ref None in
-  let r_use_previous_template = ref None in
-  let r_template_ur_l = ref None in
-  let r_template_body = ref None in
-  let r_description = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "ManagedExecution";
-      "CallAs";
-      "Regions";
-      "Accounts";
-      "OperationId";
-      "AutoDeployment";
-      "PermissionModel";
-      "DeploymentTargets";
-      "ExecutionRoleName";
-      "AdministrationRoleARN";
-      "OperationPreferences";
-      "Tags";
-      "Capabilities";
-      "Parameters";
-      "UsePreviousTemplate";
-      "TemplateURL";
-      "TemplateBody";
-      "Description";
-      "StackSetName";
-    ] (fun tag _ ->
-      match tag with
-      | "ManagedExecution" ->
-          r_managed_execution :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ManagedExecution"
-                 (fun i _ -> managed_execution_of_xml i)
-                 ())
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "Regions" ->
-          r_regions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Regions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> region_of_xml i) ())
-                 ())
-      | "Accounts" ->
-          r_accounts :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Accounts"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> account_of_xml i) ())
-                 ())
-      | "OperationId" ->
-          r_operation_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationId"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "AutoDeployment" ->
-          r_auto_deployment :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AutoDeployment"
-                 (fun i _ -> auto_deployment_of_xml i)
-                 ())
-      | "PermissionModel" ->
-          r_permission_model :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PermissionModel"
-                 (fun i _ -> permission_models_of_xml i)
-                 ())
-      | "DeploymentTargets" ->
-          r_deployment_targets :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeploymentTargets"
-                 (fun i _ -> deployment_targets_of_xml i)
-                 ())
-      | "ExecutionRoleName" ->
-          r_execution_role_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExecutionRoleName"
-                 (fun i _ -> execution_role_name_of_xml i)
-                 ())
-      | "AdministrationRoleARN" ->
-          r_administration_role_ar_n :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AdministrationRoleARN"
-                 (fun i _ -> role_ar_n_of_xml i)
-                 ())
-      | "OperationPreferences" ->
-          r_operation_preferences :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationPreferences"
-                 (fun i _ -> stack_set_operation_preferences_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "Capabilities" ->
-          r_capabilities :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Capabilities"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> capability_of_xml i) ())
-                 ())
-      | "Parameters" ->
-          r_parameters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Parameters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> parameter_of_xml i) ())
-                 ())
-      | "UsePreviousTemplate" ->
-          r_use_previous_template :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "UsePreviousTemplate"
-                 (fun i _ -> use_previous_template_of_xml i)
-                 ())
-      | "TemplateURL" ->
-          r_template_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateURL"
-                 (fun i _ -> template_ur_l_of_xml i)
-                 ())
-      | "TemplateBody" ->
-          r_template_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateBody"
-                 (fun i _ -> template_body_of_xml i)
-                 ())
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     managed_execution = ( ! ) r_managed_execution;
-     call_as = ( ! ) r_call_as;
-     regions = ( ! ) r_regions;
-     accounts = ( ! ) r_accounts;
-     operation_id = ( ! ) r_operation_id;
-     auto_deployment = ( ! ) r_auto_deployment;
-     permission_model = ( ! ) r_permission_model;
-     deployment_targets = ( ! ) r_deployment_targets;
-     execution_role_name = ( ! ) r_execution_role_name;
-     administration_role_ar_n = ( ! ) r_administration_role_ar_n;
-     operation_preferences = ( ! ) r_operation_preferences;
-     tags = ( ! ) r_tags;
-     capabilities = ( ! ) r_capabilities;
-     parameters = ( ! ) r_parameters;
-     use_previous_template = ( ! ) r_use_previous_template;
-     template_ur_l = ( ! ) r_template_ur_l;
-     template_body = ( ! ) r_template_body;
-     description = ( ! ) r_description;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : update_stack_set_input)
 
 let error_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -930,93 +685,7 @@ let update_stack_instances_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ operation_id = ( ! ) r_operation_id } : update_stack_instances_output)
 
-let stack_set_name_or_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let update_stack_instances_input_of_xml i =
-  let r_call_as = ref None in
-  let r_operation_id = ref None in
-  let r_operation_preferences = ref None in
-  let r_parameter_overrides = ref None in
-  let r_regions = ref None in
-  let r_deployment_targets = ref None in
-  let r_accounts = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "CallAs";
-      "OperationId";
-      "OperationPreferences";
-      "ParameterOverrides";
-      "Regions";
-      "DeploymentTargets";
-      "Accounts";
-      "StackSetName";
-    ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "OperationId" ->
-          r_operation_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationId"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "OperationPreferences" ->
-          r_operation_preferences :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationPreferences"
-                 (fun i _ -> stack_set_operation_preferences_of_xml i)
-                 ())
-      | "ParameterOverrides" ->
-          r_parameter_overrides :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ParameterOverrides"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> parameter_of_xml i) ())
-                 ())
-      | "Regions" ->
-          r_regions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Regions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> region_of_xml i) ())
-                 ())
-      | "DeploymentTargets" ->
-          r_deployment_targets :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeploymentTargets"
-                 (fun i _ -> deployment_targets_of_xml i)
-                 ())
-      | "Accounts" ->
-          r_accounts :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Accounts"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> account_of_xml i) ())
-                 ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     operation_id = ( ! ) r_operation_id;
-     operation_preferences = ( ! ) r_operation_preferences;
-     parameter_overrides = ( ! ) r_parameter_overrides;
-     regions = Stdlib.Option.value (( ! ) r_regions) ~default:[];
-     deployment_targets = ( ! ) r_deployment_targets;
-     accounts = ( ! ) r_accounts;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : update_stack_instances_input)
-
 let stack_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let stack_policy_during_update_body_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let stack_policy_during_update_ur_l_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let type__of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -1072,7 +741,6 @@ let rollback_configuration_of_xml i =
     : rollback_configuration)
 
 let stack_policy_body_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let stack_policy_ur_l_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let notification_ar_n_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let notification_ar_ns_of_xml i =
@@ -1108,203 +776,6 @@ let deployment_config_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ disable_rollback = ( ! ) r_disable_rollback; mode = ( ! ) r_mode } : deployment_config)
-
-let disable_validation_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let update_stack_input_of_xml i =
-  let r_disable_validation = ref None in
-  let r_deployment_config = ref None in
-  let r_retain_except_on_create = ref None in
-  let r_client_request_token = ref None in
-  let r_disable_rollback = ref None in
-  let r_tags = ref None in
-  let r_notification_ar_ns = ref None in
-  let r_stack_policy_ur_l = ref None in
-  let r_stack_policy_body = ref None in
-  let r_rollback_configuration = ref None in
-  let r_role_ar_n = ref None in
-  let r_resource_types = ref None in
-  let r_capabilities = ref None in
-  let r_parameters = ref None in
-  let r_stack_policy_during_update_ur_l = ref None in
-  let r_stack_policy_during_update_body = ref None in
-  let r_use_previous_template = ref None in
-  let r_template_ur_l = ref None in
-  let r_template_body = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "DisableValidation";
-      "DeploymentConfig";
-      "RetainExceptOnCreate";
-      "ClientRequestToken";
-      "DisableRollback";
-      "Tags";
-      "NotificationARNs";
-      "StackPolicyURL";
-      "StackPolicyBody";
-      "RollbackConfiguration";
-      "RoleARN";
-      "ResourceTypes";
-      "Capabilities";
-      "Parameters";
-      "StackPolicyDuringUpdateURL";
-      "StackPolicyDuringUpdateBody";
-      "UsePreviousTemplate";
-      "TemplateURL";
-      "TemplateBody";
-      "StackName";
-    ] (fun tag _ ->
-      match tag with
-      | "DisableValidation" ->
-          r_disable_validation :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DisableValidation"
-                 (fun i _ -> disable_validation_of_xml i)
-                 ())
-      | "DeploymentConfig" ->
-          r_deployment_config :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeploymentConfig"
-                 (fun i _ -> deployment_config_of_xml i)
-                 ())
-      | "RetainExceptOnCreate" ->
-          r_retain_except_on_create :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RetainExceptOnCreate"
-                 (fun i _ -> retain_except_on_create_of_xml i)
-                 ())
-      | "ClientRequestToken" ->
-          r_client_request_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientRequestToken"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "DisableRollback" ->
-          r_disable_rollback :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DisableRollback"
-                 (fun i _ -> disable_rollback_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "NotificationARNs" ->
-          r_notification_ar_ns :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NotificationARNs"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> notification_ar_n_of_xml i)
-                     ())
-                 ())
-      | "StackPolicyURL" ->
-          r_stack_policy_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackPolicyURL"
-                 (fun i _ -> stack_policy_ur_l_of_xml i)
-                 ())
-      | "StackPolicyBody" ->
-          r_stack_policy_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackPolicyBody"
-                 (fun i _ -> stack_policy_body_of_xml i)
-                 ())
-      | "RollbackConfiguration" ->
-          r_rollback_configuration :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RollbackConfiguration"
-                 (fun i _ -> rollback_configuration_of_xml i)
-                 ())
-      | "RoleARN" ->
-          r_role_ar_n :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "RoleARN" (fun i _ -> role_ar_n_of_xml i) ())
-      | "ResourceTypes" ->
-          r_resource_types :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceTypes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_type_of_xml i)
-                     ())
-                 ())
-      | "Capabilities" ->
-          r_capabilities :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Capabilities"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> capability_of_xml i) ())
-                 ())
-      | "Parameters" ->
-          r_parameters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Parameters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> parameter_of_xml i) ())
-                 ())
-      | "StackPolicyDuringUpdateURL" ->
-          r_stack_policy_during_update_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackPolicyDuringUpdateURL"
-                 (fun i _ -> stack_policy_during_update_ur_l_of_xml i)
-                 ())
-      | "StackPolicyDuringUpdateBody" ->
-          r_stack_policy_during_update_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackPolicyDuringUpdateBody"
-                 (fun i _ -> stack_policy_during_update_body_of_xml i)
-                 ())
-      | "UsePreviousTemplate" ->
-          r_use_previous_template :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "UsePreviousTemplate"
-                 (fun i _ -> use_previous_template_of_xml i)
-                 ())
-      | "TemplateURL" ->
-          r_template_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateURL"
-                 (fun i _ -> template_ur_l_of_xml i)
-                 ())
-      | "TemplateBody" ->
-          r_template_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateBody"
-                 (fun i _ -> template_body_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     disable_validation = ( ! ) r_disable_validation;
-     deployment_config = ( ! ) r_deployment_config;
-     retain_except_on_create = ( ! ) r_retain_except_on_create;
-     client_request_token = ( ! ) r_client_request_token;
-     disable_rollback = ( ! ) r_disable_rollback;
-     tags = ( ! ) r_tags;
-     notification_ar_ns = ( ! ) r_notification_ar_ns;
-     stack_policy_ur_l = ( ! ) r_stack_policy_ur_l;
-     stack_policy_body = ( ! ) r_stack_policy_body;
-     rollback_configuration = ( ! ) r_rollback_configuration;
-     role_ar_n = ( ! ) r_role_ar_n;
-     resource_types = ( ! ) r_resource_types;
-     capabilities = ( ! ) r_capabilities;
-     parameters = ( ! ) r_parameters;
-     stack_policy_during_update_ur_l = ( ! ) r_stack_policy_during_update_ur_l;
-     stack_policy_during_update_body = ( ! ) r_stack_policy_during_update_body;
-     use_previous_template = ( ! ) r_use_previous_template;
-     template_ur_l = ( ! ) r_template_ur_l;
-     template_body = ( ! ) r_template_body;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : update_stack_input)
 
 let token_already_exists_exception_of_xml i =
   let r_message = ref None in
@@ -1364,62 +835,6 @@ let resource_identifier_properties_of_xml i =
       (k, v))
     ()
 
-let resource_definition_of_xml i =
-  let r_resource_identifier = ref None in
-  let r_logical_resource_id = ref None in
-  let r_resource_type = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "ResourceIdentifier"; "LogicalResourceId"; "ResourceType" ] (fun tag _ ->
-      match tag with
-      | "ResourceIdentifier" ->
-          r_resource_identifier :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceIdentifier"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ -> resource_identifier_property_key_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> resource_identifier_property_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "LogicalResourceId" ->
-          r_logical_resource_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LogicalResourceId"
-                 (fun i _ -> logical_resource_id_of_xml i)
-                 ())
-      | "ResourceType" ->
-          r_resource_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceType"
-                 (fun i _ -> resource_type_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     resource_identifier = Stdlib.Option.value (( ! ) r_resource_identifier) ~default:[];
-     logical_resource_id = ( ! ) r_logical_resource_id;
-     resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
-   }
-    : resource_definition)
-
-let resource_definitions_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> resource_definition_of_xml i) ()
-
-let jazz_logical_resource_ids_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> logical_resource_id_of_xml i) ()
-
-let refresh_all_resources_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
 let generated_template_deletion_policy_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
   (match s with "RETAIN" -> RETAIN | "DELETE" -> DELETE | _ -> Unknown_value s
@@ -1454,76 +869,6 @@ let template_configuration_of_xml i =
      deletion_policy = ( ! ) r_deletion_policy;
    }
     : template_configuration)
-
-let update_generated_template_input_of_xml i =
-  let r_template_configuration = ref None in
-  let r_refresh_all_resources = ref None in
-  let r_remove_resources = ref None in
-  let r_add_resources = ref None in
-  let r_new_generated_template_name = ref None in
-  let r_generated_template_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "TemplateConfiguration";
-      "RefreshAllResources";
-      "RemoveResources";
-      "AddResources";
-      "NewGeneratedTemplateName";
-      "GeneratedTemplateName";
-    ] (fun tag _ ->
-      match tag with
-      | "TemplateConfiguration" ->
-          r_template_configuration :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateConfiguration"
-                 (fun i _ -> template_configuration_of_xml i)
-                 ())
-      | "RefreshAllResources" ->
-          r_refresh_all_resources :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RefreshAllResources"
-                 (fun i _ -> refresh_all_resources_of_xml i)
-                 ())
-      | "RemoveResources" ->
-          r_remove_resources :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RemoveResources"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> logical_resource_id_of_xml i)
-                     ())
-                 ())
-      | "AddResources" ->
-          r_add_resources :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AddResources"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_definition_of_xml i)
-                     ())
-                 ())
-      | "NewGeneratedTemplateName" ->
-          r_new_generated_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NewGeneratedTemplateName"
-                 (fun i _ -> generated_template_name_of_xml i)
-                 ())
-      | "GeneratedTemplateName" ->
-          r_generated_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "GeneratedTemplateName"
-                 (fun i _ -> generated_template_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     template_configuration = ( ! ) r_template_configuration;
-     refresh_all_resources = ( ! ) r_refresh_all_resources;
-     remove_resources = ( ! ) r_remove_resources;
-     add_resources = ( ! ) r_add_resources;
-     new_generated_template_name = ( ! ) r_new_generated_template_name;
-     generated_template_name = Stdlib.Option.value (( ! ) r_generated_template_name) ~default:"";
-   }
-    : update_generated_template_input)
 
 let limit_exceeded_exception_of_xml i =
   let r_message = ref None in
@@ -1873,48 +1218,7 @@ let type_not_found_exception_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : type_not_found_exception)
 
-let type_name_prefix_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let type_hierarchy_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let category_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "AWS_TYPES" -> AWS_TYPES
-   | "THIRD_PARTY" -> THIRD_PARTY
-   | "ACTIVATED" -> ACTIVATED
-   | "REGISTERED" -> REGISTERED
-   | _ -> Unknown_value s
-    : category)
-
-let type_filters_of_xml i =
-  let r_type_name_prefix = ref None in
-  let r_publisher_id = ref None in
-  let r_category = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TypeNamePrefix"; "PublisherId"; "Category" ]
-    (fun tag _ ->
-      match tag with
-      | "TypeNamePrefix" ->
-          r_type_name_prefix :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TypeNamePrefix"
-                 (fun i _ -> type_name_prefix_of_xml i)
-                 ())
-      | "PublisherId" ->
-          r_publisher_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PublisherId"
-                 (fun i _ -> publisher_id_of_xml i)
-                 ())
-      | "Category" ->
-          r_category :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Category" (fun i _ -> category_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     type_name_prefix = ( ! ) r_type_name_prefix;
-     publisher_id = ( ! ) r_publisher_id;
-     category = ( ! ) r_category;
-   }
-    : type_filters)
 
 let type_configuration_not_found_exception_of_xml i =
   let r_message = ref None in
@@ -1926,11 +1230,6 @@ let type_configuration_not_found_exception_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> error_message_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : type_configuration_not_found_exception)
-
-let type_configuration_identifiers_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member"
-    (fun i _ -> type_configuration_identifier_of_xml i)
-    ()
 
 let type_configuration_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -2005,9 +1304,6 @@ let type_configuration_details_of_xml i =
 let type_configuration_details_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> type_configuration_details_of_xml i) ()
 
-let treat_unrecognized_resource_types_as_warnings_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
 let total_warnings_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
@@ -2016,8 +1312,6 @@ let total_stack_instances_count_of_xml i =
 
 let timeout_minutes_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let third_party_type_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let test_type_output_of_xml i =
   let r_type_version_arn = ref None in
@@ -2032,49 +1326,6 @@ let test_type_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ type_version_arn = ( ! ) r_type_version_arn } : test_type_output)
 
-let s3_bucket_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let test_type_input_of_xml i =
-  let r_log_delivery_bucket = ref None in
-  let r_version_id = ref None in
-  let r_type_name = ref None in
-  let r_type_ = ref None in
-  let r_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "LogDeliveryBucket"; "VersionId"; "TypeName"; "Type"; "Arn" ] (fun tag _ ->
-      match tag with
-      | "LogDeliveryBucket" ->
-          r_log_delivery_bucket :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LogDeliveryBucket"
-                 (fun i _ -> s3_bucket_of_xml i)
-                 ())
-      | "VersionId" ->
-          r_version_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionId"
-                 (fun i _ -> type_version_id_of_xml i)
-                 ())
-      | "TypeName" ->
-          r_type_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeName" (fun i _ -> type_name_of_xml i) ())
-      | "Type" ->
-          r_type_ :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> third_party_type_of_xml i) ())
-      | "Arn" ->
-          r_arn :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Arn" (fun i _ -> type_arn_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     log_delivery_bucket = ( ! ) r_log_delivery_bucket;
-     version_id = ( ! ) r_version_id;
-     type_name = ( ! ) r_type_name;
-     type_ = ( ! ) r_type_;
-     arn = ( ! ) r_arn;
-   }
-    : test_type_input)
-
 let cfn_registry_exception_of_xml i =
   let r_message = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Message" ] (fun tag _ ->
@@ -2085,24 +1336,6 @@ let cfn_registry_exception_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> error_message_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : cfn_registry_exception)
-
-let template_summary_config_of_xml i =
-  let r_treat_unrecognized_resource_types_as_warnings = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TreatUnrecognizedResourceTypesAsWarnings" ]
-    (fun tag _ ->
-      match tag with
-      | "TreatUnrecognizedResourceTypesAsWarnings" ->
-          r_treat_unrecognized_resource_types_as_warnings :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TreatUnrecognizedResourceTypesAsWarnings"
-                 (fun i _ -> treat_unrecognized_resource_types_as_warnings_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     treat_unrecognized_resource_types_as_warnings =
-       ( ! ) r_treat_unrecognized_resource_types_as_warnings;
-   }
-    : template_summary_config)
 
 let generated_template_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -2264,10 +1497,6 @@ let template_progress_of_xml i =
    }
     : template_progress)
 
-let template_format_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "YAML" -> YAML | "JSON" -> JSON | _ -> Unknown_value s : template_format)
-
 let template_description_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let supported_major_version_of_xml i =
@@ -2277,36 +1506,6 @@ let supported_major_versions_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> supported_major_version_of_xml i) ()
 
 let stop_stack_set_operation_output_of_xml i = ()
-
-let stop_stack_set_operation_input_of_xml i =
-  let r_call_as = ref None in
-  let r_operation_id = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "CallAs"; "OperationId"; "StackSetName" ]
-    (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "OperationId" ->
-          r_operation_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationId"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     operation_id = Stdlib.Option.value (( ! ) r_operation_id) ~default:"";
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : stop_stack_set_operation_input)
 
 let operation_not_found_exception_of_xml i =
   let r_message = ref None in
@@ -2319,7 +1518,6 @@ let operation_not_found_exception_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : operation_not_found_exception)
 
-let status_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let resource_scan_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let start_resource_scan_output_of_xml i =
@@ -2358,30 +1556,6 @@ let scan_filter_of_xml i =
 
 let scan_filters_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> scan_filter_of_xml i) ()
-
-let start_resource_scan_input_of_xml i =
-  let r_scan_filters = ref None in
-  let r_client_request_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ScanFilters"; "ClientRequestToken" ] (fun tag _ ->
-      match tag with
-      | "ScanFilters" ->
-          r_scan_filters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ScanFilters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> scan_filter_of_xml i)
-                     ())
-                 ())
-      | "ClientRequestToken" ->
-          r_client_request_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientRequestToken"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ scan_filters = ( ! ) r_scan_filters; client_request_token = ( ! ) r_client_request_token }
-    : start_resource_scan_input)
 
 let resource_scan_limit_exceeded_exception_of_xml i =
   let r_message = ref None in
@@ -2973,9 +2147,6 @@ let stack_summary_of_xml i =
 
 let stack_summaries_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> stack_summary_of_xml i) ()
-
-let stack_status_filter_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> stack_status_of_xml i) ()
 
 let stack_set_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -4297,9 +3468,6 @@ let stack_resource_drift_of_xml i =
 let stack_resource_drifts_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> stack_resource_drift_of_xml i) ()
 
-let stack_resource_drift_status_filters_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> stack_resource_drift_status_of_xml i) ()
-
 let metadata_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let stack_resource_detail_of_xml i =
@@ -4533,11 +3701,6 @@ let stack_refactor_not_found_exception_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> error_message_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : stack_refactor_not_found_exception)
-
-let stack_refactor_execution_status_filter_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member"
-    (fun i _ -> stack_refactor_execution_status_of_xml i)
-    ()
 
 let stack_refactor_detection_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -4952,40 +4115,6 @@ let stack_instance_resource_drifts_summaries_of_xml i =
     (fun i _ -> stack_instance_resource_drifts_summary_of_xml i)
     ()
 
-let stack_instance_filter_name_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "DRIFT_STATUS" -> DRIFT_STATUS
-   | "LAST_OPERATION_ID" -> LAST_OPERATION_ID
-   | "DETAILED_STATUS" -> DETAILED_STATUS
-   | _ -> Unknown_value s
-    : stack_instance_filter_name)
-
-let stack_instance_filter_values_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let stack_instance_filter_of_xml i =
-  let r_values = ref None in
-  let r_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Values"; "Name" ] (fun tag _ ->
-      match tag with
-      | "Values" ->
-          r_values :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Values"
-                 (fun i _ -> stack_instance_filter_values_of_xml i)
-                 ())
-      | "Name" ->
-          r_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Name"
-                 (fun i _ -> stack_instance_filter_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ values = ( ! ) r_values; name = ( ! ) r_name } : stack_instance_filter)
-
-let stack_instance_filters_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> stack_instance_filter_of_xml i) ()
-
 let stack_instance_of_xml i =
   let r_last_operation_id = ref None in
   let r_last_drift_check_timestamp = ref None in
@@ -5094,12 +4223,7 @@ let stack_instance_of_xml i =
    }
     : stack_instance)
 
-let stack_ids_url_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
 let stack_ids_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> stack_id_of_xml i) ()
-
-let stack_id_list_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> stack_id_of_xml i) ()
 
 let event_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -5313,125 +4437,8 @@ let stack_drift_detection_status_of_xml i =
     : stack_drift_detection_status)
 
 let stack_drift_detection_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let stack_definition_of_xml i =
-  let r_template_ur_l = ref None in
-  let r_template_body = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TemplateURL"; "TemplateBody"; "StackName" ]
-    (fun tag _ ->
-      match tag with
-      | "TemplateURL" ->
-          r_template_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateURL"
-                 (fun i _ -> template_ur_l_of_xml i)
-                 ())
-      | "TemplateBody" ->
-          r_template_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateBody"
-                 (fun i _ -> template_body_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     template_ur_l = ( ! ) r_template_ur_l;
-     template_body = ( ! ) r_template_body;
-     stack_name = ( ! ) r_stack_name;
-   }
-    : stack_definition)
-
-let stack_definitions_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> stack_definition_of_xml i) ()
-
-let resource_signal_unique_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let resource_signal_status_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "FAILURE" -> FAILURE | "SUCCESS" -> SUCCESS | _ -> Unknown_value s
-    : resource_signal_status)
-
-let signal_resource_input_of_xml i =
-  let r_status = ref None in
-  let r_unique_id = ref None in
-  let r_logical_resource_id = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "Status"; "UniqueId"; "LogicalResourceId"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "Status" ->
-          r_status :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Status"
-                 (fun i _ -> resource_signal_status_of_xml i)
-                 ())
-      | "UniqueId" ->
-          r_unique_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "UniqueId"
-                 (fun i _ -> resource_signal_unique_id_of_xml i)
-                 ())
-      | "LogicalResourceId" ->
-          r_logical_resource_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LogicalResourceId"
-                 (fun i _ -> logical_resource_id_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     status =
-       Stdlib.Option.value (( ! ) r_status) ~default:(Unknown_value "" : resource_signal_status);
-     unique_id = Stdlib.Option.value (( ! ) r_unique_id) ~default:"";
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : signal_resource_input)
-
 let set_type_default_version_output_of_xml i = ()
 let private_type_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let set_type_default_version_input_of_xml i =
-  let r_version_id = ref None in
-  let r_type_name = ref None in
-  let r_type_ = ref None in
-  let r_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "VersionId"; "TypeName"; "Type"; "Arn" ]
-    (fun tag _ ->
-      match tag with
-      | "VersionId" ->
-          r_version_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionId"
-                 (fun i _ -> type_version_id_of_xml i)
-                 ())
-      | "TypeName" ->
-          r_type_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeName" (fun i _ -> type_name_of_xml i) ())
-      | "Type" ->
-          r_type_ :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> registry_type_of_xml i) ())
-      | "Arn" ->
-          r_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Arn" (fun i _ -> private_type_arn_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     version_id = ( ! ) r_version_id;
-     type_name = ( ! ) r_type_name;
-     type_ = ( ! ) r_type_;
-     arn = ( ! ) r_arn;
-   }
-    : set_type_default_version_input)
 
 let set_type_configuration_output_of_xml i =
   let r_configuration_arn = ref None in
@@ -5445,78 +4452,6 @@ let set_type_configuration_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ configuration_arn = ( ! ) r_configuration_arn } : set_type_configuration_output)
-
-let set_type_configuration_input_of_xml i =
-  let r_type_ = ref None in
-  let r_type_name = ref None in
-  let r_configuration_alias = ref None in
-  let r_configuration = ref None in
-  let r_type_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "Type"; "TypeName"; "ConfigurationAlias"; "Configuration"; "TypeArn" ] (fun tag _ ->
-      match tag with
-      | "Type" ->
-          r_type_ :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> third_party_type_of_xml i) ())
-      | "TypeName" ->
-          r_type_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeName" (fun i _ -> type_name_of_xml i) ())
-      | "ConfigurationAlias" ->
-          r_configuration_alias :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConfigurationAlias"
-                 (fun i _ -> type_configuration_alias_of_xml i)
-                 ())
-      | "Configuration" ->
-          r_configuration :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Configuration"
-                 (fun i _ -> type_configuration_of_xml i)
-                 ())
-      | "TypeArn" ->
-          r_type_arn :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeArn" (fun i _ -> type_arn_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     type_ = ( ! ) r_type_;
-     type_name = ( ! ) r_type_name;
-     configuration_alias = ( ! ) r_configuration_alias;
-     configuration = Stdlib.Option.value (( ! ) r_configuration) ~default:"";
-     type_arn = ( ! ) r_type_arn;
-   }
-    : set_type_configuration_input)
-
-let set_stack_policy_input_of_xml i =
-  let r_stack_policy_ur_l = ref None in
-  let r_stack_policy_body = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackPolicyURL"; "StackPolicyBody"; "StackName" ]
-    (fun tag _ ->
-      match tag with
-      | "StackPolicyURL" ->
-          r_stack_policy_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackPolicyURL"
-                 (fun i _ -> stack_policy_ur_l_of_xml i)
-                 ())
-      | "StackPolicyBody" ->
-          r_stack_policy_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackPolicyBody"
-                 (fun i _ -> stack_policy_body_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     stack_policy_ur_l = ( ! ) r_stack_policy_ur_l;
-     stack_policy_body = ( ! ) r_stack_policy_body;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : set_stack_policy_input)
 
 let resource_attribute_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -5606,53 +4541,9 @@ let scanned_resource_of_xml i =
 let scanned_resources_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> scanned_resource_of_xml i) ()
 
-let scanned_resource_identifier_of_xml i =
-  let r_resource_identifier = ref None in
-  let r_resource_type = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ResourceIdentifier"; "ResourceType" ]
-    (fun tag _ ->
-      match tag with
-      | "ResourceIdentifier" ->
-          r_resource_identifier :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceIdentifier"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ -> jazz_resource_identifier_property_key_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> jazz_resource_identifier_property_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "ResourceType" ->
-          r_resource_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceType"
-                 (fun i _ -> resource_type_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     resource_identifier = Stdlib.Option.value (( ! ) r_resource_identifier) ~default:[];
-     resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
-   }
-    : scanned_resource_identifier)
-
-let scanned_resource_identifiers_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> scanned_resource_identifier_of_xml i) ()
-
 let scan_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
   (match s with "PARTIAL" -> PARTIAL | "FULL" -> FULL | _ -> Unknown_value s : scan_type)
-
-let s3_url_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let rollback_stack_output_of_xml i =
   let r_operation_id = ref None in
@@ -5671,115 +4562,7 @@ let rollback_stack_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ operation_id = ( ! ) r_operation_id; stack_id = ( ! ) r_stack_id } : rollback_stack_output)
 
-let rollback_stack_input_of_xml i =
-  let r_deployment_config = ref None in
-  let r_retain_except_on_create = ref None in
-  let r_client_request_token = ref None in
-  let r_role_ar_n = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "DeploymentConfig"; "RetainExceptOnCreate"; "ClientRequestToken"; "RoleARN"; "StackName" ]
-    (fun tag _ ->
-      match tag with
-      | "DeploymentConfig" ->
-          r_deployment_config :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeploymentConfig"
-                 (fun i _ -> deployment_config_of_xml i)
-                 ())
-      | "RetainExceptOnCreate" ->
-          r_retain_except_on_create :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RetainExceptOnCreate"
-                 (fun i _ -> retain_except_on_create_of_xml i)
-                 ())
-      | "ClientRequestToken" ->
-          r_client_request_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientRequestToken"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "RoleARN" ->
-          r_role_ar_n :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "RoleARN" (fun i _ -> role_ar_n_of_xml i) ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     deployment_config = ( ! ) r_deployment_config;
-     retain_except_on_create = ( ! ) r_retain_except_on_create;
-     client_request_token = ( ! ) r_client_request_token;
-     role_ar_n = ( ! ) r_role_ar_n;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : rollback_stack_input)
-
 let role_ar_n2_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let retain_stacks_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let retain_resources_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> logical_resource_id_of_xml i) ()
-
-let resource_to_skip_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let resources_to_skip_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> resource_to_skip_of_xml i) ()
-
-let resource_to_import_of_xml i =
-  let r_resource_identifier = ref None in
-  let r_logical_resource_id = ref None in
-  let r_resource_type = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "ResourceIdentifier"; "LogicalResourceId"; "ResourceType" ] (fun tag _ ->
-      match tag with
-      | "ResourceIdentifier" ->
-          r_resource_identifier :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceIdentifier"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ -> resource_identifier_property_key_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> resource_identifier_property_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "LogicalResourceId" ->
-          r_logical_resource_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LogicalResourceId"
-                 (fun i _ -> logical_resource_id_of_xml i)
-                 ())
-      | "ResourceType" ->
-          r_resource_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceType"
-                 (fun i _ -> resource_type_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     resource_identifier = Stdlib.Option.value (( ! ) r_resource_identifier) ~default:[];
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
-     resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
-   }
-    : resource_to_import)
-
-let resources_to_import_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> resource_to_import_of_xml i) ()
 
 let resources_scanned_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
@@ -5787,7 +4570,6 @@ let resources_scanned_of_xml i =
 let resources_read_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
-let resource_type_prefix_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let property_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let requires_recreation_of_xml i =
@@ -5958,9 +4740,6 @@ let resource_target_definition_of_xml i =
    }
     : resource_target_definition)
 
-let resource_scanner_max_results_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
 let resource_scan_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
   (match s with
@@ -6055,11 +4834,6 @@ let resource_scan_not_found_exception_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : resource_scan_not_found_exception)
 
-let resource_model_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let resource_mappings_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> resource_mapping_of_xml i) ()
-
 let resource_identifiers_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member"
     (fun i _ -> resource_identifier_property_key_of_xml i)
@@ -6109,8 +4883,6 @@ let resource_identifier_summary_of_xml i =
 
 let resource_identifier_summaries_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> resource_identifier_summary_of_xml i) ()
-
-let resource_identifier_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let drift_ignored_reason_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -6538,7 +5310,6 @@ let required_activated_type_of_xml i =
 let required_activated_types_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> required_activated_type_of_xml i) ()
 
-let request_token_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let remediation_message_status_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let remediation_message_remediation_message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -6596,64 +5367,6 @@ let logging_config_of_xml i =
    }
     : logging_config)
 
-let register_type_input_of_xml i =
-  let r_client_request_token = ref None in
-  let r_execution_role_arn = ref None in
-  let r_logging_config = ref None in
-  let r_schema_handler_package = ref None in
-  let r_type_name = ref None in
-  let r_type_ = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "ClientRequestToken";
-      "ExecutionRoleArn";
-      "LoggingConfig";
-      "SchemaHandlerPackage";
-      "TypeName";
-      "Type";
-    ] (fun tag _ ->
-      match tag with
-      | "ClientRequestToken" ->
-          r_client_request_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientRequestToken"
-                 (fun i _ -> request_token_of_xml i)
-                 ())
-      | "ExecutionRoleArn" ->
-          r_execution_role_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExecutionRoleArn"
-                 (fun i _ -> role_ar_n2_of_xml i)
-                 ())
-      | "LoggingConfig" ->
-          r_logging_config :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LoggingConfig"
-                 (fun i _ -> logging_config_of_xml i)
-                 ())
-      | "SchemaHandlerPackage" ->
-          r_schema_handler_package :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SchemaHandlerPackage"
-                 (fun i _ -> s3_url_of_xml i)
-                 ())
-      | "TypeName" ->
-          r_type_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeName" (fun i _ -> type_name_of_xml i) ())
-      | "Type" ->
-          r_type_ :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> registry_type_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     client_request_token = ( ! ) r_client_request_token;
-     execution_role_arn = ( ! ) r_execution_role_arn;
-     logging_config = ( ! ) r_logging_config;
-     schema_handler_package = Stdlib.Option.value (( ! ) r_schema_handler_package) ~default:"";
-     type_name = Stdlib.Option.value (( ! ) r_type_name) ~default:"";
-     type_ = ( ! ) r_type_;
-   }
-    : register_type_input)
-
 let register_publisher_output_of_xml i =
   let r_publisher_id = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PublisherId" ] (fun tag _ ->
@@ -6667,147 +5380,7 @@ let register_publisher_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ publisher_id = ( ! ) r_publisher_id } : register_publisher_output)
 
-let accept_terms_and_conditions_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let connection_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let register_publisher_input_of_xml i =
-  let r_connection_arn = ref None in
-  let r_accept_terms_and_conditions = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ConnectionArn"; "AcceptTermsAndConditions" ]
-    (fun tag _ ->
-      match tag with
-      | "ConnectionArn" ->
-          r_connection_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ConnectionArn"
-                 (fun i _ -> connection_arn_of_xml i)
-                 ())
-      | "AcceptTermsAndConditions" ->
-          r_accept_terms_and_conditions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AcceptTermsAndConditions"
-                 (fun i _ -> accept_terms_and_conditions_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     connection_arn = ( ! ) r_connection_arn;
-     accept_terms_and_conditions = ( ! ) r_accept_terms_and_conditions;
-   }
-    : register_publisher_input)
-
 let record_handler_progress_output_of_xml i = ()
-let client_token_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let operation_status_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "FAILED" -> FAILED
-   | "SUCCESS" -> SUCCESS
-   | "IN_PROGRESS" -> IN_PROGRESS
-   | "PENDING" -> PENDING
-   | _ -> Unknown_value s
-    : operation_status)
-
-let handler_error_code_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "UnsupportedTarget" -> UnsupportedTarget
-   | "Unknown" -> Unknown
-   | "NonCompliant" -> NonCompliant
-   | "HandlerInternalFailure" -> HandlerInternalFailure
-   | "InvalidTypeConfiguration" -> InvalidTypeConfiguration
-   | "InternalFailure" -> InternalFailure
-   | "NetworkFailure" -> NetworkFailure
-   | "ServiceInternalError" -> ServiceInternalError
-   | "GeneralServiceException" -> GeneralServiceException
-   | "NotStabilized" -> ServiceTimeout
-   | "ServiceLimitExceeded" -> ServiceLimitExceeded
-   | "Throttling" -> Throttling
-   | "ResourceConflict" -> ResourceConflict
-   | "NotFound" -> NotFound
-   | "AlreadyExists" -> AlreadyExists
-   | "InvalidCredentials" -> InvalidCredentials
-   | "AccessDenied" -> AccessDenied
-   | "InvalidRequest" -> InvalidRequest
-   | "NotUpdatable" -> NotUpdatable
-   | _ -> Unknown_value s
-    : handler_error_code)
-
-let record_handler_progress_input_of_xml i =
-  let r_client_request_token = ref None in
-  let r_resource_model = ref None in
-  let r_error_code = ref None in
-  let r_status_message = ref None in
-  let r_current_operation_status = ref None in
-  let r_operation_status = ref None in
-  let r_bearer_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "ClientRequestToken";
-      "ResourceModel";
-      "ErrorCode";
-      "StatusMessage";
-      "CurrentOperationStatus";
-      "OperationStatus";
-      "BearerToken";
-    ] (fun tag _ ->
-      match tag with
-      | "ClientRequestToken" ->
-          r_client_request_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientRequestToken"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "ResourceModel" ->
-          r_resource_model :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceModel"
-                 (fun i _ -> resource_model_of_xml i)
-                 ())
-      | "ErrorCode" ->
-          r_error_code :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ErrorCode"
-                 (fun i _ -> handler_error_code_of_xml i)
-                 ())
-      | "StatusMessage" ->
-          r_status_message :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StatusMessage"
-                 (fun i _ -> status_message_of_xml i)
-                 ())
-      | "CurrentOperationStatus" ->
-          r_current_operation_status :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "CurrentOperationStatus"
-                 (fun i _ -> operation_status_of_xml i)
-                 ())
-      | "OperationStatus" ->
-          r_operation_status :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationStatus"
-                 (fun i _ -> operation_status_of_xml i)
-                 ())
-      | "BearerToken" ->
-          r_bearer_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "BearerToken"
-                 (fun i _ -> client_token_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     client_request_token = ( ! ) r_client_request_token;
-     resource_model = ( ! ) r_resource_model;
-     error_code = ( ! ) r_error_code;
-     status_message = ( ! ) r_status_message;
-     current_operation_status = ( ! ) r_current_operation_status;
-     operation_status =
-       Stdlib.Option.value (( ! ) r_operation_status) ~default:(Unknown_value "" : operation_status);
-     bearer_token = Stdlib.Option.value (( ! ) r_bearer_token) ~default:"";
-   }
-    : record_handler_progress_input)
 
 let operation_status_check_failed_exception_of_xml i =
   let r_message = ref None in
@@ -6850,40 +5423,6 @@ let publish_type_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ public_type_arn = ( ! ) r_public_type_arn } : publish_type_output)
-
-let publish_type_input_of_xml i =
-  let r_public_version_number = ref None in
-  let r_type_name = ref None in
-  let r_arn = ref None in
-  let r_type_ = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PublicVersionNumber"; "TypeName"; "Arn"; "Type" ]
-    (fun tag _ ->
-      match tag with
-      | "PublicVersionNumber" ->
-          r_public_version_number :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PublicVersionNumber"
-                 (fun i _ -> public_version_number_of_xml i)
-                 ())
-      | "TypeName" ->
-          r_type_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeName" (fun i _ -> type_name_of_xml i) ())
-      | "Arn" ->
-          r_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Arn" (fun i _ -> private_type_arn_of_xml i) ())
-      | "Type" ->
-          r_type_ :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> third_party_type_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     public_version_number = ( ! ) r_public_version_number;
-     type_name = ( ! ) r_type_name;
-     arn = ( ! ) r_arn;
-     type_ = ( ! ) r_type_;
-   }
-    : publish_type_input)
 
 let provisioning_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -6990,36 +5529,6 @@ let organization_status_of_xml i =
     : organization_status)
 
 let optional_secure_url_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let operation_result_filter_name_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with "OPERATION_RESULT_STATUS" -> OPERATION_RESULT_STATUS | _ -> Unknown_value s
-    : operation_result_filter_name)
-
-let operation_result_filter_values_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let operation_result_filter_of_xml i =
-  let r_values = ref None in
-  let r_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Values"; "Name" ] (fun tag _ ->
-      match tag with
-      | "Values" ->
-          r_values :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Values"
-                 (fun i _ -> operation_result_filter_values_of_xml i)
-                 ())
-      | "Name" ->
-          r_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Name"
-                 (fun i _ -> operation_result_filter_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ values = ( ! ) r_values; name = ( ! ) r_name } : operation_result_filter)
-
-let operation_result_filters_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> operation_result_filter_of_xml i) ()
 
 let beacon_stack_operation_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -7288,15 +5797,6 @@ let on_stack_failure_of_xml i =
    | _ -> Unknown_value s
     : on_stack_failure)
 
-let on_failure_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "DELETE" -> DELETE
-   | "ROLLBACK" -> ROLLBACK
-   | "DO_NOTHING" -> DO_NOTHING
-   | _ -> Unknown_value s
-    : on_failure)
-
 let next_token_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let name_already_exists_exception_of_xml i =
@@ -7309,12 +5809,6 @@ let name_already_exists_exception_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> error_message_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : name_already_exists_exception)
-
-let max_results_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let major_version_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.long_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
 let list_types_output_of_xml i =
   let r_next_token = ref None in
@@ -7342,70 +5836,6 @@ let deprecated_status_of_xml i =
   (match s with "DEPRECATED" -> DEPRECATED | "LIVE" -> LIVE | _ -> Unknown_value s
     : deprecated_status)
 
-let list_types_input_of_xml i =
-  let r_next_token = ref None in
-  let r_max_results = ref None in
-  let r_filters = ref None in
-  let r_type_ = ref None in
-  let r_deprecated_status = ref None in
-  let r_provisioning_type = ref None in
-  let r_visibility = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "NextToken";
-      "MaxResults";
-      "Filters";
-      "Type";
-      "DeprecatedStatus";
-      "ProvisioningType";
-      "Visibility";
-    ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "Filters" ->
-          r_filters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Filters" (fun i _ -> type_filters_of_xml i) ())
-      | "Type" ->
-          r_type_ :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> registry_type_of_xml i) ())
-      | "DeprecatedStatus" ->
-          r_deprecated_status :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeprecatedStatus"
-                 (fun i _ -> deprecated_status_of_xml i)
-                 ())
-      | "ProvisioningType" ->
-          r_provisioning_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ProvisioningType"
-                 (fun i _ -> provisioning_type_of_xml i)
-                 ())
-      | "Visibility" ->
-          r_visibility :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Visibility" (fun i _ -> visibility_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     max_results = ( ! ) r_max_results;
-     filters = ( ! ) r_filters;
-     type_ = ( ! ) r_type_;
-     deprecated_status = ( ! ) r_deprecated_status;
-     provisioning_type = ( ! ) r_provisioning_type;
-     visibility = ( ! ) r_visibility;
-   }
-    : list_types_input)
-
 let list_type_versions_output_of_xml i =
   let r_next_token = ref None in
   let r_type_version_summaries = ref None in
@@ -7427,61 +5857,6 @@ let list_type_versions_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; type_version_summaries = ( ! ) r_type_version_summaries }
     : list_type_versions_output)
-
-let list_type_versions_input_of_xml i =
-  let r_publisher_id = ref None in
-  let r_deprecated_status = ref None in
-  let r_next_token = ref None in
-  let r_max_results = ref None in
-  let r_arn = ref None in
-  let r_type_name = ref None in
-  let r_type_ = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "PublisherId"; "DeprecatedStatus"; "NextToken"; "MaxResults"; "Arn"; "TypeName"; "Type" ]
-    (fun tag _ ->
-      match tag with
-      | "PublisherId" ->
-          r_publisher_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PublisherId"
-                 (fun i _ -> publisher_id_of_xml i)
-                 ())
-      | "DeprecatedStatus" ->
-          r_deprecated_status :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeprecatedStatus"
-                 (fun i _ -> deprecated_status_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "Arn" ->
-          r_arn :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Arn" (fun i _ -> type_arn_of_xml i) ())
-      | "TypeName" ->
-          r_type_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeName" (fun i _ -> type_name_of_xml i) ())
-      | "Type" ->
-          r_type_ :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> registry_type_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     publisher_id = ( ! ) r_publisher_id;
-     deprecated_status = ( ! ) r_deprecated_status;
-     next_token = ( ! ) r_next_token;
-     max_results = ( ! ) r_max_results;
-     arn = ( ! ) r_arn;
-     type_name = ( ! ) r_type_name;
-     type_ = ( ! ) r_type_;
-   }
-    : list_type_versions_input)
 
 let list_type_registrations_output_of_xml i =
   let r_next_token = ref None in
@@ -7506,53 +5881,6 @@ let list_type_registrations_output_of_xml i =
   ({ next_token = ( ! ) r_next_token; registration_token_list = ( ! ) r_registration_token_list }
     : list_type_registrations_output)
 
-let list_type_registrations_input_of_xml i =
-  let r_next_token = ref None in
-  let r_max_results = ref None in
-  let r_registration_status_filter = ref None in
-  let r_type_arn = ref None in
-  let r_type_name = ref None in
-  let r_type_ = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "NextToken"; "MaxResults"; "RegistrationStatusFilter"; "TypeArn"; "TypeName"; "Type" ]
-    (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "RegistrationStatusFilter" ->
-          r_registration_status_filter :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RegistrationStatusFilter"
-                 (fun i _ -> registration_status_of_xml i)
-                 ())
-      | "TypeArn" ->
-          r_type_arn :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeArn" (fun i _ -> type_arn_of_xml i) ())
-      | "TypeName" ->
-          r_type_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeName" (fun i _ -> type_name_of_xml i) ())
-      | "Type" ->
-          r_type_ :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> registry_type_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     max_results = ( ! ) r_max_results;
-     registration_status_filter = ( ! ) r_registration_status_filter;
-     type_arn = ( ! ) r_type_arn;
-     type_name = ( ! ) r_type_name;
-     type_ = ( ! ) r_type_;
-   }
-    : list_type_registrations_input)
-
 let list_stacks_output_of_xml i =
   let r_next_token = ref None in
   let r_stack_summaries = ref None in
@@ -7575,28 +5903,6 @@ let list_stacks_output_of_xml i =
   ({ next_token = ( ! ) r_next_token; stack_summaries = ( ! ) r_stack_summaries }
     : list_stacks_output)
 
-let list_stacks_input_of_xml i =
-  let r_stack_status_filter = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackStatusFilter"; "NextToken" ] (fun tag _ ->
-      match tag with
-      | "StackStatusFilter" ->
-          r_stack_status_filter :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackStatusFilter"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> stack_status_of_xml i)
-                     ())
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ stack_status_filter = ( ! ) r_stack_status_filter; next_token = ( ! ) r_next_token }
-    : list_stacks_input)
-
 let list_stack_sets_output_of_xml i =
   let r_next_token = ref None in
   let r_summaries = ref None in
@@ -7617,42 +5923,6 @@ let list_stack_sets_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; summaries = ( ! ) r_summaries } : list_stack_sets_output)
-
-let list_stack_sets_input_of_xml i =
-  let r_call_as = ref None in
-  let r_status = ref None in
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "CallAs"; "Status"; "MaxResults"; "NextToken" ]
-    (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "Status" ->
-          r_status :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Status"
-                 (fun i _ -> stack_set_status_of_xml i)
-                 ())
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     status = ( ! ) r_status;
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-   }
-    : list_stack_sets_input)
 
 let list_stack_set_operations_output_of_xml i =
   let r_next_token = ref None in
@@ -7676,42 +5946,6 @@ let list_stack_set_operations_output_of_xml i =
   ({ next_token = ( ! ) r_next_token; summaries = ( ! ) r_summaries }
     : list_stack_set_operations_output)
 
-let list_stack_set_operations_input_of_xml i =
-  let r_call_as = ref None in
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "CallAs"; "MaxResults"; "NextToken"; "StackSetName" ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : list_stack_set_operations_input)
-
 let list_stack_set_operation_results_output_of_xml i =
   let r_next_token = ref None in
   let r_summaries = ref None in
@@ -7733,61 +5967,6 @@ let list_stack_set_operation_results_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; summaries = ( ! ) r_summaries }
     : list_stack_set_operation_results_output)
-
-let list_stack_set_operation_results_input_of_xml i =
-  let r_filters = ref None in
-  let r_call_as = ref None in
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  let r_operation_id = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "Filters"; "CallAs"; "MaxResults"; "NextToken"; "OperationId"; "StackSetName" ] (fun tag _ ->
-      match tag with
-      | "Filters" ->
-          r_filters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Filters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> operation_result_filter_of_xml i)
-                     ())
-                 ())
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "OperationId" ->
-          r_operation_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationId"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     filters = ( ! ) r_filters;
-     call_as = ( ! ) r_call_as;
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-     operation_id = Stdlib.Option.value (( ! ) r_operation_id) ~default:"";
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : list_stack_set_operation_results_input)
 
 let list_stack_set_auto_deployment_targets_output_of_xml i =
   let r_next_token = ref None in
@@ -7811,42 +5990,6 @@ let list_stack_set_auto_deployment_targets_output_of_xml i =
   ({ next_token = ( ! ) r_next_token; summaries = ( ! ) r_summaries }
     : list_stack_set_auto_deployment_targets_output)
 
-let list_stack_set_auto_deployment_targets_input_of_xml i =
-  let r_call_as = ref None in
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "CallAs"; "MaxResults"; "NextToken"; "StackSetName" ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : list_stack_set_auto_deployment_targets_input)
-
 let list_stack_resources_output_of_xml i =
   let r_next_token = ref None in
   let r_stack_resource_summaries = ref None in
@@ -7869,26 +6012,6 @@ let list_stack_resources_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; stack_resource_summaries = ( ! ) r_stack_resource_summaries }
     : list_stack_resources_output)
-
-let list_stack_resources_input_of_xml i =
-  let r_next_token = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : list_stack_resources_input)
 
 let list_stack_refactors_output_of_xml i =
   let r_next_token = ref None in
@@ -7916,40 +6039,6 @@ let list_stack_refactors_output_of_xml i =
    }
     : list_stack_refactors_output)
 
-let list_stack_refactors_input_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  let r_execution_status_filter = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "MaxResults"; "NextToken"; "ExecutionStatusFilter" ] (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "ExecutionStatusFilter" ->
-          r_execution_status_filter :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExecutionStatusFilter"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> stack_refactor_execution_status_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-     execution_status_filter = ( ! ) r_execution_status_filter;
-   }
-    : list_stack_refactors_input)
-
 let list_stack_refactor_actions_output_of_xml i =
   let r_next_token = ref None in
   let r_stack_refactor_actions = ref None in
@@ -7975,37 +6064,6 @@ let list_stack_refactor_actions_output_of_xml i =
    }
     : list_stack_refactor_actions_output)
 
-let list_stack_refactor_actions_input_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  let r_stack_refactor_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MaxResults"; "NextToken"; "StackRefactorId" ]
-    (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackRefactorId" ->
-          r_stack_refactor_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackRefactorId"
-                 (fun i _ -> stack_refactor_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-     stack_refactor_id = Stdlib.Option.value (( ! ) r_stack_refactor_id) ~default:"";
-   }
-    : list_stack_refactor_actions_input)
-
 let list_stack_instances_output_of_xml i =
   let r_next_token = ref None in
   let r_summaries = ref None in
@@ -8026,77 +6084,6 @@ let list_stack_instances_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; summaries = ( ! ) r_summaries } : list_stack_instances_output)
-
-let list_stack_instances_input_of_xml i =
-  let r_call_as = ref None in
-  let r_stack_instance_region = ref None in
-  let r_stack_instance_account = ref None in
-  let r_filters = ref None in
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "CallAs";
-      "StackInstanceRegion";
-      "StackInstanceAccount";
-      "Filters";
-      "MaxResults";
-      "NextToken";
-      "StackSetName";
-    ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "StackInstanceRegion" ->
-          r_stack_instance_region :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackInstanceRegion"
-                 (fun i _ -> region_of_xml i)
-                 ())
-      | "StackInstanceAccount" ->
-          r_stack_instance_account :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackInstanceAccount"
-                 (fun i _ -> account_of_xml i)
-                 ())
-      | "Filters" ->
-          r_filters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Filters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> stack_instance_filter_of_xml i)
-                     ())
-                 ())
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     stack_instance_region = ( ! ) r_stack_instance_region;
-     stack_instance_account = ( ! ) r_stack_instance_account;
-     filters = ( ! ) r_filters;
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : list_stack_instances_input)
 
 let list_stack_instance_resource_drifts_output_of_xml i =
   let r_next_token = ref None in
@@ -8119,86 +6106,6 @@ let list_stack_instance_resource_drifts_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; summaries = ( ! ) r_summaries }
     : list_stack_instance_resource_drifts_output)
-
-let list_stack_instance_resource_drifts_input_of_xml i =
-  let r_call_as = ref None in
-  let r_operation_id = ref None in
-  let r_stack_instance_region = ref None in
-  let r_stack_instance_account = ref None in
-  let r_stack_instance_resource_drift_statuses = ref None in
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "CallAs";
-      "OperationId";
-      "StackInstanceRegion";
-      "StackInstanceAccount";
-      "StackInstanceResourceDriftStatuses";
-      "MaxResults";
-      "NextToken";
-      "StackSetName";
-    ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "OperationId" ->
-          r_operation_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationId"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "StackInstanceRegion" ->
-          r_stack_instance_region :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackInstanceRegion"
-                 (fun i _ -> region_of_xml i)
-                 ())
-      | "StackInstanceAccount" ->
-          r_stack_instance_account :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackInstanceAccount"
-                 (fun i _ -> account_of_xml i)
-                 ())
-      | "StackInstanceResourceDriftStatuses" ->
-          r_stack_instance_resource_drift_statuses :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackInstanceResourceDriftStatuses"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> stack_resource_drift_status_of_xml i)
-                     ())
-                 ())
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     operation_id = Stdlib.Option.value (( ! ) r_operation_id) ~default:"";
-     stack_instance_region = Stdlib.Option.value (( ! ) r_stack_instance_region) ~default:"";
-     stack_instance_account = Stdlib.Option.value (( ! ) r_stack_instance_account) ~default:"";
-     stack_instance_resource_drift_statuses = ( ! ) r_stack_instance_resource_drift_statuses;
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : list_stack_instance_resource_drifts_input)
 
 let list_resource_scans_output_of_xml i =
   let r_next_token = ref None in
@@ -8223,37 +6130,6 @@ let list_resource_scans_output_of_xml i =
   ({ next_token = ( ! ) r_next_token; resource_scan_summaries = ( ! ) r_resource_scan_summaries }
     : list_resource_scans_output)
 
-let list_resource_scans_input_of_xml i =
-  let r_scan_type_filter = ref None in
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ScanTypeFilter"; "MaxResults"; "NextToken" ]
-    (fun tag _ ->
-      match tag with
-      | "ScanTypeFilter" ->
-          r_scan_type_filter :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ScanTypeFilter"
-                 (fun i _ -> scan_type_of_xml i)
-                 ())
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> resource_scanner_max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     scan_type_filter = ( ! ) r_scan_type_filter;
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-   }
-    : list_resource_scans_input)
-
 let list_resource_scan_resources_output_of_xml i =
   let r_next_token = ref None in
   let r_resources = ref None in
@@ -8275,71 +6151,6 @@ let list_resource_scan_resources_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; resources = ( ! ) r_resources }
     : list_resource_scan_resources_output)
-
-let list_resource_scan_resources_input_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  let r_tag_value = ref None in
-  let r_tag_key = ref None in
-  let r_resource_type_prefix = ref None in
-  let r_resource_identifier = ref None in
-  let r_resource_scan_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "MaxResults";
-      "NextToken";
-      "TagValue";
-      "TagKey";
-      "ResourceTypePrefix";
-      "ResourceIdentifier";
-      "ResourceScanId";
-    ] (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> resource_scanner_max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "TagValue" ->
-          r_tag_value :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TagValue" (fun i _ -> tag_value_of_xml i) ())
-      | "TagKey" ->
-          r_tag_key :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TagKey" (fun i _ -> tag_key_of_xml i) ())
-      | "ResourceTypePrefix" ->
-          r_resource_type_prefix :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceTypePrefix"
-                 (fun i _ -> resource_type_prefix_of_xml i)
-                 ())
-      | "ResourceIdentifier" ->
-          r_resource_identifier :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceIdentifier"
-                 (fun i _ -> resource_identifier_of_xml i)
-                 ())
-      | "ResourceScanId" ->
-          r_resource_scan_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceScanId"
-                 (fun i _ -> resource_scan_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-     tag_value = ( ! ) r_tag_value;
-     tag_key = ( ! ) r_tag_key;
-     resource_type_prefix = ( ! ) r_resource_type_prefix;
-     resource_identifier = ( ! ) r_resource_identifier;
-     resource_scan_id = Stdlib.Option.value (( ! ) r_resource_scan_id) ~default:"";
-   }
-    : list_resource_scan_resources_input)
 
 let list_resource_scan_related_resources_output_of_xml i =
   let r_next_token = ref None in
@@ -8363,51 +6174,6 @@ let list_resource_scan_related_resources_output_of_xml i =
   ({ next_token = ( ! ) r_next_token; related_resources = ( ! ) r_related_resources }
     : list_resource_scan_related_resources_output)
 
-let boxed_max_results_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let list_resource_scan_related_resources_input_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  let r_resources = ref None in
-  let r_resource_scan_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "MaxResults"; "NextToken"; "Resources"; "ResourceScanId" ] (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> boxed_max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "Resources" ->
-          r_resources :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Resources"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> scanned_resource_identifier_of_xml i)
-                     ())
-                 ())
-      | "ResourceScanId" ->
-          r_resource_scan_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceScanId"
-                 (fun i _ -> resource_scan_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-     resources = Stdlib.Option.value (( ! ) r_resources) ~default:[];
-     resource_scan_id = Stdlib.Option.value (( ! ) r_resource_scan_id) ~default:"";
-   }
-    : list_resource_scan_related_resources_input)
-
 let imports_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> stack_name_of_xml i) ()
 
@@ -8429,28 +6195,6 @@ let list_imports_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; imports = ( ! ) r_imports } : list_imports_output)
-
-let list_imports_input_of_xml i =
-  let r_next_token = ref None in
-  let r_export_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken"; "ExportName" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "ExportName" ->
-          r_export_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExportName"
-                 (fun i _ -> export_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     export_name = Stdlib.Option.value (( ! ) r_export_name) ~default:"";
-   }
-    : list_imports_input)
 
 let list_hook_results_target_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -8633,48 +6377,6 @@ let list_hook_results_output_of_xml i =
    }
     : list_hook_results_output)
 
-let list_hook_results_input_of_xml i =
-  let r_next_token = ref None in
-  let r_status = ref None in
-  let r_type_arn = ref None in
-  let r_target_id = ref None in
-  let r_target_type = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "NextToken"; "Status"; "TypeArn"; "TargetId"; "TargetType" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "Status" ->
-          r_status :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Status" (fun i _ -> hook_status_of_xml i) ())
-      | "TypeArn" ->
-          r_type_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TypeArn" (fun i _ -> hook_type_arn_of_xml i) ())
-      | "TargetId" ->
-          r_target_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TargetId"
-                 (fun i _ -> hook_result_id_of_xml i)
-                 ())
-      | "TargetType" ->
-          r_target_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TargetType"
-                 (fun i _ -> list_hook_results_target_type_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     status = ( ! ) r_status;
-     type_arn = ( ! ) r_type_arn;
-     target_id = ( ! ) r_target_id;
-     target_type = ( ! ) r_target_type;
-   }
-    : list_hook_results_input)
-
 let hook_result_not_found_exception_of_xml i =
   let r_message = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Message" ] (fun tag _ ->
@@ -8707,25 +6409,6 @@ let list_generated_templates_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; summaries = ( ! ) r_summaries }
     : list_generated_templates_output)
-
-let list_generated_templates_input_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MaxResults"; "NextToken" ] (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ max_results = ( ! ) r_max_results; next_token = ( ! ) r_next_token }
-    : list_generated_templates_input)
 
 let export_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -8772,17 +6455,6 @@ let list_exports_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; exports = ( ! ) r_exports } : list_exports_output)
-
-let list_exports_input_of_xml i =
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ next_token = ( ! ) r_next_token } : list_exports_input)
 
 let change_set_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -8966,28 +6638,6 @@ let list_change_sets_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; summaries = ( ! ) r_summaries } : list_change_sets_output)
 
-let list_change_sets_input_of_xml i =
-  let r_next_token = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : list_change_sets_input)
-
 let limit_value_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
@@ -9004,9 +6654,6 @@ let invalid_change_set_status_exception_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : invalid_change_set_status_exception)
 
-let include_property_values_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
 let import_stacks_to_stack_set_output_of_xml i =
   let r_operation_id = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "OperationId" ] (fun tag _ ->
@@ -9019,80 +6666,6 @@ let import_stacks_to_stack_set_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ operation_id = ( ! ) r_operation_id } : import_stacks_to_stack_set_output)
-
-let import_stacks_to_stack_set_input_of_xml i =
-  let r_call_as = ref None in
-  let r_operation_id = ref None in
-  let r_operation_preferences = ref None in
-  let r_organizational_unit_ids = ref None in
-  let r_stack_ids_url = ref None in
-  let r_stack_ids = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "CallAs";
-      "OperationId";
-      "OperationPreferences";
-      "OrganizationalUnitIds";
-      "StackIdsUrl";
-      "StackIds";
-      "StackSetName";
-    ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "OperationId" ->
-          r_operation_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationId"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "OperationPreferences" ->
-          r_operation_preferences :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationPreferences"
-                 (fun i _ -> stack_set_operation_preferences_of_xml i)
-                 ())
-      | "OrganizationalUnitIds" ->
-          r_organizational_unit_ids :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OrganizationalUnitIds"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> organizational_unit_id_of_xml i)
-                     ())
-                 ())
-      | "StackIdsUrl" ->
-          r_stack_ids_url :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackIdsUrl"
-                 (fun i _ -> stack_ids_url_of_xml i)
-                 ())
-      | "StackIds" ->
-          r_stack_ids :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackIds"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> stack_id_of_xml i) ())
-                 ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     operation_id = ( ! ) r_operation_id;
-     operation_preferences = ( ! ) r_operation_preferences;
-     organizational_unit_ids = ( ! ) r_organizational_unit_ids;
-     stack_ids_url = ( ! ) r_stack_ids_url;
-     stack_ids = ( ! ) r_stack_ids;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : import_stacks_to_stack_set_input)
 
 let hook_target_type_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -9261,62 +6834,6 @@ let get_template_summary_output_of_xml i =
    }
     : get_template_summary_output)
 
-let get_template_summary_input_of_xml i =
-  let r_template_summary_config = ref None in
-  let r_call_as = ref None in
-  let r_stack_set_name = ref None in
-  let r_stack_name = ref None in
-  let r_template_ur_l = ref None in
-  let r_template_body = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "TemplateSummaryConfig"; "CallAs"; "StackSetName"; "StackName"; "TemplateURL"; "TemplateBody";
-    ] (fun tag _ ->
-      match tag with
-      | "TemplateSummaryConfig" ->
-          r_template_summary_config :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateSummaryConfig"
-                 (fun i _ -> template_summary_config_of_xml i)
-                 ())
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_or_id_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | "TemplateURL" ->
-          r_template_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateURL"
-                 (fun i _ -> template_ur_l_of_xml i)
-                 ())
-      | "TemplateBody" ->
-          r_template_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateBody"
-                 (fun i _ -> template_body_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     template_summary_config = ( ! ) r_template_summary_config;
-     call_as = ( ! ) r_call_as;
-     stack_set_name = ( ! ) r_stack_set_name;
-     stack_name = ( ! ) r_stack_name;
-     template_ur_l = ( ! ) r_template_ur_l;
-     template_body = ( ! ) r_template_body;
-   }
-    : get_template_summary_input)
-
 let get_template_output_of_xml i =
   let r_stages_available = ref None in
   let r_template_body = ref None in
@@ -9341,39 +6858,6 @@ let get_template_output_of_xml i =
   ({ stages_available = ( ! ) r_stages_available; template_body = ( ! ) r_template_body }
     : get_template_output)
 
-let change_set_name_or_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let get_template_input_of_xml i =
-  let r_template_stage = ref None in
-  let r_change_set_name = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TemplateStage"; "ChangeSetName"; "StackName" ]
-    (fun tag _ ->
-      match tag with
-      | "TemplateStage" ->
-          r_template_stage :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateStage"
-                 (fun i _ -> template_stage_of_xml i)
-                 ())
-      | "ChangeSetName" ->
-          r_change_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ChangeSetName"
-                 (fun i _ -> change_set_name_or_id_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     template_stage = ( ! ) r_template_stage;
-     change_set_name = ( ! ) r_change_set_name;
-     stack_name = ( ! ) r_stack_name;
-   }
-    : get_template_input)
-
 let change_set_not_found_exception_of_xml i =
   let r_message = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Message" ] (fun tag _ ->
@@ -9397,17 +6881,6 @@ let get_stack_policy_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ stack_policy_body = ( ! ) r_stack_policy_body } : get_stack_policy_output)
-
-let get_stack_policy_input_of_xml i =
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackName" ] (fun tag _ ->
-      match tag with
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"" } : get_stack_policy_input)
 
 let annotation_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -9618,19 +7091,6 @@ let get_hook_result_output_of_xml i =
    }
     : get_hook_result_output)
 
-let get_hook_result_input_of_xml i =
-  let r_hook_result_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "HookResultId" ] (fun tag _ ->
-      match tag with
-      | "HookResultId" ->
-          r_hook_result_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "HookResultId"
-                 (fun i _ -> hook_invocation_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ hook_result_id = ( ! ) r_hook_result_id } : get_hook_result_input)
-
 let get_generated_template_output_of_xml i =
   let r_template_body = ref None in
   let r_status = ref None in
@@ -9652,112 +7112,7 @@ let get_generated_template_output_of_xml i =
   ({ template_body = ( ! ) r_template_body; status = ( ! ) r_status }
     : get_generated_template_output)
 
-let get_generated_template_input_of_xml i =
-  let r_generated_template_name = ref None in
-  let r_format = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "GeneratedTemplateName"; "Format" ] (fun tag _ ->
-      match tag with
-      | "GeneratedTemplateName" ->
-          r_generated_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "GeneratedTemplateName"
-                 (fun i _ -> generated_template_name_of_xml i)
-                 ())
-      | "Format" ->
-          r_format :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Format"
-                 (fun i _ -> template_format_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     generated_template_name = Stdlib.Option.value (( ! ) r_generated_template_name) ~default:"";
-     format = ( ! ) r_format;
-   }
-    : get_generated_template_input)
-
-let failed_events_filter_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let execute_stack_refactor_input_of_xml i =
-  let r_stack_refactor_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackRefactorId" ] (fun tag _ ->
-      match tag with
-      | "StackRefactorId" ->
-          r_stack_refactor_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackRefactorId"
-                 (fun i _ -> stack_refactor_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ stack_refactor_id = Stdlib.Option.value (( ! ) r_stack_refactor_id) ~default:"" }
-    : execute_stack_refactor_input)
-
 let execute_change_set_output_of_xml i = ()
-
-let execute_change_set_input_of_xml i =
-  let r_retain_except_on_create = ref None in
-  let r_disable_rollback = ref None in
-  let r_client_request_token = ref None in
-  let r_stack_name = ref None in
-  let r_change_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "RetainExceptOnCreate"; "DisableRollback"; "ClientRequestToken"; "StackName"; "ChangeSetName";
-    ] (fun tag _ ->
-      match tag with
-      | "RetainExceptOnCreate" ->
-          r_retain_except_on_create :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RetainExceptOnCreate"
-                 (fun i _ -> retain_except_on_create_of_xml i)
-                 ())
-      | "DisableRollback" ->
-          r_disable_rollback :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DisableRollback"
-                 (fun i _ -> disable_rollback_of_xml i)
-                 ())
-      | "ClientRequestToken" ->
-          r_client_request_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientRequestToken"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | "ChangeSetName" ->
-          r_change_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ChangeSetName"
-                 (fun i _ -> change_set_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     retain_except_on_create = ( ! ) r_retain_except_on_create;
-     disable_rollback = ( ! ) r_disable_rollback;
-     client_request_token = ( ! ) r_client_request_token;
-     stack_name = ( ! ) r_stack_name;
-     change_set_name = Stdlib.Option.value (( ! ) r_change_set_name) ~default:"";
-   }
-    : execute_change_set_input)
-
-let event_filter_of_xml i =
-  let r_failed_events = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "FailedEvents" ] (fun tag _ ->
-      match tag with
-      | "FailedEvents" ->
-          r_failed_events :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "FailedEvents"
-                 (fun i _ -> failed_events_filter_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ failed_events = ( ! ) r_failed_events } : event_filter)
 
 let estimate_template_cost_output_of_xml i =
   let r_url = ref None in
@@ -9768,44 +7123,7 @@ let estimate_template_cost_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ url = ( ! ) r_url } : estimate_template_cost_output)
 
-let estimate_template_cost_input_of_xml i =
-  let r_parameters = ref None in
-  let r_template_ur_l = ref None in
-  let r_template_body = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Parameters"; "TemplateURL"; "TemplateBody" ]
-    (fun tag _ ->
-      match tag with
-      | "Parameters" ->
-          r_parameters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Parameters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> parameter_of_xml i) ())
-                 ())
-      | "TemplateURL" ->
-          r_template_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateURL"
-                 (fun i _ -> template_ur_l_of_xml i)
-                 ())
-      | "TemplateBody" ->
-          r_template_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateBody"
-                 (fun i _ -> template_body_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     parameters = ( ! ) r_parameters;
-     template_ur_l = ( ! ) r_template_ur_l;
-     template_body = ( ! ) r_template_body;
-   }
-    : estimate_template_cost_input)
-
 let error_code_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let enable_stack_creation_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
 let detect_stack_set_drift_output_of_xml i =
   let r_operation_id = ref None in
@@ -9819,44 +7137,6 @@ let detect_stack_set_drift_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ operation_id = ( ! ) r_operation_id } : detect_stack_set_drift_output)
-
-let detect_stack_set_drift_input_of_xml i =
-  let r_call_as = ref None in
-  let r_operation_id = ref None in
-  let r_operation_preferences = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "CallAs"; "OperationId"; "OperationPreferences"; "StackSetName" ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "OperationId" ->
-          r_operation_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationId"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "OperationPreferences" ->
-          r_operation_preferences :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationPreferences"
-                 (fun i _ -> stack_set_operation_preferences_of_xml i)
-                 ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     operation_id = ( ! ) r_operation_id;
-     operation_preferences = ( ! ) r_operation_preferences;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : detect_stack_set_drift_input)
 
 let detect_stack_resource_drift_output_of_xml i =
   let r_stack_resource_drift = ref None in
@@ -9891,30 +7171,6 @@ let detect_stack_resource_drift_output_of_xml i =
    }
     : detect_stack_resource_drift_output)
 
-let detect_stack_resource_drift_input_of_xml i =
-  let r_logical_resource_id = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "LogicalResourceId"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "LogicalResourceId" ->
-          r_logical_resource_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LogicalResourceId"
-                 (fun i _ -> logical_resource_id_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : detect_stack_resource_drift_input)
-
 let detect_stack_drift_output_of_xml i =
   let r_stack_drift_detection_id = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackDriftDetectionId" ] (fun tag _ ->
@@ -9928,33 +7184,6 @@ let detect_stack_drift_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ stack_drift_detection_id = Stdlib.Option.value (( ! ) r_stack_drift_detection_id) ~default:"" }
     : detect_stack_drift_output)
-
-let detect_stack_drift_input_of_xml i =
-  let r_logical_resource_ids = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "LogicalResourceIds"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "LogicalResourceIds" ->
-          r_logical_resource_ids :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LogicalResourceIds"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> logical_resource_id_of_xml i)
-                     ())
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     logical_resource_ids = ( ! ) r_logical_resource_ids;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : detect_stack_drift_input)
 
 let describe_type_registration_output_of_xml i =
   let r_type_version_arn = ref None in
@@ -9993,20 +7222,6 @@ let describe_type_registration_output_of_xml i =
      progress_status = ( ! ) r_progress_status;
    }
     : describe_type_registration_output)
-
-let describe_type_registration_input_of_xml i =
-  let r_registration_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "RegistrationToken" ] (fun tag _ ->
-      match tag with
-      | "RegistrationToken" ->
-          r_registration_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RegistrationToken"
-                 (fun i _ -> registration_token_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ registration_token = Stdlib.Option.value (( ! ) r_registration_token) ~default:"" }
-    : describe_type_registration_input)
 
 let configuration_schema_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -10251,54 +7466,6 @@ let describe_type_output_of_xml i =
    }
     : describe_type_output)
 
-let describe_type_input_of_xml i =
-  let r_public_version_number = ref None in
-  let r_publisher_id = ref None in
-  let r_version_id = ref None in
-  let r_arn = ref None in
-  let r_type_name = ref None in
-  let r_type_ = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "PublicVersionNumber"; "PublisherId"; "VersionId"; "Arn"; "TypeName"; "Type" ] (fun tag _ ->
-      match tag with
-      | "PublicVersionNumber" ->
-          r_public_version_number :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PublicVersionNumber"
-                 (fun i _ -> public_version_number_of_xml i)
-                 ())
-      | "PublisherId" ->
-          r_publisher_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PublisherId"
-                 (fun i _ -> publisher_id_of_xml i)
-                 ())
-      | "VersionId" ->
-          r_version_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionId"
-                 (fun i _ -> type_version_id_of_xml i)
-                 ())
-      | "Arn" ->
-          r_arn :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Arn" (fun i _ -> type_arn_of_xml i) ())
-      | "TypeName" ->
-          r_type_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeName" (fun i _ -> type_name_of_xml i) ())
-      | "Type" ->
-          r_type_ :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> registry_type_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     public_version_number = ( ! ) r_public_version_number;
-     publisher_id = ( ! ) r_publisher_id;
-     version_id = ( ! ) r_version_id;
-     arn = ( ! ) r_arn;
-     type_name = ( ! ) r_type_name;
-     type_ = ( ! ) r_type_;
-   }
-    : describe_type_input)
-
 let describe_stacks_output_of_xml i =
   let r_next_token = ref None in
   let r_stacks = ref None in
@@ -10317,22 +7484,6 @@ let describe_stacks_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; stacks = ( ! ) r_stacks } : describe_stacks_output)
-
-let describe_stacks_input_of_xml i =
-  let r_next_token = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ next_token = ( ! ) r_next_token; stack_name = ( ! ) r_stack_name } : describe_stacks_input)
 
 let describe_stack_set_output_of_xml i =
   let r_stack_set = ref None in
@@ -10357,57 +7508,6 @@ let describe_stack_set_operation_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ stack_set_operation = ( ! ) r_stack_set_operation } : describe_stack_set_operation_output)
 
-let describe_stack_set_operation_input_of_xml i =
-  let r_call_as = ref None in
-  let r_operation_id = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "CallAs"; "OperationId"; "StackSetName" ]
-    (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "OperationId" ->
-          r_operation_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationId"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     operation_id = Stdlib.Option.value (( ! ) r_operation_id) ~default:"";
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : describe_stack_set_operation_input)
-
-let describe_stack_set_input_of_xml i =
-  let r_call_as = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "CallAs"; "StackSetName" ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : describe_stack_set_input)
-
 let describe_stack_resources_output_of_xml i =
   let r_stack_resources = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackResources" ] (fun tag _ ->
@@ -10424,37 +7524,6 @@ let describe_stack_resources_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ stack_resources = ( ! ) r_stack_resources } : describe_stack_resources_output)
 
-let describe_stack_resources_input_of_xml i =
-  let r_physical_resource_id = ref None in
-  let r_logical_resource_id = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "PhysicalResourceId"; "LogicalResourceId"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "PhysicalResourceId" ->
-          r_physical_resource_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PhysicalResourceId"
-                 (fun i _ -> physical_resource_id_of_xml i)
-                 ())
-      | "LogicalResourceId" ->
-          r_logical_resource_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LogicalResourceId"
-                 (fun i _ -> logical_resource_id_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     physical_resource_id = ( ! ) r_physical_resource_id;
-     logical_resource_id = ( ! ) r_logical_resource_id;
-     stack_name = ( ! ) r_stack_name;
-   }
-    : describe_stack_resources_input)
-
 let describe_stack_resource_output_of_xml i =
   let r_stack_resource_detail = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackResourceDetail" ] (fun tag _ ->
@@ -10467,28 +7536,6 @@ let describe_stack_resource_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ stack_resource_detail = ( ! ) r_stack_resource_detail } : describe_stack_resource_output)
-
-let describe_stack_resource_input_of_xml i =
-  let r_logical_resource_id = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "LogicalResourceId"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "LogicalResourceId" ->
-          r_logical_resource_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LogicalResourceId"
-                 (fun i _ -> logical_resource_id_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : describe_stack_resource_input)
 
 let describe_stack_resource_drifts_output_of_xml i =
   let r_next_token = ref None in
@@ -10514,48 +7561,6 @@ let describe_stack_resource_drifts_output_of_xml i =
      stack_resource_drifts = Stdlib.Option.value (( ! ) r_stack_resource_drifts) ~default:[];
    }
     : describe_stack_resource_drifts_output)
-
-let describe_stack_resource_drifts_input_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  let r_stack_resource_drift_status_filters = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "MaxResults"; "NextToken"; "StackResourceDriftStatusFilters"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> boxed_max_results_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackResourceDriftStatusFilters" ->
-          r_stack_resource_drift_status_filters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackResourceDriftStatusFilters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> stack_resource_drift_status_of_xml i)
-                     ())
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     max_results = ( ! ) r_max_results;
-     next_token = ( ! ) r_next_token;
-     stack_resource_drift_status_filters = ( ! ) r_stack_resource_drift_status_filters;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : describe_stack_resource_drifts_input)
 
 let describe_stack_refactor_output_of_xml i =
   let r_status_reason = ref None in
@@ -10631,20 +7636,6 @@ let describe_stack_refactor_output_of_xml i =
    }
     : describe_stack_refactor_output)
 
-let describe_stack_refactor_input_of_xml i =
-  let r_stack_refactor_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackRefactorId" ] (fun tag _ ->
-      match tag with
-      | "StackRefactorId" ->
-          r_stack_refactor_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackRefactorId"
-                 (fun i _ -> stack_refactor_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ stack_refactor_id = Stdlib.Option.value (( ! ) r_stack_refactor_id) ~default:"" }
-    : describe_stack_refactor_input)
-
 let describe_stack_instance_output_of_xml i =
   let r_stack_instance = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackInstance" ] (fun tag _ ->
@@ -10657,44 +7648,6 @@ let describe_stack_instance_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ stack_instance = ( ! ) r_stack_instance } : describe_stack_instance_output)
-
-let describe_stack_instance_input_of_xml i =
-  let r_call_as = ref None in
-  let r_stack_instance_region = ref None in
-  let r_stack_instance_account = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "CallAs"; "StackInstanceRegion"; "StackInstanceAccount"; "StackSetName" ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "StackInstanceRegion" ->
-          r_stack_instance_region :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackInstanceRegion"
-                 (fun i _ -> region_of_xml i)
-                 ())
-      | "StackInstanceAccount" ->
-          r_stack_instance_account :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackInstanceAccount"
-                 (fun i _ -> account_of_xml i)
-                 ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     stack_instance_region = Stdlib.Option.value (( ! ) r_stack_instance_region) ~default:"";
-     stack_instance_account = Stdlib.Option.value (( ! ) r_stack_instance_account) ~default:"";
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : describe_stack_instance_input)
 
 let describe_stack_events_output_of_xml i =
   let r_next_token = ref None in
@@ -10717,26 +7670,6 @@ let describe_stack_events_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; stack_events = ( ! ) r_stack_events }
     : describe_stack_events_output)
-
-let describe_stack_events_input_of_xml i =
-  let r_next_token = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : describe_stack_events_input)
 
 let boxed_integer_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
@@ -10812,20 +7745,6 @@ let describe_stack_drift_detection_status_output_of_xml i =
      stack_id = Stdlib.Option.value (( ! ) r_stack_id) ~default:"";
    }
     : describe_stack_drift_detection_status_output)
-
-let describe_stack_drift_detection_status_input_of_xml i =
-  let r_stack_drift_detection_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackDriftDetectionId" ] (fun tag _ ->
-      match tag with
-      | "StackDriftDetectionId" ->
-          r_stack_drift_detection_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackDriftDetectionId"
-                 (fun i _ -> stack_drift_detection_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ stack_drift_detection_id = Stdlib.Option.value (( ! ) r_stack_drift_detection_id) ~default:"" }
-    : describe_stack_drift_detection_status_input)
 
 let describe_resource_scan_output_of_xml i =
   let r_scan_filters = ref None in
@@ -10928,20 +7847,6 @@ let describe_resource_scan_output_of_xml i =
    }
     : describe_resource_scan_output)
 
-let describe_resource_scan_input_of_xml i =
-  let r_resource_scan_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ResourceScanId" ] (fun tag _ ->
-      match tag with
-      | "ResourceScanId" ->
-          r_resource_scan_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceScanId"
-                 (fun i _ -> resource_scan_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_scan_id = Stdlib.Option.value (( ! ) r_resource_scan_id) ~default:"" }
-    : describe_resource_scan_input)
-
 let describe_publisher_output_of_xml i =
   let r_publisher_profile = ref None in
   let r_identity_provider = ref None in
@@ -10983,19 +7888,6 @@ let describe_publisher_output_of_xml i =
    }
     : describe_publisher_output)
 
-let describe_publisher_input_of_xml i =
-  let r_publisher_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PublisherId" ] (fun tag _ ->
-      match tag with
-      | "PublisherId" ->
-          r_publisher_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PublisherId"
-                 (fun i _ -> publisher_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ publisher_id = ( ! ) r_publisher_id } : describe_publisher_input)
-
 let describe_organizations_access_output_of_xml i =
   let r_status = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Status" ] (fun tag _ ->
@@ -11008,16 +7900,6 @@ let describe_organizations_access_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ status = ( ! ) r_status } : describe_organizations_access_output)
-
-let describe_organizations_access_input_of_xml i =
-  let r_call_as = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "CallAs" ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ call_as = ( ! ) r_call_as } : describe_organizations_access_input)
 
 let describe_generated_template_output_of_xml i =
   let r_total_warnings = ref None in
@@ -11128,20 +8010,6 @@ let describe_generated_template_output_of_xml i =
    }
     : describe_generated_template_output)
 
-let describe_generated_template_input_of_xml i =
-  let r_generated_template_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "GeneratedTemplateName" ] (fun tag _ ->
-      match tag with
-      | "GeneratedTemplateName" ->
-          r_generated_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "GeneratedTemplateName"
-                 (fun i _ -> generated_template_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ generated_template_name = Stdlib.Option.value (( ! ) r_generated_template_name) ~default:"" }
-    : describe_generated_template_input)
-
 let describe_events_output_of_xml i =
   let r_next_token = ref None in
   let r_operation_events = ref None in
@@ -11163,51 +8031,6 @@ let describe_events_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; operation_events = ( ! ) r_operation_events }
     : describe_events_output)
-
-let describe_events_input_of_xml i =
-  let r_next_token = ref None in
-  let r_filters = ref None in
-  let r_operation_id = ref None in
-  let r_change_set_name = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "NextToken"; "Filters"; "OperationId"; "ChangeSetName"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "Filters" ->
-          r_filters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Filters" (fun i _ -> event_filter_of_xml i) ())
-      | "OperationId" ->
-          r_operation_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationId"
-                 (fun i _ -> operation_id_of_xml i)
-                 ())
-      | "ChangeSetName" ->
-          r_change_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ChangeSetName"
-                 (fun i _ -> change_set_name_or_id_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     filters = ( ! ) r_filters;
-     operation_id = ( ! ) r_operation_id;
-     change_set_name = ( ! ) r_change_set_name;
-     stack_name = ( ! ) r_stack_name;
-   }
-    : describe_events_input)
 
 let change_type_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -11475,45 +8298,6 @@ let describe_change_set_output_of_xml i =
    }
     : describe_change_set_output)
 
-let describe_change_set_input_of_xml i =
-  let r_include_property_values = ref None in
-  let r_next_token = ref None in
-  let r_stack_name = ref None in
-  let r_change_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "IncludePropertyValues"; "NextToken"; "StackName"; "ChangeSetName" ] (fun tag _ ->
-      match tag with
-      | "IncludePropertyValues" ->
-          r_include_property_values :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "IncludePropertyValues"
-                 (fun i _ -> include_property_values_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | "ChangeSetName" ->
-          r_change_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ChangeSetName"
-                 (fun i _ -> change_set_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     include_property_values = ( ! ) r_include_property_values;
-     next_token = ( ! ) r_next_token;
-     stack_name = ( ! ) r_stack_name;
-     change_set_name = Stdlib.Option.value (( ! ) r_change_set_name) ~default:"";
-   }
-    : describe_change_set_input)
-
 let change_set_hook_resource_target_details_of_xml i =
   let r_resource_action = ref None in
   let r_resource_type = ref None in
@@ -11707,45 +8491,6 @@ let describe_change_set_hooks_output_of_xml i =
    }
     : describe_change_set_hooks_output)
 
-let describe_change_set_hooks_input_of_xml i =
-  let r_logical_resource_id = ref None in
-  let r_next_token = ref None in
-  let r_stack_name = ref None in
-  let r_change_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "LogicalResourceId"; "NextToken"; "StackName"; "ChangeSetName" ] (fun tag _ ->
-      match tag with
-      | "LogicalResourceId" ->
-          r_logical_resource_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LogicalResourceId"
-                 (fun i _ -> logical_resource_id_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | "ChangeSetName" ->
-          r_change_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ChangeSetName"
-                 (fun i _ -> change_set_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     logical_resource_id = ( ! ) r_logical_resource_id;
-     next_token = ( ! ) r_next_token;
-     stack_name = ( ! ) r_stack_name;
-     change_set_name = Stdlib.Option.value (( ! ) r_change_set_name) ~default:"";
-   }
-    : describe_change_set_hooks_input)
-
 let account_limit_of_xml i =
   let r_value = ref None in
   let r_name = ref None in
@@ -11785,74 +8530,8 @@ let describe_account_limits_output_of_xml i =
   ({ next_token = ( ! ) r_next_token; account_limits = ( ! ) r_account_limits }
     : describe_account_limits_output)
 
-let describe_account_limits_input_of_xml i =
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ next_token = ( ! ) r_next_token } : describe_account_limits_input)
-
 let deregister_type_output_of_xml i = ()
-
-let deregister_type_input_of_xml i =
-  let r_version_id = ref None in
-  let r_type_name = ref None in
-  let r_type_ = ref None in
-  let r_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "VersionId"; "TypeName"; "Type"; "Arn" ]
-    (fun tag _ ->
-      match tag with
-      | "VersionId" ->
-          r_version_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionId"
-                 (fun i _ -> type_version_id_of_xml i)
-                 ())
-      | "TypeName" ->
-          r_type_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeName" (fun i _ -> type_name_of_xml i) ())
-      | "Type" ->
-          r_type_ :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> registry_type_of_xml i) ())
-      | "Arn" ->
-          r_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Arn" (fun i _ -> private_type_arn_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     version_id = ( ! ) r_version_id;
-     type_name = ( ! ) r_type_name;
-     type_ = ( ! ) r_type_;
-     arn = ( ! ) r_arn;
-   }
-    : deregister_type_input)
-
 let delete_stack_set_output_of_xml i = ()
-
-let delete_stack_set_input_of_xml i =
-  let r_call_as = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "CallAs"; "StackSetName" ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : delete_stack_set_input)
 
 let delete_stack_instances_output_of_xml i =
   let r_operation_id = ref None in
@@ -11867,163 +8546,6 @@ let delete_stack_instances_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ operation_id = ( ! ) r_operation_id } : delete_stack_instances_output)
 
-let delete_stack_instances_input_of_xml i =
-  let r_call_as = ref None in
-  let r_operation_id = ref None in
-  let r_retain_stacks = ref None in
-  let r_operation_preferences = ref None in
-  let r_regions = ref None in
-  let r_deployment_targets = ref None in
-  let r_accounts = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "CallAs";
-      "OperationId";
-      "RetainStacks";
-      "OperationPreferences";
-      "Regions";
-      "DeploymentTargets";
-      "Accounts";
-      "StackSetName";
-    ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "OperationId" ->
-          r_operation_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationId"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "RetainStacks" ->
-          r_retain_stacks :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RetainStacks"
-                 (fun i _ -> retain_stacks_of_xml i)
-                 ())
-      | "OperationPreferences" ->
-          r_operation_preferences :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationPreferences"
-                 (fun i _ -> stack_set_operation_preferences_of_xml i)
-                 ())
-      | "Regions" ->
-          r_regions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Regions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> region_of_xml i) ())
-                 ())
-      | "DeploymentTargets" ->
-          r_deployment_targets :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeploymentTargets"
-                 (fun i _ -> deployment_targets_of_xml i)
-                 ())
-      | "Accounts" ->
-          r_accounts :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Accounts"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> account_of_xml i) ())
-                 ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     operation_id = ( ! ) r_operation_id;
-     retain_stacks = Stdlib.Option.value (( ! ) r_retain_stacks) ~default:false;
-     operation_preferences = ( ! ) r_operation_preferences;
-     regions = Stdlib.Option.value (( ! ) r_regions) ~default:[];
-     deployment_targets = ( ! ) r_deployment_targets;
-     accounts = ( ! ) r_accounts;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : delete_stack_instances_input)
-
-let delete_stack_input_of_xml i =
-  let r_deployment_config = ref None in
-  let r_deletion_mode = ref None in
-  let r_client_request_token = ref None in
-  let r_role_ar_n = ref None in
-  let r_retain_resources = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "DeploymentConfig";
-      "DeletionMode";
-      "ClientRequestToken";
-      "RoleARN";
-      "RetainResources";
-      "StackName";
-    ] (fun tag _ ->
-      match tag with
-      | "DeploymentConfig" ->
-          r_deployment_config :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeploymentConfig"
-                 (fun i _ -> deployment_config_of_xml i)
-                 ())
-      | "DeletionMode" ->
-          r_deletion_mode :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeletionMode"
-                 (fun i _ -> deletion_mode_of_xml i)
-                 ())
-      | "ClientRequestToken" ->
-          r_client_request_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientRequestToken"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "RoleARN" ->
-          r_role_ar_n :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "RoleARN" (fun i _ -> role_ar_n_of_xml i) ())
-      | "RetainResources" ->
-          r_retain_resources :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RetainResources"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> logical_resource_id_of_xml i)
-                     ())
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     deployment_config = ( ! ) r_deployment_config;
-     deletion_mode = ( ! ) r_deletion_mode;
-     client_request_token = ( ! ) r_client_request_token;
-     role_ar_n = ( ! ) r_role_ar_n;
-     retain_resources = ( ! ) r_retain_resources;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : delete_stack_input)
-
-let delete_generated_template_input_of_xml i =
-  let r_generated_template_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "GeneratedTemplateName" ] (fun tag _ ->
-      match tag with
-      | "GeneratedTemplateName" ->
-          r_generated_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "GeneratedTemplateName"
-                 (fun i _ -> generated_template_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ generated_template_name = Stdlib.Option.value (( ! ) r_generated_template_name) ~default:"" }
-    : delete_generated_template_input)
-
 let concurrent_resources_limit_exceeded_exception_of_xml i =
   let r_message = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Message" ] (fun tag _ ->
@@ -12036,56 +8558,8 @@ let concurrent_resources_limit_exceeded_exception_of_xml i =
   ({ message = ( ! ) r_message } : concurrent_resources_limit_exceeded_exception)
 
 let delete_change_set_output_of_xml i = ()
-
-let delete_change_set_input_of_xml i =
-  let r_stack_name = ref None in
-  let r_change_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackName"; "ChangeSetName" ] (fun tag _ ->
-      match tag with
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | "ChangeSetName" ->
-          r_change_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ChangeSetName"
-                 (fun i _ -> change_set_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     stack_name = ( ! ) r_stack_name;
-     change_set_name = Stdlib.Option.value (( ! ) r_change_set_name) ~default:"";
-   }
-    : delete_change_set_input)
-
 let deactivate_type_output_of_xml i = ()
-
-let deactivate_type_input_of_xml i =
-  let r_arn = ref None in
-  let r_type_ = ref None in
-  let r_type_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Arn"; "Type"; "TypeName" ] (fun tag _ ->
-      match tag with
-      | "Arn" ->
-          r_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Arn" (fun i _ -> private_type_arn_of_xml i) ())
-      | "Type" ->
-          r_type_ :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> third_party_type_of_xml i) ())
-      | "TypeName" ->
-          r_type_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeName" (fun i _ -> type_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ arn = ( ! ) r_arn; type_ = ( ! ) r_type_; type_name = ( ! ) r_type_name }
-    : deactivate_type_input)
-
 let deactivate_organizations_access_output_of_xml i = ()
-let deactivate_organizations_access_input_of_xml i = ()
 
 let created_but_modified_exception_of_xml i =
   let r_message = ref None in
@@ -12111,148 +8585,6 @@ let create_stack_set_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ stack_set_id = ( ! ) r_stack_set_id } : create_stack_set_output)
 
-let create_stack_set_input_of_xml i =
-  let r_managed_execution = ref None in
-  let r_client_request_token = ref None in
-  let r_call_as = ref None in
-  let r_auto_deployment = ref None in
-  let r_permission_model = ref None in
-  let r_execution_role_name = ref None in
-  let r_administration_role_ar_n = ref None in
-  let r_tags = ref None in
-  let r_capabilities = ref None in
-  let r_parameters = ref None in
-  let r_stack_id = ref None in
-  let r_template_ur_l = ref None in
-  let r_template_body = ref None in
-  let r_description = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "ManagedExecution";
-      "ClientRequestToken";
-      "CallAs";
-      "AutoDeployment";
-      "PermissionModel";
-      "ExecutionRoleName";
-      "AdministrationRoleARN";
-      "Tags";
-      "Capabilities";
-      "Parameters";
-      "StackId";
-      "TemplateURL";
-      "TemplateBody";
-      "Description";
-      "StackSetName";
-    ] (fun tag _ ->
-      match tag with
-      | "ManagedExecution" ->
-          r_managed_execution :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ManagedExecution"
-                 (fun i _ -> managed_execution_of_xml i)
-                 ())
-      | "ClientRequestToken" ->
-          r_client_request_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientRequestToken"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "AutoDeployment" ->
-          r_auto_deployment :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AutoDeployment"
-                 (fun i _ -> auto_deployment_of_xml i)
-                 ())
-      | "PermissionModel" ->
-          r_permission_model :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PermissionModel"
-                 (fun i _ -> permission_models_of_xml i)
-                 ())
-      | "ExecutionRoleName" ->
-          r_execution_role_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExecutionRoleName"
-                 (fun i _ -> execution_role_name_of_xml i)
-                 ())
-      | "AdministrationRoleARN" ->
-          r_administration_role_ar_n :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AdministrationRoleARN"
-                 (fun i _ -> role_ar_n_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "Capabilities" ->
-          r_capabilities :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Capabilities"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> capability_of_xml i) ())
-                 ())
-      | "Parameters" ->
-          r_parameters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Parameters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> parameter_of_xml i) ())
-                 ())
-      | "StackId" ->
-          r_stack_id :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "StackId" (fun i _ -> stack_id_of_xml i) ())
-      | "TemplateURL" ->
-          r_template_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateURL"
-                 (fun i _ -> template_ur_l_of_xml i)
-                 ())
-      | "TemplateBody" ->
-          r_template_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateBody"
-                 (fun i _ -> template_body_of_xml i)
-                 ())
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     managed_execution = ( ! ) r_managed_execution;
-     client_request_token = ( ! ) r_client_request_token;
-     call_as = ( ! ) r_call_as;
-     auto_deployment = ( ! ) r_auto_deployment;
-     permission_model = ( ! ) r_permission_model;
-     execution_role_name = ( ! ) r_execution_role_name;
-     administration_role_ar_n = ( ! ) r_administration_role_ar_n;
-     tags = ( ! ) r_tags;
-     capabilities = ( ! ) r_capabilities;
-     parameters = ( ! ) r_parameters;
-     stack_id = ( ! ) r_stack_id;
-     template_ur_l = ( ! ) r_template_ur_l;
-     template_body = ( ! ) r_template_body;
-     description = ( ! ) r_description;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : create_stack_set_input)
-
 let create_stack_refactor_output_of_xml i =
   let r_stack_refactor_id = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "StackRefactorId" ] (fun tag _ ->
@@ -12266,53 +8598,6 @@ let create_stack_refactor_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ stack_refactor_id = Stdlib.Option.value (( ! ) r_stack_refactor_id) ~default:"" }
     : create_stack_refactor_output)
-
-let create_stack_refactor_input_of_xml i =
-  let r_stack_definitions = ref None in
-  let r_resource_mappings = ref None in
-  let r_enable_stack_creation = ref None in
-  let r_description = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "StackDefinitions"; "ResourceMappings"; "EnableStackCreation"; "Description" ] (fun tag _ ->
-      match tag with
-      | "StackDefinitions" ->
-          r_stack_definitions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackDefinitions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> stack_definition_of_xml i)
-                     ())
-                 ())
-      | "ResourceMappings" ->
-          r_resource_mappings :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceMappings"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_mapping_of_xml i)
-                     ())
-                 ())
-      | "EnableStackCreation" ->
-          r_enable_stack_creation :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnableStackCreation"
-                 (fun i _ -> enable_stack_creation_of_xml i)
-                 ())
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     stack_definitions = Stdlib.Option.value (( ! ) r_stack_definitions) ~default:[];
-     resource_mappings = ( ! ) r_resource_mappings;
-     enable_stack_creation = ( ! ) r_enable_stack_creation;
-     description = ( ! ) r_description;
-   }
-    : create_stack_refactor_input)
 
 let create_stack_output_of_xml i =
   let r_operation_id = ref None in
@@ -12344,280 +8629,6 @@ let create_stack_instances_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ operation_id = ( ! ) r_operation_id } : create_stack_instances_output)
 
-let create_stack_instances_input_of_xml i =
-  let r_call_as = ref None in
-  let r_operation_id = ref None in
-  let r_operation_preferences = ref None in
-  let r_parameter_overrides = ref None in
-  let r_regions = ref None in
-  let r_deployment_targets = ref None in
-  let r_accounts = ref None in
-  let r_stack_set_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "CallAs";
-      "OperationId";
-      "OperationPreferences";
-      "ParameterOverrides";
-      "Regions";
-      "DeploymentTargets";
-      "Accounts";
-      "StackSetName";
-    ] (fun tag _ ->
-      match tag with
-      | "CallAs" ->
-          r_call_as :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "CallAs" (fun i _ -> call_as_of_xml i) ())
-      | "OperationId" ->
-          r_operation_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationId"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "OperationPreferences" ->
-          r_operation_preferences :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OperationPreferences"
-                 (fun i _ -> stack_set_operation_preferences_of_xml i)
-                 ())
-      | "ParameterOverrides" ->
-          r_parameter_overrides :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ParameterOverrides"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> parameter_of_xml i) ())
-                 ())
-      | "Regions" ->
-          r_regions :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Regions"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> region_of_xml i) ())
-                 ())
-      | "DeploymentTargets" ->
-          r_deployment_targets :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeploymentTargets"
-                 (fun i _ -> deployment_targets_of_xml i)
-                 ())
-      | "Accounts" ->
-          r_accounts :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Accounts"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> account_of_xml i) ())
-                 ())
-      | "StackSetName" ->
-          r_stack_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackSetName"
-                 (fun i _ -> stack_set_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     call_as = ( ! ) r_call_as;
-     operation_id = ( ! ) r_operation_id;
-     operation_preferences = ( ! ) r_operation_preferences;
-     parameter_overrides = ( ! ) r_parameter_overrides;
-     regions = Stdlib.Option.value (( ! ) r_regions) ~default:[];
-     deployment_targets = ( ! ) r_deployment_targets;
-     accounts = ( ! ) r_accounts;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
-   }
-    : create_stack_instances_input)
-
-let create_stack_input_of_xml i =
-  let r_disable_validation = ref None in
-  let r_deployment_config = ref None in
-  let r_retain_except_on_create = ref None in
-  let r_enable_termination_protection = ref None in
-  let r_client_request_token = ref None in
-  let r_tags = ref None in
-  let r_stack_policy_ur_l = ref None in
-  let r_stack_policy_body = ref None in
-  let r_on_failure = ref None in
-  let r_role_ar_n = ref None in
-  let r_resource_types = ref None in
-  let r_capabilities = ref None in
-  let r_notification_ar_ns = ref None in
-  let r_timeout_in_minutes = ref None in
-  let r_rollback_configuration = ref None in
-  let r_disable_rollback = ref None in
-  let r_parameters = ref None in
-  let r_template_ur_l = ref None in
-  let r_template_body = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "DisableValidation";
-      "DeploymentConfig";
-      "RetainExceptOnCreate";
-      "EnableTerminationProtection";
-      "ClientRequestToken";
-      "Tags";
-      "StackPolicyURL";
-      "StackPolicyBody";
-      "OnFailure";
-      "RoleARN";
-      "ResourceTypes";
-      "Capabilities";
-      "NotificationARNs";
-      "TimeoutInMinutes";
-      "RollbackConfiguration";
-      "DisableRollback";
-      "Parameters";
-      "TemplateURL";
-      "TemplateBody";
-      "StackName";
-    ] (fun tag _ ->
-      match tag with
-      | "DisableValidation" ->
-          r_disable_validation :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DisableValidation"
-                 (fun i _ -> disable_validation_of_xml i)
-                 ())
-      | "DeploymentConfig" ->
-          r_deployment_config :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeploymentConfig"
-                 (fun i _ -> deployment_config_of_xml i)
-                 ())
-      | "RetainExceptOnCreate" ->
-          r_retain_except_on_create :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RetainExceptOnCreate"
-                 (fun i _ -> retain_except_on_create_of_xml i)
-                 ())
-      | "EnableTerminationProtection" ->
-          r_enable_termination_protection :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EnableTerminationProtection"
-                 (fun i _ -> enable_termination_protection_of_xml i)
-                 ())
-      | "ClientRequestToken" ->
-          r_client_request_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientRequestToken"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "StackPolicyURL" ->
-          r_stack_policy_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackPolicyURL"
-                 (fun i _ -> stack_policy_ur_l_of_xml i)
-                 ())
-      | "StackPolicyBody" ->
-          r_stack_policy_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackPolicyBody"
-                 (fun i _ -> stack_policy_body_of_xml i)
-                 ())
-      | "OnFailure" ->
-          r_on_failure :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OnFailure" (fun i _ -> on_failure_of_xml i) ())
-      | "RoleARN" ->
-          r_role_ar_n :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "RoleARN" (fun i _ -> role_ar_n_of_xml i) ())
-      | "ResourceTypes" ->
-          r_resource_types :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceTypes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_type_of_xml i)
-                     ())
-                 ())
-      | "Capabilities" ->
-          r_capabilities :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Capabilities"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> capability_of_xml i) ())
-                 ())
-      | "NotificationARNs" ->
-          r_notification_ar_ns :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NotificationARNs"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> notification_ar_n_of_xml i)
-                     ())
-                 ())
-      | "TimeoutInMinutes" ->
-          r_timeout_in_minutes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TimeoutInMinutes"
-                 (fun i _ -> timeout_minutes_of_xml i)
-                 ())
-      | "RollbackConfiguration" ->
-          r_rollback_configuration :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RollbackConfiguration"
-                 (fun i _ -> rollback_configuration_of_xml i)
-                 ())
-      | "DisableRollback" ->
-          r_disable_rollback :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DisableRollback"
-                 (fun i _ -> disable_rollback_of_xml i)
-                 ())
-      | "Parameters" ->
-          r_parameters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Parameters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> parameter_of_xml i) ())
-                 ())
-      | "TemplateURL" ->
-          r_template_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateURL"
-                 (fun i _ -> template_ur_l_of_xml i)
-                 ())
-      | "TemplateBody" ->
-          r_template_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateBody"
-                 (fun i _ -> template_body_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     disable_validation = ( ! ) r_disable_validation;
-     deployment_config = ( ! ) r_deployment_config;
-     retain_except_on_create = ( ! ) r_retain_except_on_create;
-     enable_termination_protection = ( ! ) r_enable_termination_protection;
-     client_request_token = ( ! ) r_client_request_token;
-     tags = ( ! ) r_tags;
-     stack_policy_ur_l = ( ! ) r_stack_policy_ur_l;
-     stack_policy_body = ( ! ) r_stack_policy_body;
-     on_failure = ( ! ) r_on_failure;
-     role_ar_n = ( ! ) r_role_ar_n;
-     resource_types = ( ! ) r_resource_types;
-     capabilities = ( ! ) r_capabilities;
-     notification_ar_ns = ( ! ) r_notification_ar_ns;
-     timeout_in_minutes = ( ! ) r_timeout_in_minutes;
-     rollback_configuration = ( ! ) r_rollback_configuration;
-     disable_rollback = ( ! ) r_disable_rollback;
-     parameters = ( ! ) r_parameters;
-     template_ur_l = ( ! ) r_template_ur_l;
-     template_body = ( ! ) r_template_body;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : create_stack_input)
-
 let create_generated_template_output_of_xml i =
   let r_generated_template_id = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "GeneratedTemplateId" ] (fun tag _ ->
@@ -12630,48 +8641,6 @@ let create_generated_template_output_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ generated_template_id = ( ! ) r_generated_template_id } : create_generated_template_output)
-
-let create_generated_template_input_of_xml i =
-  let r_template_configuration = ref None in
-  let r_stack_name = ref None in
-  let r_generated_template_name = ref None in
-  let r_resources = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "TemplateConfiguration"; "StackName"; "GeneratedTemplateName"; "Resources" ] (fun tag _ ->
-      match tag with
-      | "TemplateConfiguration" ->
-          r_template_configuration :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateConfiguration"
-                 (fun i _ -> template_configuration_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | "GeneratedTemplateName" ->
-          r_generated_template_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "GeneratedTemplateName"
-                 (fun i _ -> generated_template_name_of_xml i)
-                 ())
-      | "Resources" ->
-          r_resources :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Resources"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_definition_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     template_configuration = ( ! ) r_template_configuration;
-     stack_name = ( ! ) r_stack_name;
-     generated_template_name = Stdlib.Option.value (( ! ) r_generated_template_name) ~default:"";
-     resources = ( ! ) r_resources;
-   }
-    : create_generated_template_input)
 
 let create_change_set_output_of_xml i =
   let r_stack_id = ref None in
@@ -12687,296 +8656,7 @@ let create_change_set_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ stack_id = ( ! ) r_stack_id; id = ( ! ) r_id } : create_change_set_output)
 
-let change_set_type_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "IMPORT" -> IMPORT
-   | "UPDATE" -> UPDATE
-   | "CREATE" -> CREATE
-   | _ -> Unknown_value s
-    : change_set_type)
-
-let create_change_set_input_of_xml i =
-  let r_disable_validation = ref None in
-  let r_deployment_config = ref None in
-  let r_deployment_mode = ref None in
-  let r_import_existing_resources = ref None in
-  let r_on_stack_failure = ref None in
-  let r_include_nested_stacks = ref None in
-  let r_resources_to_import = ref None in
-  let r_change_set_type = ref None in
-  let r_description = ref None in
-  let r_client_token = ref None in
-  let r_change_set_name = ref None in
-  let r_tags = ref None in
-  let r_notification_ar_ns = ref None in
-  let r_rollback_configuration = ref None in
-  let r_role_ar_n = ref None in
-  let r_resource_types = ref None in
-  let r_capabilities = ref None in
-  let r_parameters = ref None in
-  let r_use_previous_template = ref None in
-  let r_template_ur_l = ref None in
-  let r_template_body = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "DisableValidation";
-      "DeploymentConfig";
-      "DeploymentMode";
-      "ImportExistingResources";
-      "OnStackFailure";
-      "IncludeNestedStacks";
-      "ResourcesToImport";
-      "ChangeSetType";
-      "Description";
-      "ClientToken";
-      "ChangeSetName";
-      "Tags";
-      "NotificationARNs";
-      "RollbackConfiguration";
-      "RoleARN";
-      "ResourceTypes";
-      "Capabilities";
-      "Parameters";
-      "UsePreviousTemplate";
-      "TemplateURL";
-      "TemplateBody";
-      "StackName";
-    ] (fun tag _ ->
-      match tag with
-      | "DisableValidation" ->
-          r_disable_validation :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DisableValidation"
-                 (fun i _ -> disable_validation_of_xml i)
-                 ())
-      | "DeploymentConfig" ->
-          r_deployment_config :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeploymentConfig"
-                 (fun i _ -> deployment_config_of_xml i)
-                 ())
-      | "DeploymentMode" ->
-          r_deployment_mode :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DeploymentMode"
-                 (fun i _ -> deployment_mode_of_xml i)
-                 ())
-      | "ImportExistingResources" ->
-          r_import_existing_resources :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ImportExistingResources"
-                 (fun i _ -> import_existing_resources_of_xml i)
-                 ())
-      | "OnStackFailure" ->
-          r_on_stack_failure :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OnStackFailure"
-                 (fun i _ -> on_stack_failure_of_xml i)
-                 ())
-      | "IncludeNestedStacks" ->
-          r_include_nested_stacks :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "IncludeNestedStacks"
-                 (fun i _ -> include_nested_stacks_of_xml i)
-                 ())
-      | "ResourcesToImport" ->
-          r_resources_to_import :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourcesToImport"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_to_import_of_xml i)
-                     ())
-                 ())
-      | "ChangeSetType" ->
-          r_change_set_type :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ChangeSetType"
-                 (fun i _ -> change_set_type_of_xml i)
-                 ())
-      | "Description" ->
-          r_description :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Description"
-                 (fun i _ -> description_of_xml i)
-                 ())
-      | "ClientToken" ->
-          r_client_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientToken"
-                 (fun i _ -> client_token_of_xml i)
-                 ())
-      | "ChangeSetName" ->
-          r_change_set_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ChangeSetName"
-                 (fun i _ -> change_set_name_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "NotificationARNs" ->
-          r_notification_ar_ns :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NotificationARNs"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> notification_ar_n_of_xml i)
-                     ())
-                 ())
-      | "RollbackConfiguration" ->
-          r_rollback_configuration :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "RollbackConfiguration"
-                 (fun i _ -> rollback_configuration_of_xml i)
-                 ())
-      | "RoleARN" ->
-          r_role_ar_n :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "RoleARN" (fun i _ -> role_ar_n_of_xml i) ())
-      | "ResourceTypes" ->
-          r_resource_types :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceTypes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_type_of_xml i)
-                     ())
-                 ())
-      | "Capabilities" ->
-          r_capabilities :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Capabilities"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> capability_of_xml i) ())
-                 ())
-      | "Parameters" ->
-          r_parameters :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Parameters"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> parameter_of_xml i) ())
-                 ())
-      | "UsePreviousTemplate" ->
-          r_use_previous_template :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "UsePreviousTemplate"
-                 (fun i _ -> use_previous_template_of_xml i)
-                 ())
-      | "TemplateURL" ->
-          r_template_ur_l :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateURL"
-                 (fun i _ -> template_ur_l_of_xml i)
-                 ())
-      | "TemplateBody" ->
-          r_template_body :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TemplateBody"
-                 (fun i _ -> template_body_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     disable_validation = ( ! ) r_disable_validation;
-     deployment_config = ( ! ) r_deployment_config;
-     deployment_mode = ( ! ) r_deployment_mode;
-     import_existing_resources = ( ! ) r_import_existing_resources;
-     on_stack_failure = ( ! ) r_on_stack_failure;
-     include_nested_stacks = ( ! ) r_include_nested_stacks;
-     resources_to_import = ( ! ) r_resources_to_import;
-     change_set_type = ( ! ) r_change_set_type;
-     description = ( ! ) r_description;
-     client_token = ( ! ) r_client_token;
-     change_set_name = Stdlib.Option.value (( ! ) r_change_set_name) ~default:"";
-     tags = ( ! ) r_tags;
-     notification_ar_ns = ( ! ) r_notification_ar_ns;
-     rollback_configuration = ( ! ) r_rollback_configuration;
-     role_ar_n = ( ! ) r_role_ar_n;
-     resource_types = ( ! ) r_resource_types;
-     capabilities = ( ! ) r_capabilities;
-     parameters = ( ! ) r_parameters;
-     use_previous_template = ( ! ) r_use_previous_template;
-     template_ur_l = ( ! ) r_template_ur_l;
-     template_body = ( ! ) r_template_body;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : create_change_set_input)
-
 let continue_update_rollback_output_of_xml i = ()
-
-let continue_update_rollback_input_of_xml i =
-  let r_client_request_token = ref None in
-  let r_resources_to_skip = ref None in
-  let r_role_ar_n = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "ClientRequestToken"; "ResourcesToSkip"; "RoleARN"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "ClientRequestToken" ->
-          r_client_request_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientRequestToken"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "ResourcesToSkip" ->
-          r_resources_to_skip :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourcesToSkip"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> resource_to_skip_of_xml i)
-                     ())
-                 ())
-      | "RoleARN" ->
-          r_role_ar_n :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "RoleARN" (fun i _ -> role_ar_n_of_xml i) ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName"
-                 (fun i _ -> stack_name_or_id_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     client_request_token = ( ! ) r_client_request_token;
-     resources_to_skip = ( ! ) r_resources_to_skip;
-     role_ar_n = ( ! ) r_role_ar_n;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : continue_update_rollback_input)
-
-let cancel_update_stack_input_of_xml i =
-  let r_client_request_token = ref None in
-  let r_stack_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ClientRequestToken"; "StackName" ] (fun tag _ ->
-      match tag with
-      | "ClientRequestToken" ->
-          r_client_request_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ClientRequestToken"
-                 (fun i _ -> client_request_token_of_xml i)
-                 ())
-      | "StackName" ->
-          r_stack_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     client_request_token = ( ! ) r_client_request_token;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-   }
-    : cancel_update_stack_input)
 
 let batch_describe_type_configurations_error_of_xml i =
   let r_type_configuration_identifier = ref None in
@@ -13056,26 +8736,6 @@ let batch_describe_type_configurations_output_of_xml i =
    }
     : batch_describe_type_configurations_output)
 
-let batch_describe_type_configurations_input_of_xml i =
-  let r_type_configuration_identifiers = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TypeConfigurationIdentifiers" ] (fun tag _ ->
-      match tag with
-      | "TypeConfigurationIdentifiers" ->
-          r_type_configuration_identifiers :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TypeConfigurationIdentifiers"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> type_configuration_identifier_of_xml i)
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     type_configuration_identifiers =
-       Stdlib.Option.value (( ! ) r_type_configuration_identifiers) ~default:[];
-   }
-    : batch_describe_type_configurations_input)
-
 let activate_type_output_of_xml i =
   let r_arn = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Arn" ] (fun tag _ ->
@@ -13087,100 +8747,4 @@ let activate_type_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ arn = ( ! ) r_arn } : activate_type_output)
 
-let activate_type_input_of_xml i =
-  let r_major_version = ref None in
-  let r_version_bump = ref None in
-  let r_execution_role_arn = ref None in
-  let r_logging_config = ref None in
-  let r_auto_update = ref None in
-  let r_type_name_alias = ref None in
-  let r_type_name = ref None in
-  let r_publisher_id = ref None in
-  let r_public_type_arn = ref None in
-  let r_type_ = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "MajorVersion";
-      "VersionBump";
-      "ExecutionRoleArn";
-      "LoggingConfig";
-      "AutoUpdate";
-      "TypeNameAlias";
-      "TypeName";
-      "PublisherId";
-      "PublicTypeArn";
-      "Type";
-    ] (fun tag _ ->
-      match tag with
-      | "MajorVersion" ->
-          r_major_version :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MajorVersion"
-                 (fun i _ -> major_version_of_xml i)
-                 ())
-      | "VersionBump" ->
-          r_version_bump :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "VersionBump"
-                 (fun i _ -> version_bump_of_xml i)
-                 ())
-      | "ExecutionRoleArn" ->
-          r_execution_role_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ExecutionRoleArn"
-                 (fun i _ -> role_ar_n2_of_xml i)
-                 ())
-      | "LoggingConfig" ->
-          r_logging_config :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LoggingConfig"
-                 (fun i _ -> logging_config_of_xml i)
-                 ())
-      | "AutoUpdate" ->
-          r_auto_update :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AutoUpdate"
-                 (fun i _ -> auto_update_of_xml i)
-                 ())
-      | "TypeNameAlias" ->
-          r_type_name_alias :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TypeNameAlias"
-                 (fun i _ -> type_name_of_xml i)
-                 ())
-      | "TypeName" ->
-          r_type_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TypeName" (fun i _ -> type_name_of_xml i) ())
-      | "PublisherId" ->
-          r_publisher_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PublisherId"
-                 (fun i _ -> publisher_id_of_xml i)
-                 ())
-      | "PublicTypeArn" ->
-          r_public_type_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PublicTypeArn"
-                 (fun i _ -> third_party_type_arn_of_xml i)
-                 ())
-      | "Type" ->
-          r_type_ :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Type" (fun i _ -> third_party_type_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     major_version = ( ! ) r_major_version;
-     version_bump = ( ! ) r_version_bump;
-     execution_role_arn = ( ! ) r_execution_role_arn;
-     logging_config = ( ! ) r_logging_config;
-     auto_update = ( ! ) r_auto_update;
-     type_name_alias = ( ! ) r_type_name_alias;
-     type_name = ( ! ) r_type_name;
-     publisher_id = ( ! ) r_publisher_id;
-     public_type_arn = ( ! ) r_public_type_arn;
-     type_ = ( ! ) r_type_;
-   }
-    : activate_type_input)
-
 let activate_organizations_access_output_of_xml i = ()
-let activate_organizations_access_input_of_xml i = ()

@@ -1,12 +1,6 @@
 open Smaws_Lib.Json.SerializeHelpers
 open Types
 
-let error_message_to_yojson = string_to_yojson
-
-let validation_exception_to_yojson (x : validation_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let untag_resource_response_to_yojson = unit_to_yojson
 let report_name_to_yojson = string_to_yojson
 let tag_key_to_yojson = string_to_yojson
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_to_yojson tree
@@ -18,12 +12,6 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ("ReportName", Some (report_name_to_yojson x.report_name));
     ]
 
-let resource_not_found_exception_to_yojson (x : resource_not_found_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let internal_error_exception_to_yojson (x : internal_error_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
 let time_unit_to_yojson (x : time_unit) =
   match x with
   | MONTHLY -> `String "MONTHLY"
@@ -32,7 +20,6 @@ let time_unit_to_yojson (x : time_unit) =
   | Unknown_value v -> `String v
 
 let tag_value_to_yojson = string_to_yojson
-let tag_resource_response_to_yojson = unit_to_yojson
 
 let tag_to_yojson (x : tag) =
   assoc_to_yojson
@@ -79,9 +66,6 @@ let report_status_to_yojson (x : report_status) =
       ("lastStatus", option_to_yojson last_status_to_yojson x.last_status);
       ("lastDelivery", option_to_yojson last_delivery_to_yojson x.last_delivery);
     ]
-
-let report_limit_reached_exception_to_yojson (x : report_limit_reached_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
 
 let report_format_to_yojson (x : report_format) =
   match x with
@@ -159,20 +143,12 @@ let report_definition_to_yojson (x : report_definition) =
       ("ReportName", Some (report_name_to_yojson x.report_name));
     ]
 
-let report_definition_list_to_yojson tree = list_to_yojson report_definition_to_yojson tree
-let put_report_definition_response_to_yojson = unit_to_yojson
-
 let put_report_definition_request_to_yojson (x : put_report_definition_request) =
   assoc_to_yojson
     [
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("ReportDefinition", Some (report_definition_to_yojson x.report_definition));
     ]
-
-let duplicate_report_name_exception_to_yojson (x : duplicate_report_name_exception) =
-  assoc_to_yojson [ ("Message", option_to_yojson error_message_to_yojson x.message) ]
-
-let modify_report_definition_response_to_yojson = unit_to_yojson
 
 let modify_report_definition_request_to_yojson (x : modify_report_definition_request) =
   assoc_to_yojson
@@ -183,20 +159,10 @@ let modify_report_definition_request_to_yojson (x : modify_report_definition_req
 
 let max_results_to_yojson = int_to_yojson
 
-let list_tags_for_resource_response_to_yojson (x : list_tags_for_resource_response) =
-  assoc_to_yojson [ ("Tags", option_to_yojson tag_list_to_yojson x.tags) ]
-
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("ReportName", Some (report_name_to_yojson x.report_name)) ]
 
 let generic_string_to_yojson = string_to_yojson
-
-let describe_report_definitions_response_to_yojson (x : describe_report_definitions_response) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson generic_string_to_yojson x.next_token);
-      ("ReportDefinitions", option_to_yojson report_definition_list_to_yojson x.report_definitions);
-    ]
 
 let describe_report_definitions_request_to_yojson (x : describe_report_definitions_request) =
   assoc_to_yojson
@@ -204,12 +170,6 @@ let describe_report_definitions_request_to_yojson (x : describe_report_definitio
       ("NextToken", option_to_yojson generic_string_to_yojson x.next_token);
       ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
     ]
-
-let delete_response_message_to_yojson = string_to_yojson
-
-let delete_report_definition_response_to_yojson (x : delete_report_definition_response) =
-  assoc_to_yojson
-    [ ("ResponseMessage", option_to_yojson delete_response_message_to_yojson x.response_message) ]
 
 let delete_report_definition_request_to_yojson (x : delete_report_definition_request) =
   assoc_to_yojson [ ("ReportName", Some (report_name_to_yojson x.report_name)) ]

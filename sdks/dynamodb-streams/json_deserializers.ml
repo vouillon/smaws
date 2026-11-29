@@ -180,34 +180,7 @@ let stream_description_of_yojson tree path =
    }
     : stream_description)
 
-let shard_iterator_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "AFTER_SEQUENCE_NUMBER" -> AFTER_SEQUENCE_NUMBER
-    | `String "AT_SEQUENCE_NUMBER" -> AT_SEQUENCE_NUMBER
-    | `String "LATEST" -> LATEST
-    | `String "TRIM_HORIZON" -> TRIM_HORIZON
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ShardIteratorType")
-     : shard_iterator_type)
-    : shard_iterator_type)
-
 let shard_iterator_of_yojson = string_of_yojson
-
-let shard_filter_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CHILD_SHARDS" -> CHILD_SHARDS
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ShardFilterType")
-     : shard_filter_type)
-    : shard_filter_type)
-
-let shard_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     shard_id = option_of_yojson (value_for_key shard_id_of_yojson "ShardId") _list path;
-     type_ = option_of_yojson (value_for_key shard_filter_type_of_yojson "Type") _list path;
-   }
-    : shard_filter)
 
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -246,7 +219,6 @@ let record_of_yojson tree path =
     : record)
 
 let record_list_of_yojson tree path = list_of_yojson record_of_yojson tree path
-let positive_integer_object_of_yojson = int_of_yojson
 
 let list_streams_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -256,16 +228,6 @@ let list_streams_output_of_yojson tree path =
      streams = option_of_yojson (value_for_key stream_list_of_yojson "Streams") _list path;
    }
     : list_streams_output)
-
-let list_streams_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     exclusive_start_stream_arn =
-       option_of_yojson (value_for_key stream_arn_of_yojson "ExclusiveStartStreamArn") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_object_of_yojson "Limit") _list path;
-     table_name = option_of_yojson (value_for_key table_name_of_yojson "TableName") _list path;
-   }
-    : list_streams_input)
 
 let internal_server_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -285,20 +247,6 @@ let get_shard_iterator_output_of_yojson tree path =
    }
     : get_shard_iterator_output)
 
-let get_shard_iterator_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sequence_number =
-       option_of_yojson (value_for_key sequence_number_of_yojson "SequenceNumber") _list path;
-     shard_iterator_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : shard_iterator_type)
-         shard_iterator_type_of_yojson "ShardIteratorType" _list path;
-     shard_id = value_for_key_or ~default:"" shard_id_of_yojson "ShardId" _list path;
-     stream_arn = value_for_key_or ~default:"" stream_arn_of_yojson "StreamArn" _list path;
-   }
-    : get_shard_iterator_input)
-
 let get_records_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -307,15 +255,6 @@ let get_records_output_of_yojson tree path =
      records = option_of_yojson (value_for_key record_list_of_yojson "Records") _list path;
    }
     : get_records_output)
-
-let get_records_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key positive_integer_object_of_yojson "Limit") _list path;
-     shard_iterator =
-       value_for_key_or ~default:"" shard_iterator_of_yojson "ShardIterator" _list path;
-   }
-    : get_records_input)
 
 let expired_iterator_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -329,14 +268,3 @@ let describe_stream_output_of_yojson tree path =
        option_of_yojson (value_for_key stream_description_of_yojson "StreamDescription") _list path;
    }
     : describe_stream_output)
-
-let describe_stream_input_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     shard_filter = option_of_yojson (value_for_key shard_filter_of_yojson "ShardFilter") _list path;
-     exclusive_start_shard_id =
-       option_of_yojson (value_for_key shard_id_of_yojson "ExclusiveStartShardId") _list path;
-     limit = option_of_yojson (value_for_key positive_integer_object_of_yojson "Limit") _list path;
-     stream_arn = value_for_key_or ~default:"" stream_arn_of_yojson "StreamArn" _list path;
-   }
-    : describe_stream_input)

@@ -53,33 +53,6 @@ let routing_control_state_of_yojson (tree : t) path =
      : routing_control_state)
     : routing_control_state)
 
-let update_routing_control_state_entry_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     routing_control_state =
-       value_for_key_or
-         ~default:(Unknown_value "" : routing_control_state)
-         routing_control_state_of_yojson "RoutingControlState" _list path;
-     routing_control_arn = value_for_key_or ~default:"" arn_of_yojson "RoutingControlArn" _list path;
-   }
-    : update_routing_control_state_entry)
-
-let update_routing_control_state_entries_of_yojson tree path =
-  list_of_yojson update_routing_control_state_entry_of_yojson tree path
-
-let arns_of_yojson tree path = list_of_yojson arn_of_yojson tree path
-
-let update_routing_control_states_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     safety_rules_to_override =
-       option_of_yojson (value_for_key arns_of_yojson "SafetyRulesToOverride") _list path;
-     update_routing_control_state_entries =
-       value_for_key_or ~default:[] update_routing_control_state_entries_of_yojson
-         "UpdateRoutingControlStateEntries" _list path;
-   }
-    : update_routing_control_states_request)
-
 let retry_after_seconds_of_yojson = int_of_yojson
 
 let throttling_exception_of_yojson tree path =
@@ -145,19 +118,6 @@ let update_routing_control_state_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let update_routing_control_state_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     safety_rules_to_override =
-       option_of_yojson (value_for_key arns_of_yojson "SafetyRulesToOverride") _list path;
-     routing_control_state =
-       value_for_key_or
-         ~default:(Unknown_value "" : routing_control_state)
-         routing_control_state_of_yojson "RoutingControlState" _list path;
-     routing_control_arn = value_for_key_or ~default:"" arn_of_yojson "RoutingControlArn" _list path;
-   }
-    : update_routing_control_state_request)
-
 let control_panel_name_of_yojson = string_of_yojson
 let routing_control_name_of_yojson = string_of_yojson
 let owner_of_yojson = string_of_yojson
@@ -194,17 +154,6 @@ let list_routing_controls_response_of_yojson tree path =
    }
     : list_routing_controls_response)
 
-let max_results_of_yojson = int_of_yojson
-
-let list_routing_controls_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key page_token_of_yojson "NextToken") _list path;
-     control_panel_arn = option_of_yojson (value_for_key arn_of_yojson "ControlPanelArn") _list path;
-   }
-    : list_routing_controls_request)
-
 let get_routing_control_state_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -219,10 +168,3 @@ let get_routing_control_state_response_of_yojson tree path =
      routing_control_arn = value_for_key_or ~default:"" arn_of_yojson "RoutingControlArn" _list path;
    }
     : get_routing_control_state_response)
-
-let get_routing_control_state_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     routing_control_arn = value_for_key_or ~default:"" arn_of_yojson "RoutingControlArn" _list path;
-   }
-    : get_routing_control_state_request)

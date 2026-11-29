@@ -1,55 +1,20 @@
 open Types
 
 let unit_of_xml _ = ()
-let topic_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let topic_ar_n_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let token_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let subscription_ar_n_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let subject_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let protocol_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let next_token_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let message_structure_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let message_id_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let message_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let label_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let delegate_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let boolean__of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
 
-let authenticate_on_unsubscribe_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let attribute_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let attribute_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let action_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let account_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let verify_sms_sandbox_phone_number_result_of_xml i = ()
 let phone_number_string_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-let otp_code_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let verify_sms_sandbox_phone_number_input_of_xml i =
-  let r_one_time_password = ref None in
-  let r_phone_number = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "OneTimePassword"; "PhoneNumber" ] (fun tag _ ->
-      match tag with
-      | "OneTimePassword" ->
-          r_one_time_password :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "OneTimePassword"
-                 (fun i _ -> otp_code_of_xml i)
-                 ())
-      | "PhoneNumber" ->
-          r_phone_number :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PhoneNumber"
-                 (fun i _ -> phone_number_string_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     one_time_password = Stdlib.Option.value (( ! ) r_one_time_password) ~default:"";
-     phone_number = Stdlib.Option.value (( ! ) r_phone_number) ~default:"";
-   }
-    : verify_sms_sandbox_phone_number_input)
-
 let string__of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let verification_exception_of_xml i =
@@ -141,36 +106,7 @@ let user_error_exception_of_xml i =
   ({ message = ( ! ) r_message } : user_error_exception)
 
 let untag_resource_response_of_xml i = ()
-let amazon_resource_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let tag_key_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let tag_key_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_key_of_xml i) ()
-
-let untag_resource_request_of_xml i =
-  let r_tag_keys = ref None in
-  let r_resource_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TagKeys"; "ResourceArn" ] (fun tag _ ->
-      match tag with
-      | "TagKeys" ->
-          r_tag_keys :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TagKeys"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_key_of_xml i) ())
-                 ())
-      | "ResourceArn" ->
-          r_resource_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
-     resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"";
-   }
-    : untag_resource_request)
 
 let tag_policy_exception_of_xml i =
   let r_message = ref None in
@@ -211,20 +147,6 @@ let concurrent_access_exception_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "message" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : concurrent_access_exception)
-
-let unsubscribe_input_of_xml i =
-  let r_subscription_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "SubscriptionArn" ] (fun tag _ ->
-      match tag with
-      | "SubscriptionArn" ->
-          r_subscription_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SubscriptionArn"
-                 (fun i _ -> subscription_ar_n_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ subscription_arn = Stdlib.Option.value (( ! ) r_subscription_arn) ~default:"" }
-    : unsubscribe_input)
 
 let not_found_exception_of_xml i =
   let r_message = ref None in
@@ -314,32 +236,6 @@ let tag_of_xml i =
     : tag)
 
 let tag_list_of_xml i = Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ()
-
-let tag_resource_request_of_xml i =
-  let r_tags = ref None in
-  let r_resource_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Tags"; "ResourceArn" ] (fun tag _ ->
-      match tag with
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "ResourceArn" ->
-          r_resource_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"";
-   }
-    : tag_resource_request)
-
 let endpoint2_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
 let subscription_of_xml i =
@@ -416,61 +312,6 @@ let subscribe_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ subscription_arn = ( ! ) r_subscription_arn } : subscribe_response)
 
-let subscribe_input_of_xml i =
-  let r_return_subscription_arn = ref None in
-  let r_attributes = ref None in
-  let r_endpoint = ref None in
-  let r_protocol = ref None in
-  let r_topic_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "ReturnSubscriptionArn"; "Attributes"; "Endpoint"; "Protocol"; "TopicArn" ] (fun tag _ ->
-      match tag with
-      | "ReturnSubscriptionArn" ->
-          r_return_subscription_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ReturnSubscriptionArn"
-                 (fun i _ -> boolean__of_xml i)
-                 ())
-      | "Attributes" ->
-          r_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Attributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ -> attribute_name_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> attribute_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "Endpoint" ->
-          r_endpoint :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Endpoint" (fun i _ -> endpoint2_of_xml i) ())
-      | "Protocol" ->
-          r_protocol :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Protocol" (fun i _ -> protocol_of_xml i) ())
-      | "TopicArn" ->
-          r_topic_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     return_subscription_arn = ( ! ) r_return_subscription_arn;
-     attributes = ( ! ) r_attributes;
-     endpoint = ( ! ) r_endpoint;
-     protocol = Stdlib.Option.value (( ! ) r_protocol) ~default:"";
-     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
-   }
-    : subscribe_input)
-
 let replay_limit_exceeded_exception_of_xml i =
   let r_message = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "message" ] (fun tag _ ->
@@ -491,70 +332,6 @@ let filter_policy_limit_exceeded_exception_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ message = ( ! ) r_message } : filter_policy_limit_exceeded_exception)
 
-let set_topic_attributes_input_of_xml i =
-  let r_attribute_value = ref None in
-  let r_attribute_name = ref None in
-  let r_topic_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "AttributeValue"; "AttributeName"; "TopicArn" ]
-    (fun tag _ ->
-      match tag with
-      | "AttributeValue" ->
-          r_attribute_value :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AttributeValue"
-                 (fun i _ -> attribute_value_of_xml i)
-                 ())
-      | "AttributeName" ->
-          r_attribute_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AttributeName"
-                 (fun i _ -> attribute_name_of_xml i)
-                 ())
-      | "TopicArn" ->
-          r_topic_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     attribute_value = ( ! ) r_attribute_value;
-     attribute_name = Stdlib.Option.value (( ! ) r_attribute_name) ~default:"";
-     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
-   }
-    : set_topic_attributes_input)
-
-let set_subscription_attributes_input_of_xml i =
-  let r_attribute_value = ref None in
-  let r_attribute_name = ref None in
-  let r_subscription_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "AttributeValue"; "AttributeName"; "SubscriptionArn" ] (fun tag _ ->
-      match tag with
-      | "AttributeValue" ->
-          r_attribute_value :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AttributeValue"
-                 (fun i _ -> attribute_value_of_xml i)
-                 ())
-      | "AttributeName" ->
-          r_attribute_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AttributeName"
-                 (fun i _ -> attribute_name_of_xml i)
-                 ())
-      | "SubscriptionArn" ->
-          r_subscription_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SubscriptionArn"
-                 (fun i _ -> subscription_ar_n_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     attribute_value = ( ! ) r_attribute_value;
-     attribute_name = Stdlib.Option.value (( ! ) r_attribute_name) ~default:"";
-     subscription_arn = Stdlib.Option.value (( ! ) r_subscription_arn) ~default:"";
-   }
-    : set_subscription_attributes_input)
-
 let set_sms_attributes_response_of_xml i = ()
 
 let map_string_to_string_of_xml i =
@@ -564,102 +341,6 @@ let map_string_to_string_of_xml i =
       let v = Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> string__of_xml i) () in
       (k, v))
     ()
-
-let set_sms_attributes_input_of_xml i =
-  let r_attributes = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "attributes" ] (fun tag _ ->
-      match tag with
-      | "attributes" ->
-          r_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "attributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> string__of_xml i) ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> string__of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ attributes = Stdlib.Option.value (( ! ) r_attributes) ~default:[] } : set_sms_attributes_input)
-
-let set_platform_application_attributes_input_of_xml i =
-  let r_attributes = ref None in
-  let r_platform_application_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Attributes"; "PlatformApplicationArn" ]
-    (fun tag _ ->
-      match tag with
-      | "Attributes" ->
-          r_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Attributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> string__of_xml i) ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> string__of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "PlatformApplicationArn" ->
-          r_platform_application_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformApplicationArn"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     attributes = Stdlib.Option.value (( ! ) r_attributes) ~default:[];
-     platform_application_arn = Stdlib.Option.value (( ! ) r_platform_application_arn) ~default:"";
-   }
-    : set_platform_application_attributes_input)
-
-let set_endpoint_attributes_input_of_xml i =
-  let r_attributes = ref None in
-  let r_endpoint_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Attributes"; "EndpointArn" ] (fun tag _ ->
-      match tag with
-      | "Attributes" ->
-          r_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Attributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> string__of_xml i) ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> string__of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "EndpointArn" ->
-          r_endpoint_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EndpointArn" (fun i _ -> string__of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     attributes = Stdlib.Option.value (( ! ) r_attributes) ~default:[];
-     endpoint_arn = Stdlib.Option.value (( ! ) r_endpoint_arn) ~default:"";
-   }
-    : set_endpoint_attributes_input)
 
 let sms_sandbox_phone_number_verification_status_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -698,50 +379,6 @@ let route_type_of_xml i =
    | _ -> Unknown_value s
     : route_type)
 
-let remove_permission_input_of_xml i =
-  let r_label = ref None in
-  let r_topic_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Label"; "TopicArn" ] (fun tag _ ->
-      match tag with
-      | "Label" ->
-          r_label :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Label" (fun i _ -> label_of_xml i) ())
-      | "TopicArn" ->
-          r_topic_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     label = Stdlib.Option.value (( ! ) r_label) ~default:"";
-     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
-   }
-    : remove_permission_input)
-
-let put_data_protection_policy_input_of_xml i =
-  let r_data_protection_policy = ref None in
-  let r_resource_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DataProtectionPolicy"; "ResourceArn" ]
-    (fun tag _ ->
-      match tag with
-      | "DataProtectionPolicy" ->
-          r_data_protection_policy :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DataProtectionPolicy"
-                 (fun i _ -> attribute_value_of_xml i)
-                 ())
-      | "ResourceArn" ->
-          r_resource_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceArn"
-                 (fun i _ -> topic_ar_n_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     data_protection_policy = Stdlib.Option.value (( ! ) r_data_protection_policy) ~default:"";
-     resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"";
-   }
-    : put_data_protection_policy_input)
-
 let publish_response_of_xml i =
   let r_sequence_number = ref None in
   let r_message_id = ref None in
@@ -762,136 +399,6 @@ let publish_response_of_xml i =
     : publish_response)
 
 let phone_number_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
-
-let binary_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.blob_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let message_attribute_value_of_xml i =
-  let r_binary_value = ref None in
-  let r_string_value = ref None in
-  let r_data_type = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "BinaryValue"; "StringValue"; "DataType" ]
-    (fun tag _ ->
-      match tag with
-      | "BinaryValue" ->
-          r_binary_value :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "BinaryValue" (fun i _ -> binary_of_xml i) ())
-      | "StringValue" ->
-          r_string_value :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "StringValue" (fun i _ -> string__of_xml i) ())
-      | "DataType" ->
-          r_data_type :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "DataType" (fun i _ -> string__of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     binary_value = ( ! ) r_binary_value;
-     string_value = ( ! ) r_string_value;
-     data_type = Stdlib.Option.value (( ! ) r_data_type) ~default:"";
-   }
-    : message_attribute_value)
-
-let message_attribute_map_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-    (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> string__of_xml i) () in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "Value" (fun i _ -> message_attribute_value_of_xml i) ()
-      in
-      (k, v))
-    ()
-
-let publish_input_of_xml i =
-  let r_message_group_id = ref None in
-  let r_message_deduplication_id = ref None in
-  let r_message_attributes = ref None in
-  let r_message_structure = ref None in
-  let r_subject = ref None in
-  let r_message = ref None in
-  let r_phone_number = ref None in
-  let r_target_arn = ref None in
-  let r_topic_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "MessageGroupId";
-      "MessageDeduplicationId";
-      "MessageAttributes";
-      "MessageStructure";
-      "Subject";
-      "Message";
-      "PhoneNumber";
-      "TargetArn";
-      "TopicArn";
-    ] (fun tag _ ->
-      match tag with
-      | "MessageGroupId" ->
-          r_message_group_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MessageGroupId"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | "MessageDeduplicationId" ->
-          r_message_deduplication_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MessageDeduplicationId"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | "MessageAttributes" ->
-          r_message_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MessageAttributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> string__of_xml i) ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "Value"
-                           (fun i _ -> message_attribute_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "MessageStructure" ->
-          r_message_structure :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MessageStructure"
-                 (fun i _ -> message_structure_of_xml i)
-                 ())
-      | "Subject" ->
-          r_subject :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Subject" (fun i _ -> subject_of_xml i) ())
-      | "Message" ->
-          r_message :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> message_of_xml i) ())
-      | "PhoneNumber" ->
-          r_phone_number :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PhoneNumber"
-                 (fun i _ -> phone_number_of_xml i)
-                 ())
-      | "TargetArn" ->
-          r_target_arn :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "TargetArn" (fun i _ -> string__of_xml i) ())
-      | "TopicArn" ->
-          r_topic_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     message_group_id = ( ! ) r_message_group_id;
-     message_deduplication_id = ( ! ) r_message_deduplication_id;
-     message_attributes = ( ! ) r_message_attributes;
-     message_structure = ( ! ) r_message_structure;
-     subject = ( ! ) r_subject;
-     message = Stdlib.Option.value (( ! ) r_message) ~default:"";
-     phone_number = ( ! ) r_phone_number;
-     target_arn = ( ! ) r_target_arn;
-     topic_arn = ( ! ) r_topic_arn;
-   }
-    : publish_input)
 
 let publish_batch_result_entry_of_xml i =
   let r_sequence_number = ref None in
@@ -975,111 +482,6 @@ let publish_batch_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ failed = ( ! ) r_failed; successful = ( ! ) r_successful } : publish_batch_response)
-
-let publish_batch_request_entry_of_xml i =
-  let r_message_group_id = ref None in
-  let r_message_deduplication_id = ref None in
-  let r_message_attributes = ref None in
-  let r_message_structure = ref None in
-  let r_subject = ref None in
-  let r_message = ref None in
-  let r_id = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [
-      "MessageGroupId";
-      "MessageDeduplicationId";
-      "MessageAttributes";
-      "MessageStructure";
-      "Subject";
-      "Message";
-      "Id";
-    ] (fun tag _ ->
-      match tag with
-      | "MessageGroupId" ->
-          r_message_group_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MessageGroupId"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | "MessageDeduplicationId" ->
-          r_message_deduplication_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MessageDeduplicationId"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | "MessageAttributes" ->
-          r_message_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MessageAttributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> string__of_xml i) ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "Value"
-                           (fun i _ -> message_attribute_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "MessageStructure" ->
-          r_message_structure :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MessageStructure"
-                 (fun i _ -> message_structure_of_xml i)
-                 ())
-      | "Subject" ->
-          r_subject :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Subject" (fun i _ -> subject_of_xml i) ())
-      | "Message" ->
-          r_message :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> message_of_xml i) ())
-      | "Id" ->
-          r_id := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Id" (fun i _ -> string__of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     message_group_id = ( ! ) r_message_group_id;
-     message_deduplication_id = ( ! ) r_message_deduplication_id;
-     message_attributes = ( ! ) r_message_attributes;
-     message_structure = ( ! ) r_message_structure;
-     subject = ( ! ) r_subject;
-     message = Stdlib.Option.value (( ! ) r_message) ~default:"";
-     id = Stdlib.Option.value (( ! ) r_id) ~default:"";
-   }
-    : publish_batch_request_entry)
-
-let publish_batch_request_entry_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> publish_batch_request_entry_of_xml i) ()
-
-let publish_batch_input_of_xml i =
-  let r_publish_batch_request_entries = ref None in
-  let r_topic_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PublishBatchRequestEntries"; "TopicArn" ]
-    (fun tag _ ->
-      match tag with
-      | "PublishBatchRequestEntries" ->
-          r_publish_batch_request_entries :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PublishBatchRequestEntries"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member"
-                     (fun i _ -> publish_batch_request_entry_of_xml i)
-                     ())
-                 ())
-      | "TopicArn" ->
-          r_topic_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     publish_batch_request_entries =
-       Stdlib.Option.value (( ! ) r_publish_batch_request_entries) ~default:[];
-     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
-   }
-    : publish_batch_input)
 
 let platform_application_disabled_exception_of_xml i =
   let r_message = ref None in
@@ -1327,26 +729,6 @@ let opted_out_exception_of_xml i =
 
 let opt_in_phone_number_response_of_xml i = ()
 
-let opt_in_phone_number_input_of_xml i =
-  let r_phone_number = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "phoneNumber" ] (fun tag _ ->
-      match tag with
-      | "phoneNumber" ->
-          r_phone_number :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "phoneNumber"
-                 (fun i _ -> phone_number_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ phone_number = Stdlib.Option.value (( ! ) r_phone_number) ~default:"" }
-    : opt_in_phone_number_input)
-
-let max_items_list_origination_numbers_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
-let max_items_of_xml i =
-  Smaws_Lib.Protocols.AwsQuery.Deserialize.int_of_string (Smaws_Lib.Xml.Parse.Read.data i)
-
 let list_topics_response_of_xml i =
   let r_next_token = ref None in
   let r_topics = ref None in
@@ -1366,17 +748,6 @@ let list_topics_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; topics = ( ! ) r_topics } : list_topics_response)
 
-let list_topics_input_of_xml i =
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ next_token = ( ! ) r_next_token } : list_topics_input)
-
 let list_tags_for_resource_response_of_xml i =
   let r_tags = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Tags" ] (fun tag _ ->
@@ -1390,20 +761,6 @@ let list_tags_for_resource_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ tags = ( ! ) r_tags } : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_xml i =
-  let r_resource_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ResourceArn" ] (fun tag _ ->
-      match tag with
-      | "ResourceArn" ->
-          r_resource_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceArn"
-                 (fun i _ -> amazon_resource_name_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"" }
-    : list_tags_for_resource_request)
 
 let list_subscriptions_response_of_xml i =
   let r_next_token = ref None in
@@ -1427,17 +784,6 @@ let list_subscriptions_response_of_xml i =
   ({ next_token = ( ! ) r_next_token; subscriptions = ( ! ) r_subscriptions }
     : list_subscriptions_response)
 
-let list_subscriptions_input_of_xml i =
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ next_token = ( ! ) r_next_token } : list_subscriptions_input)
-
 let list_subscriptions_by_topic_response_of_xml i =
   let r_next_token = ref None in
   let r_subscriptions = ref None in
@@ -1459,29 +805,6 @@ let list_subscriptions_by_topic_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; subscriptions = ( ! ) r_subscriptions }
     : list_subscriptions_by_topic_response)
-
-let list_subscriptions_by_topic_input_of_xml i =
-  let r_next_token = ref None in
-  let r_topic_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken"; "TopicArn" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | "TopicArn" ->
-          r_topic_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
-   }
-    : list_subscriptions_by_topic_input)
-
-let list_string_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> string__of_xml i) ()
 
 let list_sms_sandbox_phone_numbers_result_of_xml i =
   let r_next_token = ref None in
@@ -1507,23 +830,6 @@ let list_sms_sandbox_phone_numbers_result_of_xml i =
    }
     : list_sms_sandbox_phone_numbers_result)
 
-let list_sms_sandbox_phone_numbers_input_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MaxResults"; "NextToken" ] (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults" (fun i _ -> max_items_of_xml i) ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ max_results = ( ! ) r_max_results; next_token = ( ! ) r_next_token }
-    : list_sms_sandbox_phone_numbers_input)
-
 let list_of_platform_applications_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> platform_application_of_xml i) ()
 
@@ -1548,16 +854,6 @@ let list_platform_applications_response_of_xml i =
   ({ next_token = ( ! ) r_next_token; platform_applications = ( ! ) r_platform_applications }
     : list_platform_applications_response)
 
-let list_platform_applications_input_of_xml i =
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken" ] (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> string__of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ next_token = ( ! ) r_next_token } : list_platform_applications_input)
-
 let list_phone_numbers_opted_out_response_of_xml i =
   let r_next_token = ref None in
   let r_phone_numbers = ref None in
@@ -1578,16 +874,6 @@ let list_phone_numbers_opted_out_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ next_token = ( ! ) r_next_token; phone_numbers = ( ! ) r_phone_numbers }
     : list_phone_numbers_opted_out_response)
-
-let list_phone_numbers_opted_out_input_of_xml i =
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "nextToken" ] (fun tag _ ->
-      match tag with
-      | "nextToken" ->
-          r_next_token :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "nextToken" (fun i _ -> string__of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ next_token = ( ! ) r_next_token } : list_phone_numbers_opted_out_input)
 
 let list_origination_numbers_result_of_xml i =
   let r_phone_numbers = ref None in
@@ -1610,25 +896,6 @@ let list_origination_numbers_result_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ phone_numbers = ( ! ) r_phone_numbers; next_token = ( ! ) r_next_token }
     : list_origination_numbers_result)
-
-let list_origination_numbers_request_of_xml i =
-  let r_max_results = ref None in
-  let r_next_token = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "MaxResults"; "NextToken" ] (fun tag _ ->
-      match tag with
-      | "MaxResults" ->
-          r_max_results :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "MaxResults"
-                 (fun i _ -> max_items_list_origination_numbers_of_xml i)
-                 ())
-      | "NextToken" ->
-          r_next_token :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> next_token_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ max_results = ( ! ) r_max_results; next_token = ( ! ) r_next_token }
-    : list_origination_numbers_request)
 
 let endpoint_of_xml i =
   let r_attributes = ref None in
@@ -1682,47 +949,6 @@ let list_endpoints_by_platform_application_response_of_xml i =
   ({ next_token = ( ! ) r_next_token; endpoints = ( ! ) r_endpoints }
     : list_endpoints_by_platform_application_response)
 
-let list_endpoints_by_platform_application_input_of_xml i =
-  let r_next_token = ref None in
-  let r_platform_application_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "NextToken"; "PlatformApplicationArn" ]
-    (fun tag _ ->
-      match tag with
-      | "NextToken" ->
-          r_next_token :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "NextToken" (fun i _ -> string__of_xml i) ())
-      | "PlatformApplicationArn" ->
-          r_platform_application_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformApplicationArn"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     next_token = ( ! ) r_next_token;
-     platform_application_arn = Stdlib.Option.value (( ! ) r_platform_application_arn) ~default:"";
-   }
-    : list_endpoints_by_platform_application_input)
-
-let language_code_string_of_xml i =
-  let s = Smaws_Lib.Xml.Parse.Read.data i in
-  (match s with
-   | "zh-TW" -> Zh_TW
-   | "zh-CN" -> Zh_CN
-   | "kr-KR" -> Kr_KR
-   | "pt-BR" -> Pt_BR
-   | "ja-JP" -> Jp_JP
-   | "it-IT" -> It_IT
-   | "fr-FR" -> Fr_FR
-   | "fr-CA" -> Fr_CA
-   | "de-DE" -> De_DE
-   | "es-ES" -> Es_ES
-   | "es-419" -> Es_419
-   | "en-GB" -> En_GB
-   | "en-US" -> En_US
-   | _ -> Unknown_value s
-    : language_code_string)
-
 let invalid_state_exception_of_xml i =
   let r_message = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "message" ] (fun tag _ ->
@@ -1760,17 +986,6 @@ let get_topic_attributes_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ attributes = ( ! ) r_attributes } : get_topic_attributes_response)
 
-let get_topic_attributes_input_of_xml i =
-  let r_topic_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TopicArn" ] (fun tag _ ->
-      match tag with
-      | "TopicArn" ->
-          r_topic_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"" } : get_topic_attributes_input)
-
 let get_subscription_attributes_response_of_xml i =
   let r_attributes = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Attributes" ] (fun tag _ ->
@@ -1798,20 +1013,6 @@ let get_subscription_attributes_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ attributes = ( ! ) r_attributes } : get_subscription_attributes_response)
 
-let get_subscription_attributes_input_of_xml i =
-  let r_subscription_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "SubscriptionArn" ] (fun tag _ ->
-      match tag with
-      | "SubscriptionArn" ->
-          r_subscription_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "SubscriptionArn"
-                 (fun i _ -> subscription_ar_n_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ subscription_arn = Stdlib.Option.value (( ! ) r_subscription_arn) ~default:"" }
-    : get_subscription_attributes_input)
-
 let get_sms_sandbox_account_status_result_of_xml i =
   let r_is_in_sandbox = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "IsInSandbox" ] (fun tag _ ->
@@ -1823,8 +1024,6 @@ let get_sms_sandbox_account_status_result_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ is_in_sandbox = Stdlib.Option.value (( ! ) r_is_in_sandbox) ~default:false }
     : get_sms_sandbox_account_status_result)
-
-let get_sms_sandbox_account_status_input_of_xml i = ()
 
 let get_sms_attributes_response_of_xml i =
   let r_attributes = ref None in
@@ -1851,20 +1050,6 @@ let get_sms_attributes_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ attributes = ( ! ) r_attributes } : get_sms_attributes_response)
 
-let get_sms_attributes_input_of_xml i =
-  let r_attributes = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "attributes" ] (fun tag _ ->
-      match tag with
-      | "attributes" ->
-          r_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "attributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> string__of_xml i) ())
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ attributes = ( ! ) r_attributes } : get_sms_attributes_input)
-
 let get_platform_application_attributes_response_of_xml i =
   let r_attributes = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Attributes" ] (fun tag _ ->
@@ -1889,20 +1074,6 @@ let get_platform_application_attributes_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ attributes = ( ! ) r_attributes } : get_platform_application_attributes_response)
-
-let get_platform_application_attributes_input_of_xml i =
-  let r_platform_application_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PlatformApplicationArn" ] (fun tag _ ->
-      match tag with
-      | "PlatformApplicationArn" ->
-          r_platform_application_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformApplicationArn"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ platform_application_arn = Stdlib.Option.value (( ! ) r_platform_application_arn) ~default:"" }
-    : get_platform_application_attributes_input)
 
 let get_endpoint_attributes_response_of_xml i =
   let r_attributes = ref None in
@@ -1929,18 +1100,6 @@ let get_endpoint_attributes_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ attributes = ( ! ) r_attributes } : get_endpoint_attributes_response)
 
-let get_endpoint_attributes_input_of_xml i =
-  let r_endpoint_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EndpointArn" ] (fun tag _ ->
-      match tag with
-      | "EndpointArn" ->
-          r_endpoint_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EndpointArn" (fun i _ -> string__of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ endpoint_arn = Stdlib.Option.value (( ! ) r_endpoint_arn) ~default:"" }
-    : get_endpoint_attributes_input)
-
 let get_data_protection_policy_response_of_xml i =
   let r_data_protection_policy = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "DataProtectionPolicy" ] (fun tag _ ->
@@ -1955,75 +1114,7 @@ let get_data_protection_policy_response_of_xml i =
   ({ data_protection_policy = ( ! ) r_data_protection_policy }
     : get_data_protection_policy_response)
 
-let get_data_protection_policy_input_of_xml i =
-  let r_resource_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ResourceArn" ] (fun tag _ ->
-      match tag with
-      | "ResourceArn" ->
-          r_resource_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceArn"
-                 (fun i _ -> topic_ar_n_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"" }
-    : get_data_protection_policy_input)
-
-let delete_topic_input_of_xml i =
-  let r_topic_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "TopicArn" ] (fun tag _ ->
-      match tag with
-      | "TopicArn" ->
-          r_topic_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"" } : delete_topic_input)
-
 let delete_sms_sandbox_phone_number_result_of_xml i = ()
-
-let delete_sms_sandbox_phone_number_input_of_xml i =
-  let r_phone_number = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PhoneNumber" ] (fun tag _ ->
-      match tag with
-      | "PhoneNumber" ->
-          r_phone_number :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PhoneNumber"
-                 (fun i _ -> phone_number_string_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ phone_number = Stdlib.Option.value (( ! ) r_phone_number) ~default:"" }
-    : delete_sms_sandbox_phone_number_input)
-
-let delete_platform_application_input_of_xml i =
-  let r_platform_application_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "PlatformApplicationArn" ] (fun tag _ ->
-      match tag with
-      | "PlatformApplicationArn" ->
-          r_platform_application_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformApplicationArn"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ platform_application_arn = Stdlib.Option.value (( ! ) r_platform_application_arn) ~default:"" }
-    : delete_platform_application_input)
-
-let delete_endpoint_input_of_xml i =
-  let r_endpoint_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "EndpointArn" ] (fun tag _ ->
-      match tag with
-      | "EndpointArn" ->
-          r_endpoint_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "EndpointArn" (fun i _ -> string__of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ endpoint_arn = Stdlib.Option.value (( ! ) r_endpoint_arn) ~default:"" }
-    : delete_endpoint_input)
-
-let delegates_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> delegate_of_xml i) ()
 
 let create_topic_response_of_xml i =
   let r_topic_arn = ref None in
@@ -2036,134 +1127,7 @@ let create_topic_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ topic_arn = ( ! ) r_topic_arn } : create_topic_response)
 
-let create_topic_input_of_xml i =
-  let r_data_protection_policy = ref None in
-  let r_tags = ref None in
-  let r_attributes = ref None in
-  let r_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "DataProtectionPolicy"; "Tags"; "Attributes"; "Name" ] (fun tag _ ->
-      match tag with
-      | "DataProtectionPolicy" ->
-          r_data_protection_policy :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "DataProtectionPolicy"
-                 (fun i _ -> attribute_value_of_xml i)
-                 ())
-      | "Tags" ->
-          r_tags :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Tags"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
-                 ())
-      | "Attributes" ->
-          r_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Attributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ -> attribute_name_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> attribute_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "Name" ->
-          r_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> topic_name_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     data_protection_policy = ( ! ) r_data_protection_policy;
-     tags = ( ! ) r_tags;
-     attributes = ( ! ) r_attributes;
-     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
-   }
-    : create_topic_input)
-
 let create_sms_sandbox_phone_number_result_of_xml i = ()
-
-let create_sms_sandbox_phone_number_input_of_xml i =
-  let r_language_code = ref None in
-  let r_phone_number = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "LanguageCode"; "PhoneNumber" ] (fun tag _ ->
-      match tag with
-      | "LanguageCode" ->
-          r_language_code :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "LanguageCode"
-                 (fun i _ -> language_code_string_of_xml i)
-                 ())
-      | "PhoneNumber" ->
-          r_phone_number :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PhoneNumber"
-                 (fun i _ -> phone_number_string_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     language_code = ( ! ) r_language_code;
-     phone_number = Stdlib.Option.value (( ! ) r_phone_number) ~default:"";
-   }
-    : create_sms_sandbox_phone_number_input)
-
-let create_platform_endpoint_input_of_xml i =
-  let r_attributes = ref None in
-  let r_custom_user_data = ref None in
-  let r_token = ref None in
-  let r_platform_application_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i
-    [ "Attributes"; "CustomUserData"; "Token"; "PlatformApplicationArn" ] (fun tag _ ->
-      match tag with
-      | "Attributes" ->
-          r_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Attributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> string__of_xml i) ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> string__of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "CustomUserData" ->
-          r_custom_user_data :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "CustomUserData"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | "Token" ->
-          r_token :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Token" (fun i _ -> string__of_xml i) ())
-      | "PlatformApplicationArn" ->
-          r_platform_application_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "PlatformApplicationArn"
-                 (fun i _ -> string__of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     attributes = ( ! ) r_attributes;
-     custom_user_data = ( ! ) r_custom_user_data;
-     token = Stdlib.Option.value (( ! ) r_token) ~default:"";
-     platform_application_arn = Stdlib.Option.value (( ! ) r_platform_application_arn) ~default:"";
-   }
-    : create_platform_endpoint_input)
 
 let create_endpoint_response_of_xml i =
   let r_endpoint_arn = ref None in
@@ -2190,44 +1154,6 @@ let create_platform_application_response_of_xml i =
   ({ platform_application_arn = ( ! ) r_platform_application_arn }
     : create_platform_application_response)
 
-let create_platform_application_input_of_xml i =
-  let r_attributes = ref None in
-  let r_platform = ref None in
-  let r_name = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Attributes"; "Platform"; "Name" ] (fun tag _ ->
-      match tag with
-      | "Attributes" ->
-          r_attributes :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "Attributes"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
-                     (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> string__of_xml i) ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> string__of_xml i)
-                           ()
-                       in
-                       (k, v))
-                     ())
-                 ())
-      | "Platform" ->
-          r_platform :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Platform" (fun i _ -> string__of_xml i) ())
-      | "Name" ->
-          r_name :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> string__of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     attributes = Stdlib.Option.value (( ! ) r_attributes) ~default:[];
-     platform = Stdlib.Option.value (( ! ) r_platform) ~default:"";
-     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
-   }
-    : create_platform_application_input)
-
 let confirm_subscription_response_of_xml i =
   let r_subscription_arn = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "SubscriptionArn" ] (fun tag _ ->
@@ -2241,34 +1167,6 @@ let confirm_subscription_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ subscription_arn = ( ! ) r_subscription_arn } : confirm_subscription_response)
 
-let confirm_subscription_input_of_xml i =
-  let r_authenticate_on_unsubscribe = ref None in
-  let r_token = ref None in
-  let r_topic_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "AuthenticateOnUnsubscribe"; "Token"; "TopicArn" ]
-    (fun tag _ ->
-      match tag with
-      | "AuthenticateOnUnsubscribe" ->
-          r_authenticate_on_unsubscribe :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AuthenticateOnUnsubscribe"
-                 (fun i _ -> authenticate_on_unsubscribe_of_xml i)
-                 ())
-      | "Token" ->
-          r_token :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Token" (fun i _ -> token_of_xml i) ())
-      | "TopicArn" ->
-          r_topic_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     authenticate_on_unsubscribe = ( ! ) r_authenticate_on_unsubscribe;
-     token = Stdlib.Option.value (( ! ) r_token) ~default:"";
-     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
-   }
-    : confirm_subscription_input)
-
 let check_if_phone_number_is_opted_out_response_of_xml i =
   let r_is_opted_out = ref None in
   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "isOptedOut" ] (fun tag _ ->
@@ -2280,58 +1178,3 @@ let check_if_phone_number_is_opted_out_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ is_opted_out = Some (Stdlib.Option.value (( ! ) r_is_opted_out) ~default:false) }
     : check_if_phone_number_is_opted_out_response)
-
-let check_if_phone_number_is_opted_out_input_of_xml i =
-  let r_phone_number = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "phoneNumber" ] (fun tag _ ->
-      match tag with
-      | "phoneNumber" ->
-          r_phone_number :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "phoneNumber"
-                 (fun i _ -> phone_number_of_xml i)
-                 ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ phone_number = Stdlib.Option.value (( ! ) r_phone_number) ~default:"" }
-    : check_if_phone_number_is_opted_out_input)
-
-let actions_list_of_xml i =
-  Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> action_of_xml i) ()
-
-let add_permission_input_of_xml i =
-  let r_action_name = ref None in
-  let r_aws_account_id = ref None in
-  let r_label = ref None in
-  let r_topic_arn = ref None in
-  Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "ActionName"; "AWSAccountId"; "Label"; "TopicArn" ]
-    (fun tag _ ->
-      match tag with
-      | "ActionName" ->
-          r_action_name :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "ActionName"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> action_of_xml i) ())
-                 ())
-      | "AWSAccountId" ->
-          r_aws_account_id :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "AWSAccountId"
-                 (fun i _ ->
-                   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> delegate_of_xml i) ())
-                 ())
-      | "Label" ->
-          r_label :=
-            Some (Smaws_Lib.Xml.Parse.Read.sequence i "Label" (fun i _ -> label_of_xml i) ())
-      | "TopicArn" ->
-          r_topic_arn :=
-            Some
-              (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
-      | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     action_name = Stdlib.Option.value (( ! ) r_action_name) ~default:[];
-     aws_account_id = Stdlib.Option.value (( ! ) r_aws_account_id) ~default:[];
-     label = Stdlib.Option.value (( ! ) r_label) ~default:"";
-     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
-   }
-    : add_permission_input)

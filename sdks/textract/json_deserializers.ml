@@ -75,17 +75,6 @@ let update_adapter_response_of_yojson tree path =
    }
     : update_adapter_response)
 
-let update_adapter_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     auto_update = option_of_yojson (value_for_key auto_update_of_yojson "AutoUpdate") _list path;
-     adapter_name = option_of_yojson (value_for_key adapter_name_of_yojson "AdapterName") _list path;
-     description =
-       option_of_yojson (value_for_key adapter_description_of_yojson "Description") _list path;
-     adapter_id = value_for_key_or ~default:"" adapter_id_of_yojson "AdapterId" _list path;
-   }
-    : update_adapter_request)
-
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -146,18 +135,7 @@ let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let amazon_resource_name_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : untag_resource_request)
 
 let unsupported_document_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -194,15 +172,6 @@ let tag_resource_response_of_yojson tree path =
 
 let tag_value_of_yojson = string_of_yojson
 let tag_map_of_yojson tree path = map_of_yojson tag_key_of_yojson tag_value_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_map_of_yojson "Tags" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : tag_resource_request)
 
 let limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -272,24 +241,6 @@ let s3_object_of_yojson tree path =
    }
     : s3_object)
 
-let document_location_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ s3_object = option_of_yojson (value_for_key s3_object_of_yojson "S3Object") _list path }
-    : document_location)
-
-let client_request_token_of_yojson = string_of_yojson
-let job_tag_of_yojson = string_of_yojson
-let sns_topic_arn_of_yojson = string_of_yojson
-let role_arn_of_yojson = string_of_yojson
-
-let notification_channel_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     role_arn = value_for_key_or ~default:"" role_arn_of_yojson "RoleArn" _list path;
-     sns_topic_arn = value_for_key_or ~default:"" sns_topic_arn_of_yojson "SNSTopicArn" _list path;
-   }
-    : notification_channel)
-
 let output_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -300,81 +251,15 @@ let output_config_of_yojson tree path =
 
 let kms_key_id_of_yojson = string_of_yojson
 
-let start_lending_analysis_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "KMSKeyId") _list path;
-     output_config =
-       option_of_yojson (value_for_key output_config_of_yojson "OutputConfig") _list path;
-     notification_channel =
-       option_of_yojson
-         (value_for_key notification_channel_of_yojson "NotificationChannel")
-         _list path;
-     job_tag = option_of_yojson (value_for_key job_tag_of_yojson "JobTag") _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_of_yojson "ClientRequestToken")
-         _list path;
-     document_location =
-       value_for_key_or
-         ~default:({ s3_object = None } : document_location)
-         document_location_of_yojson "DocumentLocation" _list path;
-   }
-    : start_lending_analysis_request)
-
 let start_expense_analysis_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ job_id = option_of_yojson (value_for_key job_id_of_yojson "JobId") _list path }
     : start_expense_analysis_response)
 
-let start_expense_analysis_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "KMSKeyId") _list path;
-     output_config =
-       option_of_yojson (value_for_key output_config_of_yojson "OutputConfig") _list path;
-     notification_channel =
-       option_of_yojson
-         (value_for_key notification_channel_of_yojson "NotificationChannel")
-         _list path;
-     job_tag = option_of_yojson (value_for_key job_tag_of_yojson "JobTag") _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_of_yojson "ClientRequestToken")
-         _list path;
-     document_location =
-       value_for_key_or
-         ~default:({ s3_object = None } : document_location)
-         document_location_of_yojson "DocumentLocation" _list path;
-   }
-    : start_expense_analysis_request)
-
 let start_document_text_detection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ job_id = option_of_yojson (value_for_key job_id_of_yojson "JobId") _list path }
     : start_document_text_detection_response)
-
-let start_document_text_detection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "KMSKeyId") _list path;
-     output_config =
-       option_of_yojson (value_for_key output_config_of_yojson "OutputConfig") _list path;
-     notification_channel =
-       option_of_yojson
-         (value_for_key notification_channel_of_yojson "NotificationChannel")
-         _list path;
-     job_tag = option_of_yojson (value_for_key job_tag_of_yojson "JobTag") _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_of_yojson "ClientRequestToken")
-         _list path;
-     document_location =
-       value_for_key_or
-         ~default:({ s3_object = None } : document_location)
-         document_location_of_yojson "DocumentLocation" _list path;
-   }
-    : start_document_text_detection_request)
 
 let start_document_analysis_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -394,72 +279,12 @@ let query_of_yojson tree path =
    }
     : query)
 
-let queries_of_yojson tree path = list_of_yojson query_of_yojson tree path
-
-let queries_config_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ queries = value_for_key_or ~default:[] queries_of_yojson "Queries" _list path }
-    : queries_config)
-
-let adapter_page_of_yojson = string_of_yojson
-let adapter_pages_of_yojson tree path = list_of_yojson adapter_page_of_yojson tree path
 let adapter_version_of_yojson = string_of_yojson
-
-let adapter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     version = value_for_key_or ~default:"" adapter_version_of_yojson "Version" _list path;
-     pages = option_of_yojson (value_for_key adapter_pages_of_yojson "Pages") _list path;
-     adapter_id = value_for_key_or ~default:"" adapter_id_of_yojson "AdapterId" _list path;
-   }
-    : adapter)
-
-let adapters_of_yojson tree path = list_of_yojson adapter_of_yojson tree path
-
-let adapters_config_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ adapters = value_for_key_or ~default:[] adapters_of_yojson "Adapters" _list path }
-    : adapters_config)
-
-let start_document_analysis_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     adapters_config =
-       option_of_yojson (value_for_key adapters_config_of_yojson "AdaptersConfig") _list path;
-     queries_config =
-       option_of_yojson (value_for_key queries_config_of_yojson "QueriesConfig") _list path;
-     kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "KMSKeyId") _list path;
-     output_config =
-       option_of_yojson (value_for_key output_config_of_yojson "OutputConfig") _list path;
-     notification_channel =
-       option_of_yojson
-         (value_for_key notification_channel_of_yojson "NotificationChannel")
-         _list path;
-     job_tag = option_of_yojson (value_for_key job_tag_of_yojson "JobTag") _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_of_yojson "ClientRequestToken")
-         _list path;
-     feature_types = value_for_key_or ~default:[] feature_types_of_yojson "FeatureTypes" _list path;
-     document_location =
-       value_for_key_or
-         ~default:({ s3_object = None } : document_location)
-         document_location_of_yojson "DocumentLocation" _list path;
-   }
-    : start_document_analysis_request)
 
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ tags = option_of_yojson (value_for_key tag_map_of_yojson "Tags") _list path }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
-    : list_tags_for_resource_request)
 
 let adapter_version_status_of_yojson (tree : t) path =
   ((match tree with
@@ -506,21 +331,6 @@ let list_adapter_versions_response_of_yojson tree path =
    }
     : list_adapter_versions_response)
 
-let max_results_of_yojson = int_of_yojson
-
-let list_adapter_versions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     before_creation_time =
-       option_of_yojson (value_for_key date_time_of_yojson "BeforeCreationTime") _list path;
-     after_creation_time =
-       option_of_yojson (value_for_key date_time_of_yojson "AfterCreationTime") _list path;
-     adapter_id = option_of_yojson (value_for_key adapter_id_of_yojson "AdapterId") _list path;
-   }
-    : list_adapter_versions_request)
-
 let adapter_overview_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -541,18 +351,6 @@ let list_adapters_response_of_yojson tree path =
      adapters = option_of_yojson (value_for_key adapter_list_of_yojson "Adapters") _list path;
    }
     : list_adapters_response)
-
-let list_adapters_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     before_creation_time =
-       option_of_yojson (value_for_key date_time_of_yojson "BeforeCreationTime") _list path;
-     after_creation_time =
-       option_of_yojson (value_for_key date_time_of_yojson "AfterCreationTime") _list path;
-   }
-    : list_adapters_request)
 
 let invalid_job_id_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -645,11 +443,6 @@ let get_lending_analysis_summary_response_of_yojson tree path =
        option_of_yojson (value_for_key document_metadata_of_yojson "DocumentMetadata") _list path;
    }
     : get_lending_analysis_summary_response)
-
-let get_lending_analysis_summary_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : get_lending_analysis_summary_request)
 
 let percent_of_yojson = float_of_yojson
 
@@ -1055,15 +848,6 @@ let get_lending_analysis_response_of_yojson tree path =
    }
     : get_lending_analysis_response)
 
-let get_lending_analysis_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
-   }
-    : get_lending_analysis_request)
-
 let expense_document_list_of_yojson tree path = list_of_yojson expense_document_of_yojson tree path
 
 let get_expense_analysis_response_of_yojson tree path =
@@ -1085,15 +869,6 @@ let get_expense_analysis_response_of_yojson tree path =
    }
     : get_expense_analysis_response)
 
-let get_expense_analysis_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
-   }
-    : get_expense_analysis_request)
-
 let get_document_text_detection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1112,15 +887,6 @@ let get_document_text_detection_response_of_yojson tree path =
    }
     : get_document_text_detection_response)
 
-let get_document_text_detection_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
-   }
-    : get_document_text_detection_request)
-
 let get_document_analysis_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1136,15 +902,6 @@ let get_document_analysis_response_of_yojson tree path =
        option_of_yojson (value_for_key document_metadata_of_yojson "DocumentMetadata") _list path;
    }
     : get_document_analysis_response)
-
-let get_document_analysis_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
-   }
-    : get_document_analysis_request)
 
 let adapter_version_dataset_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1205,15 +962,6 @@ let get_adapter_version_response_of_yojson tree path =
    }
     : get_adapter_version_response)
 
-let get_adapter_version_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     adapter_version =
-       value_for_key_or ~default:"" adapter_version_of_yojson "AdapterVersion" _list path;
-     adapter_id = value_for_key_or ~default:"" adapter_id_of_yojson "AdapterId" _list path;
-   }
-    : get_adapter_version_request)
-
 let get_adapter_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1229,11 +977,6 @@ let get_adapter_response_of_yojson tree path =
    }
     : get_adapter_response)
 
-let get_adapter_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ adapter_id = value_for_key_or ~default:"" adapter_id_of_yojson "AdapterId" _list path }
-    : get_adapter_request)
-
 let detect_document_text_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1247,47 +990,13 @@ let detect_document_text_response_of_yojson tree path =
    }
     : detect_document_text_response)
 
-let image_blob_of_yojson = blob_of_yojson
-
-let document_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     s3_object = option_of_yojson (value_for_key s3_object_of_yojson "S3Object") _list path;
-     bytes = option_of_yojson (value_for_key image_blob_of_yojson "Bytes") _list path;
-   }
-    : document)
-
-let detect_document_text_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     document =
-       value_for_key_or
-         ~default:({ s3_object = None; bytes = None } : document)
-         document_of_yojson "Document" _list path;
-   }
-    : detect_document_text_request)
-
 let delete_adapter_version_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_adapter_version_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     adapter_version =
-       value_for_key_or ~default:"" adapter_version_of_yojson "AdapterVersion" _list path;
-     adapter_id = value_for_key_or ~default:"" adapter_id_of_yojson "AdapterId" _list path;
-   }
-    : delete_adapter_version_request)
-
 let delete_adapter_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_adapter_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ adapter_id = value_for_key_or ~default:"" adapter_id_of_yojson "AdapterId" _list path }
-    : delete_adapter_request)
 
 let create_adapter_version_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1298,47 +1007,10 @@ let create_adapter_version_response_of_yojson tree path =
    }
     : create_adapter_version_response)
 
-let create_adapter_version_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_map_of_yojson "Tags") _list path;
-     output_config =
-       value_for_key_or
-         ~default:({ s3_prefix = None; s3_bucket = "" } : output_config)
-         output_config_of_yojson "OutputConfig" _list path;
-     kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "KMSKeyId") _list path;
-     dataset_config =
-       value_for_key_or
-         ~default:({ manifest_s3_object = None } : adapter_version_dataset_config)
-         adapter_version_dataset_config_of_yojson "DatasetConfig" _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_of_yojson "ClientRequestToken")
-         _list path;
-     adapter_id = value_for_key_or ~default:"" adapter_id_of_yojson "AdapterId" _list path;
-   }
-    : create_adapter_version_request)
-
 let create_adapter_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ adapter_id = option_of_yojson (value_for_key adapter_id_of_yojson "AdapterId") _list path }
     : create_adapter_response)
-
-let create_adapter_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_map_of_yojson "Tags") _list path;
-     auto_update = option_of_yojson (value_for_key auto_update_of_yojson "AutoUpdate") _list path;
-     feature_types = value_for_key_or ~default:[] feature_types_of_yojson "FeatureTypes" _list path;
-     description =
-       option_of_yojson (value_for_key adapter_description_of_yojson "Description") _list path;
-     client_request_token =
-       option_of_yojson
-         (value_for_key client_request_token_of_yojson "ClientRequestToken")
-         _list path;
-     adapter_name = value_for_key_or ~default:"" adapter_name_of_yojson "AdapterName" _list path;
-   }
-    : create_adapter_request)
 
 let identity_document_list_of_yojson tree path =
   list_of_yojson identity_document_of_yojson tree path
@@ -1357,16 +1029,6 @@ let analyze_id_response_of_yojson tree path =
    }
     : analyze_id_response)
 
-let document_pages_of_yojson tree path = list_of_yojson document_of_yojson tree path
-
-let analyze_id_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     document_pages =
-       value_for_key_or ~default:[] document_pages_of_yojson "DocumentPages" _list path;
-   }
-    : analyze_id_request)
-
 let analyze_expense_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1378,16 +1040,6 @@ let analyze_expense_response_of_yojson tree path =
        option_of_yojson (value_for_key document_metadata_of_yojson "DocumentMetadata") _list path;
    }
     : analyze_expense_response)
-
-let analyze_expense_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     document =
-       value_for_key_or
-         ~default:({ s3_object = None; bytes = None } : document)
-         document_of_yojson "Document" _list path;
-   }
-    : analyze_expense_request)
 
 let human_loop_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1441,59 +1093,3 @@ let analyze_document_response_of_yojson tree path =
        option_of_yojson (value_for_key document_metadata_of_yojson "DocumentMetadata") _list path;
    }
     : analyze_document_response)
-
-let human_loop_name_of_yojson = string_of_yojson
-let flow_definition_arn_of_yojson = string_of_yojson
-
-let content_classifier_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "FreeOfAdultContent" -> FREE_OF_ADULT_CONTENT
-    | `String "FreeOfPersonallyIdentifiableInformation" ->
-        FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ContentClassifier")
-     : content_classifier)
-    : content_classifier)
-
-let content_classifiers_of_yojson tree path = list_of_yojson content_classifier_of_yojson tree path
-
-let human_loop_data_attributes_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     content_classifiers =
-       option_of_yojson
-         (value_for_key content_classifiers_of_yojson "ContentClassifiers")
-         _list path;
-   }
-    : human_loop_data_attributes)
-
-let human_loop_config_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     data_attributes =
-       option_of_yojson
-         (value_for_key human_loop_data_attributes_of_yojson "DataAttributes")
-         _list path;
-     flow_definition_arn =
-       value_for_key_or ~default:"" flow_definition_arn_of_yojson "FlowDefinitionArn" _list path;
-     human_loop_name =
-       value_for_key_or ~default:"" human_loop_name_of_yojson "HumanLoopName" _list path;
-   }
-    : human_loop_config)
-
-let analyze_document_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     adapters_config =
-       option_of_yojson (value_for_key adapters_config_of_yojson "AdaptersConfig") _list path;
-     queries_config =
-       option_of_yojson (value_for_key queries_config_of_yojson "QueriesConfig") _list path;
-     human_loop_config =
-       option_of_yojson (value_for_key human_loop_config_of_yojson "HumanLoopConfig") _list path;
-     feature_types = value_for_key_or ~default:[] feature_types_of_yojson "FeatureTypes" _list path;
-     document =
-       value_for_key_or
-         ~default:({ s3_object = None; bytes = None } : document)
-         document_of_yojson "Document" _list path;
-   }
-    : analyze_document_request)

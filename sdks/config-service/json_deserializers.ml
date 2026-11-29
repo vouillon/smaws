@@ -12,16 +12,6 @@ let validation_exception_of_yojson tree path =
 
 let amazon_resource_name_of_yojson = string_of_yojson
 let tag_key_of_yojson = string_of_yojson
-let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
-
-let untag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : untag_resource_request)
 
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -618,15 +608,6 @@ let too_many_tags_exception_of_yojson tree path =
     : too_many_tags_exception)
 
 let date_of_yojson = timestamp_epoch_seconds_of_yojson
-
-let time_window_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     end_time = option_of_yojson (value_for_key date_of_yojson "EndTime") _list path;
-     start_time = option_of_yojson (value_for_key date_of_yojson "StartTime") _list path;
-   }
-    : time_window)
-
 let ssm_document_name_of_yojson = string_of_yojson
 let ssm_document_version_of_yojson = string_of_yojson
 
@@ -640,8 +621,6 @@ let template_ssm_document_details_of_yojson tree path =
    }
     : template_ssm_document_details)
 
-let template_s3_uri_of_yojson = string_of_yojson
-let template_body_of_yojson = string_of_yojson
 let tag_value_of_yojson = string_of_yojson
 
 let tag_of_yojson tree path =
@@ -652,20 +631,9 @@ let tag_of_yojson tree path =
    }
     : tag)
 
-let tags_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let name_of_yojson = string_of_yojson
 let tags_of_yojson tree path = map_of_yojson name_of_yojson value_of_yojson tree path
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
-
-let tag_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : tag_resource_request)
-
 let supplementary_configuration_value_of_yojson = string_of_yojson
 let supplementary_configuration_name_of_yojson = string_of_yojson
 
@@ -716,14 +684,6 @@ let stored_query_of_yojson tree path =
 
 let recorder_name_of_yojson = string_of_yojson
 
-let stop_configuration_recorder_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     configuration_recorder_name =
-       value_for_key_or ~default:"" recorder_name_of_yojson "ConfigurationRecorderName" _list path;
-   }
-    : stop_configuration_recorder_request)
-
 let no_such_configuration_recorder_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -744,17 +704,6 @@ let member_account_rule_status_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "MemberAccountRuleStatus")
      : member_account_rule_status)
     : member_account_rule_status)
-
-let status_detail_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     member_account_rule_status =
-       option_of_yojson
-         (value_for_key member_account_rule_status_of_yojson "MemberAccountRuleStatus")
-         _list path;
-     account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
-   }
-    : status_detail_filters)
 
 let static_parameter_values_of_yojson tree path =
   list_of_yojson string_with_char_limit256_of_yojson tree path
@@ -825,35 +774,6 @@ let evaluation_mode_of_yojson (tree : t) path =
      : evaluation_mode)
     : evaluation_mode)
 
-let evaluation_timeout_of_yojson = int_of_yojson
-let client_token_of_yojson = string_of_yojson
-
-let start_resource_evaluation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     evaluation_timeout =
-       option_of_yojson (value_for_key evaluation_timeout_of_yojson "EvaluationTimeout") _list path;
-     evaluation_mode =
-       value_for_key_or
-         ~default:(Unknown_value "" : evaluation_mode)
-         evaluation_mode_of_yojson "EvaluationMode" _list path;
-     evaluation_context =
-       option_of_yojson (value_for_key evaluation_context_of_yojson "EvaluationContext") _list path;
-     resource_details =
-       value_for_key_or
-         ~default:
-           ({
-              resource_configuration_schema_type = None;
-              resource_configuration = "";
-              resource_type = "";
-              resource_id = "";
-            }
-             : resource_details)
-         resource_details_of_yojson "ResourceDetails" _list path;
-   }
-    : start_resource_evaluation_request)
-
 let invalid_parameter_value_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -889,15 +809,6 @@ let start_remediation_execution_response_of_yojson tree path =
 
 let config_rule_name_of_yojson = string_of_yojson
 
-let start_remediation_execution_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_keys = value_for_key_or ~default:[] resource_keys_of_yojson "ResourceKeys" _list path;
-     config_rule_name =
-       value_for_key_or ~default:"" config_rule_name_of_yojson "ConfigRuleName" _list path;
-   }
-    : start_remediation_execution_request)
-
 let no_such_remediation_configuration_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -908,14 +819,6 @@ let insufficient_permissions_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
     : insufficient_permissions_exception)
 
-let start_configuration_recorder_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     configuration_recorder_name =
-       value_for_key_or ~default:"" recorder_name_of_yojson "ConfigurationRecorderName" _list path;
-   }
-    : start_configuration_recorder_request)
-
 let no_available_delivery_channel_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -924,19 +827,6 @@ let no_available_delivery_channel_exception_of_yojson tree path =
 let start_config_rules_evaluation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let reevaluate_config_rule_names_of_yojson tree path =
-  list_of_yojson config_rule_name_of_yojson tree path
-
-let start_config_rules_evaluation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     config_rule_names =
-       option_of_yojson
-         (value_for_key reevaluate_config_rule_names_of_yojson "ConfigRuleNames")
-         _list path;
-   }
-    : start_config_rules_evaluation_request)
 
 let resource_in_use_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -996,18 +886,6 @@ let select_resource_config_response_of_yojson tree path =
    }
     : select_resource_config_response)
 
-let expression_of_yojson = string_of_yojson
-let limit_of_yojson = int_of_yojson
-
-let select_resource_config_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     expression = value_for_key_or ~default:"" expression_of_yojson "Expression" _list path;
-   }
-    : select_resource_config_request)
-
 let no_such_configuration_aggregator_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -1024,19 +902,6 @@ let select_aggregate_resource_config_response_of_yojson tree path =
 
 let configuration_aggregator_name_of_yojson = string_of_yojson
 
-let select_aggregate_resource_config_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key limit_of_yojson "MaxResults") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-     expression = value_for_key_or ~default:"" expression_of_yojson "Expression" _list path;
-   }
-    : select_aggregate_resource_config_request)
-
 let resource_concurrent_modification_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -1046,25 +911,6 @@ let put_stored_query_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ query_arn = option_of_yojson (value_for_key query_arn_of_yojson "QueryArn") _list path }
     : put_stored_query_response)
-
-let put_stored_query_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     stored_query =
-       value_for_key_or
-         ~default:
-           ({
-              expression = None;
-              description = None;
-              query_name = "";
-              query_arn = None;
-              query_id = None;
-            }
-             : stored_query)
-         stored_query_of_yojson "StoredQuery" _list path;
-   }
-    : put_stored_query_request)
 
 let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1080,15 +926,6 @@ let put_service_linked_configuration_recorder_response_of_yojson tree path =
     : put_service_linked_configuration_recorder_response)
 
 let service_principal_of_yojson = string_of_yojson
-
-let put_service_linked_configuration_recorder_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     service_principal =
-       value_for_key_or ~default:"" service_principal_of_yojson "ServicePrincipal" _list path;
-   }
-    : put_service_linked_configuration_recorder_request)
 
 let max_number_of_retention_configurations_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1118,15 +955,6 @@ let put_retention_configuration_response_of_yojson tree path =
    }
     : put_retention_configuration_response)
 
-let put_retention_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     retention_period_in_days =
-       value_for_key_or ~default:0 retention_period_in_days_of_yojson "RetentionPeriodInDays" _list
-         path;
-   }
-    : put_retention_configuration_request)
-
 let no_running_configuration_recorder_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -1137,24 +965,7 @@ let max_active_resources_exceeded_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
     : max_active_resources_exceeded_exception)
 
-let resource_type_string_of_yojson = string_of_yojson
-let schema_version_id_of_yojson = string_of_yojson
 let configuration_of_yojson = string_of_yojson
-
-let put_resource_config_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     configuration = value_for_key_or ~default:"" configuration_of_yojson "Configuration" _list path;
-     resource_name =
-       option_of_yojson (value_for_key resource_name_of_yojson "ResourceName") _list path;
-     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
-     schema_version_id =
-       value_for_key_or ~default:"" schema_version_id_of_yojson "SchemaVersionId" _list path;
-     resource_type =
-       value_for_key_or ~default:"" resource_type_string_of_yojson "ResourceType" _list path;
-   }
-    : put_resource_config_request)
 
 let remediation_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1211,20 +1022,6 @@ let remediation_exception_resource_key_of_yojson tree path =
 
 let remediation_exception_resource_keys_of_yojson tree path =
   list_of_yojson remediation_exception_resource_key_of_yojson tree path
-
-let put_remediation_exceptions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     expiration_time = option_of_yojson (value_for_key date_of_yojson "ExpirationTime") _list path;
-     message =
-       option_of_yojson (value_for_key string_with_char_limit1024_of_yojson "Message") _list path;
-     resource_keys =
-       value_for_key_or ~default:[] remediation_exception_resource_keys_of_yojson "ResourceKeys"
-         _list path;
-     config_rule_name =
-       value_for_key_or ~default:"" config_rule_name_of_yojson "ConfigRuleName" _list path;
-   }
-    : put_remediation_exceptions_request)
 
 let remediation_target_type_of_yojson (tree : t) path =
   ((match tree with
@@ -1351,15 +1148,6 @@ let put_remediation_configurations_response_of_yojson tree path =
    }
     : put_remediation_configurations_response)
 
-let put_remediation_configurations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     remediation_configurations =
-       value_for_key_or ~default:[] remediation_configurations_of_yojson "RemediationConfigurations"
-         _list path;
-   }
-    : put_remediation_configurations_request)
-
 let organization_conformance_pack_template_validation_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -1415,32 +1203,6 @@ let conformance_pack_input_parameters_of_yojson tree path =
   list_of_yojson conformance_pack_input_parameter_of_yojson tree path
 
 let excluded_accounts_of_yojson tree path = list_of_yojson account_id_of_yojson tree path
-
-let put_organization_conformance_pack_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     excluded_accounts =
-       option_of_yojson (value_for_key excluded_accounts_of_yojson "ExcludedAccounts") _list path;
-     conformance_pack_input_parameters =
-       option_of_yojson
-         (value_for_key conformance_pack_input_parameters_of_yojson "ConformancePackInputParameters")
-         _list path;
-     delivery_s3_key_prefix =
-       option_of_yojson
-         (value_for_key delivery_s3_key_prefix_of_yojson "DeliveryS3KeyPrefix")
-         _list path;
-     delivery_s3_bucket =
-       option_of_yojson (value_for_key delivery_s3_bucket_of_yojson "DeliveryS3Bucket") _list path;
-     template_body =
-       option_of_yojson (value_for_key template_body_of_yojson "TemplateBody") _list path;
-     template_s3_uri =
-       option_of_yojson (value_for_key template_s3_uri_of_yojson "TemplateS3Uri") _list path;
-     organization_conformance_pack_name =
-       value_for_key_or ~default:"" organization_conformance_pack_name_of_yojson
-         "OrganizationConformancePackName" _list path;
-   }
-    : put_organization_conformance_pack_request)
 
 let max_number_of_organization_config_rules_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1577,76 +1339,6 @@ let policy_runtime_of_yojson = string_of_yojson
 let policy_text_of_yojson = string_of_yojson
 let debug_log_delivery_accounts_of_yojson tree path = list_of_yojson account_id_of_yojson tree path
 
-let organization_custom_policy_rule_metadata_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     debug_log_delivery_accounts =
-       option_of_yojson
-         (value_for_key debug_log_delivery_accounts_of_yojson "DebugLogDeliveryAccounts")
-         _list path;
-     policy_text = value_for_key_or ~default:"" policy_text_of_yojson "PolicyText" _list path;
-     policy_runtime =
-       value_for_key_or ~default:"" policy_runtime_of_yojson "PolicyRuntime" _list path;
-     tag_value_scope =
-       option_of_yojson
-         (value_for_key string_with_char_limit256_of_yojson "TagValueScope")
-         _list path;
-     tag_key_scope =
-       option_of_yojson (value_for_key string_with_char_limit128_of_yojson "TagKeyScope") _list path;
-     resource_id_scope =
-       option_of_yojson
-         (value_for_key string_with_char_limit768_of_yojson "ResourceIdScope")
-         _list path;
-     resource_types_scope =
-       option_of_yojson
-         (value_for_key resource_types_scope_of_yojson "ResourceTypesScope")
-         _list path;
-     maximum_execution_frequency =
-       option_of_yojson
-         (value_for_key maximum_execution_frequency_of_yojson "MaximumExecutionFrequency")
-         _list path;
-     input_parameters =
-       option_of_yojson
-         (value_for_key string_with_char_limit1024_of_yojson "InputParameters")
-         _list path;
-     organization_config_rule_trigger_types =
-       option_of_yojson
-         (value_for_key organization_config_rule_trigger_type_no_s_ns_of_yojson
-            "OrganizationConfigRuleTriggerTypes")
-         _list path;
-     description =
-       option_of_yojson
-         (value_for_key string_with_char_limit256_min0_of_yojson "Description")
-         _list path;
-   }
-    : organization_custom_policy_rule_metadata)
-
-let put_organization_config_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     organization_custom_policy_rule_metadata =
-       option_of_yojson
-         (value_for_key organization_custom_policy_rule_metadata_of_yojson
-            "OrganizationCustomPolicyRuleMetadata")
-         _list path;
-     excluded_accounts =
-       option_of_yojson (value_for_key excluded_accounts_of_yojson "ExcludedAccounts") _list path;
-     organization_custom_rule_metadata =
-       option_of_yojson
-         (value_for_key organization_custom_rule_metadata_of_yojson "OrganizationCustomRuleMetadata")
-         _list path;
-     organization_managed_rule_metadata =
-       option_of_yojson
-         (value_for_key organization_managed_rule_metadata_of_yojson
-            "OrganizationManagedRuleMetadata")
-         _list path;
-     organization_config_rule_name =
-       value_for_key_or ~default:"" organization_config_rule_name_of_yojson
-         "OrganizationConfigRuleName" _list path;
-   }
-    : put_organization_config_rule_request)
-
 let put_external_evaluation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
@@ -1663,47 +1355,6 @@ let compliance_type_of_yojson (tree : t) path =
     : compliance_type)
 
 let ordering_timestamp_of_yojson = timestamp_epoch_seconds_of_yojson
-
-let external_evaluation_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     ordering_timestamp =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         ordering_timestamp_of_yojson "OrderingTimestamp" _list path;
-     annotation =
-       option_of_yojson (value_for_key string_with_char_limit256_of_yojson "Annotation") _list path;
-     compliance_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : compliance_type)
-         compliance_type_of_yojson "ComplianceType" _list path;
-     compliance_resource_id =
-       value_for_key_or ~default:"" base_resource_id_of_yojson "ComplianceResourceId" _list path;
-     compliance_resource_type =
-       value_for_key_or ~default:"" string_with_char_limit256_of_yojson "ComplianceResourceType"
-         _list path;
-   }
-    : external_evaluation)
-
-let put_external_evaluation_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     external_evaluation =
-       value_for_key_or
-         ~default:
-           ({
-              ordering_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              annotation = None;
-              compliance_type = (Unknown_value "" : compliance_type);
-              compliance_resource_id = "";
-              compliance_resource_type = "";
-            }
-             : external_evaluation)
-         external_evaluation_of_yojson "ExternalEvaluation" _list path;
-     config_rule_name =
-       value_for_key_or ~default:"" config_rule_name_of_yojson "ConfigRuleName" _list path;
-   }
-    : put_external_evaluation_request)
 
 let invalid_result_token_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1740,15 +1391,6 @@ let put_evaluations_response_of_yojson tree path =
        option_of_yojson (value_for_key evaluations_of_yojson "FailedEvaluations") _list path;
    }
     : put_evaluations_response)
-
-let put_evaluations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     test_mode = option_of_yojson (value_for_key boolean__of_yojson "TestMode") _list path;
-     result_token = value_for_key_or ~default:"" string__of_yojson "ResultToken" _list path;
-     evaluations = option_of_yojson (value_for_key evaluations_of_yojson "Evaluations") _list path;
-   }
-    : put_evaluations_request)
 
 let no_such_bucket_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1818,25 +1460,6 @@ let delivery_channel_of_yojson tree path =
    }
     : delivery_channel)
 
-let put_delivery_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delivery_channel =
-       value_for_key_or
-         ~default:
-           ({
-              config_snapshot_delivery_properties = None;
-              sns_topic_ar_n = None;
-              s3_kms_key_arn = None;
-              s3_key_prefix = None;
-              s3_bucket_name = None;
-              name = None;
-            }
-             : delivery_channel)
-         delivery_channel_of_yojson "DeliveryChannel" _list path;
-   }
-    : put_delivery_channel_request)
-
 let max_number_of_conformance_packs_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -1860,33 +1483,6 @@ let put_conformance_pack_response_of_yojson tree path =
     : put_conformance_pack_response)
 
 let conformance_pack_name_of_yojson = string_of_yojson
-
-let put_conformance_pack_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     template_ssm_document_details =
-       option_of_yojson
-         (value_for_key template_ssm_document_details_of_yojson "TemplateSSMDocumentDetails")
-         _list path;
-     conformance_pack_input_parameters =
-       option_of_yojson
-         (value_for_key conformance_pack_input_parameters_of_yojson "ConformancePackInputParameters")
-         _list path;
-     delivery_s3_key_prefix =
-       option_of_yojson
-         (value_for_key delivery_s3_key_prefix_of_yojson "DeliveryS3KeyPrefix")
-         _list path;
-     delivery_s3_bucket =
-       option_of_yojson (value_for_key delivery_s3_bucket_of_yojson "DeliveryS3Bucket") _list path;
-     template_body =
-       option_of_yojson (value_for_key template_body_of_yojson "TemplateBody") _list path;
-     template_s3_uri =
-       option_of_yojson (value_for_key template_s3_uri_of_yojson "TemplateS3Uri") _list path;
-     conformance_pack_name =
-       value_for_key_or ~default:"" conformance_pack_name_of_yojson "ConformancePackName" _list path;
-   }
-    : put_conformance_pack_request)
 
 let max_number_of_configuration_recorders_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2029,27 +1625,6 @@ let configuration_recorder_of_yojson tree path =
    }
     : configuration_recorder)
 
-let put_configuration_recorder_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     configuration_recorder =
-       value_for_key_or
-         ~default:
-           ({
-              service_principal = None;
-              recording_scope = None;
-              recording_mode = None;
-              recording_group = None;
-              role_ar_n = None;
-              name = None;
-              arn = None;
-            }
-             : configuration_recorder)
-         configuration_recorder_of_yojson "ConfigurationRecorder" _list path;
-   }
-    : put_configuration_recorder_request)
-
 let configuration_aggregator_arn_of_yojson = string_of_yojson
 
 let account_aggregation_source_account_list_of_yojson tree path =
@@ -2171,26 +1746,6 @@ let put_configuration_aggregator_response_of_yojson tree path =
          _list path;
    }
     : put_configuration_aggregator_response)
-
-let put_configuration_aggregator_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     aggregator_filters =
-       option_of_yojson (value_for_key aggregator_filters_of_yojson "AggregatorFilters") _list path;
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     organization_aggregation_source =
-       option_of_yojson
-         (value_for_key organization_aggregation_source_of_yojson "OrganizationAggregationSource")
-         _list path;
-     account_aggregation_sources =
-       option_of_yojson
-         (value_for_key account_aggregation_source_list_of_yojson "AccountAggregationSources")
-         _list path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : put_configuration_aggregator_request)
 
 let max_number_of_config_rules_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2371,39 +1926,6 @@ let config_rule_of_yojson tree path =
    }
     : config_rule)
 
-let put_config_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     config_rule =
-       value_for_key_or
-         ~default:
-           ({
-              rule_evaluation_visibility = None;
-              evaluation_modes = None;
-              created_by = None;
-              config_rule_state = None;
-              maximum_execution_frequency = None;
-              input_parameters = None;
-              source =
-                ({
-                   custom_policy_details = None;
-                   source_details = None;
-                   source_identifier = None;
-                   owner = (Unknown_value "" : owner);
-                 }
-                  : source);
-              scope = None;
-              description = None;
-              config_rule_id = None;
-              config_rule_arn = None;
-              config_rule_name = None;
-            }
-             : config_rule)
-         config_rule_of_yojson "ConfigRule" _list path;
-   }
-    : put_config_rule_request)
-
 let aggregation_authorization_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2427,17 +1949,6 @@ let put_aggregation_authorization_response_of_yojson tree path =
    }
     : put_aggregation_authorization_response)
 
-let put_aggregation_authorization_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tags_list_of_yojson "Tags") _list path;
-     authorized_aws_region =
-       value_for_key_or ~default:"" aws_region_of_yojson "AuthorizedAwsRegion" _list path;
-     authorized_account_id =
-       value_for_key_or ~default:"" account_id_of_yojson "AuthorizedAccountId" _list path;
-   }
-    : put_aggregation_authorization_request)
-
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2445,16 +1956,6 @@ let list_tags_for_resource_response_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
    }
     : list_tags_for_resource_response)
-
-let list_tags_for_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     resource_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
-   }
-    : list_tags_for_resource_request)
 
 let list_stored_queries_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2466,14 +1967,6 @@ let list_stored_queries_response_of_yojson tree path =
          _list path;
    }
     : list_stored_queries_response)
-
-let list_stored_queries_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     max_results = option_of_yojson (value_for_key limit_of_yojson "MaxResults") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-   }
-    : list_stored_queries_request)
 
 let invalid_time_range_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2508,34 +2001,6 @@ let list_resource_evaluations_response_of_yojson tree path =
    }
     : list_resource_evaluations_response)
 
-let resource_evaluation_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     evaluation_context_identifier =
-       option_of_yojson
-         (value_for_key evaluation_context_identifier_of_yojson "EvaluationContextIdentifier")
-         _list path;
-     time_window = option_of_yojson (value_for_key time_window_of_yojson "TimeWindow") _list path;
-     evaluation_mode =
-       option_of_yojson (value_for_key evaluation_mode_of_yojson "EvaluationMode") _list path;
-   }
-    : resource_evaluation_filters)
-
-let list_resource_evaluations_page_item_limit_of_yojson = int_of_yojson
-
-let list_resource_evaluations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     limit =
-       option_of_yojson
-         (value_for_key list_resource_evaluations_page_item_limit_of_yojson "Limit")
-         _list path;
-     filters =
-       option_of_yojson (value_for_key resource_evaluation_filters_of_yojson "Filters") _list path;
-   }
-    : list_resource_evaluations_request)
-
 let resource_deletion_time_of_yojson = timestamp_epoch_seconds_of_yojson
 
 let resource_identifier_of_yojson tree path =
@@ -2567,26 +2032,6 @@ let list_discovered_resources_response_of_yojson tree path =
    }
     : list_discovered_resources_response)
 
-let resource_id_list_of_yojson tree path = list_of_yojson resource_id_of_yojson tree path
-
-let list_discovered_resources_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     include_deleted_resources =
-       option_of_yojson (value_for_key boolean__of_yojson "includeDeletedResources") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "limit") _list path;
-     resource_name =
-       option_of_yojson (value_for_key resource_name_of_yojson "resourceName") _list path;
-     resource_ids =
-       option_of_yojson (value_for_key resource_id_list_of_yojson "resourceIds") _list path;
-     resource_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : resource_type)
-         resource_type_of_yojson "resourceType" _list path;
-   }
-    : list_discovered_resources_request)
-
 let compliance_score_of_yojson = string_of_yojson
 let last_updated_time_of_yojson = timestamp_epoch_seconds_of_yojson
 
@@ -2616,51 +2061,6 @@ let list_conformance_pack_compliance_scores_response_of_yojson tree path =
    }
     : list_conformance_pack_compliance_scores_response)
 
-let conformance_pack_name_filter_of_yojson tree path =
-  list_of_yojson conformance_pack_name_of_yojson tree path
-
-let conformance_pack_compliance_scores_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     conformance_pack_names =
-       value_for_key_or ~default:[] conformance_pack_name_filter_of_yojson "ConformancePackNames"
-         _list path;
-   }
-    : conformance_pack_compliance_scores_filters)
-
-let sort_order_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "DESCENDING" -> DESCENDING
-    | `String "ASCENDING" -> ASCENDING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SortOrder")
-     : sort_order)
-    : sort_order)
-
-let sort_by_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "SCORE" -> SCORE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "SortBy")
-     : sort_by)
-    : sort_by)
-
-let page_size_limit_of_yojson = int_of_yojson
-
-let list_conformance_pack_compliance_scores_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key page_size_limit_of_yojson "Limit") _list path;
-     sort_by = option_of_yojson (value_for_key sort_by_of_yojson "SortBy") _list path;
-     sort_order = option_of_yojson (value_for_key sort_order_of_yojson "SortOrder") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key conformance_pack_compliance_scores_filters_of_yojson "Filters")
-         _list path;
-   }
-    : list_conformance_pack_compliance_scores_request)
-
 let configuration_recorder_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2688,50 +2088,6 @@ let list_configuration_recorders_response_of_yojson tree path =
    }
     : list_configuration_recorders_response)
 
-let configuration_recorder_filter_name_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "recordingScope" -> RecordingScope
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ConfigurationRecorderFilterName")
-     : configuration_recorder_filter_name)
-    : configuration_recorder_filter_name)
-
-let configuration_recorder_filter_value_of_yojson = string_of_yojson
-
-let configuration_recorder_filter_values_of_yojson tree path =
-  list_of_yojson configuration_recorder_filter_value_of_yojson tree path
-
-let configuration_recorder_filter_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     filter_value =
-       option_of_yojson
-         (value_for_key configuration_recorder_filter_values_of_yojson "filterValue")
-         _list path;
-     filter_name =
-       option_of_yojson
-         (value_for_key configuration_recorder_filter_name_of_yojson "filterName")
-         _list path;
-   }
-    : configuration_recorder_filter)
-
-let configuration_recorder_filter_list_of_yojson tree path =
-  list_of_yojson configuration_recorder_filter_of_yojson tree path
-
-let max_results_of_yojson = int_of_yojson
-
-let list_configuration_recorders_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key configuration_recorder_filter_list_of_yojson "Filters")
-         _list path;
-   }
-    : list_configuration_recorders_request)
-
 let discovered_resource_identifier_list_of_yojson tree path =
   list_of_yojson aggregate_resource_identifier_of_yojson tree path
 
@@ -2746,44 +2102,12 @@ let list_aggregate_discovered_resources_response_of_yojson tree path =
    }
     : list_aggregate_discovered_resources_response)
 
-let resource_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     region = option_of_yojson (value_for_key aws_region_of_yojson "Region") _list path;
-     resource_name =
-       option_of_yojson (value_for_key resource_name_of_yojson "ResourceName") _list path;
-     resource_id = option_of_yojson (value_for_key resource_id_of_yojson "ResourceId") _list path;
-     account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
-   }
-    : resource_filters)
-
-let list_aggregate_discovered_resources_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     filters = option_of_yojson (value_for_key resource_filters_of_yojson "Filters") _list path;
-     resource_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : resource_type)
-         resource_type_of_yojson "ResourceType" _list path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : list_aggregate_discovered_resources_request)
-
 let get_stored_query_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      stored_query = option_of_yojson (value_for_key stored_query_of_yojson "StoredQuery") _list path;
    }
     : get_stored_query_response)
-
-let get_stored_query_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ query_name = value_for_key_or ~default:"" query_name_of_yojson "QueryName" _list path }
-    : get_stored_query_request)
 
 let resource_evaluation_status_of_yojson (tree : t) path =
   ((match tree with
@@ -2829,15 +2153,6 @@ let get_resource_evaluation_summary_response_of_yojson tree path =
          _list path;
    }
     : get_resource_evaluation_summary_response)
-
-let get_resource_evaluation_summary_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_evaluation_id =
-       value_for_key_or ~default:"" resource_evaluation_id_of_yojson "ResourceEvaluationId" _list
-         path;
-   }
-    : get_resource_evaluation_summary_request)
 
 let resource_not_discovered_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2953,37 +2268,6 @@ let get_resource_config_history_response_of_yojson tree path =
    }
     : get_resource_config_history_response)
 
-let later_time_of_yojson = timestamp_epoch_seconds_of_yojson
-let earlier_time_of_yojson = timestamp_epoch_seconds_of_yojson
-
-let chronological_order_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Forward" -> Forward
-    | `String "Reverse" -> Reverse
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ChronologicalOrder")
-     : chronological_order)
-    : chronological_order)
-
-let get_resource_config_history_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "limit") _list path;
-     chronological_order =
-       option_of_yojson
-         (value_for_key chronological_order_of_yojson "chronologicalOrder")
-         _list path;
-     earlier_time = option_of_yojson (value_for_key earlier_time_of_yojson "earlierTime") _list path;
-     later_time = option_of_yojson (value_for_key later_time_of_yojson "laterTime") _list path;
-     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "resourceId" _list path;
-     resource_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : resource_type)
-         resource_type_of_yojson "resourceType" _list path;
-   }
-    : get_resource_config_history_request)
-
 let no_such_organization_config_rule_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -2993,15 +2277,6 @@ let get_organization_custom_rule_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ policy_text = option_of_yojson (value_for_key policy_text_of_yojson "PolicyText") _list path }
     : get_organization_custom_rule_policy_response)
-
-let get_organization_custom_rule_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     organization_config_rule_name =
-       value_for_key_or ~default:"" organization_config_rule_name_of_yojson
-         "OrganizationConfigRuleName" _list path;
-   }
-    : get_organization_custom_rule_policy_request)
 
 let no_such_organization_conformance_pack_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3056,34 +2331,6 @@ let get_organization_conformance_pack_detailed_status_response_of_yojson tree pa
    }
     : get_organization_conformance_pack_detailed_status_response)
 
-let organization_resource_detailed_status_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status =
-       option_of_yojson
-         (value_for_key organization_resource_detailed_status_of_yojson "Status")
-         _list path;
-     account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
-   }
-    : organization_resource_detailed_status_filters)
-
-let cosmos_page_limit_of_yojson = int_of_yojson
-
-let get_organization_conformance_pack_detailed_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key cosmos_page_limit_of_yojson "Limit") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key organization_resource_detailed_status_filters_of_yojson "Filters")
-         _list path;
-     organization_conformance_pack_name =
-       value_for_key_or ~default:"" organization_conformance_pack_name_of_yojson
-         "OrganizationConformancePackName" _list path;
-   }
-    : get_organization_conformance_pack_detailed_status_request)
-
 let member_account_status_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3115,18 +2362,6 @@ let get_organization_config_rule_detailed_status_response_of_yojson tree path =
    }
     : get_organization_config_rule_detailed_status_response)
 
-let get_organization_config_rule_detailed_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key cosmos_page_limit_of_yojson "Limit") _list path;
-     filters = option_of_yojson (value_for_key status_detail_filters_of_yojson "Filters") _list path;
-     organization_config_rule_name =
-       value_for_key_or ~default:"" organization_config_rule_name_of_yojson
-         "OrganizationConfigRuleName" _list path;
-   }
-    : get_organization_config_rule_detailed_status_request)
-
 let long_of_yojson = long_of_yojson
 
 let resource_count_of_yojson tree path =
@@ -3151,31 +2386,10 @@ let get_discovered_resource_counts_response_of_yojson tree path =
    }
     : get_discovered_resource_counts_response)
 
-let resource_types_of_yojson tree path =
-  list_of_yojson string_with_char_limit256_of_yojson tree path
-
-let get_discovered_resource_counts_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "limit") _list path;
-     resource_types =
-       option_of_yojson (value_for_key resource_types_of_yojson "resourceTypes") _list path;
-   }
-    : get_discovered_resource_counts_request)
-
 let get_custom_rule_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ policy_text = option_of_yojson (value_for_key policy_text_of_yojson "PolicyText") _list path }
     : get_custom_rule_policy_response)
-
-let get_custom_rule_policy_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     config_rule_name =
-       option_of_yojson (value_for_key config_rule_name_of_yojson "ConfigRuleName") _list path;
-   }
-    : get_custom_rule_policy_request)
 
 let no_such_conformance_pack_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3218,20 +2432,6 @@ let get_conformance_pack_compliance_summary_response_of_yojson tree path =
          _list path;
    }
     : get_conformance_pack_compliance_summary_response)
-
-let conformance_pack_names_to_summarize_list_of_yojson tree path =
-  list_of_yojson conformance_pack_name_of_yojson tree path
-
-let get_conformance_pack_compliance_summary_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key page_size_limit_of_yojson "Limit") _list path;
-     conformance_pack_names =
-       value_for_key_or ~default:[] conformance_pack_names_to_summarize_list_of_yojson
-         "ConformancePackNames" _list path;
-   }
-    : get_conformance_pack_compliance_summary_request)
 
 let no_such_config_rule_in_conformance_pack_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3318,53 +2518,6 @@ let get_conformance_pack_compliance_details_response_of_yojson tree path =
    }
     : get_conformance_pack_compliance_details_response)
 
-let conformance_pack_config_rule_names_of_yojson tree path =
-  list_of_yojson string_with_char_limit64_of_yojson tree path
-
-let conformance_pack_compliance_resource_ids_of_yojson tree path =
-  list_of_yojson string_with_char_limit256_of_yojson tree path
-
-let conformance_pack_evaluation_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_ids =
-       option_of_yojson
-         (value_for_key conformance_pack_compliance_resource_ids_of_yojson "ResourceIds")
-         _list path;
-     resource_type =
-       option_of_yojson
-         (value_for_key string_with_char_limit256_of_yojson "ResourceType")
-         _list path;
-     compliance_type =
-       option_of_yojson
-         (value_for_key conformance_pack_compliance_type_of_yojson "ComplianceType")
-         _list path;
-     config_rule_names =
-       option_of_yojson
-         (value_for_key conformance_pack_config_rule_names_of_yojson "ConfigRuleNames")
-         _list path;
-   }
-    : conformance_pack_evaluation_filters)
-
-let get_conformance_pack_compliance_details_limit_of_yojson = int_of_yojson
-
-let get_conformance_pack_compliance_details_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit =
-       option_of_yojson
-         (value_for_key get_conformance_pack_compliance_details_limit_of_yojson "Limit")
-         _list path;
-     filters =
-       option_of_yojson
-         (value_for_key conformance_pack_evaluation_filters_of_yojson "Filters")
-         _list path;
-     conformance_pack_name =
-       value_for_key_or ~default:"" conformance_pack_name_of_yojson "ConformancePackName" _list path;
-   }
-    : get_conformance_pack_compliance_details_request)
-
 let integer_of_yojson = int_of_yojson
 
 let compliance_contributor_count_of_yojson tree path =
@@ -3418,14 +2571,6 @@ let get_compliance_summary_by_resource_type_response_of_yojson tree path =
    }
     : get_compliance_summary_by_resource_type_response)
 
-let get_compliance_summary_by_resource_type_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_types =
-       option_of_yojson (value_for_key resource_types_of_yojson "ResourceTypes") _list path;
-   }
-    : get_compliance_summary_by_resource_type_request)
-
 let get_compliance_summary_by_config_rule_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3464,27 +2609,6 @@ let get_compliance_details_by_resource_response_of_yojson tree path =
    }
     : get_compliance_details_by_resource_response)
 
-let compliance_types_of_yojson tree path = list_of_yojson compliance_type_of_yojson tree path
-
-let get_compliance_details_by_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_evaluation_id =
-       option_of_yojson
-         (value_for_key resource_evaluation_id_of_yojson "ResourceEvaluationId")
-         _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     compliance_types =
-       option_of_yojson (value_for_key compliance_types_of_yojson "ComplianceTypes") _list path;
-     resource_id =
-       option_of_yojson (value_for_key base_resource_id_of_yojson "ResourceId") _list path;
-     resource_type =
-       option_of_yojson
-         (value_for_key string_with_char_limit256_of_yojson "ResourceType")
-         _list path;
-   }
-    : get_compliance_details_by_resource_request)
-
 let get_compliance_details_by_config_rule_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3493,18 +2617,6 @@ let get_compliance_details_by_config_rule_response_of_yojson tree path =
        option_of_yojson (value_for_key evaluation_results_of_yojson "EvaluationResults") _list path;
    }
     : get_compliance_details_by_config_rule_response)
-
-let get_compliance_details_by_config_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     compliance_types =
-       option_of_yojson (value_for_key compliance_types_of_yojson "ComplianceTypes") _list path;
-     config_rule_name =
-       value_for_key_or ~default:"" string_with_char_limit64_of_yojson "ConfigRuleName" _list path;
-   }
-    : get_compliance_details_by_config_rule_request)
 
 let oversized_configuration_item_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3518,27 +2630,6 @@ let get_aggregate_resource_config_response_of_yojson tree path =
        option_of_yojson (value_for_key configuration_item_of_yojson "ConfigurationItem") _list path;
    }
     : get_aggregate_resource_config_response)
-
-let get_aggregate_resource_config_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_identifier =
-       value_for_key_or
-         ~default:
-           ({
-              resource_name = None;
-              resource_type = (Unknown_value "" : resource_type);
-              resource_id = "";
-              source_region = "";
-              source_account_id = "";
-            }
-             : aggregate_resource_identifier)
-         aggregate_resource_identifier_of_yojson "ResourceIdentifier" _list path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : get_aggregate_resource_config_request)
 
 let grouped_resource_count_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3566,43 +2657,6 @@ let get_aggregate_discovered_resource_counts_response_of_yojson tree path =
        value_for_key_or ~default:0L long_of_yojson "TotalDiscoveredResources" _list path;
    }
     : get_aggregate_discovered_resource_counts_response)
-
-let resource_count_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     region = option_of_yojson (value_for_key aws_region_of_yojson "Region") _list path;
-     account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
-     resource_type =
-       option_of_yojson (value_for_key resource_type_of_yojson "ResourceType") _list path;
-   }
-    : resource_count_filters)
-
-let resource_count_group_key_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "AWS_REGION" -> AWS_REGION
-    | `String "ACCOUNT_ID" -> ACCOUNT_ID
-    | `String "RESOURCE_TYPE" -> RESOURCE_TYPE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ResourceCountGroupKey")
-     : resource_count_group_key)
-    : resource_count_group_key)
-
-let group_by_api_limit_of_yojson = int_of_yojson
-
-let get_aggregate_discovered_resource_counts_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key group_by_api_limit_of_yojson "Limit") _list path;
-     group_by_key =
-       option_of_yojson (value_for_key resource_count_group_key_of_yojson "GroupByKey") _list path;
-     filters =
-       option_of_yojson (value_for_key resource_count_filters_of_yojson "Filters") _list path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : get_aggregate_discovered_resource_counts_request)
 
 let aggregate_conformance_pack_compliance_count_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3646,45 +2700,6 @@ let get_aggregate_conformance_pack_compliance_summary_response_of_yojson tree pa
    }
     : get_aggregate_conformance_pack_compliance_summary_response)
 
-let aggregate_conformance_pack_compliance_summary_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     aws_region = option_of_yojson (value_for_key aws_region_of_yojson "AwsRegion") _list path;
-     account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
-   }
-    : aggregate_conformance_pack_compliance_summary_filters)
-
-let aggregate_conformance_pack_compliance_summary_group_key_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "AWS_REGION" -> AWS_REGION
-    | `String "ACCOUNT_ID" -> ACCOUNT_ID
-    | `String value -> Unknown_value value
-    | _ ->
-        raise
-          (deserialize_wrong_type_error path "AggregateConformancePackComplianceSummaryGroupKey")
-     : aggregate_conformance_pack_compliance_summary_group_key)
-    : aggregate_conformance_pack_compliance_summary_group_key)
-
-let get_aggregate_conformance_pack_compliance_summary_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     group_by_key =
-       option_of_yojson
-         (value_for_key aggregate_conformance_pack_compliance_summary_group_key_of_yojson
-            "GroupByKey")
-         _list path;
-     filters =
-       option_of_yojson
-         (value_for_key aggregate_conformance_pack_compliance_summary_filters_of_yojson "Filters")
-         _list path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : get_aggregate_conformance_pack_compliance_summary_request)
-
 let aggregate_compliance_count_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3710,42 +2725,6 @@ let get_aggregate_config_rule_compliance_summary_response_of_yojson tree path =
        option_of_yojson (value_for_key string_with_char_limit256_of_yojson "GroupByKey") _list path;
    }
     : get_aggregate_config_rule_compliance_summary_response)
-
-let config_rule_compliance_summary_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     aws_region = option_of_yojson (value_for_key aws_region_of_yojson "AwsRegion") _list path;
-     account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
-   }
-    : config_rule_compliance_summary_filters)
-
-let config_rule_compliance_summary_group_key_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "AWS_REGION" -> AWS_REGION
-    | `String "ACCOUNT_ID" -> ACCOUNT_ID
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ConfigRuleComplianceSummaryGroupKey")
-     : config_rule_compliance_summary_group_key)
-    : config_rule_compliance_summary_group_key)
-
-let get_aggregate_config_rule_compliance_summary_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key group_by_api_limit_of_yojson "Limit") _list path;
-     group_by_key =
-       option_of_yojson
-         (value_for_key config_rule_compliance_summary_group_key_of_yojson "GroupByKey")
-         _list path;
-     filters =
-       option_of_yojson
-         (value_for_key config_rule_compliance_summary_filters_of_yojson "Filters")
-         _list path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : get_aggregate_config_rule_compliance_summary_request)
 
 let aggregate_evaluation_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3781,23 +2760,6 @@ let get_aggregate_compliance_details_by_config_rule_response_of_yojson tree path
    }
     : get_aggregate_compliance_details_by_config_rule_response)
 
-let get_aggregate_compliance_details_by_config_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     compliance_type =
-       option_of_yojson (value_for_key compliance_type_of_yojson "ComplianceType") _list path;
-     aws_region = value_for_key_or ~default:"" aws_region_of_yojson "AwsRegion" _list path;
-     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
-     config_rule_name =
-       value_for_key_or ~default:"" config_rule_name_of_yojson "ConfigRuleName" _list path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : get_aggregate_compliance_details_by_config_rule_request)
-
 let disassociate_resource_types_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3818,17 +2780,6 @@ let disassociate_resource_types_response_of_yojson tree path =
    }
     : disassociate_resource_types_response)
 
-let disassociate_resource_types_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_types =
-       value_for_key_or ~default:[] resource_type_list_of_yojson "ResourceTypes" _list path;
-     configuration_recorder_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ConfigurationRecorderArn" _list
-         path;
-   }
-    : disassociate_resource_types_request)
-
 let no_such_retention_configuration_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -3847,20 +2798,6 @@ let describe_retention_configurations_response_of_yojson tree path =
          _list path;
    }
     : describe_retention_configurations_response)
-
-let retention_configuration_name_list_of_yojson tree path =
-  list_of_yojson retention_configuration_name_of_yojson tree path
-
-let describe_retention_configurations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     retention_configuration_names =
-       option_of_yojson
-         (value_for_key retention_configuration_name_list_of_yojson "RetentionConfigurationNames")
-         _list path;
-   }
-    : describe_retention_configurations_request)
 
 let remediation_execution_state_of_yojson (tree : t) path =
   ((match tree with
@@ -3934,18 +2871,6 @@ let describe_remediation_execution_status_response_of_yojson tree path =
    }
     : describe_remediation_execution_status_response)
 
-let describe_remediation_execution_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     resource_keys =
-       option_of_yojson (value_for_key resource_keys_of_yojson "ResourceKeys") _list path;
-     config_rule_name =
-       value_for_key_or ~default:"" config_rule_name_of_yojson "ConfigRuleName" _list path;
-   }
-    : describe_remediation_execution_status_request)
-
 let describe_remediation_exceptions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3957,20 +2882,6 @@ let describe_remediation_exceptions_response_of_yojson tree path =
    }
     : describe_remediation_exceptions_response)
 
-let describe_remediation_exceptions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     resource_keys =
-       option_of_yojson
-         (value_for_key remediation_exception_resource_keys_of_yojson "ResourceKeys")
-         _list path;
-     config_rule_name =
-       value_for_key_or ~default:"" config_rule_name_of_yojson "ConfigRuleName" _list path;
-   }
-    : describe_remediation_exceptions_request)
-
 let describe_remediation_configurations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -3980,16 +2891,6 @@ let describe_remediation_configurations_response_of_yojson tree path =
          _list path;
    }
     : describe_remediation_configurations_response)
-
-let config_rule_names_of_yojson tree path = list_of_yojson config_rule_name_of_yojson tree path
-
-let describe_remediation_configurations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     config_rule_names =
-       value_for_key_or ~default:[] config_rule_names_of_yojson "ConfigRuleNames" _list path;
-   }
-    : describe_remediation_configurations_request)
 
 let pending_aggregation_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4014,19 +2915,6 @@ let describe_pending_aggregation_requests_response_of_yojson tree path =
          _list path;
    }
     : describe_pending_aggregation_requests_response)
-
-let describe_pending_aggregation_requests_limit_of_yojson = int_of_yojson
-
-let describe_pending_aggregation_requests_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     limit =
-       option_of_yojson
-         (value_for_key describe_pending_aggregation_requests_limit_of_yojson "Limit")
-         _list path;
-   }
-    : describe_pending_aggregation_requests_request)
 
 let organization_resource_status_of_yojson (tree : t) path =
   ((match tree with
@@ -4075,22 +2963,6 @@ let describe_organization_conformance_pack_statuses_response_of_yojson tree path
    }
     : describe_organization_conformance_pack_statuses_response)
 
-let organization_conformance_pack_names_of_yojson tree path =
-  list_of_yojson organization_conformance_pack_name_of_yojson tree path
-
-let describe_organization_conformance_pack_statuses_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key cosmos_page_limit_of_yojson "Limit") _list path;
-     organization_conformance_pack_names =
-       option_of_yojson
-         (value_for_key organization_conformance_pack_names_of_yojson
-            "OrganizationConformancePackNames")
-         _list path;
-   }
-    : describe_organization_conformance_pack_statuses_request)
-
 let organization_conformance_pack_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4132,19 +3004,6 @@ let describe_organization_conformance_packs_response_of_yojson tree path =
          _list path;
    }
     : describe_organization_conformance_packs_response)
-
-let describe_organization_conformance_packs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key cosmos_page_limit_of_yojson "Limit") _list path;
-     organization_conformance_pack_names =
-       option_of_yojson
-         (value_for_key organization_conformance_pack_names_of_yojson
-            "OrganizationConformancePackNames")
-         _list path;
-   }
-    : describe_organization_conformance_packs_request)
 
 let organization_rule_status_of_yojson (tree : t) path =
   ((match tree with
@@ -4191,21 +3050,6 @@ let describe_organization_config_rule_statuses_response_of_yojson tree path =
          _list path;
    }
     : describe_organization_config_rule_statuses_response)
-
-let organization_config_rule_names_of_yojson tree path =
-  list_of_yojson string_with_char_limit64_of_yojson tree path
-
-let describe_organization_config_rule_statuses_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key cosmos_page_limit_of_yojson "Limit") _list path;
-     organization_config_rule_names =
-       option_of_yojson
-         (value_for_key organization_config_rule_names_of_yojson "OrganizationConfigRuleNames")
-         _list path;
-   }
-    : describe_organization_config_rule_statuses_request)
 
 let organization_custom_policy_rule_metadata_no_policy_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4293,18 +3137,6 @@ let describe_organization_config_rules_response_of_yojson tree path =
    }
     : describe_organization_config_rules_response)
 
-let describe_organization_config_rules_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key cosmos_page_limit_of_yojson "Limit") _list path;
-     organization_config_rule_names =
-       option_of_yojson
-         (value_for_key organization_config_rule_names_of_yojson "OrganizationConfigRuleNames")
-         _list path;
-   }
-    : describe_organization_config_rules_request)
-
 let no_such_delivery_channel_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -4382,18 +3214,6 @@ let describe_delivery_channel_status_response_of_yojson tree path =
    }
     : describe_delivery_channel_status_response)
 
-let delivery_channel_name_list_of_yojson tree path = list_of_yojson channel_name_of_yojson tree path
-
-let describe_delivery_channel_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delivery_channel_names =
-       option_of_yojson
-         (value_for_key delivery_channel_name_list_of_yojson "DeliveryChannelNames")
-         _list path;
-   }
-    : describe_delivery_channel_status_request)
-
 let delivery_channel_list_of_yojson tree path = list_of_yojson delivery_channel_of_yojson tree path
 
 let describe_delivery_channels_response_of_yojson tree path =
@@ -4405,16 +3225,6 @@ let describe_delivery_channels_response_of_yojson tree path =
          _list path;
    }
     : describe_delivery_channels_response)
-
-let describe_delivery_channels_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delivery_channel_names =
-       option_of_yojson
-         (value_for_key delivery_channel_name_list_of_yojson "DeliveryChannelNames")
-         _list path;
-   }
-    : describe_delivery_channels_request)
 
 let conformance_pack_id_of_yojson = string_of_yojson
 
@@ -4475,21 +3285,6 @@ let describe_conformance_pack_status_response_of_yojson tree path =
    }
     : describe_conformance_pack_status_response)
 
-let conformance_pack_names_list_of_yojson tree path =
-  list_of_yojson conformance_pack_name_of_yojson tree path
-
-let describe_conformance_pack_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key page_size_limit_of_yojson "Limit") _list path;
-     conformance_pack_names =
-       option_of_yojson
-         (value_for_key conformance_pack_names_list_of_yojson "ConformancePackNames")
-         _list path;
-   }
-    : describe_conformance_pack_status_request)
-
 let conformance_pack_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4534,18 +3329,6 @@ let describe_conformance_packs_response_of_yojson tree path =
    }
     : describe_conformance_packs_response)
 
-let describe_conformance_packs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key page_size_limit_of_yojson "Limit") _list path;
-     conformance_pack_names =
-       option_of_yojson
-         (value_for_key conformance_pack_names_list_of_yojson "ConformancePackNames")
-         _list path;
-   }
-    : describe_conformance_packs_request)
-
 let controls_list_of_yojson tree path = list_of_yojson string_with_char_limit128_of_yojson tree path
 
 let conformance_pack_rule_compliance_of_yojson tree path =
@@ -4575,39 +3358,6 @@ let describe_conformance_pack_compliance_response_of_yojson tree path =
        value_for_key_or ~default:"" conformance_pack_name_of_yojson "ConformancePackName" _list path;
    }
     : describe_conformance_pack_compliance_response)
-
-let conformance_pack_compliance_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     compliance_type =
-       option_of_yojson
-         (value_for_key conformance_pack_compliance_type_of_yojson "ComplianceType")
-         _list path;
-     config_rule_names =
-       option_of_yojson
-         (value_for_key conformance_pack_config_rule_names_of_yojson "ConfigRuleNames")
-         _list path;
-   }
-    : conformance_pack_compliance_filters)
-
-let describe_conformance_pack_compliance_limit_of_yojson = int_of_yojson
-
-let describe_conformance_pack_compliance_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit =
-       option_of_yojson
-         (value_for_key describe_conformance_pack_compliance_limit_of_yojson "Limit")
-         _list path;
-     filters =
-       option_of_yojson
-         (value_for_key conformance_pack_compliance_filters_of_yojson "Filters")
-         _list path;
-     conformance_pack_name =
-       value_for_key_or ~default:"" conformance_pack_name_of_yojson "ConformancePackName" _list path;
-   }
-    : describe_conformance_pack_compliance_request)
 
 let recorder_status_of_yojson (tree : t) path =
   ((match tree with
@@ -4653,22 +3403,6 @@ let describe_configuration_recorder_status_response_of_yojson tree path =
    }
     : describe_configuration_recorder_status_response)
 
-let configuration_recorder_name_list_of_yojson tree path =
-  list_of_yojson recorder_name_of_yojson tree path
-
-let describe_configuration_recorder_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     arn = option_of_yojson (value_for_key amazon_resource_name_of_yojson "Arn") _list path;
-     service_principal =
-       option_of_yojson (value_for_key service_principal_of_yojson "ServicePrincipal") _list path;
-     configuration_recorder_names =
-       option_of_yojson
-         (value_for_key configuration_recorder_name_list_of_yojson "ConfigurationRecorderNames")
-         _list path;
-   }
-    : describe_configuration_recorder_status_request)
-
 let configuration_recorder_list_of_yojson tree path =
   list_of_yojson configuration_recorder_of_yojson tree path
 
@@ -4681,19 +3415,6 @@ let describe_configuration_recorders_response_of_yojson tree path =
          _list path;
    }
     : describe_configuration_recorders_response)
-
-let describe_configuration_recorders_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     arn = option_of_yojson (value_for_key amazon_resource_name_of_yojson "Arn") _list path;
-     service_principal =
-       option_of_yojson (value_for_key service_principal_of_yojson "ServicePrincipal") _list path;
-     configuration_recorder_names =
-       option_of_yojson
-         (value_for_key configuration_recorder_name_list_of_yojson "ConfigurationRecorderNames")
-         _list path;
-   }
-    : describe_configuration_recorders_request)
 
 let aggregated_source_type_of_yojson (tree : t) path =
   ((match tree with
@@ -4746,24 +3467,6 @@ let describe_configuration_aggregator_sources_status_response_of_yojson tree pat
    }
     : describe_configuration_aggregator_sources_status_response)
 
-let aggregated_source_status_type_list_of_yojson tree path =
-  list_of_yojson aggregated_source_status_type_of_yojson tree path
-
-let describe_configuration_aggregator_sources_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     update_status =
-       option_of_yojson
-         (value_for_key aggregated_source_status_type_list_of_yojson "UpdateStatus")
-         _list path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : describe_configuration_aggregator_sources_status_request)
-
 let configuration_aggregator_list_of_yojson tree path =
   list_of_yojson configuration_aggregator_of_yojson tree path
 
@@ -4778,21 +3481,6 @@ let describe_configuration_aggregators_response_of_yojson tree path =
    }
     : describe_configuration_aggregators_response)
 
-let configuration_aggregator_name_list_of_yojson tree path =
-  list_of_yojson configuration_aggregator_name_of_yojson tree path
-
-let describe_configuration_aggregators_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     configuration_aggregator_names =
-       option_of_yojson
-         (value_for_key configuration_aggregator_name_list_of_yojson "ConfigurationAggregatorNames")
-         _list path;
-   }
-    : describe_configuration_aggregators_request)
-
 let config_rules_of_yojson tree path = list_of_yojson config_rule_of_yojson tree path
 
 let describe_config_rules_response_of_yojson tree path =
@@ -4802,29 +3490,6 @@ let describe_config_rules_response_of_yojson tree path =
      config_rules = option_of_yojson (value_for_key config_rules_of_yojson "ConfigRules") _list path;
    }
     : describe_config_rules_response)
-
-let describe_config_rules_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rule_evaluation_visibility =
-       option_of_yojson
-         (value_for_key rule_evaluation_visibility_of_yojson "RuleEvaluationVisibility")
-         _list path;
-     evaluation_mode =
-       option_of_yojson (value_for_key evaluation_mode_of_yojson "EvaluationMode") _list path;
-   }
-    : describe_config_rules_filters)
-
-let describe_config_rules_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     filters =
-       option_of_yojson (value_for_key describe_config_rules_filters_of_yojson "Filters") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     config_rule_names =
-       option_of_yojson (value_for_key config_rule_names_of_yojson "ConfigRuleNames") _list path;
-   }
-    : describe_config_rules_request)
 
 let config_rule_evaluation_status_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4875,18 +3540,6 @@ let describe_config_rule_evaluation_status_response_of_yojson tree path =
    }
     : describe_config_rule_evaluation_status_response)
 
-let rule_limit_of_yojson = int_of_yojson
-
-let describe_config_rule_evaluation_status_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     limit = option_of_yojson (value_for_key rule_limit_of_yojson "Limit") _list path;
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     config_rule_names =
-       option_of_yojson (value_for_key config_rule_names_of_yojson "ConfigRuleNames") _list path;
-   }
-    : describe_config_rule_evaluation_status_request)
-
 let compliance_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4926,22 +3579,6 @@ let describe_compliance_by_resource_response_of_yojson tree path =
    }
     : describe_compliance_by_resource_response)
 
-let describe_compliance_by_resource_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     compliance_types =
-       option_of_yojson (value_for_key compliance_types_of_yojson "ComplianceTypes") _list path;
-     resource_id =
-       option_of_yojson (value_for_key base_resource_id_of_yojson "ResourceId") _list path;
-     resource_type =
-       option_of_yojson
-         (value_for_key string_with_char_limit256_of_yojson "ResourceType")
-         _list path;
-   }
-    : describe_compliance_by_resource_request)
-
 let compliance_by_config_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -4967,17 +3604,6 @@ let describe_compliance_by_config_rule_response_of_yojson tree path =
    }
     : describe_compliance_by_config_rule_response)
 
-let describe_compliance_by_config_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     compliance_types =
-       option_of_yojson (value_for_key compliance_types_of_yojson "ComplianceTypes") _list path;
-     config_rule_names =
-       option_of_yojson (value_for_key config_rule_names_of_yojson "ConfigRuleNames") _list path;
-   }
-    : describe_compliance_by_config_rule_request)
-
 let aggregation_authorization_list_of_yojson tree path =
   list_of_yojson aggregation_authorization_of_yojson tree path
 
@@ -4991,14 +3617,6 @@ let describe_aggregation_authorizations_response_of_yojson tree path =
          _list path;
    }
     : describe_aggregation_authorizations_response)
-
-let describe_aggregation_authorizations_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-   }
-    : describe_aggregation_authorizations_request)
 
 let aggregate_conformance_pack_compliance_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5047,37 +3665,6 @@ let describe_aggregate_compliance_by_conformance_packs_response_of_yojson tree p
    }
     : describe_aggregate_compliance_by_conformance_packs_response)
 
-let aggregate_conformance_pack_compliance_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     aws_region = option_of_yojson (value_for_key aws_region_of_yojson "AwsRegion") _list path;
-     account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
-     compliance_type =
-       option_of_yojson
-         (value_for_key conformance_pack_compliance_type_of_yojson "ComplianceType")
-         _list path;
-     conformance_pack_name =
-       option_of_yojson
-         (value_for_key conformance_pack_name_of_yojson "ConformancePackName")
-         _list path;
-   }
-    : aggregate_conformance_pack_compliance_filters)
-
-let describe_aggregate_compliance_by_conformance_packs_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key aggregate_conformance_pack_compliance_filters_of_yojson "Filters")
-         _list path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : describe_aggregate_compliance_by_conformance_packs_request)
-
 let aggregate_compliance_by_config_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5104,33 +3691,6 @@ let describe_aggregate_compliance_by_config_rules_response_of_yojson tree path =
    }
     : describe_aggregate_compliance_by_config_rules_response)
 
-let config_rule_compliance_filters_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     aws_region = option_of_yojson (value_for_key aws_region_of_yojson "AwsRegion") _list path;
-     account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
-     compliance_type =
-       option_of_yojson (value_for_key compliance_type_of_yojson "ComplianceType") _list path;
-     config_rule_name =
-       option_of_yojson (value_for_key config_rule_name_of_yojson "ConfigRuleName") _list path;
-   }
-    : config_rule_compliance_filters)
-
-let describe_aggregate_compliance_by_config_rules_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     limit = option_of_yojson (value_for_key group_by_api_limit_of_yojson "Limit") _list path;
-     filters =
-       option_of_yojson
-         (value_for_key config_rule_compliance_filters_of_yojson "Filters")
-         _list path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : describe_aggregate_compliance_by_config_rules_request)
-
 let deliver_config_snapshot_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5139,22 +3699,9 @@ let deliver_config_snapshot_response_of_yojson tree path =
    }
     : deliver_config_snapshot_response)
 
-let deliver_config_snapshot_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delivery_channel_name =
-       value_for_key_or ~default:"" channel_name_of_yojson "deliveryChannelName" _list path;
-   }
-    : deliver_config_snapshot_request)
-
 let delete_stored_query_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_stored_query_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ query_name = value_for_key_or ~default:"" query_name_of_yojson "QueryName" _list path }
-    : delete_stored_query_request)
 
 let delete_service_linked_configuration_recorder_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5163,32 +3710,6 @@ let delete_service_linked_configuration_recorder_response_of_yojson tree path =
      arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "Arn" _list path;
    }
     : delete_service_linked_configuration_recorder_response)
-
-let delete_service_linked_configuration_recorder_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_principal =
-       value_for_key_or ~default:"" service_principal_of_yojson "ServicePrincipal" _list path;
-   }
-    : delete_service_linked_configuration_recorder_request)
-
-let delete_retention_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     retention_configuration_name =
-       value_for_key_or ~default:"" retention_configuration_name_of_yojson
-         "RetentionConfigurationName" _list path;
-   }
-    : delete_retention_configuration_request)
-
-let delete_resource_config_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
-     resource_type =
-       value_for_key_or ~default:"" resource_type_string_of_yojson "ResourceType" _list path;
-   }
-    : delete_resource_config_request)
 
 let no_such_remediation_exception_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5220,17 +3741,6 @@ let delete_remediation_exceptions_response_of_yojson tree path =
    }
     : delete_remediation_exceptions_response)
 
-let delete_remediation_exceptions_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_keys =
-       value_for_key_or ~default:[] remediation_exception_resource_keys_of_yojson "ResourceKeys"
-         _list path;
-     config_rule_name =
-       value_for_key_or ~default:"" config_rule_name_of_yojson "ConfigRuleName" _list path;
-   }
-    : delete_remediation_exceptions_request)
-
 let remediation_in_progress_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
@@ -5240,110 +3750,14 @@ let delete_remediation_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let delete_remediation_configuration_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_type = option_of_yojson (value_for_key string__of_yojson "ResourceType") _list path;
-     config_rule_name =
-       value_for_key_or ~default:"" config_rule_name_of_yojson "ConfigRuleName" _list path;
-   }
-    : delete_remediation_configuration_request)
-
-let delete_pending_aggregation_request_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     requester_aws_region =
-       value_for_key_or ~default:"" aws_region_of_yojson "RequesterAwsRegion" _list path;
-     requester_account_id =
-       value_for_key_or ~default:"" account_id_of_yojson "RequesterAccountId" _list path;
-   }
-    : delete_pending_aggregation_request_request)
-
-let delete_organization_conformance_pack_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     organization_conformance_pack_name =
-       value_for_key_or ~default:"" organization_conformance_pack_name_of_yojson
-         "OrganizationConformancePackName" _list path;
-   }
-    : delete_organization_conformance_pack_request)
-
-let delete_organization_config_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     organization_config_rule_name =
-       value_for_key_or ~default:"" organization_config_rule_name_of_yojson
-         "OrganizationConfigRuleName" _list path;
-   }
-    : delete_organization_config_rule_request)
-
 let delete_evaluation_results_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let delete_evaluation_results_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     config_rule_name =
-       value_for_key_or ~default:"" string_with_char_limit64_of_yojson "ConfigRuleName" _list path;
-   }
-    : delete_evaluation_results_request)
 
 let last_delivery_channel_delete_failed_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path }
     : last_delivery_channel_delete_failed_exception)
-
-let delete_delivery_channel_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delivery_channel_name =
-       value_for_key_or ~default:"" channel_name_of_yojson "DeliveryChannelName" _list path;
-   }
-    : delete_delivery_channel_request)
-
-let delete_conformance_pack_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     conformance_pack_name =
-       value_for_key_or ~default:"" conformance_pack_name_of_yojson "ConformancePackName" _list path;
-   }
-    : delete_conformance_pack_request)
-
-let delete_configuration_recorder_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     configuration_recorder_name =
-       value_for_key_or ~default:"" recorder_name_of_yojson "ConfigurationRecorderName" _list path;
-   }
-    : delete_configuration_recorder_request)
-
-let delete_configuration_aggregator_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : delete_configuration_aggregator_request)
-
-let delete_config_rule_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     config_rule_name =
-       value_for_key_or ~default:"" config_rule_name_of_yojson "ConfigRuleName" _list path;
-   }
-    : delete_config_rule_request)
-
-let delete_aggregation_authorization_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     authorized_aws_region =
-       value_for_key_or ~default:"" aws_region_of_yojson "AuthorizedAwsRegion" _list path;
-     authorized_account_id =
-       value_for_key_or ~default:"" account_id_of_yojson "AuthorizedAccountId" _list path;
-   }
-    : delete_aggregation_authorization_request)
 
 let base_configuration_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5407,13 +3821,6 @@ let batch_get_resource_config_response_of_yojson tree path =
    }
     : batch_get_resource_config_response)
 
-let batch_get_resource_config_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_keys = value_for_key_or ~default:[] resource_keys_of_yojson "resourceKeys" _list path;
-   }
-    : batch_get_resource_config_request)
-
 let batch_get_aggregate_resource_config_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -5428,21 +3835,6 @@ let batch_get_aggregate_resource_config_response_of_yojson tree path =
          _list path;
    }
     : batch_get_aggregate_resource_config_response)
-
-let resource_identifiers_list_of_yojson tree path =
-  list_of_yojson aggregate_resource_identifier_of_yojson tree path
-
-let batch_get_aggregate_resource_config_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_identifiers =
-       value_for_key_or ~default:[] resource_identifiers_list_of_yojson "ResourceIdentifiers" _list
-         path;
-     configuration_aggregator_name =
-       value_for_key_or ~default:"" configuration_aggregator_name_of_yojson
-         "ConfigurationAggregatorName" _list path;
-   }
-    : batch_get_aggregate_resource_config_request)
 
 let associate_resource_types_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5463,14 +3855,3 @@ let associate_resource_types_response_of_yojson tree path =
          configuration_recorder_of_yojson "ConfigurationRecorder" _list path;
    }
     : associate_resource_types_response)
-
-let associate_resource_types_request_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_types =
-       value_for_key_or ~default:[] resource_type_list_of_yojson "ResourceTypes" _list path;
-     configuration_recorder_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ConfigurationRecorderArn" _list
-         path;
-   }
-    : associate_resource_types_request)

@@ -7,12 +7,6 @@ let support_data_set_type_to_yojson (x : support_data_set_type) =
   | Customer_support_contacts_data -> `String "customer_support_contacts_data"
   | Unknown_value v -> `String v
 
-let data_set_request_id_to_yojson = string_to_yojson
-
-let start_support_data_export_result_to_yojson (x : start_support_data_export_result) =
-  assoc_to_yojson
-    [ ("dataSetRequestId", option_to_yojson data_set_request_id_to_yojson x.data_set_request_id) ]
-
 let from_date_to_yojson = timestamp_epoch_seconds_to_yojson
 let role_name_arn_to_yojson = string_to_yojson
 let destination_s3_bucket_name_to_yojson = string_to_yojson
@@ -38,16 +32,6 @@ let start_support_data_export_request_to_yojson (x : start_support_data_export_r
       ("fromDate", Some (from_date_to_yojson x.from_date));
       ("dataSetType", Some (support_data_set_type_to_yojson x.data_set_type));
     ]
-
-let exception_message_to_yojson = string_to_yojson
-
-let marketplace_commerce_analytics_exception_to_yojson
-    (x : marketplace_commerce_analytics_exception) =
-  assoc_to_yojson [ ("message", option_to_yojson exception_message_to_yojson x.message) ]
-
-let generate_data_set_result_to_yojson (x : generate_data_set_result) =
-  assoc_to_yojson
-    [ ("dataSetRequestId", option_to_yojson data_set_request_id_to_yojson x.data_set_request_id) ]
 
 let data_set_type_to_yojson (x : data_set_type) =
   match x with
