@@ -90,7 +90,16 @@ module Make (Connection : Http_eio_connection.S) : S = struct
               in
               Eio.Promise.resolve response_resolver result;
               Eio.Promise.await ready_promise)
-        with Connection.ConnectionFailure http_failure ->
-          Eio.Promise.resolve_error response_resolver http_failure);
+        with
+        | Eio.Cancel.Cancelled _ as cancelled -> raise cancelled
+        | failure ->
+            (* Hand any failure (TLS, DNS, connect) to the waiting request as an error. Letting it
+               escape would cancel [sw] and break every later request on this client. *)
+            let error =
+              match failure with
+              | Connection.ConnectionFailure http_failure -> http_failure
+              | failure -> HttpException failure
+            in
+            ignore (Eio.Promise.try_resolve response_resolver (Error error)));
     Eio.Promise.await response_promise
 end

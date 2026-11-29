@@ -111,4 +111,4 @@
 (test
  (name eio_plain_http_test)
  (modules eio_plain_http_test)
- (libraries Smaws_Lib alcotest eio_main cstruct uri))
+ (libraries Smaws_Lib alcotest eio_main cstruct unix uri))

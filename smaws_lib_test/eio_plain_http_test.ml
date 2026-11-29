@@ -60,6 +60,51 @@ let plain_http () =
     (mentions (Printf.sprintf "host: 127.0.0.1:%d" port));
   Alcotest.(check bool) "caller's headers kept" true (mentions "authorization: token")
 
+(* A failed request returns an error and leaves the client usable. *)
+let failure_is_contained () =
+  Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
+  let closed_port =
+    let socket = Unix.socket Unix.PF_INET Unix.SOCK_STREAM 0 in
+    Unix.bind socket (Unix.ADDR_INET (Unix.inet_addr_loopback, 0));
+    let port = match Unix.getsockname socket with Unix.ADDR_INET (_, p) -> p | _ -> 0 in
+    Unix.close socket;
+    port
+  in
+  let listening =
+    Eio.Net.listen ~sw ~backlog:1 ~reuse_addr:true (Eio.Stdenv.net env)
+      (`Tcp (Eio.Net.Ipaddr.V4.loopback, 0))
+  in
+  let port =
+    match Eio.Net.listening_addr listening with `Tcp (_, port) -> port | _ -> assert false
+  in
+  Eio.Fiber.fork ~sw (fun () ->
+      Eio.Net.accept_fork ~sw listening ~on_error:raise (fun flow _ ->
+          ignore (read_request flow);
+          Eio.Flow.copy_string response flow));
+  let http = Smaws_Lib.Context.http (Smaws_Lib.Context.make_with_eio_http ~sw env) in
+  let get port =
+    Smaws_Lib.Http.Http_Client_Eio.request ~method_:`GET
+      ~uri:(Uri.of_string (Printf.sprintf "http://127.0.0.1:%d/" port))
+      http
+  in
+  (match get closed_port with
+  | Error _ -> ()
+  | Ok _ -> Alcotest.fail "expected an error from a closed port");
+  match get port with
+  | Ok (_, body) ->
+      Alcotest.(check (option string))
+        "next request still works" (Some "ok")
+        (Smaws_Lib.Http.Http_Client_Eio.Body.to_string body)
+  | Error e ->
+      Alcotest.failf "client broken by the earlier failure: %a" Smaws_Lib.Http.pp_http_failure e
+
 let () =
   Alcotest.run "Eio HTTP client"
-    [ ("plain HTTP", [ Alcotest.test_case "local endpoint" `Quick plain_http ]) ]
+    [
+      ( "plain HTTP",
+        [
+          Alcotest.test_case "local endpoint" `Quick plain_http;
+          Alcotest.test_case "failure is contained" `Quick failure_is_contained;
+        ] );
+    ]
