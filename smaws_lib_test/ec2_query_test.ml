@@ -81,6 +81,59 @@ let error_response () =
   | Error (error, _) -> Alcotest.fail (EC2.DescribeInstances.error_to_string error)
   | Ok _ -> Alcotest.fail "expected an error"
 
+(* The generated InstanceRunning waiter: an EC2 error code matched by errorType, then a list path
+   (Reservations[].Instances[].State.Name) through the generated converters. *)
+let instances states =
+  Printf.sprintf
+    {|<DescribeInstancesResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/"><requestId>r</requestId><reservationSet><item><reservationId>r-1</reservationId><instancesSet>%s</instancesSet></item></reservationSet></DescribeInstancesResponse>|}
+    (String.concat ""
+       (List.map
+          (Printf.sprintf
+             {|<item><instanceId>i-1</instanceId><instanceState><code>0</code><name>%s</name></instanceState></item>|})
+          states))
+
+let replies = ref []
+let polls = ref 0
+
+module Scripted = struct
+  type t = unit
+
+  let sleep () _ = ()
+
+  let send () _ =
+    incr polls;
+    match !replies with
+    | (status, body) :: rest ->
+        replies := rest;
+        Ok { Operation.status; headers = []; body }
+    | [] -> Alcotest.fail "no reply"
+end
+
+module Run = Smaws_Lib.Runner.Make (Smaws_Lib.Direct.Identity) (Scripted)
+
+let wait script =
+  replies := script;
+  polls := 0;
+  Run.wait ()
+    ~random:(fun () -> 0.)
+    ~config:(Smaws_Lib.Config.make ~resolveRegion:(fun () -> "us-east-1") ~max_attempts:1 ())
+    ~credentials:(fun () ->
+      Ok (Smaws_Lib.Auth.make ~access_key_id:"AKID" ~secret_access_key:"secret" ()))
+    ~now:(fun () -> 0.)
+    ~max_wait:600. EC2.Waiters.instance_running
+    (EC2.make_describe_instances_request ~instance_ids:[ "i-1" ] ())
+
+let instance_running () =
+  (match
+     wait [ (400, error_body); (200, instances [ "pending" ]); (200, instances [ "running" ]) ]
+   with
+  | Ok (Ok _) -> ()
+  | _ -> Alcotest.fail "expected the instance to be running");
+  Alcotest.(check int) "not found, pending, running" 3 !polls;
+  match wait [ (200, instances [ "running"; "terminated" ]) ] with
+  | Error (Smaws_Lib.Waiter.Failure_state _) -> ()
+  | _ -> Alcotest.fail "a terminated instance is a failure"
+
 let () =
   Alcotest.run "ec2Query"
     [
@@ -91,4 +144,5 @@ let () =
           ("request id from x-amzn-requestid", `Quick, request_id_from_header);
           ("error envelope", `Quick, error_response);
         ] );
+      ("waiters", [ ("InstanceRunning", `Quick, instance_running) ]);
     ]

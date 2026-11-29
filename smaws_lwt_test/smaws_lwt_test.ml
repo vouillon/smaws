@@ -238,6 +238,36 @@ let retried_over_the_wire () =
   Alcotest.(check int) "two requests" 2 !count;
   Lwt.return_unit
 
+(* Two pages over the wire, as an Lwt_seq.t. *)
+let pages_over_the_wire () =
+  let* port, count =
+    serve_replies
+      [
+        reply {|{"TableNames":["a"],"LastEvaluatedTableName":"a"}|}; reply {|{"TableNames":["b"]}|};
+      ]
+  in
+  let config =
+    Config.make
+      ~endpoint:
+        { uri = Some (Uri.of_string (Printf.sprintf "http://127.0.0.1:%d" port)); headers = None }
+      ~resolveRegion:(fun () -> "eu-west-1")
+      ~max_attempts:1 ()
+  in
+  let ctx = Smaws_lwt.make ~config ~credentials ~timeout:5. () in
+  let* pages =
+    Smaws_lwt.pages ctx Smaws_Client_DynamoDB.ListTables.paginator
+      (Smaws_Client_DynamoDB.make_list_tables_input ())
+    |> Lwt_seq.to_list
+  in
+  Alcotest.(check (list string))
+    "tables" [ "a"; "b" ]
+    (List.concat_map
+       (function
+         | Ok output -> Smaws_Client_DynamoDB.ListTables.items output | Error _ -> [ "<error>" ])
+       pages);
+  Alcotest.(check int) "two requests" 2 !count;
+  Lwt.return_unit
+
 let () =
   let lwt f () = Lwt_main.run (f ()) in
   Alcotest.run "smaws-lwt"
@@ -250,5 +280,6 @@ let () =
           Alcotest.test_case "connection refused" `Quick (lwt refused);
           Alcotest.test_case "concurrent refreshes are shared" `Quick (lwt shared_refresh);
           Alcotest.test_case "retried over the wire" `Quick (lwt retried_over_the_wire);
+          Alcotest.test_case "pages over the wire" `Quick (lwt pages_over_the_wire);
         ] );
     ]

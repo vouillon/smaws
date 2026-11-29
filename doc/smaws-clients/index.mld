@@ -200,12 +200,12 @@ let (let+) r b = Result.bind r b
 
 {2:pagination Paginated operations}
 
-Operations whose results come in pages (3,500 of them, those the models mark [paginated]) have
-three more values in their module:
+Operations whose results come in pages (those the models mark [paginated], 1,657 in the
+generated SDKs) have three more values in their module:
 {ul
 {- [paginator]: how the next page's input follows from a page's output, for any backend;}
 {- [pages ctx input]: the pages as a [Seq.t] of results, each page fetched as the sequence is
-   read (so [Seq.take] stops early);}
+   read (so [Seq.take] stops early). The sequence can only be read once;}
 {- [items output]: the items of a page, when the model names them ([[]] when a page has none).}}
 
 {@ocaml[
@@ -223,7 +223,8 @@ retry state, and each page's request is retried like any other.
 
 {2:waiters Waiters}
 
-Services whose models define waiters (69 of them) have a [Waiters] module: each waiter polls an
+Services whose models define waiters (37 of the generated SDKs, 198 waiters) have a [Waiters]
+module: each waiter polls an
 operation until a resource reaches a state, as the AWS SDKs do. A waiter needs the maximum time to
 wait, in seconds:
 
